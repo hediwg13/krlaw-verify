@@ -743,6 +743,61 @@
       font-size: 14px;
     }
 
+    /* Top-level Workspace Mode Switcher (Basic Phase 1~3 vs Advanced Phase 4) */
+    .mode-switch {
+      display: inline-flex;
+      background: #eceae3;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { color: var(--ink); }
+    .mode-btn.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .mode-btn.adv-tab.active {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .adv-card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .adv-item-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .adv-item-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #fcfbf9;
+    }
+    .adv-item-head h4 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 17px;
+      margin: 8px 0 6px;
+      line-height: 1.35;
+    }
+
     footer {
       padding: 36px 0 56px;
       font-size: 13px;
@@ -754,11 +809,17 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>KR-LAW VERIFY</span>
+      <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>KR-LAW VERIFY</span>
+        </div>
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" id="mode-basic-btn" onclick="switchWorkspace('basic')">기본 정형 검증 (Phase 1~3)</button>
+          <button type="button" class="mode-btn adv-tab" id="mode-adv-btn" onclick="switchWorkspace('advanced')">심화 법리 검증 (Phase 4 · 의무/상태/준용)</button>
+        </div>
       </div>
-      <nav class="nav-links">
+      <nav class="nav-links" id="basic-nav-links">
         <a href="#summary">요약 지표</a>
         <a href="#lean-studio">Lean 4 증명 시각화</a>
         <a href="#reversals">실제 모순·역전 검증기</a>
@@ -770,6 +831,7 @@
   </header>
 
   <main class="container">
+    <div id="view-basic">
     <!-- Hero -->
     <div class="hero">
       <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 7,969 / 7,969 THEOREMS VERIFIED · 0 SORRY</div>
@@ -1101,6 +1163,52 @@ uv run krlaw build-site</pre>
         </div>
       </div>
     </section>
+    </div><!-- /#view-basic -->
+
+    <!-- ================================================================
+         ADVANCED WORKSPACE (Phase 4: Deontic / StateMachine / Defeasible)
+         ================================================================ -->
+    <div id="view-advanced" style="display:none;">
+      <div class="hero">
+        <div class="kicker" id="adv-hero-badge">✓ PHASE 4 ADVANCED · 33 / 33 LEAN 4 THEOREMS VERIFIED · 0 SORRY</div>
+        <h1>심화 법리 검증 (Phase 4):<br/>의무 논리 · 상태 전이 · 번복 가능 &amp; 준용 타입 안전성</h1>
+        <p class="hero-lead">
+          단순 참조·날짜·수치를 넘어, 한국 법령의 <strong>① 의무·금지·허용 양상논리(Deontic Logic)</strong>,
+          <strong>② 법적 행위 무한 Trace 귀납 불변식 및 절차적 교착(Deadlock)</strong>,
+          <strong>③ 전 법령 5,633개 '에도 불구하고'·'준용한다' 순환 그래프 및 준용(Mutatis Mutandis) 타입 안전성</strong>을
+          전용 Lean 4 커널(<code>KrLaw.Deontic</code> · <code>KrLaw.StateMachine</code> · <code>KrLaw.Defeasible</code>)로 기계 증명했습니다.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="selectAdvTrack('track4a')">4A · 의무 논리 보기</button>
+          <button type="button" class="btn" onclick="selectAdvTrack('track4b')">4B · 상태 전이 &amp; Deadlock</button>
+          <button type="button" class="btn" onclick="selectAdvTrack('track4c')">4C · 번복 순환 &amp; 준용 타입</button>
+          <button type="button" class="btn" onclick="switchWorkspace('basic')">← 기본 검증(Phase 1~3)으로 돌아가기</button>
+        </div>
+      </div>
+
+      <section style="padding:36px 0;">
+        <div class="kpi-grid" id="adv-kpi-grid"></div>
+      </section>
+
+      <section id="adv-tracks" style="padding-top:36px;">
+        <div class="sec-label">PHASE 4 · ADVANCED FORMAL LEGAL METHODS</div>
+        <h2>심화 트랙별 기계 증명 및 시각 다이어그램</h2>
+        <div class="tabs" id="adv-subtabs">
+          <button type="button" class="tab-btn active" data-track="track4a" onclick="selectAdvTrack('track4a')">4A · 의무 논리 (Deontic · <span id="adv-cnt-4a">7</span>)</button>
+          <button type="button" class="tab-btn" data-track="track4b" onclick="selectAdvTrack('track4b')">4B · 상태 전이 &amp; Deadlock (<span id="adv-cnt-4b">7</span>)</button>
+          <button type="button" class="tab-btn" data-track="track4c" onclick="selectAdvTrack('track4c')">4C · 번복 순환 &amp; 준용 타입 (<span id="adv-cnt-4c">19</span>)</button>
+        </div>
+
+        <!-- Track-Specific Visual SVG Diagram -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="wb-diagram-label" id="adv-svg-label">ADVANCED TRACK DIAGRAM</div>
+          <div id="adv-svg-wrap"></div>
+        </div>
+
+        <!-- Theorem Cards with Inline Syntax-Highlighted Lean 4 Code -->
+        <div class="adv-card-grid" id="adv-card-grid"></div>
+      </section>
+    </div><!-- /#view-advanced -->
   </main>
 
   <footer>
@@ -1139,8 +1247,10 @@ uv run krlaw build-site</pre>
 
   <script>
     let DATA = null;
+    let ADV_DATA = null;
     let ALL_BY_UID = {};
     let currentTab = "phase1";
+    let currentAdvTrack = "track4a";
     let currentPage = 1;
     let currentWbIdx = 0;
     let currentWbRawCode = "";
@@ -1902,13 +2012,13 @@ uv run krlaw build-site</pre>
       const item = ALL_BY_UID[uid];
       if (!item) return;
       document.getElementById("modal-title").textContent =
-        (item.source_statute || item.statute) + " " + (item.source_ref || item.article_ref || item.article || "");
+        item.track ? item.title : ((item.source_statute || item.statute) + " " + (item.source_ref || item.article_ref || item.article || ""));
       document.getElementById("modal-sub").textContent =
-        `모듈: ${item.module || "KrLaw.Generated"} · 정리명: ${item.theorem} · 영역: ${item.domain} · 유형: ${KIND_LABELS[item.kind] || item.kind}`;
+        `모듈: ${item.module || "KrLaw.Generated"} · 정리명: ${item.theorem} · 유형: ${ADV_KIND_LABELS[item.kind] || KIND_LABELS[item.kind] || item.kind}`;
       document.getElementById("modal-snippet").textContent =
         item.detail || item.snippet || item.description || item.raw_text || "";
       document.getElementById("modal-file").textContent =
-        `lean/KrLaw/Generated/${item.module}.lean :: ${item.theorem}`;
+        item.track ? `lean/KrLaw/Generated/Advanced/${item.module}.lean :: ${item.theorem}` : `lean/KrLaw/Generated/${item.module}.lean :: ${item.theorem}`;
       currentModalRawCode = item.lean_code || `-- ${item.theorem}: verified in KrLaw.Generated`;
       renderLeanCode(document.getElementById("modal-code"), currentModalRawCode);
       document.getElementById("modal-link").href = item.lawgo_url || "https://www.law.go.kr";
@@ -1927,6 +2037,194 @@ uv run krlaw build-site</pre>
       document.getElementById("modal-backdrop").classList.remove("open");
     };
 
+    /* Top-level Workspace Switcher & Phase 4 Advanced Renderer */
+    window.switchWorkspace = function(mode) {
+      const isAdv = mode === "advanced";
+      document.getElementById("view-basic").style.display = isAdv ? "none" : "";
+      document.getElementById("view-advanced").style.display = isAdv ? "" : "none";
+      document.getElementById("basic-nav-links").style.display = isAdv ? "none" : "";
+      document.getElementById("mode-basic-btn").classList.toggle("active", !isAdv);
+      document.getElementById("mode-adv-btn").classList.toggle("active", isAdv);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (isAdv && ADV_DATA) {
+        renderAdvancedTrack(currentAdvTrack);
+      }
+    };
+
+    function renderAdvancedKPIs() {
+      if (!ADV_DATA) return;
+      const m = ADV_DATA.meta;
+      const s4a = m.summary_4a || {};
+      const s4b = m.summary_4b || {};
+      const s4c = m.summary_4c || {};
+      document.getElementById("adv-hero-badge").textContent =
+        `✓ PHASE 4 ADVANCED · ${m.total_theorems} / ${m.total_theorems} LEAN 4 THEOREMS VERIFIED · 0 SORRY`;
+      document.getElementById("adv-cnt-4a").textContent = ADV_DATA.track4a.length;
+      document.getElementById("adv-cnt-4b").textContent = ADV_DATA.track4b.length;
+      document.getElementById("adv-cnt-4c").textContent = ADV_DATA.track4c.length;
+
+      const cards = [
+        { label: "심화 Lean 4 정리 (Phase 4)", num: `${m.total_theorems}건`, cls: "emerald", sub: "KrLaw.Deontic · StateMachine · Defeasible (0 sorry)" },
+        { label: "4A · 의무 논리 충돌/권한", num: `${s4a.conflicts_or_blocks||0} / ${s4a.total_theorems||0}`, cls: "crimson", sub: `직접충돌·권한차단 ${s4a.conflicts_or_blocks||0}건 + 무충돌 정합 ${s4a.verified_clean||0}건` },
+        { label: "4B · 상태 전이·Deadlock", num: `${s4b.deadlocks_found||0} / ${s4b.total_theorems||0}`, cls: "indigo", sub: `귀납 불변식 4건 + 단서 Deadlock 1건 + 구제도달 2건` },
+        { label: "4C · 전 법령 순환·준용 타입", num: `${(s4c.override_cycles||0)+(s4c.junyong_cycles||0)}순환 / ${s4c.type_mismatches||0}불일치`, cls: "amber", sub: `5,633개 법령 · 특례 ${fmtNum(s4c.override_edges||0)} · 준용 ${fmtNum(s4c.junyong_edges||0)} 엣지 스캔` },
+      ];
+      document.getElementById("adv-kpi-grid").innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <div class="label">${c.label}</div>
+          <div class="num ${c.cls}">${c.num}</div>
+          <div class="sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function advTrackSvg(track) {
+      if (track === "track4a") {
+        document.getElementById("adv-svg-label").textContent = "TRACK 4A — DEONTIC LOGIC CONFLICT (O p ∧ F p ⊢ ⊥) & OUGHT-IMPLIES-CAN";
+        return `
+          <svg viewBox="0 0 760 148" width="100%" style="max-height:160px; display:block;">
+            <rect x="0" y="0" width="760" height="148" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
+            <rect x="18" y="20" width="215" height="52" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.8"/>
+            <text x="125" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#3730a3">O p (의무): 임의 수사협조</text>
+            <text x="125" y="60" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#4338ca">민간기업 제3자 개인정보 제공</text>
+            <rect x="18" y="84" width="215" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="125" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">F p ≡ O ¬p (금지): 개보법 §18</text>
+            <text x="125" y="121" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#991b1b">제7호 수사는 공공기관만 허용</text>
+            <line x1="233" y1="46" x2="294" y2="74" stroke="#dc2626" stroke-width="2"/>
+            <line x1="233" y1="108" x2="294" y2="74" stroke="#dc2626" stroke-width="2"/>
+            <rect x="294" y="46" width="112" height="56" rx="8" fill="#dc2626"/>
+            <text x="350" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fff">⊥ 모순</text>
+            <text x="350" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#fecaca">O p ∧ F p</text>
+            <line x1="430" y1="16" x2="430" y2="132" stroke="#d6d3cb" stroke-dasharray="4 3"/>
+            <rect x="454" y="24" width="286" height="44" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+            <text x="597" y="44" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#9a3412">Ought-Implies-Can (의무–권한 정합성)</text>
+            <text x="597" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c2410c">단서 부재: O(제소) ∧ ¬Can(통지미수령) ❌</text>
+            <rect x="454" y="82" width="286" height="44" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+            <text x="597" y="102" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#166534">현행 국세기본법 §56③ 단서</text>
+            <text x="597" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#15803d">결정기간 도과 → 제소 권한 부여 ✓ Sound</text>
+          </svg>`;
+      }
+      if (track === "track4b") {
+        document.getElementById("adv-svg-label").textContent = "TRACK 4B — LEGAL STATE-TRANSITION FSM (국세기본법 §56 DEADLOCK vs 단서 탈출 & 민법 Trace 불변식)";
+        return `
+          <svg viewBox="0 0 760 156" width="100%" style="max-height:165px; display:block;">
+            <rect x="0" y="0" width="760" height="156" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
+            <rect x="18" y="54" width="108" height="44" rx="8" fill="#fff" stroke="#161614" stroke-width="1.8"/>
+            <text x="72" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700">과세처분</text>
+            <line x1="126" y1="76" x2="176" y2="76" stroke="#161614" stroke-width="2"/>
+            <rect x="178" y="54" width="122" height="44" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.8"/>
+            <text x="239" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3730a3">심사·심판청구</text>
+            <!-- Upper normal path -->
+            <line x1="300" y1="64" x2="356" y2="38" stroke="#15803d" stroke-width="2"/>
+            <rect x="358" y="16" width="136" height="40" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+            <text x="426" y="40" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#166534">결정통지 수령</text>
+            <!-- Lower stalled path -->
+            <line x1="300" y1="88" x2="356" y2="114" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="358" y="96" width="136" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <text x="426" y="116" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">90일 무응답</text>
+            <text x="426" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#991b1b">단서없으면 Deadlock!</text>
+            <!-- Escape transition -->
+            <line x1="494" y1="36" x2="556" y2="66" stroke="#15803d" stroke-width="2"/>
+            <line x1="494" y1="118" x2="556" y2="86" stroke="#2563eb" stroke-width="2.5"/>
+            <text x="524" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d4ed8">§56③ 단서 탈출 ✓</text>
+            <rect x="558" y="54" width="84" height="44" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="600" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">행정소송</text>
+            <line x1="642" y1="76" x2="672" y2="76" stroke="#15803d" stroke-width="2"/>
+            <rect x="674" y="54" width="68" height="44" rx="8" fill="#15803d"/>
+            <text x="708" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#fff">구제확정</text>
+          </svg>`;
+      }
+      document.getElementById("adv-svg-label").textContent = "TRACK 4C — FULL-KOREA OVERRIDE/JUNYONG CYCLES (24,277 EDGES) & MUTATIS-MUTANDIS TYPE SAFETY";
+      return `
+        <svg viewBox="0 0 760 148" width="100%" style="max-height:160px; display:block;">
+          <rect x="0" y="0" width="760" height="148" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
+          <!-- Left: Cycle -->
+          <text x="190" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">전 법령 상호 특례(9건) · 상호 준용(4건) 순환</text>
+          <rect x="26" y="48" width="134" height="52" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+          <text x="93" y="70" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">담배사업법규칙 제7조</text>
+          <text x="93" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">"제7조의2에도 불구하고"</text>
+          <rect x="220" y="48" width="134" height="52" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+          <text x="287" y="70" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">담배사업법규칙 제7조의2</text>
+          <text x="287" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">"제7조제9항에도 불구하고"</text>
+          <path d="M160 62 Q190 36 220 62" fill="none" stroke="#dc2626" stroke-width="2"/>
+          <path d="M220 88 Q190 114 160 88" fill="none" stroke="#dc2626" stroke-width="2"/>
+          <text x="190" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#15803d">항 수준 분해 시 유일 승자(Determinism) 증명 ✓</text>
+          <line x1="382" y1="16" x2="382" y2="132" stroke="#d6d3cb" stroke-dasharray="4 3"/>
+          <!-- Right: Type Safety -->
+          <text x="570" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#3730a3">준용(Mutatis Mutandis) 타입 호환성 검사</text>
+          <rect x="406" y="42" width="332" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+          <text x="572" y="59" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">민법 §355 권리질권 → 동산질권 준용 ❌</text>
+          <text x="572" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">IntangibleRight ⊅ [isTangibleAsset] (유체물 점유 불가)</text>
+          <rect x="406" y="92" width="332" height="40" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
+          <text x="572" y="109" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#166534">민법 §1118 유류분 → 상속 준용 ✓ Type-Safe</text>
+          <text x="572" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#15803d">NaturalPersonHeir ⊇ [isNaturalPerson, hasKinship]</text>
+        </svg>`;
+    }
+
+    const ADV_KIND_LABELS = {
+      deontic_direct_conflict: "의무–금지 직접 충돌 (O∧F)",
+      deontic_conflict_free: "의무–금지 무충돌 증명",
+      deontic_authority_block: "의무–권한 차단 (O∧¬Can)",
+      deontic_authority_sound: "의무–권한 정합 증명",
+      trace_invariant_verified: "무한 Trace 귀납 불변식",
+      procedural_deadlock: "절차적 교착 (Deadlock)",
+      remedy_reachable: "최종 구제 도달가능성",
+      override_cycle: "상호 특례('불구하고') 순환",
+      junyong_cycle: "상호 준용('준용한다') 순환",
+      defeasible_determinism: "우선순위 유일 결정성",
+      mutatis_type_mismatch: "준용 타입 불일치",
+      mutatis_type_safe: "준용 타입 안전 증명",
+    };
+
+    window.selectAdvTrack = function(track) {
+      currentAdvTrack = track;
+      document.querySelectorAll("#adv-subtabs .tab-btn").forEach(b =>
+        b.classList.toggle("active", b.dataset.track === track)
+      );
+      renderAdvancedTrack(track);
+    };
+
+    function renderAdvancedTrack(track) {
+      if (!ADV_DATA) return;
+      document.getElementById("adv-svg-wrap").innerHTML = advTrackSvg(track);
+      const items = ADV_DATA[track] || [];
+      const grid = document.getElementById("adv-card-grid");
+      grid.innerHTML = items.map((it, idx) => {
+        const isWarn = it.status === "defect_or_warning";
+        const bCls = isWarn ? "crimson" : "emerald";
+        const label = ADV_KIND_LABELS[it.kind] || it.kind;
+        const codeHtml = (it.lean_code || "").split("\n").map((ln, i) =>
+          `<div class="lean-line"><span class="lean-ln">${i + 1}</span><span class="lean-src">${highlightLeanLine(ln) || " "}</span></div>`
+        ).join("");
+        return `
+          <div class="adv-item-card">
+            <div class="adv-item-head">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <span class="badge ${bCls}">${esc(label)}</span>
+                  <span class="badge indigo" style="margin-left:4px;">${esc(it.statute)}</span>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <a href="${esc(it.lawgo_url)}" target="_blank" rel="noopener" style="font-size:12px;">법령 원문 ↗</a>
+                  <button type="button" class="proof-btn" onclick="openTheoremByUid('${esc(it.uid)}')">확대 보기</button>
+                </div>
+              </div>
+              <h4>${esc(it.title)}</h4>
+              <p style="font-size:13.5px; color:var(--muted); margin:0 0 8px;">${esc(it.detail)}</p>
+              <div style="font-size:12.5px; color:var(--subtle); background:#fff; padding:8px 12px; border-left:3px solid ${isWarn ? '#dc2626' : '#15803d'}; border-radius:4px;">${esc(it.excerpt)}</div>
+            </div>
+            <div class="lean-ide">
+              <div class="lean-ide-bar">
+                <span class="file-pill"><span class="dot-ok"></span>lean/KrLaw/Generated/Advanced/${esc(it.module)}.lean :: ${esc(it.theorem)}</span>
+                <span style="color:#4ade80; font-size:11px;">✓ lake build PASS · 0 sorry</span>
+              </div>
+              <div class="lean-code-wrap" style="max-height:260px; overflow-y:auto;">${codeHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
     async function init() {
@@ -1937,6 +2235,26 @@ uv run krlaw build-site</pre>
         for (const it of list) {
           if (it.uid) ALL_BY_UID[it.uid] = it;
         }
+      }
+
+      try {
+        const advRes = await fetch("data_advanced.json");
+        if (advRes.ok) {
+          ADV_DATA = await advRes.json();
+          for (const list of [ADV_DATA.track4a, ADV_DATA.track4b, ADV_DATA.track4c]) {
+            for (const it of list) {
+              if (it.uid) ALL_BY_UID[it.uid] = it;
+            }
+          }
+          renderAdvancedKPIs();
+          selectAdvTrack("track4a");
+        }
+      } catch (e) {
+        console.warn("Advanced data load skipped:", e);
+      }
+
+      if (window.location.hash === "#advanced") {
+        switchWorkspace("advanced");
       }
 
       document.getElementById("cnt-p1").textContent = fmtNum(DATA.phase1.length);

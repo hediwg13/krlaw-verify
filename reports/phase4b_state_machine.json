@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "total_theorems": 7,
+    "deadlocks_found": 1,
+    "invariants_and_reachable": 6,
+    "lean_ok": true
+  },
+  "findings": [
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_CIVIL_CANCEL_INV",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_CIVIL_CANCEL_INV",
+      "kind": "trace_invariant_verified",
+      "status": "verified_clean",
+      "statute": "민법",
+      "title": "민법 제141조 취소의 소급적 무효 — 무한 길이 Trace 귀납 불변식 증명",
+      "detail": "한 번 취소된 법률행위(everCancelled = true)는 이후 어떤 길이·순서의 법적 행위 시퀀스(Trace)를 거쳐도 유효 상태로 복귀하지 않음을 Lean 4 구조적 귀납법으로 증명.",
+      "excerpt": "민법 제141조: '취소된 법률행위는 처음부터 무효인 것으로 본다.'",
+      "theorem": "thm_FSM_CIVIL_CANCEL_INV"
+    },
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_CIVIL_PRESCRIPTION_INV",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_CIVIL_PRESCRIPTION_INV",
+      "kind": "trace_invariant_verified",
+      "status": "verified_clean",
+      "statute": "민법",
+      "title": "민법 제162조 소멸시효 완성 후 자동 부활 불가 — 무한 Trace 불변식 증명",
+      "detail": "채무자의 명시적 시효이익 포기(waiveLimit)가 없는 한, 임의의 이행청구·행위 Trace에서 소멸시효 완성 채권이 자동 부활하지 않음을 귀납 증명.",
+      "excerpt": "민법 제162조: 소멸시효 완성 후 일반 청구만으로 채권 효력 부활 불가.",
+      "theorem": "thm_FSM_CIVIL_PRESCRIPTION_INV"
+    },
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_CIVIL_NEMO_DAT_INV",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_CIVIL_NEMO_DAT_INV",
+      "kind": "trace_invariant_verified",
+      "status": "verified_clean",
+      "statute": "민법",
+      "title": "무권리자로부터의 승계 방지 (Nemo Dat Quod Non Habet) — 무한 Trace 불변식 증명",
+      "detail": "양도인이 적법 권원을 보유하지 않은 상태(ownerHasTitle = false)에서는 어떤 Trace에서도 승계 취득이 발생하지 않음을 귀납 증명.",
+      "excerpt": "민법 물권변동 원칙: 무권리자의 처분행위로부터 소유권 승계 불가.",
+      "theorem": "thm_FSM_CIVIL_NEMO_DAT_INV"
+    },
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_TAX_DEADLOCK_NO_PROVISO",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_TAX_DEADLOCK_NO_PROVISO",
+      "kind": "procedural_deadlock",
+      "status": "defect_or_warning",
+      "statute": "국세기본법",
+      "title": "국세기본법 제56조제3항 단서 제외 모델: 심판원 무응답 시 절차적 교착(Deadlock) 증명",
+      "detail": "필요적 전치주의(제56조제2항)에서 결정통지 대기 상태가 단서 없이 모델링되면 심판원 결정기간 도과 상태(appealStalled)에서 어떤 전이도 불가능한 완전 Deadlock임을 증명.",
+      "excerpt": "국세기본법 제56조제2항(필요적 전치) 단독 모델 → appealStalled 상태 Deadlocked 증명.",
+      "theorem": "thm_FSM_TAX_DEADLOCK_NO_PROVISO"
+    },
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_TAX_PROVISO_REACHABLE",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_TAX_PROVISO_REACHABLE",
+      "kind": "remedy_reachable",
+      "status": "verified_clean",
+      "statute": "국세기본법",
+      "title": "현행 국세기본법 제56조제3항 단서: 심판원 무응답 시 최종 사법구제 도달가능성 증명",
+      "detail": "현행 제56조제3항 단서(결정기간 도과 후 통지 전 제소 허용)를 반영하면 appealStalled → litigationFiled → resolved 경로가 열려 Deadlock이 해소됨을 증명.",
+      "excerpt": "국세기본법 제56조제3항 단서: 결정기간 경과 후 행정소송 제기 허용 → Reachable 증명.",
+      "theorem": "thm_FSM_TAX_PROVISO_REACHABLE"
+    },
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_CIVPROC_CURE_REACHABLE",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_CIVPROC_CURE_REACHABLE",
+      "kind": "remedy_reachable",
+      "status": "verified_clean",
+      "statute": "민사소송법",
+      "title": "민사소송법 제396조·제173조 추후보완 경로를 통한 항소심 본안 도달가능성 증명",
+      "detail": "14일 불변기간을 무과실 도과한 당사자가 제173조 추후보완을 거쳐 최종 항소심 본안(resolved)에 도달 가능함을 Trace 구성으로 증명.",
+      "excerpt": "민사소송법 제173조제1항: 귀책사유 없는 불변기간 도과 시 사유 종료 후 2주/30일 내 추후보완.",
+      "theorem": "thm_FSM_CIVPROC_CURE_REACHABLE"
+    },
+    {
+      "uid": "Phase4bStateMachine:thm_FSM_CIVPROC_DISMISSED_TERMINAL",
+      "module": "Phase4bStateMachine",
+      "track": "4B",
+      "id": "FSM_CIVPROC_DISMISSED_TERMINAL",
+      "kind": "trace_invariant_verified",
+      "status": "verified_clean",
+      "statute": "민사소송법",
+      "title": "민사소송법 불변기간 도과 각하(dismissed) 상태의 비가역 종결성 증명",
+      "detail": "한 번 각하 확정 상태에 진입하면 임의 길이의 후속 Trace에서도 각하 상태를 벗어날 수 없음을 귀납 증명.",
+      "excerpt": "민사소송법 제396조 불변기간 귀책 도과 → 각하 확정 상태의 흡수성(Absorbing State) 증명.",
+      "theorem": "thm_FSM_CIVPROC_DISMISSED_TERMINAL"
+    }
+  ]
+}

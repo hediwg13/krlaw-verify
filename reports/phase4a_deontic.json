@@ -1,0 +1,101 @@
+{
+  "summary": {
+    "total_theorems": 7,
+    "conflicts_or_blocks": 3,
+    "verified_clean": 4,
+    "lean_ok": true
+  },
+  "findings": [
+    {
+      "uid": "Phase4aDeontic:thm_DEO_PIPA_CONFLICT",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_PIPA_CONFLICT",
+      "kind": "deontic_direct_conflict",
+      "status": "defect_or_warning",
+      "statute": "개인정보 보호법",
+      "title": "개인정보 보호법 제18조(금지 F) ↔ 하위규정 임의 수사협조 의무(O) 직접 충돌",
+      "detail": "제18조제2항 단서는 수사목적 제공(제7호)을 공공기관에 한정함. 민간 개인정보처리자가 동의·타법 특별규정(영장) 없이 임의 협조 의무에 직면하면 O p ∧ F p 모순 발생을 기계 증명.",
+      "excerpt": "개인정보 보호법 제18조제2항 단서: '다만, 제5호부터 제9호까지에 따른 경우는 공공기관의 경우로 한정한다.'",
+      "theorem": "thm_DEO_PIPA_CONFLICT"
+    },
+    {
+      "uid": "Phase4aDeontic:thm_DEO_PIPA_CLEAN_WITH_STATUTE",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_PIPA_CLEAN_WITH_STATUTE",
+      "kind": "deontic_conflict_free",
+      "status": "verified_clean",
+      "statute": "개인정보 보호법",
+      "title": "개인정보 보호법 제18조제2항제2호(타법 특별규정) ↔ 영장·세법 제출 의무 무충돌 증명",
+      "detail": "타 법률에 특별한 강제규정(hasSpecialLaw = true)이 구비된 경우 전 입력 공간에서 금지 규범과 충돌 0건 증명.",
+      "excerpt": "제18조제2항제2호: '다른 법률에 특별한 규정이 있는 경우' -> O p와 F p 비충돌.",
+      "theorem": "thm_DEO_PIPA_CLEAN_WITH_STATUTE"
+    },
+    {
+      "uid": "Phase4aDeontic:thm_DEO_LSA70_CONFLICT",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_LSA70_CONFLICT",
+      "kind": "deontic_direct_conflict",
+      "status": "defect_or_warning",
+      "statute": "근로기준법",
+      "title": "근로기준법 제70조제2항(임산부 야간근로 금지 F) ↔ 단서 미구비 긴급근로 지시(O) 충돌",
+      "detail": "임산부의 명시적 청구 및 고용노동부장관 인가 없이 긴급업무 사유만으로 야간근로를 명하면 O p ∧ F p 직접 충돌 발생을 증명.",
+      "excerpt": "근로기준법 제70조제2항: 임산부는 명시적 청구 + 장관 인가 없으면 야간·휴일근로 금지(F).",
+      "theorem": "thm_DEO_LSA70_CONFLICT"
+    },
+    {
+      "uid": "Phase4aDeontic:thm_DEO_LSA70_PROVISO_CLEAN",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_LSA70_PROVISO_CLEAN",
+      "kind": "deontic_conflict_free",
+      "status": "verified_clean",
+      "statute": "근로기준법",
+      "title": "근로기준법 제70조제2항 단서(명시적 청구 ∧ 장관 인가) 허용 규범 정합성 증명",
+      "detail": "두 단서 요건이 모두 충족된 허용(P p) 분기는 금지(F p) 분기와 전 공간 상호배타 무충돌 증명.",
+      "excerpt": "제70조제2항 단서: 명시적 청구 ∧ 고용노동부장관 인가 -> P p와 F p 무충돌.",
+      "theorem": "thm_DEO_LSA70_PROVISO_CLEAN"
+    },
+    {
+      "uid": "Phase4aDeontic:thm_DEO_FSCMA_CLEAN",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_FSCMA_CLEAN",
+      "kind": "deontic_conflict_free",
+      "status": "verified_clean",
+      "statute": "자본시장과 금융투자업에 관한 법률",
+      "title": "자본시장법 제161조(법정 공시 의무 O) ↔ 제174조(미공개정보 사적 제공 금지 F) 정합성",
+      "detail": "법정 공시 절차(isStatutoryFiling = true)와 사적 유출(false)이 정확히 분할되어 의무–금지 충돌 없음 증명.",
+      "excerpt": "자본시장법 제161조(주요사항보고서 공시 의무) vs 제174조(미공개중요정보 이용·제공 금지).",
+      "theorem": "thm_DEO_FSCMA_CLEAN"
+    },
+    {
+      "uid": "Phase4aDeontic:thm_DEO_TAX_AUTH_BLOCK",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_TAX_AUTH_BLOCK",
+      "kind": "deontic_authority_block",
+      "status": "defect_or_warning",
+      "statute": "국세기본법",
+      "title": "의무–권한 정합성(Ought-Implies-Can): 제56조제3항 단서 부재 시 납세자 제소 권한 차단",
+      "detail": "필요적 전치주의 하에서 결정통지가 유일한 제소 권한 요건이라면, 심판원이 결정기간 도과 후 무응답일 때 O p ∧ ¬Can p 권한 차단이 발생함을 반례 증명.",
+      "excerpt": "국세기본법 제56조제2항(필요적 전치주의)만 단독 적용 시 결정 지연에 따른 권한 차단 반례.",
+      "theorem": "thm_DEO_TAX_AUTH_BLOCK"
+    },
+    {
+      "uid": "Phase4aDeontic:thm_DEO_TAX_AUTH_SOUND",
+      "module": "Phase4aDeontic",
+      "track": "4A",
+      "id": "DEO_TAX_AUTH_SOUND",
+      "kind": "deontic_authority_sound",
+      "status": "verified_clean",
+      "statute": "국세기본법",
+      "title": "국세기본법 제56조제3항 단서(결정기간 도과 시 제소 허용) 의무–권한 정합성 증명",
+      "detail": "현행 제56조제3항 단서가 결정기간 도과 시 통지 전 제소 권한을 부여함으로써 모든 상태에서 Ought-Implies-Can을 만족함을 증명.",
+      "excerpt": "국세기본법 제56조제3항 단서: '결정기간에 결정의 통지를 받지 못한 경우에는 그 결정기간이 지난 날부터 행정소송을 제기할 수 있다.'",
+      "theorem": "thm_DEO_TAX_AUTH_SOUND"
+    }
+  ]
+}

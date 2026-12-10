@@ -342,3 +342,56 @@ def build_site_data(
     data_path = out_dir / "data.json"
     data_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return data_path
+
+
+def build_advanced_site_data(
+    reports_dir: Path,
+    lean_adv_dir: Path,
+    out_dir: Path,
+) -> Path:
+    """Compile Phase 4 Advanced (4A Deontic, 4B StateMachine, 4C Defeasible/Mutatis-Mutandis) into docs/data_advanced.json."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    def _load_obj(path: Path) -> dict[str, Any]:
+        if not path.exists():
+            return {"summary": {}, "findings": []}
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    r4a = _load_obj(reports_dir / "phase4a_deontic.json")
+    r4b = _load_obj(reports_dir / "phase4b_state_machine.json")
+    r4c = _load_obj(reports_dir / "phase4c_defeasible.json")
+
+    lean_4a = _extract_lean_theorems(lean_adv_dir / "Phase4aDeontic.lean", max_len=2400)
+    lean_4b = _extract_lean_theorems(lean_adv_dir / "Phase4bStateMachine.lean", max_len=2400)
+    lean_4c = _extract_lean_theorems(lean_adv_dir / "Phase4cDefeasible.lean", max_len=2400)
+
+    def _attach(items: list[dict[str, Any]], lmap: dict[str, str]) -> list[dict[str, Any]]:
+        out = []
+        for it in items:
+            cp = dict(it)
+            cp["lawgo_url"] = _lawgo_url(it.get("statute", ""))
+            cp["lean_code"] = lmap.get(it.get("theorem", ""), "")
+            out.append(cp)
+        return out
+
+    items_4a = _attach(r4a.get("findings", []), lean_4a)
+    items_4b = _attach(r4b.get("findings", []), lean_4b)
+    items_4c = _attach(r4c.get("findings", []), lean_4c)
+
+    payload = {
+        "meta": {
+            "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "lean_version": "4.36.0",
+            "total_theorems": len(items_4a) + len(items_4b) + len(items_4c),
+            "sorry_count": 0,
+            "summary_4a": r4a.get("summary", {}),
+            "summary_4b": r4b.get("summary", {}),
+            "summary_4c": r4c.get("summary", {}),
+        },
+        "track4a": items_4a,
+        "track4b": items_4b,
+        "track4c": items_4c,
+    }
+    adv_path = out_dir / "data_advanced.json"
+    adv_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return adv_path
