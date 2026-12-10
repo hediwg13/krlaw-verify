@@ -19,6 +19,7 @@ from krlaw_verify.analyzer.phase1_scanner import scan_phase1_defects
 from krlaw_verify.analyzer.phase2_scanner import scan_phase2_temporal
 from krlaw_verify.analyzer.phase3_z3 import scan_phase3_brackets
 from krlaw_verify.analyzer.phase3b_prose import (
+    REAL_LABOR_WELFARE_PROSE_SPECS,
     REAL_TAX_PROSE_SPECS,
     extract_prose_candidates,
     verify_prose_rule_with_z3,
@@ -84,6 +85,25 @@ LOCAL_AND_CUSTOMS_FAMILIES = [
 
 ALL_TAX_FAMILIES = NATIONAL_TAX_FAMILIES + LOCAL_AND_CUSTOMS_FAMILIES
 
+LABOR_WELFARE_FAMILIES = [
+    "근로기준법",
+    "최저임금법",
+    "근로자퇴직급여보장법",
+    "고용보험법",
+    "산업재해보상보험법",
+    "국민연금법",
+    "국민건강보험법",
+    "국민기초생활보장법",
+    "노인장기요양보험법",
+    "산업안전보건법",
+    "중대재해처벌등에관한법률",
+    "기간제및단시간근로자보호등에관한법률",
+    "남녀고용평등과일ㆍ가정양립지원에관한법률",
+    "노동조합및노동관계조정법",
+    "아동복지법",
+    "기초연금법",
+]
+
 
 def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> list[str]:
     if families:
@@ -92,6 +112,8 @@ def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> l
         return NATIONAL_TAX_FAMILIES
     if preset == "all-tax":
         return ALL_TAX_FAMILIES
+    if preset == "labor-welfare":
+        return LABOR_WELFARE_FAMILIES
     return DEFAULT_TAX_FAMILIES
 
 
@@ -327,8 +349,9 @@ def phase3b(
     )
     console.print(f"[bold cyan]Extracted {len(candidates)} top prose proviso/quantitative candidate articles -> {bundles_path}[/]")
 
+    specs = REAL_LABOR_WELFARE_PROSE_SPECS if preset == "labor-welfare" else REAL_TAX_PROSE_SPECS
     all_results = []
-    for spec in REAL_TAX_PROSE_SPECS:
+    for spec in specs:
         all_results.extend(verify_prose_rule_with_z3(spec))
 
     table = Table(title="Phase 3B Prose Clause Logic Summary (LLM Spec -> Z3 -> Lean 4)")
@@ -341,7 +364,7 @@ def phase3b(
     console.print(table)
 
     mod_file = generate_phase3b_lean_module(
-        REAL_TAX_PROSE_SPECS, all_results, lean_root, module_name=module_name
+        specs, all_results, lean_root, module_name=module_name
     )
     target_mod = f"KrLaw.Generated.{module_name}"
     console.print(f"[bold cyan]Running Agent Compile Loop on {target_mod} ({len(all_results)} theorems)...[/]")
@@ -360,7 +383,7 @@ def phase3b(
         encoding="utf-8",
     )
     write_phase3b_report(
-        specs=REAL_TAX_PROSE_SPECS,
+        specs=specs,
         results=all_results,
         candidate_count=len(candidates),
         output_path=report_path,

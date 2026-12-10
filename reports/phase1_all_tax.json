@@ -1144,162 +1144,7 @@
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0043",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "001649",
-    "source_statute_title": "지방세법",
-    "source_ref": {
-      "article": 26,
-      "article_sub": 0,
-      "paragraph": 2,
-      "item": 1,
-      "item_sub": 0
-    },
-    "target_statute_id": "001649",
-    "target_statute_title": "지방세법",
-    "target_ref": {
-      "article": 76,
-      "article_sub": 0,
-      "paragraph": 4,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제76조제4항",
-    "context_snippet": "항, 제25조제1항부터 제3항까지, 제26조제1항, 같은 조 제3항, 제27조, 제76조제4항, 제362조제3항, 제578조의5제3항, 제578조의8제3항 및 제578조의9제",
-    "line_no": 580,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0043",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0044",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "001649",
-    "source_statute_title": "지방세법",
-    "source_ref": {
-      "article": 26,
-      "article_sub": 0,
-      "paragraph": 2,
-      "item": 1,
-      "item_sub": 0
-    },
-    "target_statute_id": "001649",
-    "target_statute_title": "지방세법",
-    "target_ref": {
-      "article": 362,
-      "article_sub": 0,
-      "paragraph": 3,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제362조제3항",
-    "context_snippet": "항부터 제3항까지, 제26조제1항, 같은 조 제3항, 제27조, 제76조제4항, 제362조제3항, 제578조의5제3항, 제578조의8제3항 및 제578조의9제3항에 따른 등기",
-    "line_no": 580,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0044",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0045",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "001649",
-    "source_statute_title": "지방세법",
-    "source_ref": {
-      "article": 26,
-      "article_sub": 0,
-      "paragraph": 2,
-      "item": 1,
-      "item_sub": 0
-    },
-    "target_statute_id": "001649",
-    "target_statute_title": "지방세법",
-    "target_ref": {
-      "article": 578,
-      "article_sub": 5,
-      "paragraph": 3,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제578조의5제3항",
-    "context_snippet": "제26조제1항, 같은 조 제3항, 제27조, 제76조제4항, 제362조제3항, 제578조의5제3항, 제578조의8제3항 및 제578조의9제3항에 따른 등기 또는 등록",
-    "line_no": 580,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0045",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0046",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "001649",
-    "source_statute_title": "지방세법",
-    "source_ref": {
-      "article": 26,
-      "article_sub": 0,
-      "paragraph": 2,
-      "item": 1,
-      "item_sub": 0
-    },
-    "target_statute_id": "001649",
-    "target_statute_title": "지방세법",
-    "target_ref": {
-      "article": 578,
-      "article_sub": 8,
-      "paragraph": 3,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제578조의8제3항",
-    "context_snippet": "조 제3항, 제27조, 제76조제4항, 제362조제3항, 제578조의5제3항, 제578조의8제3항 및 제578조의9제3항에 따른 등기 또는 등록",
-    "line_no": 580,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0046",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0047",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "001649",
-    "source_statute_title": "지방세법",
-    "source_ref": {
-      "article": 26,
-      "article_sub": 0,
-      "paragraph": 2,
-      "item": 1,
-      "item_sub": 0
-    },
-    "target_statute_id": "001649",
-    "target_statute_title": "지방세법",
-    "target_ref": {
-      "article": 578,
-      "article_sub": 9,
-      "paragraph": 3,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제578조의9제3항",
-    "context_snippet": "제76조제4항, 제362조제3항, 제578조의5제3항, 제578조의8제3항 및 제578조의9제3항에 따른 등기 또는 등록",
-    "line_no": 580,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0047",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "UNK_0048",
+    "defect_id": "UNK_0043",
     "kind": "unknown_statute_ref",
     "source_statute_id": "001649",
     "source_statute_title": "지방세법",
@@ -1320,11 +1165,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0048",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0043",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0049",
+    "defect_id": "UNK_0044",
     "kind": "unknown_statute_ref",
     "source_statute_id": "001649",
     "source_statute_title": "지방세법",
@@ -1345,11 +1190,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0049",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0044",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0050",
+    "defect_id": "MISS_0045",
     "kind": "dangling_provision_ref",
     "source_statute_id": "001649",
     "source_statute_title": "지방세법",
@@ -1376,11 +1221,42 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0050",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0045",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0051",
+    "defect_id": "MISS_0046",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "002421",
+    "source_statute_title": "관세법 시행령",
+    "source_ref": {
+      "article": 71,
+      "article_sub": 9,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "002421",
+    "target_statute_title": "관세법 시행령",
+    "target_ref": {
+      "article": 56,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제56조의2",
+    "context_snippet": "제71조의4제1항\"으로 보고, 같은 조 제5항 중 \"법 제52조의 조사\"는 \"법 제56조의2에 따른 우회덤핑 조사\"로, \"덤핑방지를 위한 조치\"는 \"우회덤핑 방지를 위한 조",
+    "line_no": 1550,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0046",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0047",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002421",
     "source_statute_title": "관세법 시행령",
@@ -1407,11 +1283,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0051",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0047",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0052",
+    "defect_id": "MISS_0048",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002421",
     "source_statute_title": "관세법 시행령",
@@ -1438,11 +1314,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0052",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0048",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0053",
+    "defect_id": "MISS_0049",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002421",
     "source_statute_title": "관세법 시행령",
@@ -1469,11 +1345,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0053",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0049",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0054",
+    "defect_id": "MISS_0050",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002421",
     "source_statute_title": "관세법 시행령",
@@ -1500,11 +1376,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0054",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0050",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0055",
+    "defect_id": "MISS_0051",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002421",
     "source_statute_title": "관세법 시행령",
@@ -1531,42 +1407,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0055",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0051",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0056",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "002421",
-    "source_statute_title": "관세법 시행령",
-    "source_ref": {
-      "article": 263,
-      "article_sub": 2,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "target_statute_id": "002421",
-    "target_statute_title": "관세법 시행령",
-    "target_ref": {
-      "article": 264,
-      "article_sub": 4,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제264조의4",
-    "context_snippet": "따른 과세자료제출기관(이하 \"과세자료제출기관\"이라 한다)이 법 제264조의3 및 제264조의4에 따라 제출하여야 하는 과세자료의 범위, 과세자료를 제출받을 기관 및 제출시기는",
-    "line_no": 5715,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0056",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "UNK_0057",
+    "defect_id": "UNK_0052",
     "kind": "unknown_statute_ref",
     "source_statute_id": "002599",
     "source_statute_title": "교육세법 시행령",
@@ -1587,11 +1432,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0057",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0052",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0058",
+    "defect_id": "MISS_0053",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002884",
     "source_statute_title": "국세기본법 시행령",
@@ -1618,11 +1463,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0058",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0053",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0059",
+    "defect_id": "MISS_0054",
     "kind": "dangling_provision_ref",
     "source_statute_id": "002884",
     "source_statute_title": "국세기본법 시행령",
@@ -1649,11 +1494,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0059",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0054",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0060",
+    "defect_id": "DEL_0055",
     "kind": "deleted_target_ref",
     "source_statute_id": "002884",
     "source_statute_title": "국세기본법 시행령",
@@ -1684,11 +1529,11 @@
       "month": 2,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0060",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0055",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0061",
+    "defect_id": "MISS_0056",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1715,11 +1560,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0061",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0056",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0062",
+    "defect_id": "MISS_0057",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1746,11 +1591,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0062",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0057",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0063",
+    "defect_id": "MISS_0058",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1777,11 +1622,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0063",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0058",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0064",
+    "defect_id": "MISS_0059",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1808,11 +1653,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0064",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0059",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0065",
+    "defect_id": "MISS_0060",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1839,11 +1684,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0065",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0060",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0066",
+    "defect_id": "DEL_0061",
     "kind": "deleted_target_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1874,11 +1719,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0066",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0061",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0067",
+    "defect_id": "MISS_0062",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -1889,194 +1734,8 @@
       "item": 5,
       "item_sub": 0
     },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 44,
-      "article_sub": 2,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제44조의2",
-    "context_snippet": "3항, 제43조제1항, 제44조제1항, 같은 조 제2항제1호, 같은 조 제3항, 제44조의2, 제45조제1항, 같은 조 제2항제1호, 제46조, 제50조제1항, 제52조제1",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0067",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0068",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 45,
-      "article_sub": 0,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제45조제1항",
-    "context_snippet": "제1항, 제44조제1항, 같은 조 제2항제1호, 같은 조 제3항, 제44조의2, 제45조제1항, 같은 조 제2항제1호, 제46조, 제50조제1항, 제52조제1항ㆍ제2항, 제5",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0068",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0069",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 46,
-      "article_sub": 0,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제46조",
-    "context_snippet": "제1호, 같은 조 제3항, 제44조의2, 제45조제1항, 같은 조 제2항제1호, 제46조, 제50조제1항, 제52조제1항ㆍ제2항, 제53조, 제54조제5항, 제57조의2",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0069",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0070",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 50,
-      "article_sub": 0,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제50조제1항",
-    "context_snippet": "은 조 제3항, 제44조의2, 제45조제1항, 같은 조 제2항제1호, 제46조, 제50조제1항, 제52조제1항ㆍ제2항, 제53조, 제54조제5항, 제57조의2제1항(「법인세법",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0070",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0071",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 52,
-      "article_sub": 0,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제52조제1항",
-    "context_snippet": "제44조의2, 제45조제1항, 같은 조 제2항제1호, 제46조, 제50조제1항, 제52조제1항ㆍ제2항, 제53조, 제54조제5항, 제57조의2제1항(「법인세법」 제44조제2항",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0071",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0072",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 53,
-      "article_sub": 0,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제53조",
-    "context_snippet": "1항, 같은 조 제2항제1호, 제46조, 제50조제1항, 제52조제1항ㆍ제2항, 제53조, 제54조제5항, 제57조의2제1항(「법인세법」 제44조제2항 각 호의 요건을",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0072",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0073",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
+    "target_statute_id": "011178",
+    "target_statute_title": "지방세특례제한법",
     "target_ref": {
       "article": 54,
       "article_sub": 0,
@@ -2091,42 +1750,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0073",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0062",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0074",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "003233",
-    "source_statute_title": "농어촌특별세법 시행령",
-    "source_ref": {
-      "article": 4,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 5,
-      "item_sub": 0
-    },
-    "target_statute_id": "003233",
-    "target_statute_title": "농어촌특별세법 시행령",
-    "target_ref": {
-      "article": 57,
-      "article_sub": 2,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제57조의2제1항",
-    "context_snippet": ", 제46조, 제50조제1항, 제52조제1항ㆍ제2항, 제53조, 제54조제5항, 제57조의2제1항(「법인세법」 제44조제2항 각 호의 요건을 충족하거나 같은 조 제3항에 해당하여",
-    "line_no": 92,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0074",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0075",
+    "defect_id": "MISS_0063",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2153,11 +1781,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0075",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0063",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0076",
+    "defect_id": "MISS_0064",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2184,11 +1812,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0076",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0064",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0077",
+    "defect_id": "MISS_0065",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2215,11 +1843,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0077",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0065",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0078",
+    "defect_id": "MISS_0066",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2246,11 +1874,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0078",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0066",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0079",
+    "defect_id": "MISS_0067",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2277,11 +1905,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0079",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0067",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0080",
+    "defect_id": "MISS_0068",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2308,11 +1936,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0080",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0068",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0081",
+    "defect_id": "MISS_0069",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2339,11 +1967,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0081",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0069",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0082",
+    "defect_id": "MISS_0070",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2370,11 +1998,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0082",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0070",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0083",
+    "defect_id": "MISS_0071",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2401,11 +2029,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0083",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0071",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0084",
+    "defect_id": "MISS_0072",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2432,11 +2060,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0084",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0072",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0085",
+    "defect_id": "MISS_0073",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2463,11 +2091,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0085",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0073",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0086",
+    "defect_id": "MISS_0074",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2494,11 +2122,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0086",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0074",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0087",
+    "defect_id": "MISS_0075",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2525,11 +2153,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0087",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0075",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0088",
+    "defect_id": "MISS_0076",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2556,11 +2184,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0088",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0076",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0089",
+    "defect_id": "MISS_0077",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2587,11 +2215,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0089",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0077",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0090",
+    "defect_id": "MISS_0078",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2618,11 +2246,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0090",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0078",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0091",
+    "defect_id": "MISS_0079",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2649,11 +2277,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0091",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0079",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0092",
+    "defect_id": "MISS_0080",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2680,11 +2308,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0092",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0080",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0093",
+    "defect_id": "MISS_0081",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2711,11 +2339,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0093",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0081",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0094",
+    "defect_id": "MISS_0082",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2742,11 +2370,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0094",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0082",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0095",
+    "defect_id": "MISS_0083",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2773,11 +2401,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0095",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0083",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0096",
+    "defect_id": "MISS_0084",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2804,11 +2432,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0096",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0084",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0097",
+    "defect_id": "MISS_0085",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003233",
     "source_statute_title": "농어촌특별세법 시행령",
@@ -2835,11 +2463,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0097",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0085",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0098",
+    "defect_id": "UNK_0086",
     "kind": "unknown_statute_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -2860,11 +2488,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0098",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0086",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0099",
+    "defect_id": "UNK_0087",
     "kind": "unknown_statute_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -2885,11 +2513,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0099",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0087",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0100",
+    "defect_id": "DEL_0088",
     "kind": "deleted_target_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -2920,11 +2548,11 @@
       "month": 12,
       "day": 11
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0100",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0088",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0101",
+    "defect_id": "DEL_0089",
     "kind": "deleted_target_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -2955,11 +2583,11 @@
       "month": 2,
       "day": 28
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0101",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0089",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0102",
+    "defect_id": "DEL_0090",
     "kind": "deleted_target_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -2990,11 +2618,11 @@
       "month": 12,
       "day": 24
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0102",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0090",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0103",
+    "defect_id": "UNK_0091",
     "kind": "unknown_statute_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -3015,11 +2643,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0103",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0091",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0104",
+    "defect_id": "MISS_0092",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -3046,11 +2674,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0104",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0092",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0105",
+    "defect_id": "DEL_0093",
     "kind": "deleted_target_ref",
     "source_statute_id": "003608",
     "source_statute_title": "법인세법 시행령",
@@ -3081,11 +2709,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0105",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0093",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0106",
+    "defect_id": "MISS_0094",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003666",
     "source_statute_title": "부가가치세법 시행령",
@@ -3112,11 +2740,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0106",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0094",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0107",
+    "defect_id": "DEL_0095",
     "kind": "deleted_target_ref",
     "source_statute_id": "003666",
     "source_statute_title": "부가가치세법 시행령",
@@ -3147,11 +2775,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0107",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0095",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0108",
+    "defect_id": "MISS_0096",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003814",
     "source_statute_title": "상속세 및 증여세법 시행령",
@@ -3178,11 +2806,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0108",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0096",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0109",
+    "defect_id": "UNK_0097",
     "kind": "unknown_statute_ref",
     "source_statute_id": "003814",
     "source_statute_title": "상속세 및 증여세법 시행령",
@@ -3203,11 +2831,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0109",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0097",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0110",
+    "defect_id": "UNK_0098",
     "kind": "unknown_statute_ref",
     "source_statute_id": "003814",
     "source_statute_title": "상속세 및 증여세법 시행령",
@@ -3228,11 +2856,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0110",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0098",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0111",
+    "defect_id": "UNK_0099",
     "kind": "unknown_statute_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3253,11 +2881,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0111",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0099",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0112",
+    "defect_id": "DEL_0100",
     "kind": "deleted_target_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3288,11 +2916,11 @@
       "month": 12,
       "day": 21
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0112",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0100",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0113",
+    "defect_id": "DEL_0101",
     "kind": "deleted_target_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3323,11 +2951,11 @@
       "month": 2,
       "day": 15
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0113",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0101",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0114",
+    "defect_id": "DEL_0102",
     "kind": "deleted_target_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3358,11 +2986,11 @@
       "month": 2,
       "day": 15
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0114",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0102",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0115",
+    "defect_id": "MISS_0103",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3389,11 +3017,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0115",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0103",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0116",
+    "defect_id": "MISS_0104",
     "kind": "dangling_provision_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3420,11 +3048,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0116",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0104",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0117",
+    "defect_id": "DEL_0105",
     "kind": "deleted_target_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3455,11 +3083,11 @@
       "month": 12,
       "day": 23
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0117",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0105",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0118",
+    "defect_id": "DEL_0106",
     "kind": "deleted_target_ref",
     "source_statute_id": "003956",
     "source_statute_title": "소득세법 시행령",
@@ -3490,11 +3118,11 @@
       "month": 12,
       "day": 23
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0118",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0106",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0119",
+    "defect_id": "UNK_0107",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3515,11 +3143,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0119",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0107",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0120",
+    "defect_id": "DEL_0108",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3550,11 +3178,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0120",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0108",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0121",
+    "defect_id": "DEL_0109",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3585,11 +3213,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0121",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0109",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0122",
+    "defect_id": "DEL_0110",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3620,11 +3248,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0122",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0110",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0123",
+    "defect_id": "DEL_0111",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3655,11 +3283,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0123",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0111",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0124",
+    "defect_id": "DEL_0112",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3690,11 +3318,11 @@
       "month": 12,
       "day": 29
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0124",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0112",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0125",
+    "defect_id": "UNK_0113",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3715,11 +3343,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0125",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0113",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0126",
+    "defect_id": "UNK_0114",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3740,11 +3368,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0126",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0114",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0127",
+    "defect_id": "DEL_0115",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3775,11 +3403,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0127",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0115",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0128",
+    "defect_id": "DEL_0116",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3810,11 +3438,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0128",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0116",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0129",
+    "defect_id": "UNK_0117",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3835,11 +3463,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0129",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0117",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0130",
+    "defect_id": "MISS_0118",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3866,11 +3494,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0130",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0118",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0131",
+    "defect_id": "MISS_0119",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3897,11 +3525,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0131",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0119",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0132",
+    "defect_id": "MISS_0120",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3928,11 +3556,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0132",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0120",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0133",
+    "defect_id": "UNK_0121",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3953,11 +3581,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0133",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0121",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0134",
+    "defect_id": "MISS_0122",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -3984,11 +3612,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0134",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0122",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0135",
+    "defect_id": "MISS_0123",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4015,11 +3643,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0135",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0123",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0136",
+    "defect_id": "MISS_0124",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4046,11 +3674,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0136",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0124",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0137",
+    "defect_id": "UNK_0125",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4071,11 +3699,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0137",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0125",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0138",
+    "defect_id": "UNK_0126",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4096,11 +3724,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0138",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0126",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0139",
+    "defect_id": "MISS_0127",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4127,11 +3755,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0139",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0127",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0140",
+    "defect_id": "UNK_0128",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4152,11 +3780,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0140",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0128",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0141",
+    "defect_id": "UNK_0129",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4177,11 +3805,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0141",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0129",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0142",
+    "defect_id": "DEL_0130",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4212,11 +3840,11 @@
       "month": 12,
       "day": 30
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0142",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0130",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0143",
+    "defect_id": "DEL_0131",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4247,11 +3875,11 @@
       "month": 12,
       "day": 30
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0143",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0131",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0144",
+    "defect_id": "DEL_0132",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4282,11 +3910,11 @@
       "month": 9,
       "day": 20
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0144",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0132",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0145",
+    "defect_id": "MISS_0133",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4313,11 +3941,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0145",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0133",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0146",
+    "defect_id": "DEL_0134",
     "kind": "deleted_target_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4348,11 +3976,11 @@
       "month": 8,
       "day": 18
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0146",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0134",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0147",
+    "defect_id": "UNK_0135",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4373,11 +4001,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0147",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0135",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0148",
+    "defect_id": "UNK_0136",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4398,11 +4026,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0148",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0136",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0149",
+    "defect_id": "MISS_0137",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4429,11 +4057,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0149",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0137",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0150",
+    "defect_id": "UNK_0138",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4454,11 +4082,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0150",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0138",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0151",
+    "defect_id": "MISS_0139",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4485,11 +4113,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0151",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0139",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0152",
+    "defect_id": "MISS_0140",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4516,11 +4144,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0152",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0140",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0153",
+    "defect_id": "MISS_0141",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4547,11 +4175,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0153",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0141",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0154",
+    "defect_id": "MISS_0142",
     "kind": "dangling_provision_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4578,11 +4206,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0154",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0142",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0155",
+    "defect_id": "UNK_0143",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4603,11 +4231,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0155",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0143",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0156",
+    "defect_id": "UNK_0144",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4628,11 +4256,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0156",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0144",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0157",
+    "defect_id": "UNK_0145",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4653,11 +4281,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0157",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0145",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0158",
+    "defect_id": "UNK_0146",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4678,11 +4306,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0158",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0146",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0159",
+    "defect_id": "UNK_0147",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4703,11 +4331,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0159",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0147",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0160",
+    "defect_id": "UNK_0148",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4728,11 +4356,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0160",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0148",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0161",
+    "defect_id": "UNK_0149",
     "kind": "unknown_statute_ref",
     "source_statute_id": "004920",
     "source_statute_title": "조세특례제한법 시행령",
@@ -4753,11 +4381,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0161",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0149",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0162",
+    "defect_id": "MISS_0150",
     "kind": "dangling_provision_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4784,11 +4412,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0162",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0150",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0163",
+    "defect_id": "MISS_0151",
     "kind": "dangling_provision_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4815,11 +4443,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0163",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0151",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0164",
+    "defect_id": "UNK_0152",
     "kind": "unknown_statute_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4840,11 +4468,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0164",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0152",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0165",
+    "defect_id": "DEL_0153",
     "kind": "deleted_target_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4875,11 +4503,42 @@
       "month": 10,
       "day": 4
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0165",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0153",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0166",
+    "defect_id": "MISS_0154",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "005077",
+    "source_statute_title": "지방세법 시행령",
+    "source_ref": {
+      "article": 98,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001649",
+    "target_statute_title": "지방세법",
+    "target_ref": {
+      "article": 85,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제85조의2",
+    "context_snippet": "용할 때에는 \"직전 과세기간\"은 각각 \"직전 또는 직전전 과세기간\"으로, \"같은 법 제85조의2\"는 \"「조세특례제한법」 제8조의4\"로 보며, 직전 과세기간과 직전전 과세기간의",
+    "line_no": 2155,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0154",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0155",
     "kind": "deleted_target_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4910,11 +4569,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0166",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0155",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0167",
+    "defect_id": "MISS_0156",
     "kind": "dangling_provision_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4941,11 +4600,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0167",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0156",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0168",
+    "defect_id": "MISS_0157",
     "kind": "dangling_provision_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -4972,11 +4631,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0168",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0157",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0169",
+    "defect_id": "MISS_0158",
     "kind": "dangling_provision_ref",
     "source_statute_id": "005077",
     "source_statute_title": "지방세법 시행령",
@@ -5003,11 +4662,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0169",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0158",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0170",
+    "defect_id": "UNK_0159",
     "kind": "unknown_statute_ref",
     "source_statute_id": "005308",
     "source_statute_title": "개별소비세법 시행령",
@@ -5028,11 +4687,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0170",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0159",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0171",
+    "defect_id": "MISS_0160",
     "kind": "dangling_provision_ref",
     "source_statute_id": "006780",
     "source_statute_title": "국제조세조정에 관한 법률 시행규칙",
@@ -5059,11 +4718,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0171",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0160",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0172",
+    "defect_id": "MISS_0161",
     "kind": "dangling_provision_ref",
     "source_statute_id": "007289",
     "source_statute_title": "부가가치세법 시행규칙",
@@ -5090,11 +4749,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0172",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0161",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0173",
+    "defect_id": "UNK_0162",
     "kind": "unknown_statute_ref",
     "source_statute_id": "007895",
     "source_statute_title": "인지세법 시행규칙",
@@ -5115,11 +4774,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0173",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0162",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0174",
+    "defect_id": "MISS_0163",
     "kind": "dangling_provision_ref",
     "source_statute_id": "009967",
     "source_statute_title": "종합부동산세법 시행규칙",
@@ -5146,11 +4805,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0174",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0163",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0175",
+    "defect_id": "UNK_0164",
     "kind": "unknown_statute_ref",
     "source_statute_id": "009968",
     "source_statute_title": "종합부동산세법 시행령",
@@ -5171,11 +4830,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0175",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0164",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0176",
+    "defect_id": "DEL_0165",
     "kind": "deleted_target_ref",
     "source_statute_id": "009968",
     "source_statute_title": "종합부동산세법 시행령",
@@ -5206,11 +4865,11 @@
       "month": 8,
       "day": 18
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0176",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0165",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0177",
+    "defect_id": "DEL_0166",
     "kind": "deleted_target_ref",
     "source_statute_id": "009968",
     "source_statute_title": "종합부동산세법 시행령",
@@ -5241,11 +4900,11 @@
       "month": 8,
       "day": 18
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0177",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0166",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0178",
+    "defect_id": "MISS_0167",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011177",
     "source_statute_title": "지방세기본법",
@@ -5272,11 +4931,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0178",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0167",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0179",
+    "defect_id": "MISS_0168",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5303,11 +4962,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0179",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0168",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0180",
+    "defect_id": "MISS_0169",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5334,11 +4993,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0180",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0169",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0181",
+    "defect_id": "DEL_0170",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5369,11 +5028,11 @@
       "month": 1,
       "day": 28
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0181",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0170",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0182",
+    "defect_id": "DEL_0171",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5404,11 +5063,11 @@
       "month": 12,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0182",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0171",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0183",
+    "defect_id": "UNK_0172",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5429,11 +5088,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0183",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0172",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0184",
+    "defect_id": "DEL_0173",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5464,11 +5123,11 @@
       "month": 3,
       "day": 14
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0184",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0173",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0185",
+    "defect_id": "DEL_0174",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5499,11 +5158,11 @@
       "month": 3,
       "day": 14
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0185",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0174",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0186",
+    "defect_id": "DEL_0175",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5534,11 +5193,11 @@
       "month": 3,
       "day": 14
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0186",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0175",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0187",
+    "defect_id": "UNK_0176",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5559,11 +5218,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0187",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0176",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0188",
+    "defect_id": "UNK_0177",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5584,11 +5243,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0188",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0177",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0189",
+    "defect_id": "DEL_0178",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5619,11 +5278,11 @@
       "month": 6,
       "day": 16
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0189",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0178",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0190",
+    "defect_id": "MISS_0179",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5650,11 +5309,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0190",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0179",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0191",
+    "defect_id": "UNK_0180",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5675,11 +5334,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0191",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0180",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0192",
+    "defect_id": "UNK_0181",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5700,11 +5359,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0192",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0181",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0193",
+    "defect_id": "UNK_0182",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5725,11 +5384,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0193",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0182",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0194",
+    "defect_id": "UNK_0183",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5750,11 +5409,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0194",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0183",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0195",
+    "defect_id": "DEL_0184",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5785,11 +5444,11 @@
       "month": 12,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0195",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0184",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0196",
+    "defect_id": "DEL_0185",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5820,11 +5479,11 @@
       "month": 12,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0196",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0185",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0197",
+    "defect_id": "DEL_0186",
     "kind": "deleted_target_ref",
     "source_statute_id": "011178",
     "source_statute_title": "지방세특례제한법",
@@ -5855,73 +5514,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0197",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0186",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0198",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "011178",
-    "source_statute_title": "지방세특례제한법",
-    "source_ref": {
-      "article": 180,
-      "article_sub": 2,
-      "paragraph": 3,
-      "item": 1,
-      "item_sub": 0
-    },
-    "target_statute_id": "011178",
-    "target_statute_title": "지방세특례제한법",
-    "target_ref": {
-      "article": 249,
-      "article_sub": 13,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제249조의13",
-    "context_snippet": "시장과 금융투자업에 관한 법률」 제9조제18항제2호, 같은 조 제19항제1호 및 제249조의13에 따른 투자회사, 기관전용 사모집합투자기구 및 투자목적회사",
-    "line_no": 3857,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0198",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0199",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "011277",
-    "source_statute_title": "지방세기본법 시행령",
-    "source_ref": {
-      "article": 74,
-      "article_sub": 0,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "target_statute_id": "011277",
-    "target_statute_title": "지방세기본법 시행령",
-    "target_ref": {
-      "article": 128,
-      "article_sub": 0,
-      "paragraph": null,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "이 법 제128조",
-    "context_snippet": "법 제127조에 따른 과세자료제출기관(이하 \"과세자료제출기관\"이라 한다)이 법 제128조에 따라 제출하여야 하는 과세자료의 구체적인 범위와 법 제129조제1항에 따라 과",
-    "line_no": 1031,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0199",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "DEL_0200",
+    "defect_id": "DEL_0187",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -5952,11 +5549,11 @@
       "month": 11,
       "day": 10
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0200",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0187",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0201",
+    "defect_id": "UNK_0188",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -5977,11 +5574,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0201",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0188",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0202",
+    "defect_id": "UNK_0189",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6002,11 +5599,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0202",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0189",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0203",
+    "defect_id": "DEL_0190",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6037,11 +5634,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0203",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0190",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0204",
+    "defect_id": "DEL_0191",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6072,11 +5669,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0204",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0191",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0205",
+    "defect_id": "DEL_0192",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6107,11 +5704,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0205",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0192",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0206",
+    "defect_id": "DEL_0193",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6142,11 +5739,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0206",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0193",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0207",
+    "defect_id": "DEL_0194",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6177,11 +5774,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0207",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0194",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0208",
+    "defect_id": "DEL_0195",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6212,11 +5809,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0208",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0195",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0209",
+    "defect_id": "DEL_0196",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6247,11 +5844,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0209",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0196",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0210",
+    "defect_id": "DEL_0197",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6282,11 +5879,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0210",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0197",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0211",
+    "defect_id": "DEL_0198",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6317,11 +5914,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0211",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0198",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0212",
+    "defect_id": "DEL_0199",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6352,11 +5949,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0212",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0199",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0213",
+    "defect_id": "DEL_0200",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6387,11 +5984,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0213",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0200",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0214",
+    "defect_id": "DEL_0201",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6422,11 +6019,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0214",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0201",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0215",
+    "defect_id": "DEL_0202",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6457,11 +6054,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0215",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0202",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0216",
+    "defect_id": "DEL_0203",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6492,11 +6089,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0216",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0203",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0217",
+    "defect_id": "DEL_0204",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6527,11 +6124,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0217",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0204",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0218",
+    "defect_id": "DEL_0205",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6562,11 +6159,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0218",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0205",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0219",
+    "defect_id": "DEL_0206",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6597,11 +6194,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0219",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0206",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0220",
+    "defect_id": "DEL_0207",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6632,11 +6229,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0220",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0207",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0221",
+    "defect_id": "DEL_0208",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6667,11 +6264,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0221",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0208",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0222",
+    "defect_id": "DEL_0209",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6702,11 +6299,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0222",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0209",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0223",
+    "defect_id": "DEL_0210",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6737,11 +6334,11 @@
       "month": 2,
       "day": 12
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0223",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0210",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0224",
+    "defect_id": "DEL_0211",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6772,11 +6369,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0224",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0211",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0225",
+    "defect_id": "DEL_0212",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6807,11 +6404,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0225",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0212",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0226",
+    "defect_id": "DEL_0213",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6842,11 +6439,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0226",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0213",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0227",
+    "defect_id": "DEL_0214",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6877,11 +6474,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0227",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0214",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0228",
+    "defect_id": "DEL_0215",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6912,11 +6509,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0228",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0215",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0229",
+    "defect_id": "DEL_0216",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6947,11 +6544,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0229",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0216",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0230",
+    "defect_id": "DEL_0217",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -6982,11 +6579,11 @@
       "month": 2,
       "day": 28
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0230",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0217",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0231",
+    "defect_id": "DEL_0218",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7017,11 +6614,11 @@
       "month": 12,
       "day": 23
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0231",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0218",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0232",
+    "defect_id": "DEL_0219",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7052,11 +6649,11 @@
       "month": 12,
       "day": 23
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0232",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0219",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0233",
+    "defect_id": "DEL_0220",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7087,11 +6684,11 @@
       "month": 2,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0233",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0220",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0234",
+    "defect_id": "MISS_0221",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7118,11 +6715,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0234",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0221",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0235",
+    "defect_id": "MISS_0222",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7149,11 +6746,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0235",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0222",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0236",
+    "defect_id": "MISS_0223",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7180,11 +6777,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0236",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0223",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0237",
+    "defect_id": "DEL_0224",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7215,11 +6812,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0237",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0224",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0238",
+    "defect_id": "DEL_0225",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7250,11 +6847,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0238",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0225",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0239",
+    "defect_id": "DEL_0226",
     "kind": "deleted_target_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7285,11 +6882,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0239",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0226",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0240",
+    "defect_id": "UNK_0227",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7310,11 +6907,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0240",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0227",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0241",
+    "defect_id": "MISS_0228",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011278",
     "source_statute_title": "지방세특례제한법 시행령",
@@ -7341,11 +6938,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0241",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0228",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0242",
+    "defect_id": "UNK_0229",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011311",
     "source_statute_title": "지방세특례제한법 시행규칙",
@@ -7366,11 +6963,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0242",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0229",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0243",
+    "defect_id": "UNK_0230",
     "kind": "unknown_statute_ref",
     "source_statute_id": "011311",
     "source_statute_title": "지방세특례제한법 시행규칙",
@@ -7391,11 +6988,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0243",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0230",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0244",
+    "defect_id": "MISS_0231",
     "kind": "dangling_provision_ref",
     "source_statute_id": "011311",
     "source_statute_title": "지방세특례제한법 시행규칙",
@@ -7422,11 +7019,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0244",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0231",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0245",
+    "defect_id": "DEL_0232",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7457,11 +7054,11 @@
       "month": 3,
       "day": 22
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0245",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0232",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0246",
+    "defect_id": "DEL_0233",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7492,11 +7089,11 @@
       "month": 1,
       "day": 30
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0246",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0233",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0247",
+    "defect_id": "UNK_0234",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7517,11 +7114,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0247",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0234",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0248",
+    "defect_id": "UNK_0235",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7542,11 +7139,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0248",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0235",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0249",
+    "defect_id": "DEL_0236",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7577,11 +7174,11 @@
       "month": 4,
       "day": 20
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0249",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0236",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0250",
+    "defect_id": "UNK_0237",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7602,11 +7199,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0250",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0237",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0251",
+    "defect_id": "UNK_0238",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7627,11 +7224,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0251",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0238",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0252",
+    "defect_id": "UNK_0239",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_관세법시행규칙",
     "source_statute_title": "관세법 시행규칙",
@@ -7652,11 +7249,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0252",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0239",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0253",
+    "defect_id": "UNK_0240",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7677,11 +7274,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0253",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0240",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0254",
+    "defect_id": "UNK_0241",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7702,11 +7299,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0254",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0241",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0255",
+    "defect_id": "UNK_0242",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7727,11 +7324,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0255",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0242",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0256",
+    "defect_id": "UNK_0243",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7752,11 +7349,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0256",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0243",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0257",
+    "defect_id": "UNK_0244",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7777,11 +7374,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0257",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0244",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0258",
+    "defect_id": "UNK_0245",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7802,11 +7399,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0258",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0245",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0259",
+    "defect_id": "MISS_0246",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7833,11 +7430,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0259",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0246",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0260",
+    "defect_id": "UNK_0247",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7858,11 +7455,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0260",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0247",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0261",
+    "defect_id": "UNK_0248",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7883,11 +7480,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0261",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0248",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0262",
+    "defect_id": "UNK_0249",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7908,11 +7505,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0262",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0249",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0263",
+    "defect_id": "UNK_0250",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7933,11 +7530,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0263",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0250",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0264",
+    "defect_id": "UNK_0251",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7958,11 +7555,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0264",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0251",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0265",
+    "defect_id": "UNK_0252",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -7983,11 +7580,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0265",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0252",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0266",
+    "defect_id": "UNK_0253",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8008,11 +7605,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0266",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0253",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0267",
+    "defect_id": "UNK_0254",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8033,11 +7630,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0267",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0254",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0268",
+    "defect_id": "UNK_0255",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8058,11 +7655,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0268",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0255",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0269",
+    "defect_id": "UNK_0256",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8083,11 +7680,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0269",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0256",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0270",
+    "defect_id": "UNK_0257",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8108,11 +7705,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0270",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0257",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0271",
+    "defect_id": "UNK_0258",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8133,11 +7730,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0271",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0258",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0272",
+    "defect_id": "UNK_0259",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8158,11 +7755,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0272",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0259",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0273",
+    "defect_id": "UNK_0260",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8183,11 +7780,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0273",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0260",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0274",
+    "defect_id": "DEL_0261",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8218,11 +7815,11 @@
       "month": 2,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0274",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0261",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0275",
+    "defect_id": "DEL_0262",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8253,11 +7850,11 @@
       "month": 2,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0275",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0262",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0276",
+    "defect_id": "DEL_0263",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8288,11 +7885,11 @@
       "month": 2,
       "day": 27
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0276",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0263",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0277",
+    "defect_id": "MISS_0264",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8319,11 +7916,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0277",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0264",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0278",
+    "defect_id": "MISS_0265",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8350,42 +7947,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0278",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0265",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0279",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "FILE_법인세법시행규칙",
-    "source_statute_title": "법인세법 시행규칙",
-    "source_ref": {
-      "article": 82,
-      "article_sub": 0,
-      "paragraph": 7,
-      "item": 4,
-      "item_sub": 6
-    },
-    "target_statute_id": "FILE_법인세법시행규칙",
-    "target_statute_title": "법인세법 시행규칙",
-    "target_ref": {
-      "article": 91,
-      "article_sub": 4,
-      "paragraph": 2,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "제91조의4제2항",
-    "context_snippet": "영 제91조의2제1항 및 같은 조 제3항 또는 제91조의4제2항에 따른 별지 제64호의5서식의 기능통화 과세표준계산방법 신고(변경신청)서 또는",
-    "line_no": 3350,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0279",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0280",
+    "defect_id": "MISS_0266",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8412,11 +7978,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0280",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0266",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0281",
+    "defect_id": "MISS_0267",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_법인세법시행규칙",
     "source_statute_title": "법인세법 시행규칙",
@@ -8443,11 +8009,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0281",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0267",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0282",
+    "defect_id": "MISS_0268",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8474,11 +8040,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0282",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0268",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0283",
+    "defect_id": "UNK_0269",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8499,11 +8065,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0283",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0269",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0284",
+    "defect_id": "UNK_0270",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8524,11 +8090,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0284",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0270",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0285",
+    "defect_id": "UNK_0271",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8549,11 +8115,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0285",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0271",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0286",
+    "defect_id": "UNK_0272",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8574,11 +8140,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0286",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0272",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0287",
+    "defect_id": "DEL_0273",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8609,11 +8175,11 @@
       "month": 12,
       "day": 23
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0287",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0273",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0288",
+    "defect_id": "UNK_0274",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8634,11 +8200,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0288",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0274",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0289",
+    "defect_id": "UNK_0275",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8659,11 +8225,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0289",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0275",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0290",
+    "defect_id": "DEL_0276",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8694,11 +8260,11 @@
       "month": 4,
       "day": 13
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0290",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0276",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0291",
+    "defect_id": "MISS_0277",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8725,11 +8291,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0291",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0277",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0292",
+    "defect_id": "UNK_0278",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8750,11 +8316,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0292",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0278",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0293",
+    "defect_id": "UNK_0279",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8775,11 +8341,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0293",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0279",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0294",
+    "defect_id": "MISS_0280",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8806,11 +8372,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0294",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0280",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0295",
+    "defect_id": "UNK_0281",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8831,11 +8397,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0295",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0281",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0296",
+    "defect_id": "UNK_0282",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8856,11 +8422,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0296",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0282",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0297",
+    "defect_id": "UNK_0283",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8881,11 +8447,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0297",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0283",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0298",
+    "defect_id": "UNK_0284",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8906,11 +8472,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0298",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0284",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0299",
+    "defect_id": "DEL_0285",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8941,11 +8507,11 @@
       "month": 2,
       "day": 11
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0299",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0285",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0300",
+    "defect_id": "DEL_0286",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -8976,11 +8542,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0300",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0286",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0301",
+    "defect_id": "DEL_0287",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -9011,11 +8577,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0301",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0287",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0302",
+    "defect_id": "DEL_0288",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_소득세법시행규칙",
     "source_statute_title": "소득세법 시행규칙",
@@ -9046,11 +8612,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0302",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0288",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0303",
+    "defect_id": "DEL_0289",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9081,11 +8647,11 @@
       "month": 1,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0303",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0289",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0304",
+    "defect_id": "DEL_0290",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9116,11 +8682,11 @@
       "month": 4,
       "day": 20
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0304",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0290",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0305",
+    "defect_id": "UNK_0291",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9141,11 +8707,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0305",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0291",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0306",
+    "defect_id": "DEL_0292",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9176,11 +8742,11 @@
       "month": 3,
       "day": 16
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0306",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0292",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0307",
+    "defect_id": "UNK_0293",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9201,11 +8767,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0307",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0293",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0308",
+    "defect_id": "UNK_0294",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9226,11 +8792,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0308",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0294",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0309",
+    "defect_id": "UNK_0295",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9251,11 +8817,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0309",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0295",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0310",
+    "defect_id": "UNK_0296",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9276,11 +8842,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0310",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0296",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0311",
+    "defect_id": "UNK_0297",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9301,11 +8867,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0311",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0297",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0312",
+    "defect_id": "DEL_0298",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9336,11 +8902,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0312",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0298",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0313",
+    "defect_id": "UNK_0299",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9361,11 +8927,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0313",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0299",
     "lean_verified": true
   },
   {
-    "defect_id": "UNK_0314",
+    "defect_id": "UNK_0300",
     "kind": "unknown_statute_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9386,11 +8952,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0314",
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0300",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0315",
+    "defect_id": "DEL_0301",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9421,11 +8987,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0315",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0301",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0316",
+    "defect_id": "DEL_0302",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9456,11 +9022,11 @@
       "month": 2,
       "day": 17
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0316",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0302",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0317",
+    "defect_id": "DEL_0303",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9491,11 +9057,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0317",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0303",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0318",
+    "defect_id": "DEL_0304",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9526,11 +9092,11 @@
       "month": 12,
       "day": 31
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0318",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0304",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0319",
+    "defect_id": "DEL_0305",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9561,11 +9127,11 @@
       "month": 12,
       "day": 23
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0319",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0305",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0320",
+    "defect_id": "MISS_0306",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9592,11 +9158,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0320",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0306",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0321",
+    "defect_id": "MISS_0307",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9623,11 +9189,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0321",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0307",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0322",
+    "defect_id": "DEL_0308",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9658,11 +9224,11 @@
       "month": 8,
       "day": 28
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0322",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0308",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0323",
+    "defect_id": "DEL_0309",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9693,11 +9259,11 @@
       "month": 2,
       "day": 15
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0323",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0309",
     "lean_verified": true
   },
   {
-    "defect_id": "DEL_0324",
+    "defect_id": "DEL_0310",
     "kind": "deleted_target_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9728,11 +9294,11 @@
       "month": 2,
       "day": 15
     },
-    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0324",
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0310",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0325",
+    "defect_id": "MISS_0311",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9759,11 +9325,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0325",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0311",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0326",
+    "defect_id": "MISS_0312",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9790,11 +9356,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0326",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0312",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0327",
+    "defect_id": "MISS_0313",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9821,11 +9387,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0327",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0313",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0328",
+    "defect_id": "MISS_0314",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_조세특례제한법시행규칙",
     "source_statute_title": "조세특례제한법 시행규칙",
@@ -9852,73 +9418,11 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0328",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0314",
     "lean_verified": true
   },
   {
-    "defect_id": "MISS_0329",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "FILE_지방세법시행규칙",
-    "source_statute_title": "지방세법 시행규칙",
-    "source_ref": {
-      "article": 64,
-      "article_sub": 2,
-      "paragraph": 2,
-      "item": null,
-      "item_sub": 0
-    },
-    "target_statute_id": "FILE_지방세법시행규칙",
-    "target_statute_title": "지방세법 시행규칙",
-    "target_ref": {
-      "article": 111,
-      "article_sub": 2,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "raw_text": "이 법 제111조의2제1항",
-    "context_snippet": "제1항에 따라 A를 계산할 때 \"해당 연도에 적용되는 세율\"이 법 제111조의2제1항에 따른 특례 세율(이하 이 항에서 \"특례 세율\"이라 한다)이 적용되는 경우 \"해",
-    "line_no": 1903,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0329",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0330",
-    "kind": "dangling_provision_ref",
-    "source_statute_id": "FILE_지방세법시행규칙",
-    "source_statute_title": "지방세법 시행규칙",
-    "source_ref": {
-      "article": 75,
-      "article_sub": 0,
-      "paragraph": 1,
-      "item": null,
-      "item_sub": 0
-    },
-    "target_statute_id": "FILE_지방세법시행규칙",
-    "target_statute_title": "지방세법 시행규칙",
-    "target_ref": {
-      "article": 138,
-      "article_sub": 0,
-      "paragraph": 1,
-      "item": 2,
-      "item_sub": 0
-    },
-    "raw_text": "이 영 제138조제1항제2호",
-    "context_snippet": "1구 또는 1동의 건축물(주거용이 아닌 4층 이상의 것은 제외한다)이 영 제138조제1항제2호 및 같은 조 제2항제2호에 따른 용도(이하 이 조에서 \"화재위험 건축물 중과대상",
-    "line_no": 1996,
-    "invalid_date": null,
-    "promulgation_date": null,
-    "enforcement_date": null,
-    "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0330",
-    "lean_verified": true
-  },
-  {
-    "defect_id": "MISS_0331",
+    "defect_id": "MISS_0315",
     "kind": "dangling_provision_ref",
     "source_statute_id": "FILE_지방세징수법시행규칙",
     "source_statute_title": "지방세징수법 시행규칙",
@@ -9945,7 +9449,7 @@
     "promulgation_date": null,
     "enforcement_date": null,
     "target_deleted_date": null,
-    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0331",
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0315",
     "lean_verified": true
   }
 ]

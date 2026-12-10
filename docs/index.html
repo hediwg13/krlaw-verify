@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KR-LAW VERIFY — 대한민국 세법 정형 검증 보고서 (Lean 4 + Z3)</title>
-  <meta name="description" content="대한민국 국세·지방세·관세 72개 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,190개 정리 보고서" />
+  <title>KR-LAW VERIFY — 대한민국 법령 정형 검증 보고서 (세법·노동·복지 121개 법령 | Lean 4 + Z3)</title>
+  <meta name="description" content="대한민국 세법 72개와 노동·고용·사회보험·복지 49개 등 총 121개 현행 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,247개 정리 보고서" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -277,6 +277,7 @@
     .tile.unknown_statute_ref { background: #d97706; }
     .tile.expired_sunset_provision { background: #7c3aed; }
     .tile.formula_cliff { background: #0f172a; }
+    .tile.prose_cliff { background: #0284c7; }
     .matrix-hint {
       margin-top: 12px;
       font-size: 12.5px;
@@ -558,8 +559,8 @@
       <nav class="nav-links">
         <a href="#summary">요약 지표</a>
         <a href="#matrix">결함 매트릭스</a>
-        <a href="#cliffs">실제 세액 절벽</a>
-        <a href="#causes">원인 분석</a>
+        <a href="#cliffs">실제 수직 절벽</a>
+        <a href="#causes">원인·영역 분석</a>
         <a href="#explorer">전체 데이터 탐색</a>
         <a href="#method">방법론·재현</a>
       </nav>
@@ -569,11 +570,11 @@
   <main class="container">
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,190 / 1,190 THEOREMS VERIFIED · 0 SORRY</div>
-      <h1>대한민국 세법을 컴파일하다:<br/>72개 세법의 깨진 참조·만료 일몰·세액 절벽 정형 검증</h1>
+      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,247 / 1,247 THEOREMS VERIFIED · 0 SORRY</div>
+      <h1>대한민국 법령을 컴파일하다:<br/>세법·노동·복지 121개 법령의 깨진 참조·만료 일몰·수직 절벽 정형 검증</h1>
       <p class="hero-lead">
-        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 국세 19개·지방세 4개·관세 1개 등
-        <strong>72개 현행 세법</strong>(5,786개 전체 법령 레지스트리 교차 대조)을
+        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 <strong>세법 24개 군(72개 법령)</strong>과
+        <strong>노동·고용·사회보험·복지 16개 군(49개 법령)</strong> 등 총 <strong>121개 현행 법령</strong>(5,786개 전 법령 레지스트리 교차 대조)을
         <strong>Python AST + Z3 SMT 솔버 + Lean 4 정리 증명기</strong>로 기계 검증했습니다.
         발견된 모든 결함과 무결성 명제는 <code>sorry</code> 없이 <code>lake build</code>를 통과한 수학적 정리로 뒷받침됩니다.
       </p>
@@ -582,10 +583,12 @@
         <span>·</span>
         <span>레지스트리: 5,786개 법령 / 1,133,114개 조항</span>
         <span>·</span>
-        <span>검증 엔진: Lean 4.36.0 + Z3 5.5.0</span>
+        <span>검증 범위: 세법 72 + 노동·복지 49 = 121개 법령</span>
+        <span>·</span>
+        <span>엔진: Lean 4.36.0 + Z3 5.5.0</span>
       </div>
       <div class="hero-actions">
-        <a href="#explorer" class="btn btn-primary">전체 1,190건 데이터 탐색하기 ↓</a>
+        <a href="#explorer" class="btn btn-primary" id="hero-cta">전체 1,247건 데이터 탐색하기 ↓</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub 저장소 · Lean 4 소스 보기 ↗</a>
       </div>
     </div>
@@ -596,7 +599,7 @@
       <h2>핵심 검증 지표</h2>
       <p class="sec-desc">
         단순 정규식 탐지가 아니라, Phase 1(참조 무결성) · Phase 2(시점·부칙 정합성) · Phase 3A(정량 구간표 49개) ·
-        Phase 3B(문장형 단서 조문)의 모든 결과를 Lean 4 커널이 기계 검증했습니다.
+        Phase 3B(문장형 단서 조문 11개)의 모든 결과를 Lean 4 커널이 기계 검증했습니다.
       </p>
       <div class="kpi-grid" id="kpi-grid"></div>
     </section>
@@ -604,39 +607,33 @@
     <!-- Visual Defect Matrix -->
     <section id="matrix">
       <div class="sec-label">02 · Visual Defect Matrix</div>
-      <h2>세법 결함 매트릭스 (타일 1개 = Lean 4 증명 1건)</h2>
+      <h2>법령 결함 매트릭스 (타일 1개 = Lean 4 증명 1건)</h2>
       <p class="sec-desc">
-        72개 현행 세법에서 검출된 Phase 1 참조 결함(331건), Phase 2 만료 일몰 잔존(142건), Phase 3A 산식 절벽(2건)을
+        세법 72개와 노동·복지 49개 법령에서 검출된 Phase 1 참조 결함, Phase 2 만료 일몰 잔존, Phase 3A/3B 수직 절벽·반례를
         한눈에 배치했습니다. 각 사각형에 마우스를 올리면 조문 요약이 나타나고, 클릭하면 실제 Lean 4 증명 코드를 바로 확인할 수 있습니다.
       </p>
       <div class="matrix-card">
         <div class="matrix-header">
-          <strong style="font-size:14px;">총 <span id="matrix-count">475</span>건의 구조·시점·산식 결함 타일</strong>
-          <div class="legend">
-            <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>삭제 조항 인용 (99)</span>
-            <span class="legend-item"><span class="swatch" style="background:#ea580c"></span>미존재 조항 인용 (114)</span>
-            <span class="legend-item"><span class="swatch" style="background:#d97706"></span>폐지·제명변경 법령 (118)</span>
-            <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>만료 일몰 잔존 (142)</span>
-            <span class="legend-item"><span class="swatch" style="background:#0f172a"></span>누진산식 절벽 (2)</span>
-          </div>
+          <strong style="font-size:14px;">총 <span id="matrix-count">0</span>건의 구조·시점·수치 결함 타일</strong>
+          <div class="legend" id="matrix-legend"></div>
         </div>
         <div class="matrix-grid" id="matrix-grid"></div>
         <div class="matrix-hint" id="matrix-hint">타일 위에 마우스를 올리거나 클릭해 상세 내용과 Lean 4 증명을 확인하세요.</div>
       </div>
     </section>
 
-    <!-- Interactive Tax Cliff Deep Dives -->
+    <!-- Interactive Cliff Deep Dives -->
     <section id="cliffs">
       <div class="sec-label">03 · Deep Dives — Z3 + Lean 4 Counterexamples</div>
-      <h2>현행 세법에서 포착한 실제 세액 절벽 시뮬레이터</h2>
+      <h2>현행 세법·노동법에서 포착한 실제 수직 절벽 시뮬레이터</h2>
       <p class="sec-desc">
-        Z3 SMT 솔버가 무한한 정수 입력 공간에서 반례를 탐색하고 Lean 4 <code>omega</code>가 증명한 실제 현행 세법의 불연속 지점 2곳입니다.
-        슬라이더를 움직여 <strong>딱 1원 차이</strong>로 세액·장려금이 역전되는 순간을 직접 확인해 보세요.
+        Z3 SMT 솔버가 무한한 정수·불리언 입력 공간에서 반례를 탐색하고 Lean 4 <code>omega</code>가 증명한 실제 현행 법령의 불연속 경계 4곳입니다.
+        슬라이더를 움직여 <strong>1원·1일·1시간·1%p 차이</strong>로 세액·장려금·퇴직금·연차가 급변하는 순간을 직접 확인해 보세요.
       </p>
       <div class="split-grid">
         <!-- Simulator 1: 상속세 및 증여세법 시행규칙 제10조의3 -->
         <div class="card">
-          <span class="badge crimson">Phase 3A · 산식 불연속 · thm_LCLF_0043</span>
+          <span class="badge crimson">세법 · Phase 3A · thm_LCLF_0050</span>
           <h3>상속세 및 증여세법 시행규칙 제10조의3<br/>(초과배당 소득세 상당액 -4,000원 역전)</h3>
           <p style="font-size:13.5px; color:var(--muted); margin:0;">
             1구간(<code>5,760만원 이하</code>)은 <code>14%</code>로 경계값이 <strong>8,064,000원</strong>이지만,
@@ -666,13 +663,13 @@
           </div>
           <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
             <a href="https://www.law.go.kr/법령/상속세및증여세법시행규칙" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
-            <button type="button" class="proof-btn" onclick="openTheoremByName('thm_LCLF_0043')">Lean 4 증명 보기</button>
+            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3AllTax:thm_LCLF_0050')">Lean 4 증명 보기</button>
           </div>
         </div>
 
         <!-- Simulator 2: 조세특례제한법 제100조의29 자녀장려금 -->
         <div class="card">
-          <span class="badge orange">Phase 3B · 문장형 절벽 · thm_PROSE_CHILD_EITC_100_29_CLIFF_70M</span>
+          <span class="badge orange">세법 · Phase 3B · thm_PROSE_CHILD_EITC_100_29_CLIFF_70M</span>
           <h3>조세특례제한법 제100조의29 제1항<br/>(자녀장려금 7,000만원 -50만원 수직 낙하)</h3>
           <p style="font-size:13.5px; color:var(--muted); margin:0;">
             홑벌이 가구는 2,100만~7,000만원 미만 구간에서 자녀 1인당 100만원→50만원까지 점감되다가,
@@ -707,7 +704,84 @@
           </div>
           <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
             <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
-            <button type="button" class="proof-btn" onclick="openTheoremByName('thm_PROSE_CHILD_EITC_100_29_CLIFF_70M')">Lean 4 증명 보기</button>
+            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bProseTax:thm_PROSE_CHILD_EITC_100_29_CLIFF_70M')">Lean 4 증명 보기</button>
+          </div>
+        </div>
+
+        <!-- Simulator 3: 근로자퇴직급여 보장법 제4조제1항 단서 -->
+        <div class="card">
+          <span class="badge indigo">노동법 · Phase 3B · thm_PROSE_RETIRE_4_1_CLIFF_365D / 15H</span>
+          <h3>근로자퇴직급여 보장법 제4조제1항 단서<br/>(365일 · 주 15시간 300만원 이중 수직 절벽)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            계속근로기간 <strong>1년 미만(364일)</strong>이거나 4주 평균 1주 소정근로시간이 <strong>15시간 미만(14시간)</strong>이면
+            퇴직급여가 <strong>전액 0원</strong>으로 절단됩니다.
+            실무에서 '364일 쪼개기 계약'과 '주 14시간 초단시간 알바'를 유발하는 이중 수직 절벽입니다.
+          </p>
+          <div class="sim-box">
+            <div class="sim-row">
+              <span>계속근로일수 (<code>days</code>)</span>
+              <span class="sim-val" id="s3-days">364일</span>
+            </div>
+            <input type="range" id="s3-slider-d" min="350" max="380" step="1" value="364" />
+            <div class="sim-row" style="margin-top:8px;">
+              <span>1주 소정근로시간 (<code>weeklyHours</code>)</span>
+              <span class="sim-val" id="s3-hours">15시간</span>
+            </div>
+            <input type="range" id="s3-slider-h" min="10" max="40" step="1" value="15" />
+            <div class="sim-row" style="margin-top:10px;">
+              <span>산정 법정 퇴직금 (월급 300만원 기준)</span>
+              <span class="sim-val" id="s3-val" style="font-size:16px; color:var(--crimson);">0원</span>
+            </div>
+            <div class="sim-alert warn" id="s3-alert"></div>
+            <div class="sim-presets">
+              <button type="button" onclick="setS3(364, 40)">364일·40h (0원)</button>
+              <button type="button" onclick="setS3(365, 40)">365일·40h (+300만!)</button>
+              <button type="button" onclick="setS3(365, 14)">365일·14h (0원)</button>
+              <button type="button" onclick="setS3(365, 15)">365일·15h (+300만!)</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bLaborWelfare:thm_PROSE_RETIRE_4_1_CLIFF_365D')">365일 증명</button>
+              <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bLaborWelfare:thm_PROSE_RETIRE_4_1_CLIFF_15H')">15시간 증명</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator 4: 근로기준법 제60조 연차 유급휴가 -->
+        <div class="card">
+          <span class="badge indigo">노동법 · Phase 3B · thm_PROSE_LSA_60_LEAVE_CLIFF_ATT80</span>
+          <h3>근로기준법 제60조 제1항·제2항<br/>(출근율 79%→80% 연차 유급휴가 +4일 수직 점프)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            1년 이상 근로자가 연간 출근율 <strong>80% 이상</strong>이면 15일(근속 가산 포함 최대 25일)의 유급휴가를 받지만,
+            <strong>79%</strong>에 머물면 제2항이 적용되어 1개월 개근 시 1일(최대 11일)로 급감하는 1%p 경계 절벽입니다.
+          </p>
+          <div class="sim-box">
+            <div class="sim-row">
+              <span>연간 출근율 (<code>attPct</code>)</span>
+              <span class="sim-val" id="s4-att">79%</span>
+            </div>
+            <input type="range" id="s4-slider-a" min="70" max="90" step="1" value="79" />
+            <div class="sim-row" style="margin-top:8px;">
+              <span>개근 월수 (79% 이하 적용, <code>monthsPerfect</code>)</span>
+              <span class="sim-val" id="s4-mon">11개월</span>
+            </div>
+            <input type="range" id="s4-slider-m" min="6" max="11" step="1" value="11" />
+            <div class="sim-row" style="margin-top:10px;">
+              <span>부여 연차 유급휴가 일수 (1년 근속 기준)</span>
+              <span class="sim-val" id="s4-val" style="font-size:16px; color:var(--orange);">11일</span>
+            </div>
+            <div class="sim-alert ok" id="s4-alert"></div>
+            <div class="sim-presets">
+              <button type="button" onclick="setS4(79, 11)">출근율 79% (11일)</button>
+              <button type="button" onclick="setS4(80, 11)">출근율 80% (15일, +4일!)</button>
+              <button type="button" onclick="setS4(79, 9)">79%·9개월 개근 (9일)</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bLaborWelfare:thm_PROSE_LSA_60_LEAVE_CLIFF_ATT80')">Lean 4 증명 보기</button>
           </div>
         </div>
       </div>
@@ -715,17 +789,18 @@
 
     <!-- Root Cause Analysis -->
     <section id="causes">
-      <div class="sec-label">04 · Root Cause Analysis</div>
-      <h2>왜 이런 문제가 생기는가? (데이터 기반 원인 분석)</h2>
+      <div class="sec-label">04 · Root Cause &amp; Cross-Domain Analysis</div>
+      <h2>왜 이런 문제가 생기는가? (세법 vs 노동·복지 교차 분석)</h2>
       <p class="sec-desc">
-        한국 세법 결함의 대부분은 법리 충돌이 아니라, <strong>자동 컴파일러·GC·단위 테스트 없이 수동 텍스트 패치가 수십 년간 누적된 입법 구조</strong>에서 비롯됩니다.
+        한국 법령 결함의 대부분은 법리 충돌이 아니라, <strong>자동 컴파일러·GC·단위 테스트 없이 수동 텍스트 패치가 수십 년간 누적된 입법 구조</strong>에서 비롯됩니다.
+        세법과 노동·복지 법령을 나란히 비교하면 영역별 구조적 차이도 선명하게 드러납니다.
       </p>
       <div class="split-grid">
         <div class="card">
           <span class="badge crimson">원인 1 · 비동기 하위법령 동기화</span>
-          <h3>Phase 1 결함의 78.5%가 시행령·시행규칙에 집중</h3>
+          <h3 id="cause-tier-title">Phase 1 결함의 다수가 시행령·시행규칙에 집중</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            국회가 매년 12월 법률을 개정하고 행정부가 2~3월 시행령·시행규칙을 뒤따라 고치는 3단계 비동기 과정에서
+            국회가 법률을 개정한 뒤 행정부가 시행령·시행규칙을 뒤따라 고치는 3단계 비동기 과정에서
             서식·위임 조항의 삭제 모법 링크가 누락됩니다.
           </p>
           <div class="bar-list" id="chart-tier"></div>
@@ -733,22 +808,32 @@
 
         <div class="card">
           <span class="badge orange">원인 2 · 부처 간 타법 개정 단절</span>
-          <h3>삭제 조항 인용의 68.7%가 타 부처 소관 법률</h3>
+          <h3 id="cause-cross-title">삭제 조항 인용의 다수가 타 부처 소관 법률</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            세법이 감면 요건으로 국토부·복지부·과기부·농림부 법령을 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
-            세법 하위 법령의 참조까지 일괄 정비되지 않습니다.
+            세법·복지법이 국토부·복지부·행안부·고용부 법령을 교차 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
+            하위 법령의 참조까지 일괄 정비되지 않습니다.
           </p>
           <div class="bar-list" id="chart-cross"></div>
         </div>
 
         <div class="card">
-          <span class="badge amber">원인 3 · 일몰 특례의 GC(가비지 컬렉션) 부재</span>
-          <h3>만료 일몰 조항의 79.6%가 5년 이상 본문 방치</h3>
+          <span class="badge amber">원인 3 · 일몰 특례의 GC 부재</span>
+          <h3 id="cause-sunset-title">만료 일몰 조항이 5~10년 이상 본문에 방치</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            부과제척기간(5~10년) 사후관리 때문에 남겨 둔 특례 조항이 기한 종료 후에도 일괄 삭제되지 않아,
-            현행 조문이 13년 전 만료된 조항의 용어를 계속 인용하는 기술 부채가 쌓입니다.
+            세법의 부과제척기간(5~10년) 사후관리나 고용보험법의 한시 지원금(2018년 만료 제28조의2)이
+            종료 후에도 본문과 신청 서식에 남아 기술 부채를 키웁니다.
           </p>
           <div class="bar-list" id="chart-sunset"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge indigo">영역 비교 · 세법 72개 vs 노동·복지 49개</span>
+          <h3>세법은 일몰·구간표 부채, 노동·복지는 문장형 문턱 절벽</h3>
+          <p style="font-size:13.5px; color:var(--muted);">
+            세법은 매년 일몰 연장·신설이 반복되어 Phase 2 일몰 부채(142건)가 압도적인 반면,
+            노동·복지 법령은 일몰이 적은 대신(2건) 365일·15시간·5명·24개월·228만원 같은 문장형 수급 절벽이 집중되어 있습니다.
+          </p>
+          <div class="bar-list" id="chart-domain"></div>
         </div>
       </div>
     </section>
@@ -758,25 +843,29 @@
       <div class="sec-label">05 · Tutti i risultati</div>
       <h2>전체 검증 데이터 탐색기</h2>
       <p class="sec-desc">
-        Phase 1~3B의 전체 <strong>1,190건</strong> 결과를 검색·필터링하고, 각 행의 <code>Lean 4 증명</code> 버튼을 눌러
-        실제 <code>lake build</code>를 통과한 증명 코드를 바로 열람할 수 있습니다.
+        Phase 1~3B의 전체 <strong id="exp-total-label">1,247건</strong> 결과를 영역·유형·계층별로 검색·필터링하고,
+        각 행의 <code>Lean 4 증명</code> 버튼을 눌러 실제 <code>lake build</code>를 통과한 증명 코드를 바로 열람할 수 있습니다.
       </p>
 
       <div class="tabs" id="explorer-tabs">
-        <button class="tab-btn active" data-tab="phase1">Phase 1 · 참조 결함 (<span id="cnt-p1">331</span>)</button>
-        <button class="tab-btn" data-tab="phase2">Phase 2 · 시점·일몰·부칙 (<span id="cnt-p2">606</span>)</button>
+        <button class="tab-btn active" data-tab="phase1">Phase 1 · 참조 결함 (<span id="cnt-p1">366</span>)</button>
+        <button class="tab-btn" data-tab="phase2">Phase 2 · 시점·일몰·부칙 (<span id="cnt-p2">613</span>)</button>
         <button class="tab-btn" data-tab="phase3a">Phase 3A · 구간표 49개 (<span id="cnt-p3a">232</span>)</button>
-        <button class="tab-btn" data-tab="phase3b">Phase 3B · 문장형 단서 (<span id="cnt-p3b">21</span>)</button>
+        <button class="tab-btn" data-tab="phase3b">Phase 3B · 문장형 단서 (<span id="cnt-p3b">36</span>)</button>
       </div>
 
       <div class="filters">
-        <input type="text" id="search-input" placeholder="법령명, 조문번호, 원문 키워드 검색 (예: 소득세법, 아동복지법, 제10조의3)..." />
+        <input type="text" id="search-input" placeholder="법령명, 조문번호, 원문 키워드 검색 (예: 근로기준법, 고용보험법, 소득세법, 제60조)..." />
         <select id="filter-kind"><option value="">전체 유형</option></select>
         <select id="filter-domain">
-          <option value="">전체 영역</option>
-          <option value="국세">국세</option>
-          <option value="지방세">지방세</option>
-          <option value="관세">관세</option>
+          <option value="">전체 영역 (121개 법령)</option>
+          <option value="GROUP:세법">세법 전체 (72개)</option>
+          <option value="GROUP:노동·복지">노동·복지 전체 (49개)</option>
+          <option value="국세">└ 국세</option>
+          <option value="지방세">└ 지방세</option>
+          <option value="관세">└ 관세</option>
+          <option value="노동·고용">└ 노동·고용</option>
+          <option value="사회보험·복지">└ 사회보험·복지</option>
         </select>
         <select id="filter-tier">
           <option value="">전체 계층</option>
@@ -807,7 +896,7 @@
       <div class="sec-label">06 · Metodo &amp; Riproducibilità</div>
       <h2>검증 방법론 및 재현 가이드</h2>
       <p class="sec-desc">
-        이 보고서의 모든 숫자와 1,190개 정리는 오픈소스 저장소에서 누구나 로컬로 재현할 수 있습니다.
+        이 보고서의 모든 숫자와 <span id="method-total-label">1,247</span>개 정리는 오픈소스 저장소에서 누구나 로컬로 재현할 수 있습니다.
         <code>sorry</code>, <code>admit</code>, 무단 <code>axiom</code>은 자동 치팅 차단기(Cheat Guard)로 원천 차단합니다.
       </p>
       <div class="split-grid">
@@ -817,23 +906,29 @@
             <li><strong>원천 데이터</strong>: <code>legalize-kr/legalize-kr</code> 전 현행 법령 5,786개 (1,133,114개 조·항·호) SQLite 인덱싱</li>
             <li><strong>Phase 1 (참조 무결성)</strong>: 가지번호·약칭(<code>법/영/규칙</code>)·연쇄인용·종전규정 예외를 파싱해 <code>KrLaw/Predicates.lean</code>의 <code>by decide</code> 정리 생성</li>
             <li><strong>Phase 2 (시점·부칙)</strong>: 그레고리력 정수 일수(<code>Date.toEpochDay</code>) + <code>TimeInterval</code>로 일몰·경과조치 경계를 <code>omega</code> 택틱으로 증명</li>
-            <li><strong>Phase 3A/3B (수치·단서 논리)</strong>: <code>z3-solver</code>가 정확 정수 공간에서 사각지대·중복·절벽 반례를 탐색하고, Lean 4 <code>omega</code>가 독립 검증</li>
+            <li><strong>Phase 3A/3B (수치·단서 논리)</strong>: <code>z3-solver</code>가 정확 정수·불리언 공간에서 사각지대·중복·절벽 반례를 탐색하고, Lean 4 <code>omega</code>가 독립 검증</li>
           </ul>
         </div>
         <div class="card">
           <h3>로컬 재현 명령어</h3>
           <pre class="code-box">git clone https://github.com/hediwg13/krlaw-verify.git
 cd krlaw-verify
-uv sync
-uv run pytest -v
+uv sync &amp;&amp; uv run pytest -v
 
-# legalize-kr 확보 후 전 법령 인덱싱 및 72개 세법 검증
+# legalize-kr 확보 후 전 법령 인덱싱
 git clone --depth 1 https://github.com/legalize-kr/legalize-kr.git data/raw/legalize-kr
 uv run krlaw ingest
-uv run krlaw scan   --preset all-tax --refresh --module-name Phase1AllTax
-uv run krlaw phase2 --preset all-tax --module-name Phase2AllTax
-uv run krlaw phase3 --preset all-tax --module-name Phase3AllTax
-uv run krlaw phase3b --preset all-tax
+
+# 1) 세법 24개 군 (72개 법령) 검증
+uv run krlaw scan    --preset all-tax --refresh --module-name Phase1AllTax
+uv run krlaw phase2  --preset all-tax --module-name Phase2AllTax
+uv run krlaw phase3  --preset all-tax --module-name Phase3AllTax
+uv run krlaw phase3b --preset all-tax --module-name Phase3bProseTax
+
+# 2) 노동·고용·사회보험·복지 16개 군 (49개 법령) 검증
+uv run krlaw scan    --preset labor-welfare --refresh --module-name Phase1LaborWelfare
+uv run krlaw phase2  --preset labor-welfare --module-name Phase2LaborWelfare
+uv run krlaw phase3b --preset labor-welfare --module-name Phase3bLaborWelfare
 uv run krlaw build-site</pre>
         </div>
       </div>
@@ -871,6 +966,7 @@ uv run krlaw build-site</pre>
 
   <script>
     let DATA = null;
+    let ALL_BY_UID = {};
     let ALL_BY_THEOREM = {};
     let currentTab = "phase1";
     let currentPage = 1;
@@ -923,12 +1019,18 @@ uv run krlaw build-site</pre>
       const p1Total = DATA.phase1.length;
       const p2Sun = analytics.phase2_by_kind.expired_sunset_provision || 0;
       const p3Cliff = (analytics.phase3_by_kind.formula_cliff || 0) + DATA.phase3b.filter(x => x.status === "counterexample_found").length;
+      document.getElementById("hero-badge").textContent =
+        `✓ LEAN ${meta.lean_version} · ${fmtNum(meta.total_theorems)} / ${fmtNum(meta.total_theorems)} THEOREMS VERIFIED · ${meta.sorry_count} SORRY`;
+      document.getElementById("hero-cta").textContent = `전체 ${fmtNum(meta.total_theorems)}건 데이터 탐색하기 ↓`;
+      document.getElementById("exp-total-label").textContent = `${fmtNum(meta.total_theorems)}건`;
+      document.getElementById("method-total-label").textContent = fmtNum(meta.total_theorems);
+
       const cards = [
         { label: "기계 검증된 Lean 4 정리", num: fmtNum(meta.total_theorems), cls: "emerald", sub: `lake build 100% PASS · sorry ${meta.sorry_count}건` },
-        { label: "검증 세법 (국세·지방세·관세)", num: `${meta.scanned_statutes}개`, cls: "indigo", sub: `${meta.scanned_families}개 법령군 · 인용 ${fmtNum(meta.citations_checked)}건` },
+        { label: "검증 법령 (세법 + 노동·복지)", num: `${meta.scanned_statutes}개`, cls: "indigo", sub: `${meta.scanned_families}개 법령군 (세법 ${meta.tax_statutes} · 노동·복지 ${meta.labor_welfare_statutes}) · 인용 ${fmtNum(meta.citations_checked)}건` },
         { label: "Phase 1 참조·형식 결함", num: `${fmtNum(p1Total)}건`, cls: "crimson", sub: `삭제 ${analytics.phase1_by_kind.deleted_target_ref||0} · 미존재 ${analytics.phase1_by_kind.dangling_provision_ref||0} · 법령명 ${analytics.phase1_by_kind.unknown_statute_ref||0}` },
         { label: "Phase 2 만료 일몰 잔존", num: `${fmtNum(p2Sun)}건`, cls: "amber", sub: `현행→만료 인용 ${fmtNum(analytics.phase2_by_kind.active_cites_expired_sunset||0)}건` },
-        { label: "Phase 3 구간표 · 세액 절벽", num: `${meta.tables_verified}표 / ${p3Cliff}건`, cls: "crimson", sub: "49개 표 전수 무결성 확인 + 실제 절벽 포착" },
+        { label: "Phase 3 구간표 · 수직 절벽", num: `${meta.tables_verified}표 / ${p3Cliff}건`, cls: "crimson", sub: "세법 49표 무결 + 세법·노동·복지 수직 절벽 포착" },
       ];
       document.getElementById("kpi-grid").innerHTML = cards.map(c => `
         <div class="kpi-card">
@@ -940,10 +1042,27 @@ uv run krlaw build-site</pre>
     }
 
     function renderMatrix() {
+      const p1Del = DATA.phase1.filter(x => x.kind === "deleted_target_ref").length;
+      const p1Miss = DATA.phase1.filter(x => x.kind === "dangling_provision_ref").length;
+      const p1Unk = DATA.phase1.filter(x => x.kind === "unknown_statute_ref").length;
+      const p2Sun = DATA.phase2.filter(x => x.kind === "expired_sunset_provision").length;
+      const p3aCliff = DATA.phase3a.filter(x => x.kind === "formula_cliff").length;
+      const p3bCliff = DATA.phase3b.filter(x => x.status === "counterexample_found").length;
+
+      document.getElementById("matrix-legend").innerHTML = `
+        <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>삭제 조항 인용 (${p1Del})</span>
+        <span class="legend-item"><span class="swatch" style="background:#ea580c"></span>미존재 조항 인용 (${p1Miss})</span>
+        <span class="legend-item"><span class="swatch" style="background:#d97706"></span>폐지·제명변경 법령 (${p1Unk})</span>
+        <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>만료 일몰 잔존 (${p2Sun})</span>
+        <span class="legend-item"><span class="swatch" style="background:#0f172a"></span>누진산식 절벽 (${p3aCliff})</span>
+        <span class="legend-item"><span class="swatch" style="background:#0284c7"></span>문장형 수직 절벽 (${p3bCliff})</span>
+      `;
+
       const items = [
-        ...DATA.phase1.map(x => ({ kind: x.kind, title: `${x.source_statute} ${x.source_ref}`, desc: `${KIND_LABELS[x.kind]} → ${x.target_statute} ${x.target_ref}`, theorem: x.theorem })),
-        ...DATA.phase2.filter(x => x.kind === "expired_sunset_provision").map(x => ({ kind: x.kind, title: `${x.statute} ${x.article_ref}`, desc: `만료 일몰 (${x.end_date}) — ${x.article_title}`, theorem: x.theorem })),
-        ...DATA.phase3a.filter(x => x.kind === "formula_cliff").map(x => ({ kind: x.kind, title: `${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
+        ...DATA.phase1.map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.source_statute} ${x.source_ref}`, desc: `${KIND_LABELS[x.kind]} → ${x.target_statute} ${x.target_ref}`, theorem: x.theorem })),
+        ...DATA.phase2.filter(x => x.kind === "expired_sunset_provision").map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.statute} ${x.article_ref}`, desc: `만료 일몰 (${x.end_date}) — ${x.article_title}`, theorem: x.theorem })),
+        ...DATA.phase3a.filter(x => x.kind === "formula_cliff").map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
+        ...DATA.phase3b.filter(x => x.status === "counterexample_found").map(x => ({ kind: "prose_cliff", uid: x.uid, title: `[${x.domain}] ${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
       ];
       document.getElementById("matrix-count").textContent = fmtNum(items.length);
       const grid = document.getElementById("matrix-grid");
@@ -961,7 +1080,7 @@ uv run krlaw build-site</pre>
         const t = e.target.closest(".tile");
         if (!t) return;
         const it = items[Number(t.dataset.idx)];
-        openTheoremByName(it.theorem);
+        openTheoremByUid(it.uid);
       });
     }
 
@@ -984,19 +1103,48 @@ uv run krlaw build-site</pre>
     }
 
     function renderAnalytics(a) {
+      const tDec = a.phase1_by_tier["시행령"] || 0;
+      const tRule = a.phase1_by_tier["시행규칙"] || 0;
+      const tAct = a.phase1_by_tier["법률"] || 0;
+      const tSubPct = (((tDec + tRule) / Math.max(1, tDec + tRule + tAct)) * 100).toFixed(1);
+      document.getElementById("cause-tier-title").textContent =
+        `Phase 1 결함의 ${tSubPct}%가 시행령·시행규칙에 집중`;
+
       renderBarChart("chart-tier", [
-        { label: "시행령 (대통령령)", val: a.phase1_by_tier["시행령"] || 0, color: "#b91c1c" },
-        { label: "시행규칙 (부령)", val: a.phase1_by_tier["시행규칙"] || 0, color: "#ea580c" },
-        { label: "법률", val: a.phase1_by_tier["법률"] || 0, color: "#57534e" },
+        { label: "시행령 (대통령령)", val: tDec, color: "#b91c1c" },
+        { label: "시행규칙 (부령)", val: tRule, color: "#ea580c" },
+        { label: "법률", val: tAct, color: "#57534e" },
       ]);
+
+      const cCross = a.deleted_same_vs_cross.cross_ministry || 0;
+      const cSame = a.deleted_same_vs_cross.same_family || 0;
+      const cPct = ((cCross / Math.max(1, cCross + cSame)) * 100).toFixed(1);
+      document.getElementById("cause-cross-title").textContent =
+        `삭제 조항 인용의 ${cPct}%가 타 부처 소관 법률`;
+
       renderBarChart("chart-cross", [
-        { label: "타 부처 소관 법령 인용", val: a.deleted_same_vs_cross.cross_ministry || 0, color: "#c2410c" },
-        { label: "같은 법령군 내부 (모법↔영↔규칙)", val: a.deleted_same_vs_cross.same_family || 0, color: "#78716c" },
+        { label: "타 부처 소관 법령 인용", val: cCross, color: "#c2410c" },
+        { label: "같은 법령군 내부 (모법↔영↔규칙)", val: cSame, color: "#78716c" },
       ]);
+
+      const s10 = a.sunset_age_buckets["10년+ (≤2015)"] || 0;
+      const s5 = a.sunset_age_buckets["5~10년 (2016~2020)"] || 0;
+      const s1 = a.sunset_age_buckets["1~5년 (2021~2025)"] || 0;
+      const sOldPct = (((s10 + s5) / Math.max(1, s10 + s5 + s1)) * 100).toFixed(1);
+      document.getElementById("cause-sunset-title").textContent =
+        `만료 일몰 조항의 ${sOldPct}%가 5년 이상 본문 방치`;
+
       renderBarChart("chart-sunset", [
-        { label: "10년 이상 경과 (≤2015)", val: a.sunset_age_buckets["10년+ (≤2015)"] || 0, color: "#991b1b" },
-        { label: "5~10년 경과 (2016~2020)", val: a.sunset_age_buckets["5~10년 (2016~2020)"] || 0, color: "#d97706" },
-        { label: "1~5년 경과 (2021~2025)", val: a.sunset_age_buckets["1~5년 (2021~2025)"] || 0, color: "#a16207" },
+        { label: "10년 이상 경과 (≤2015)", val: s10, color: "#991b1b" },
+        { label: "5~10년 경과 (2016~2020)", val: s5, color: "#d97706" },
+        { label: "1~5년 경과 (2021~2025)", val: s1, color: "#a16207" },
+      ]);
+
+      const gTax = (a.by_domain_group && a.by_domain_group["세법"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
+      const gLab = (a.by_domain_group && a.by_domain_group["노동·복지"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
+      renderBarChart("chart-domain", [
+        { label: "세법 72개 (P1 315 · P2 606 · P3 253)", val: gTax.phase1 + gTax.phase2 + gTax.phase3a + gTax.phase3b, color: "#3730a3" },
+        { label: "노동·복지 49개 (P1 51 · P2 7 · P3B 15)", val: gLab.phase1 + gLab.phase2 + gLab.phase3a + gLab.phase3b, color: "#0284c7" },
       ]);
     }
 
@@ -1052,6 +1200,58 @@ uv run krlaw build-site</pre>
     }
     window.setS2 = function(v) { document.getElementById("s2-slider").value = v; updateS2(); };
 
+    function updateS3() {
+      const days = Number(document.getElementById("s3-slider-d").value);
+      const hours = Number(document.getElementById("s3-slider-h").value);
+      document.getElementById("s3-days").textContent = `${days}일`;
+      document.getElementById("s3-hours").textContent = `${hours}시간`;
+      const eligible = days >= 365 && hours >= 15;
+      const pay = eligible ? Math.round((3000000 * days) / 365) : 0;
+      const valEl = document.getElementById("s3-val");
+      valEl.textContent = fmtNum(pay) + "원";
+      valEl.style.color = eligible ? "var(--emerald)" : "var(--crimson)";
+      const alertEl = document.getElementById("s3-alert");
+      if (!eligible) {
+        const reasons = [];
+        if (days < 365) reasons.push(`계속근로기간 1년 미만 (${365 - days}일 부족)`);
+        if (hours < 15) reasons.push(`초단시간 근로 (주 ${15 - hours}시간 부족)`);
+        alertEl.className = "sim-alert warn";
+        alertEl.textContent = `⚠ 퇴직급여 전액 배제 (0원)! 사유: ${reasons.join(" + ")} — 경계 1단위 차이로 300만원 수직 절벽 발생.`;
+      } else {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = `✓ 법정 퇴직금 수급 대상: 단 1일(${days === 365 ? "364일" : "미만"}) 또는 주 1시간(${hours === 15 ? "14시간" : "미만"})만 모자라도 전액 0원이 됩니다.`;
+      }
+    }
+    window.setS3 = function(d, h) {
+      document.getElementById("s3-slider-d").value = d;
+      document.getElementById("s3-slider-h").value = h;
+      updateS3();
+    };
+
+    function updateS4() {
+      const att = Number(document.getElementById("s4-slider-a").value);
+      const mon = Number(document.getElementById("s4-slider-m").value);
+      document.getElementById("s4-att").textContent = `${att}%`;
+      document.getElementById("s4-mon").textContent = `${mon}개월`;
+      const leave = att >= 80 ? 15 : mon;
+      const valEl = document.getElementById("s4-val");
+      valEl.textContent = `${leave}일`;
+      valEl.style.color = att >= 80 ? "var(--emerald)" : "var(--orange)";
+      const alertEl = document.getElementById("s4-alert");
+      if (att < 80) {
+        alertEl.className = "sim-alert warn";
+        alertEl.textContent = `⚠ 제2항 적용 (${leave}일): 출근율이 80%에 ${80 - att}%p 못 미쳐 제1항(15일) 대비 ${15 - leave}일이 즉시 차감됩니다.`;
+      } else {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = `✓ 제1항 적용 (15일): 79% 대비 출근율 1%p 차이로 연차가 최소 +4일(+36%) 수직 점프했습니다.`;
+      }
+    }
+    window.setS4 = function(a, m) {
+      document.getElementById("s4-slider-a").value = a;
+      document.getElementById("s4-slider-m").value = m;
+      updateS4();
+    };
+
     /* Explorer */
     function populateKindFilter() {
       const arr = DATA[currentTab];
@@ -1068,7 +1268,13 @@ uv run krlaw build-site</pre>
       const ft = document.getElementById("filter-tier").value;
       return DATA[currentTab].filter(item => {
         if (fk && item.kind !== fk) return false;
-        if (fd && item.domain !== fd) return false;
+        if (fd) {
+          if (fd.startsWith("GROUP:")) {
+            if (item.domain_group !== fd.slice(6)) return false;
+          } else if (item.domain !== fd) {
+            return false;
+          }
+        }
         if (ft && item.tier && item.tier !== ft) return false;
         if (q) {
           const blob = JSON.stringify(item).toLowerCase();
@@ -1076,6 +1282,11 @@ uv run krlaw build-site</pre>
         }
         return true;
       });
+    }
+
+    function domainBadge(item) {
+      const cls = item.domain_group === "노동·복지" ? "indigo" : "amber";
+      return `<span class="badge ${cls}" style="font-size:10.5px; margin-left:4px;">${esc(item.domain)}</span>`;
     }
 
     function renderExplorer() {
@@ -1097,7 +1308,7 @@ uv run krlaw build-site</pre>
               <span class="badge ${KIND_BADGE[r.kind]||'amber'}" style="margin-top:4px;">${KIND_LABELS[r.kind]||r.kind}</span>
             </td>
             <td>
-              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.source_statute)}</strong></a><br/>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.source_statute)}</strong></a>${domainBadge(r)}<br/>
               <span class="mono">${esc(r.source_ref)} (L${r.line_no})</span>
             </td>
             <td>
@@ -1105,7 +1316,7 @@ uv run krlaw build-site</pre>
               ${r.target_deleted_date ? `<br/><span class="mono" style="color:var(--crimson);">삭제 ${r.target_deleted_date}</span>` : ""}
             </td>
             <td class="snippet">${esc(r.snippet)}</td>
-            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+            <td><button class="proof-btn" onclick="openTheoremByUid('${esc(r.uid)}')">✓ ${esc(r.theorem)}</button></td>
           </tr>
         `).join("");
       } else if (currentTab === "phase2") {
@@ -1117,7 +1328,7 @@ uv run krlaw build-site</pre>
               <span class="badge ${KIND_BADGE[r.kind]||'amber'}" style="margin-top:4px;">${KIND_LABELS[r.kind]||r.kind}</span>
             </td>
             <td>
-              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a><br/>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a>${domainBadge(r)}<br/>
               <span class="mono">${esc(r.article_ref)}</span> ${r.article_title ? `<span style="color:var(--subtle);font-size:12px;">(${esc(r.article_title)})</span>` : ""}
             </td>
             <td class="mono">
@@ -1127,7 +1338,7 @@ uv run krlaw build-site</pre>
               ${r.days_delta ? `<br/>경과/차이: ${fmtNum(r.days_delta)}일` : ""}
             </td>
             <td class="snippet">${esc(r.snippet)}</td>
-            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+            <td><button class="proof-btn" onclick="openTheoremByUid('${esc(r.uid)}')">✓ ${esc(r.theorem)}</button></td>
           </tr>
         `).join("");
       } else if (currentTab === "phase3a") {
@@ -1139,12 +1350,12 @@ uv run krlaw build-site</pre>
               <span class="badge ${KIND_BADGE[r.kind]||'emerald'}" style="margin-top:4px;">${KIND_LABELS[r.kind]||r.kind}</span>
             </td>
             <td>
-              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a><br/>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a>${domainBadge(r)}<br/>
               <span>${esc(r.article)}</span> <span class="mono">(L${r.line_no})</span>
             </td>
             <td class="mono">${r.witness_x !== null ? fmtNum(r.witness_x) + "원" : "전 구간"}</td>
             <td class="snippet">${esc(r.detail)}</td>
-            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+            <td><button class="proof-btn" onclick="openTheoremByUid('${esc(r.uid)}')">✓ ${esc(r.theorem)}</button></td>
           </tr>
         `).join("");
       } else {
@@ -1156,12 +1367,12 @@ uv run krlaw build-site</pre>
               <span class="badge ${KIND_BADGE[r.status]||'emerald'}" style="margin-top:4px;">${r.status === "counterexample_found" ? "절벽/반례" : "무결 증명"}</span>
             </td>
             <td>
-              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a><br/>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a>${domainBadge(r)}<br/>
               <span>${esc(r.article)}</span>
             </td>
             <td>${esc(r.description)}</td>
             <td class="snippet">${esc(r.detail)}</td>
-            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+            <td><button class="proof-btn" onclick="openTheoremByUid('${esc(r.uid)}')">✓ ${esc(r.theorem)}</button></td>
           </tr>
         `).join("");
       }
@@ -1172,20 +1383,22 @@ uv run krlaw build-site</pre>
       document.getElementById("next-page").disabled = currentPage >= totalPages;
     }
 
-    window.openTheoremByName = function(thmName) {
-      const item = ALL_BY_THEOREM[thmName];
+    function openItemModal(item) {
       if (!item) return;
       document.getElementById("modal-title").textContent =
         (item.source_statute || item.statute) + " " + (item.source_ref || item.article_ref || item.article || "");
       document.getElementById("modal-sub").textContent =
-        `정리명: ${thmName} · 유형: ${KIND_LABELS[item.kind] || item.kind}`;
+        `모듈: ${item.module || "KrLaw.Generated"} · 정리명: ${item.theorem} · 영역: ${item.domain} · 유형: ${KIND_LABELS[item.kind] || item.kind}`;
       document.getElementById("modal-snippet").textContent =
         item.detail || item.snippet || item.description || item.raw_text || "";
       document.getElementById("modal-code").textContent =
-        item.lean_code || `-- ${thmName}: verified in KrLaw.Generated`;
+        item.lean_code || `-- ${item.theorem}: verified in KrLaw.Generated`;
       document.getElementById("modal-link").href = item.lawgo_url || "https://www.law.go.kr";
       document.getElementById("modal-backdrop").classList.add("open");
-    };
+    }
+
+    window.openTheoremByUid = function(uid) { openItemModal(ALL_BY_UID[uid]); };
+    window.openTheoremByName = function(thmName) { openItemModal(ALL_BY_THEOREM[thmName]); };
 
     window.closeModal = function() {
       document.getElementById("modal-backdrop").classList.remove("open");
@@ -1199,7 +1412,8 @@ uv run krlaw build-site</pre>
 
       for (const list of [DATA.phase1, DATA.phase2, DATA.phase3a, DATA.phase3b]) {
         for (const it of list) {
-          if (it.theorem) ALL_BY_THEOREM[it.theorem] = it;
+          if (it.uid) ALL_BY_UID[it.uid] = it;
+          if (it.theorem && !ALL_BY_THEOREM[it.theorem]) ALL_BY_THEOREM[it.theorem] = it;
         }
       }
 
@@ -1213,12 +1427,18 @@ uv run krlaw build-site</pre>
       renderAnalytics(DATA.analytics);
       updateS1();
       updateS2();
+      updateS3();
+      updateS4();
       populateKindFilter();
       renderExplorer();
 
       document.getElementById("s1-slider").addEventListener("input", updateS1);
       document.getElementById("s2-slider").addEventListener("input", updateS2);
       document.getElementById("s2-n").addEventListener("change", updateS2);
+      document.getElementById("s3-slider-d").addEventListener("input", updateS3);
+      document.getElementById("s3-slider-h").addEventListener("input", updateS3);
+      document.getElementById("s4-slider-a").addEventListener("input", updateS4);
+      document.getElementById("s4-slider-m").addEventListener("input", updateS4);
 
       document.getElementById("explorer-tabs").addEventListener("click", e => {
         const b = e.target.closest(".tab-btn");

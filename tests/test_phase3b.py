@@ -77,3 +77,48 @@ def test_phase3b_prose_z3_and_agent_repair_loop() -> None:
     finally:
         if mod_file.exists():
             mod_file.unlink()
+
+
+def test_phase3b_multi_bool_lean_proof() -> None:
+    """Ensure multi-Bool ProseRuleSpec uses `cases v1 <;> cases v2 <;> ...` so all subgoals close."""
+    spec = ProseRuleSpec(
+        rule_id="SYNTH_MULTI_BOOL",
+        statute_title="합성노동법",
+        article_ref="제11조 (2개 Bool 단서 분기)",
+        line_no=1,
+        scale=1,
+        korean_excerpt="친족·가사 제외 + 5명 기준",
+        variables=[
+            ProseVarSpec(name="n", var_type="Int", min_val=0, max_val=100),
+            ProseVarSpec(name="is_family", var_type="Bool"),
+            ProseVarSpec(name="is_domestic", var_type="Bool"),
+        ],
+        branches=[
+            ProseBranchSpec(name="excluded", condition_expr="is_family or is_domestic", result_expr="0"),
+            ProseBranchSpec(name="small", condition_expr="not is_family and not is_domestic and n < 5", result_expr="1"),
+            ProseBranchSpec(name="full", condition_expr="not is_family and not is_domestic and n >= 5", result_expr="2"),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="상호배타성"),
+        ],
+    )
+    results = verify_prose_rule_with_z3(spec)
+    assert all(r.status == "verified_clean" for r in results)
+
+    lean_root = Path("c:/law/lean")
+    mod_file = generate_phase3b_lean_module(
+        [spec], results, lean_root, module_name="SyntheticMultiBoolTest"
+    )
+    try:
+        ok, attempts, out = run_agent_compile_loop(
+            mod_file,
+            lean_root,
+            "KrLaw.Generated.SyntheticMultiBoolTest",
+            max_retries=1,
+        )
+        assert ok, f"Multi-Bool lake build failed:\n{out}"
+        assert attempts == 1
+    finally:
+        if mod_file.exists():
+            mod_file.unlink()

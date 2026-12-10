@@ -652,3 +652,254 @@ REAL_TAX_PROSE_SPECS: list[ProseRuleSpec] = [
         ],
     ),
 ]
+
+
+# --- Real 2026 Korean Labor & Welfare Prose Formalization Suite ---
+REAL_LABOR_WELFARE_PROSE_SPECS: list[ProseRuleSpec] = [
+    ProseRuleSpec(
+        rule_id="PROSE_LSA_60_LEAVE",
+        statute_title="근로기준법",
+        article_ref="제60조제1항·제2항 (연차 유급휴가 출근율 80% 경계 절벽)",
+        line_no=607,
+        scale=1,
+        unit_label="일",
+        korean_excerpt=(
+            "1항: 1년간 80% 이상 출근 -> 15일 / "
+            "2항: 1년 미만 근로 또는 1년간 80% 미만 출근 -> 1개월 개근 시 1일 (최대 11일)"
+        ),
+        variables=[
+            ProseVarSpec(name="years", var_type="Int", min_val=0, description="계속근로연수(년)"),
+            ProseVarSpec(name="attPct", var_type="Int", min_val=0, max_val=100, description="연간 출근율(%)"),
+            ProseVarSpec(name="fullMonths", var_type="Int", min_val=0, max_val=11, description="개근 월수(최대 11개월)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="full15",
+                condition_expr="years >= 1 and attPct >= 80",
+                result_expr="15",
+                korean_clause="제1항: 1년 이상 & 출근율 80% 이상 -> 15일",
+            ),
+            ProseBranchSpec(
+                name="monthly",
+                condition_expr="years < 1 or attPct < 80",
+                result_expr="fullMonths",
+                korean_clause="제2항: 1년 미만 또는 출근율 80% 미만 -> 개근월수(최대 11일)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(근속연수 × 출근율) 전 구간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="제1항 ↔ 제2항 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_ATT80",
+                kind="cliff_reversal",
+                description="1년 근속 근로자의 출근율 79% → 80% 경계에서 연차 4일(+36%) 수직 점프 (최대 개근 11일 기준)",
+                var_name="attPct",
+                boundary=80,
+                step=1,
+                branch_left=1,
+                branch_right=0,
+                fixed_vars={"years": 1, "fullMonths": 11},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_RETIRE_4_1",
+        statute_title="근로자퇴직급여 보장법",
+        article_ref="제4조제1항 단서 (퇴직금 365일 · 주 15시간 이중 수직 절벽)",
+        line_no=53,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "본문: 퇴직근로자에게 퇴직급여 지급 (월급 300만원 기준 1년 근속 시 300만원) / "
+            "다만, 계속근로기간 1년(365일) 미만 또는 1주 소정근로시간 15시간 미만은 제외(0원)"
+        ),
+        variables=[
+            ProseVarSpec(name="days", var_type="Int", min_val=0, description="계속근로일수(일)"),
+            ProseVarSpec(name="weeklyHours", var_type="Int", min_val=0, max_val=52, description="4주 평균 1주 소정근로시간"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="eligible",
+                condition_expr="days >= 365 and weeklyHours >= 15",
+                result_expr="3000000",
+                korean_clause="본문: 365일 이상 & 주 15시간 이상 -> 퇴직금 300만원 (기준 월급 300만원 가정)",
+            ),
+            ProseBranchSpec(
+                name="excluded",
+                condition_expr="days < 365 or weeklyHours < 15",
+                result_expr="0",
+                korean_clause="단서: 365일 미만 또는 주 15시간 미만 -> 적용 제외(0원)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(근로일수 × 주소정근로시간) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="본문 ↔ 단서 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_365D",
+                kind="cliff_reversal",
+                description="364일 → 365일 1일 차이로 퇴직금 0원 → 300만원 수직 절벽 (주 40시간 기준)",
+                var_name="days",
+                boundary=365,
+                step=1,
+                branch_left=1,
+                branch_right=0,
+                fixed_vars={"weeklyHours": 40},
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_15H",
+                kind="cliff_reversal",
+                description="주 14시간 → 15시간 1시간 차이로 퇴직금 0원 → 300만원 수직 절벽 (초단시간 쪼개기 알바 경계)",
+                var_name="weeklyHours",
+                boundary=15,
+                step=1,
+                branch_left=1,
+                branch_right=0,
+                fixed_vars={"days": 365},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_LSA_11_SCOPE",
+        statute_title="근로기준법",
+        article_ref="제11조제1항·제2항 (상시근로자 5명 기준 + 동거친족·가사사용인 단서)",
+        line_no=80,
+        scale=1,
+        unit_label="적용등급",
+        korean_excerpt=(
+            "1항 본문: 상시 5명 이상 전면 적용(2) / "
+            "1항 단서: 동거 친족만 사용 또는 가사사용인 적용 제외(0) / "
+            "2항: 상시 4명 이하 일부 규정 적용(1)"
+        ),
+        variables=[
+            ProseVarSpec(name="workers", var_type="Int", min_val=0, description="상시 근로자 수(명)"),
+            ProseVarSpec(name="familyOnly", var_type="Bool", description="동거 친족만 사용 여부"),
+            ProseVarSpec(name="domestic", var_type="Bool", description="가사사용인 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="excluded",
+                condition_expr="familyOnly or domestic",
+                result_expr="0",
+                korean_clause="제1항 단서: 동거친족만 사용 또는 가사사용인 -> 적용 제외(0)",
+            ),
+            ProseBranchSpec(
+                name="partial",
+                condition_expr="not familyOnly and not domestic and workers <= 4",
+                result_expr="1",
+                korean_clause="제2항: 상시 4명 이하 -> 일부 규정 적용(1)",
+            ),
+            ProseBranchSpec(
+                name="full",
+                condition_expr="not familyOnly and not domestic and workers >= 5",
+                result_expr="2",
+                korean_clause="제1항 본문: 상시 5명 이상 -> 전면 적용(2)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(근로자수 × 친족 × 가사) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="전면적용·일부적용·적용제외 3분기 상호배타성"),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_FIXEDTERM_4",
+        statute_title="기간제 및 단시간근로자 보호 등에 관한 법률",
+        article_ref="제4조제1항·제2항 (2년 초과 무기계약 전환 + 55세 이상 등 예외 단서)",
+        line_no=48,
+        scale=1,
+        unit_label="계약지위",
+        korean_excerpt=(
+            "1항 본문: 24개월 이하 기간제 사용 가능(0) / "
+            "1항 단서: 55세 이상 고령자 등 예외사유 시 24개월 초과 기간제 허용(1) / "
+            "2항: 단서 사유 없이 24개월 초과 시 무기계약 근로자 의제(2)"
+        ),
+        variables=[
+            ProseVarSpec(name="months", var_type="Int", min_val=0, description="기간제 계속근로 월수"),
+            ProseVarSpec(name="hasException", var_type="Bool", description="제1항 단서(고령자·사업완료 등) 해당 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="within_2y",
+                condition_expr="months <= 24",
+                result_expr="0",
+                korean_clause="제1항 본문: 24개월 이하 -> 기간제 허용(0)",
+            ),
+            ProseBranchSpec(
+                name="exc_over_2y",
+                condition_expr="months > 24 and hasException",
+                result_expr="1",
+                korean_clause="제1항 단서: 예외사유 있음 & 24개월 초과 -> 기간제 예외 허용(1)",
+            ),
+            ProseBranchSpec(
+                name="permanent",
+                condition_expr="months > 24 and not hasException",
+                result_expr="2",
+                korean_clause="제2항: 예외사유 없음 & 24개월 초과 -> 무기계약 전환 의제(2)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(근로월수 × 단서예외) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="기간제·예외기간제·무기계약 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_24M",
+                kind="cliff_reversal",
+                description="예외사유 없는 근로자의 24개월 → 25개월 경계에서 무기계약 지위 즉시 전환",
+                var_name="months",
+                boundary=25,
+                step=1,
+                branch_left=0,
+                branch_right=2,
+                fixed_vars={"hasException": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_BASIC_PENSION_3",
+        statute_title="기초연금법",
+        article_ref="제3조제1항·제3항·제4항 (65세·선정기준액·직역연금 배제·5년 국내거주 + 역사적이주 단서)",
+        line_no=35,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "1항: 65세 이상 & 소득인정액 ≤ 228만원 -> 지급(34만원) / "
+            "3항: 직역연금 수급권자·배우자 제외 / "
+            "4항: 19세 이후 국내 5년 미만 거주 제외(다만, 역사적 이주 배경 예외는 허용)"
+        ),
+        variables=[
+            ProseVarSpec(name="age", var_type="Int", min_val=0, max_val=130, description="연령(세)"),
+            ProseVarSpec(name="income", var_type="Int", min_val=0, description="월 소득인정액(원)"),
+            ProseVarSpec(name="specialPension", var_type="Bool", description="공무원·군인·사학 직역연금 해당 여부"),
+            ProseVarSpec(name="resYears", var_type="Int", min_val=0, max_val=100, description="19세 이후 국내 거주기간(년)"),
+            ProseVarSpec(name="historicMigrant", var_type="Bool", description="제4항 단서(역사적 이주 배경) 해당 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="eligible",
+                condition_expr="age >= 65 and income <= 2280000 and not specialPension and (resYears >= 5 or historicMigrant)",
+                result_expr="340000",
+                korean_clause="수급권 인정: 65세↑ & 소득≤228만원 & 직역연금 미해당 & (5년↑거주 또는 역사적이주 단서)",
+            ),
+            ProseBranchSpec(
+                name="ineligible",
+                condition_expr="age < 65 or income > 2280000 or specialPension or (resYears < 5 and not historicMigrant)",
+                result_expr="0",
+                korean_clause="수급 제외: 요건 미충족 또는 제3항·제4항 배제(0원)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="5개 변수(연령·소득·직역연금·거주기간·역사적이주) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="수급 인정 ↔ 배제(중첩 단서 포함) 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_INCOME",
+                kind="cliff_reversal",
+                description="소득인정액 선정기준액(228만원) 1원 초과 시 법률 제3조 문턱 탈락 절벽",
+                var_name="income",
+                boundary=2280001,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"age": 70, "specialPension": False, "resYears": 30, "historicMigrant": False},
+            ),
+        ],
+    ),
+]
+

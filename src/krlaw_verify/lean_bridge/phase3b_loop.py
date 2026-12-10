@@ -146,7 +146,7 @@ def generate_phase3b_lean_module(
         hyp_str = (" " + " ".join(dom_hyps)) if dom_hyps else ""
 
         bool_splits = [f"cases {v.name}" for v in spec.variables if v.var_type == "Bool"]
-        bool_tactic = ("; ".join(bool_splits) + " <;> ") if bool_splits else ""
+        bool_tactic = (" <;> ".join(bool_splits) + " <;> ") if bool_splits else ""
 
         lines.append(
             f"/-- [{res.rule_id}/{res.check_id}] {res.status}: {_lean_escape(res.description)} -/"
