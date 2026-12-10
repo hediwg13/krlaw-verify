@@ -15,6 +15,7 @@ inductive Modality where
   | obligatory  -- O p : ~하여야 한다
   | forbidden   -- F p ≡ O ¬p : ~하여서는 아니 된다 / 금지한다
   | permitted   -- P p : ~할 수 있다
+  | optional    -- P ¬p ≡ ¬O p : ~하지 아니할 수 있다 / 생략할 수 있다
   deriving DecidableEq, Repr
 
 /-- Two deontic modalities directly conflict on the same (actor, action, context). -/
@@ -24,6 +25,8 @@ def conflictsWith (m1 m2 : Modality) : Bool :=
   | .forbidden, .obligatory => true
   | .permitted, .forbidden => true
   | .forbidden, .permitted => true
+  | .obligatory, .optional => true
+  | .optional, .obligatory => true
   | _, _ => false
 
 theorem obligatory_forbidden_conflict :
@@ -31,6 +34,34 @@ theorem obligatory_forbidden_conflict :
 
 theorem permitted_forbidden_conflict :
     conflictsWith Modality.permitted Modality.forbidden = true := by decide
+
+theorem obligatory_optional_conflict :
+    conflictsWith Modality.obligatory Modality.optional = true := by decide
+
+/-- Statutory hierarchy tier under Korean Constitutional Law (Arts. 75, 95). -/
+inductive NormTier where
+  | act                -- 법률 (국회 제정)
+  | presidentialDecree -- 대통령령 (시행령)
+  | ministerialRule    -- 총리령·부령 (시행규칙)
+  deriving DecidableEq, Repr
+
+/-- A concrete statutory norm paired with its tier and delegation metadata. -/
+structure TieredNorm where
+  statute : String
+  article : String
+  tier : NormTier
+  modality : Modality
+  hasExplicitDelegation : Bool
+  deriving DecidableEq, Repr
+
+/-- Flags a real Lex-Superior / non-delegation review candidate where a subordinate
+    regulation overrides a higher Act with a conflicting deontic modality and no
+    explicit delegation clause in the overridden parent Act article. -/
+def isUnDelegatedHierarchyTension (parentAct subRule : TieredNorm) : Bool :=
+  parentAct.tier == NormTier.act &&
+  subRule.tier != NormTier.act &&
+  conflictsWith parentAct.modality subRule.modality &&
+  !parentAct.hasExplicitDelegation
 
 /-- Formal representation of a statutory deontic norm over an input context `Ctx`. -/
 structure DeonticRule (Ctx : Type) where

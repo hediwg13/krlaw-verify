@@ -1,339 +1,60 @@
 {
+  "track": "4C_v2",
+  "module": "KrLaw.Generated.Advanced.Phase4cDefeasible",
+  "lean_file": "lean\\KrLaw\\Generated\\Advanced\\Phase4cDefeasible.lean",
+  "build_ok": true,
   "summary": {
     "scanned_statutes": 5633,
-    "override_edges": 7933,
-    "junyong_edges": 16344,
-    "override_cycles": 9,
-    "junyong_cycles": 4,
-    "type_mismatches": 2,
-    "type_safe_verified": 3,
-    "total_theorems": 19,
-    "lean_ok": true
+    "override_edges": 13125,
+    "junyong_edges": 31554,
+    "override_article_sccs": 1,
+    "override_paragraph_sccs": 0,
+    "junyong_article_sccs": 1,
+    "junyong_paragraph_sccs": 0,
+    "total_theorems": 3
   },
-  "findings": [
+  "items": [
     {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_001",
-      "module": "Phase4cDefeasible",
+      "uid": "Phase4cDefeasible:thm_DAG_TOBACCO_PARA_ACYCLIC",
       "track": "4C",
-      "id": "OVRCYC_001",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령 제23조의2",
-        "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령 제25조"
-      ],
-      "detail": "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령 제23조의2 ⇄ 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령 제25조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령 제23조의2 (L340): 위원회는 제1항에 따라 보상금의 지급금액을 결정할 때 제25조에도 불구하고 공공기관의 직접적인 수입의 회복ㆍ증대 또는 비용의 절감에 관한 법률 | 공공재정 부정청구 금지 및 부정이익 환수 등에 관한 법률 시행령 제25조 (L367): 제1항에도 불구하고 제23조의2제3항 및 제4항에 따라 보상금의 일부만 우선 지급하도록 결정하는 경우에는 그 결정에",
-      "theorem": "thm_OVRCYC_001"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_002",
       "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_002",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "교육공무원법",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "교육공무원법 제24조",
-        "교육공무원법 제28조"
-      ],
-      "detail": "교육공무원법 제24조 ⇄ 교육공무원법 제28조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "교육공무원법 제24조 (L361): 대학의 교원으로 재직 중에 해당 대학의 장으로 임용된 사람이 제28조제1호의 임기를 마친 경우에는 제25조에도 불구하고 대학의 장의 임기가 끝나는 날의 다 | 교육공무원법 제28조 (L413): 다만, 제24조제1항 단서 또는 제55조제1항 단서에 따라 임용되는 사람의 임기는 제1호에도 불구하고",
-      "theorem": "thm_OVRCYC_002"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_003",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_003",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
+      "theorem": "thm_DAG_TOBACCO_PARA_ACYCLIC",
+      "kind": "dag_acyclicity_verified",
+      "status": "verified_clean",
       "statute": "담배사업법 시행규칙",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "담배사업법 시행규칙 제7조",
-        "담배사업법 시행규칙 제7조의2"
-      ],
-      "detail": "담배사업법 시행규칙 제7조 ⇄ 담배사업법 시행규칙 제7조의2 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "담배사업법 시행규칙 제7조 (L338): 이하 같다)이나 장애인 및 그 가족이 있으면 제9항 또는 제7조의2에도 불구하고 그 신청인을 다른 신청인에 우선하여 지정하되, 그 우선지정 대상자가 | 담배사업법 시행규칙 제7조의2 (L348): 시장ㆍ군수ㆍ구청장은 제7조제9항에도 불구하고 다음 각 호의 어느 하나에 해당하는 경우에는 공고를 한 후 소매인",
-      "theorem": "thm_OVRCYC_003"
+      "article": "제7조제9항·제10항 · 제7조의2제1항",
+      "title": "전 법령 유일 '에도 불구하고' 조문 2-SCC의 항 단위 비순환(DAG) 증명",
+      "detail": "5,633개 전 법령에서 문법적 인용 체인으로 추출한 13,125건의 '에도 불구하고' 간선에 Tarjan SCC를 적용한 결과, 조문 단위 상호 배제는 담배사업법 시행규칙 1건뿐이며 항 단위 순환은 0건입니다. 제7조제10항 → 제7조의2제1항 → 제7조제9항의 엄격한 위상정렬(DAG)을 증명합니다.",
+      "excerpt": "제7조제10항: 「…제9항 또는 제7조의2에도 불구하고 그 신청인을 다른 신청인에 우선하여 지정하되…」 | 제7조의2제1항: 「시장ㆍ군수ㆍ구청장은 제7조제9항에도 불구하고 다음 각 호의 어느 하나에 해당하는 경우에는…」",
+      "lawgo_url": "https://www.law.go.kr/법령/담배사업법시행규칙"
     },
     {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_004",
-      "module": "Phase4cDefeasible",
+      "uid": "Phase4cDefeasible:thm_DET_TOBACCO_UNIQUE_WINNER",
       "track": "4C",
-      "id": "OVRCYC_004",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "방송법",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "방송법 제17조",
-        "전파법 제34조"
-      ],
-      "detail": "방송법 제17조 ⇄ 전파법 제34조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "방송법 제17조 (L440): 제1항에도 불구하고 재허가를 신청한 자의 책임 없는 사유로 인하여 제1항 및 「전파법」 제34조에 따른 재허가가 종전의 허가 유효기간 내에 완료되지 못한 경우에는 재허가  | 전파법 제34조 (L739): 제19조제1항에도 불구하고 「방송법」 제9조제1항ㆍ제2항 및 제17조제1항에 따른 지상파방송사업 또는 위성방송사업을 위한 방송국의 개설허가 또는 재허가를",
-      "theorem": "thm_OVRCYC_004"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_005",
       "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_005",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령 제79조",
-        "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령 제81조"
-      ],
-      "detail": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령 제79조 ⇄ 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령 제81조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령 제79조 (L830): 위원회는 제1항에 따라 보상금의 지급금액을 결정할 때 제81조에도 불구하고 직접적인 공공기관 수입의 회복이나 증대 또는 비용의 절감에 관한 법 | 부패방지 및 국민권익위원회의 설치와 운영에 관한 법률 시행령 제81조 (L853): 제1항에도 불구하고 제79조제2항 및 제3항에 따라 보상금의 일부만 우선 지급하도록 결정하는 경우에는 그 결정에",
-      "theorem": "thm_OVRCYC_005"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_006",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_006",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "상속세 및 증여세법 시행령",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "상속세 및 증여세법 시행령 제54조",
-        "상속세 및 증여세법 시행령 제56조"
-      ],
-      "detail": "상속세 및 증여세법 시행령 제54조 ⇄ 상속세 및 증여세법 시행령 제56조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "상속세 및 증여세법 시행령 제54조 (L2201): 및 평가방법에 대한 심의를 신청하는 경우에는 제54조제1항ㆍ제4항, 제55조 및 제56조에도 불구하고 평가심의위원회가 심의하여 제시하는 평가가액에 의하거나 그 위원회가 | 상속세 및 증여세법 시행령 제56조 (L2233): 제1항에도 불구하고 다음 각 호의 요건을 모두 갖춘 경우에는 제54조제1항에 따른 1주당 최근 3년간의 순손익액의 가중평균액을 재정경제부령으로 정하는 신용",
-      "theorem": "thm_OVRCYC_006"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_007",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_007",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "선거관리위원회 공무원 규칙",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "선거관리위원회 공무원 규칙 제38조",
-        "선거관리위원회 공무원 규칙 제77조"
-      ],
-      "detail": "선거관리위원회 공무원 규칙 제38조 ⇄ 선거관리위원회 공무원 규칙 제77조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "선거관리위원회 공무원 규칙 제38조 (L1070): 원에 대하여는 제33조제3항과 제33조의2제1항에도 불구하고 승진 심사를 하거나 제77조제3항에 따라 일반승진시험에 우선 응시하게 할 수 있다. | 선거관리위원회 공무원 규칙 제77조 (L1783): 따른 2배수 이상 5배수 이하의 응시 배수에도 불구하고 응시하게 할 수 있으며, 이 규칙 제38조제1항제1호 및 제2호의 사유로 일반승진시험에 우선 응시하게 할 경우에는 ",
-      "theorem": "thm_OVRCYC_007"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_008",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_008",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "지방공무원 임용령",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "지방공무원 임용령 제35조",
-        "지방공무원 임용령 제38조의4"
-      ],
-      "detail": "지방공무원 임용령 제35조 ⇄ 지방공무원 임용령 제38조의4 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "지방공무원 임용령 제35조 (L1139): 이 경우 제1항에도 불구하고 시험 실시를 요구할 수 있으며, 제38조의4제1항제1호 및 제2호의 사유로 인한 일반승진시험에서는 해당자만을 대상으로 하여 시험 실시를 | 지방공무원 임용령 제38조의4 (L1215): 며, 6급 공무원에 대해서는 승진후보자 명부 순위에도 불구하고 승진심사를 하거나 제35조제1항에 따른 승진후보자 명부 순위 및 응시배수에도 불구하고 일반승진시험에 우선 응",
-      "theorem": "thm_OVRCYC_008"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_OVRCYC_009",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "OVRCYC_009",
-      "kind": "override_cycle",
-      "status": "defect_or_warning",
-      "statute": "화재의 예방 및 안전관리에 관한 법률",
-      "title": "상호 특례('에도 불구하고') 순환 (2-노드)",
-      "nodes": [
-        "화재의 예방 및 안전관리에 관한 법률 제24조",
-        "화재의 예방 및 안전관리에 관한 법률 제25조"
-      ],
-      "detail": "화재의 예방 및 안전관리에 관한 법률 제24조 ⇄ 화재의 예방 및 안전관리에 관한 법률 제25조 — 조문 수준에서 양방향 '에도 불구하고' 교차 오버라이드 검출",
-      "excerpt": "화재의 예방 및 안전관리에 관한 법률 제24조 (L282): 제1항에도 불구하고 제25조제1항에 따른 소방안전관리대상물의 관계인은 소방안전관리업무를 대행하는 관리업자(「소방시 | 화재의 예방 및 안전관리에 관한 법률 제25조 (L302): 중 연면적 등이 일정규모 미만인 대통령령으로 정하는 소방안전관리대상물의 관계인은 제24조제1항에도 불구하고 관리업자로 하여금 같은 조 제5항에 따른 소방안전관리업무 중 대",
-      "theorem": "thm_OVRCYC_009"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_JUNCYC_001",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "JUNCYC_001",
-      "kind": "junyong_cycle",
-      "status": "defect_or_warning",
-      "statute": "공직선거관리규칙 중앙선거관리위원회규칙",
-      "title": "상호 준용('준용한다') 순환 (2-노드)",
-      "nodes": [
-        "공직선거관리규칙 중앙선거관리위원회규칙 제26조의2",
-        "공직선거관리규칙 중앙선거관리위원회규칙 제49조"
-      ],
-      "detail": "공직선거관리규칙 중앙선거관리위원회규칙 제26조의2 ⇄ 공직선거관리규칙 중앙선거관리위원회규칙 제49조 — 두 조문이 서로의 하위 항을 교차 준용하는 순환 구조 검출",
-      "excerpt": "공직선거관리규칙 중앙선거관리위원회규칙 제26조의2 (L1338): 의 작성 및 교부신청등)제2항의 규정을, 세대주명단의 작성비용의 공시에 대하여는 제49조(의정활동보고회의 고지등)제3항의 규정을 준용한다. | 공직선거관리규칙 중앙선거관리위원회규칙 제49조 (L1852): 른 세대주명단의 작성 및 교부에 대하여는 그 성질에 반하지 아니하는 범위 안에서 제26조의2제13항부터 제16항까지의 규정을 준용한다.",
-      "theorem": "thm_JUNCYC_001"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_JUNCYC_002",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "JUNCYC_002",
-      "kind": "junyong_cycle",
-      "status": "defect_or_warning",
-      "statute": "물환경보전법 시행령",
-      "title": "상호 준용('준용한다') 순환 (2-노드)",
-      "nodes": [
-        "물환경보전법 시행령 제41조",
-        "물환경보전법 시행령 제45조"
-      ],
-      "detail": "물환경보전법 시행령 제41조 ⇄ 물환경보전법 시행령 제45조 — 두 조문이 서로의 하위 항을 교차 준용하는 순환 구조 검출",
-      "excerpt": "물환경보전법 시행령 제41조 (L726): 기본배출부과금의 산정에 필요한 수질오염물질 1킬로그램당 부과금액에 관하여는 제45조제5항을 준용하고, 연도별 부과금산정지수에 관하여는 제49조제1항을 준용하며, 사업장별 | 물환경보전법 시행령 제45조 (L789): 장등에 대한 초과배출부과금 산정을 위한 수질오염물질 배출량과 배출농도에 관하여는 제41조제5항을 준용한다.",
-      "theorem": "thm_JUNCYC_002"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_JUNCYC_003",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "JUNCYC_003",
-      "kind": "junyong_cycle",
-      "status": "defect_or_warning",
-      "statute": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령",
-      "title": "상호 준용('준용한다') 순환 (2-노드)",
-      "nodes": [
-        "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령 제12조",
-        "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령 제14조"
-      ],
-      "detail": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령 제12조 ⇄ 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령 제14조 — 두 조문이 서로의 하위 항을 교차 준용하는 순환 구조 검출",
-      "excerpt": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령 제12조 (L169): , 제8조, 제8조의2, 제9조, 제10조, 제10조의2, 제11조, 제12조, 제14조, 제15조, 제15조의2 및 제17조를 준용한다. | 제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 시행령 제14조 (L187): 경찰장비의 사용기준 등에 관한 규정」 제4조, 제5조, 제7조부터 제11조까지, 제12조제1항, 제17조, 제18조 및 제21조를 준용한다.",
-      "theorem": "thm_JUNCYC_003"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_JUNCYC_004",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "JUNCYC_004",
-      "kind": "junyong_cycle",
-      "status": "defect_or_warning",
-      "statute": "하천법",
-      "title": "상호 준용('준용한다') 순환 (2-노드)",
-      "nodes": [
-        "하천법 제33조",
-        "하천법 제50조"
-      ],
-      "detail": "하천법 제33조 ⇄ 하천법 제50조 — 두 조문이 서로의 하위 항을 교차 준용하는 순환 구조 검출",
-      "excerpt": "하천법 제33조 (L437): 제30조제10항은 제1항에 따른 허가사항이 제30조제1항 또는 제50조제1항에 따른 허가사항과 중복되거나 관련되는 경우에 준용한다. | 하천법 제50조 (L635): 제30조제10항은 제1항에 따른 허가사항이 제30조제1항 또는 제33조제1항에 따른 허가사항과 중복되거나 관련되는 경우에 준용한다.",
-      "theorem": "thm_JUNCYC_004"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_DET_TOBACCO_7",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "DET_TOBACCO_7",
+      "theorem": "thm_DET_TOBACCO_UNIQUE_WINNER",
       "kind": "defeasible_determinism",
       "status": "verified_clean",
       "statute": "담배사업법 시행규칙",
-      "title": "소매인 지정 3계층 우선순위 유일 결정성 증명",
-      "nodes": [
-        "제7조제10항 (rank 3)",
-        "제7조의2 (rank 2)",
-        "제7조제9항 (rank 1)"
-      ],
-      "detail": "조문 수준에서는 제7조⇄제7조의2 순환으로 보이나, 항 수준 우선순위(제7조제10항 ≻ 제7조의2 ≻ 제7조제9항)로 분해하면 모든 (신축상가 × 우선대상자) 조합에서 유일 최상위 규범이 결정됨을 증명.",
-      "excerpt": "제7조제10항(국가유공자·장애인 우선, rank 3) ≻ 제7조의2(공개추첨, rank 2) ≻ 제7조제9항(일반접수순, rank 1)",
-      "theorem": "thm_DET_TOBACCO_7"
+      "article": "제7조제9항·제10항 · 제7조의2제1항",
+      "title": "담배사업법 시행규칙 소매인 지정 3계층 우선순위 유일 결정성 증명",
+      "detail": "공개추첨 대상(제7조의2제1항) 및 우선지정 대상(제7조제10항)의 4가지 조합 모두에서 최상위 적용 조항이 유일하게 결정됨(Determinism)을 증명합니다.",
+      "excerpt": "우선순위 위상: 제7조제10항(우선지정, rank 3) ≻ 제7조의2제1항(공개추첨, rank 2) ≻ 제7조제9항(일반접수순, rank 1)",
+      "lawgo_url": "https://www.law.go.kr/법령/담배사업법시행규칙"
     },
     {
-      "uid": "Phase4cDefeasible:thm_TYPE_CIVIL_355",
-      "module": "Phase4cDefeasible",
+      "uid": "Phase4cDefeasible:thm_DAG_ELECTION_JUNYONG_ACYCLIC",
       "track": "4C",
-      "id": "TYPE_CIVIL_355",
-      "kind": "mutatis_type_mismatch",
-      "status": "defect_or_warning",
-      "statute": "민법",
-      "title": "민법 제355조 (권리질권 → 동산질권 준용)",
-      "nodes": [
-        "무체재산권·채권 (IntangibleRight)",
-        "isTangibleAsset"
-      ],
-      "detail": "동산질권의 핵심 전제인 유체물 인도·점유(isTangibleAsset) 능력이 무체재산권·채권 타입에 부재하여 단순 대입 시 타입 미스매치 발생 (민법 제346조 '권리양도 방법' 해석 보완 필수).",
-      "excerpt": "민법 제355조: 「권리질권에는 본절의 규정 외에 동산질권에 관한 규정(제330조 목적물 인도·유체물 점유)을 준용한다.」",
-      "theorem": "thm_TYPE_CIVIL_355"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_TYPE_CIVIL_59_2",
       "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "TYPE_CIVIL_59_2",
-      "kind": "mutatis_type_mismatch",
-      "status": "defect_or_warning",
-      "statute": "민법",
-      "title": "민법 제59조제2항 (법인 이사 대표권 → 자연인 대리 준용)",
-      "nodes": [
-        "법인 (LegalEntity)",
-        "isNaturalPerson"
-      ],
-      "detail": "대리권 소멸 사유 중 '사망·성년후견'(isNaturalPerson) 속성이 법인(LegalEntity) 타입에 부재해 타입 미스매치 검출 (법인 해산·청산 규정으로 치환 필요).",
-      "excerpt": "민법 제59조제2항: 「법인의 대표에 관하여는 대리에 관한 규정(제127조 본인의 사망·성년후견 개시 등 자연인 전제)을 준용한다.」",
-      "theorem": "thm_TYPE_CIVIL_59_2"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_TYPE_CIVIL_370",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "TYPE_CIVIL_370",
-      "kind": "mutatis_type_safe",
+      "theorem": "thm_DAG_ELECTION_JUNYONG_ACYCLIC",
+      "kind": "dag_acyclicity_verified",
       "status": "verified_clean",
-      "statute": "민법",
-      "title": "민법 제370조 (저당권 → 지역권·전세권 등 물권 준용)",
-      "nodes": [
-        "부동산 저당권 (ImmovableMortgage)",
-        "isTangibleAsset, isImmovable"
-      ],
-      "detail": "부동산 유체물(isTangibleAsset, isImmovable) 속성을 모두 충족하여 타입 호환성 증명 완료.",
-      "excerpt": "민법 제370조: 「제214조(소유물방해제거청구권), 제321조(유치권 불가분성), 제333조, 제340조, 제341조 및 제342조의 규정은 저당권에 준용한다.」",
-      "theorem": "thm_TYPE_CIVIL_370"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_TYPE_CIVIL_1118",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "TYPE_CIVIL_1118",
-      "kind": "mutatis_type_safe",
-      "status": "verified_clean",
-      "statute": "민법",
-      "title": "민법 제1118조 (유류분 → 대습상속·특별수익 준용)",
-      "nodes": [
-        "자연인 상속인 (NaturalPersonHeir)",
-        "isNaturalPerson, hasKinship"
-      ],
-      "detail": "유류분 권리자(직계비속·배우자·직계존속)가 자연인·친족 속성(isNaturalPerson, hasKinship)을 완전 충족하여 타입 안전성 증명 완료.",
-      "excerpt": "민법 제1118조: 「제1001조(대습상속), 제1008조(특별수익자의 상속분), 제1010조(대습상속분)의 규정은 유류분에 이를 준용한다.」",
-      "theorem": "thm_TYPE_CIVIL_1118"
-    },
-    {
-      "uid": "Phase4cDefeasible:thm_TYPE_COMM_269",
-      "module": "Phase4cDefeasible",
-      "track": "4C",
-      "id": "TYPE_COMM_269",
-      "kind": "mutatis_type_safe",
-      "status": "verified_clean",
-      "statute": "상법",
-      "title": "상법 제269조 (합자회사 → 합명회사 준용)",
-      "nodes": [
-        "합자회사 (LimitedPartnership)",
-        "isLegalEntity, hasOrgBoard"
-      ],
-      "detail": "합자회사가 법인격 및 업무집행기관 속성(isLegalEntity, hasOrgBoard)을 충족하여 타입 안전성 증명 완료.",
-      "excerpt": "상법 제269조: 「합자회사에는 본장에 다른 규정이 없는 사항은 합명회사에 관한 규정을 준용한다.」",
-      "theorem": "thm_TYPE_COMM_269"
+      "statute": "공직선거관리규칙 중앙선거관리위원회규칙",
+      "article": "제26조의2제13~16항 · 제49조제2~3항",
+      "title": "전 법령 유일 '준용한다' 조문 2-SCC의 항 단위 비순환(DAG) 증명",
+      "detail": "5,633개 전 법령에서 문법적 인용 체인으로 추출한 31,554건의 '준용한다' 간선에 Tarjan SCC를 적용한 결과, 조문 단위 상호 준용은 공직선거관리규칙 1건뿐이며 항 단위 순환은 0건입니다. 제49조제2항 → 제26조의2제13~16항 → 제49조제3항으로 수렴하는 비순환(DAG)을 증명합니다.",
+      "excerpt": "제49조제2항: 「…제26조의2제13항부터 제16항까지의 규정을 준용한다.」 | 제26조의2제16항: 「…세대주명단의 작성비용의 공시에 대하여는 제49조(의정활동보고회의 고지등)제3항의 규정을 준용한다.」",
+      "lawgo_url": "https://www.law.go.kr/법령/공직선거관리규칙"
     }
   ]
 }

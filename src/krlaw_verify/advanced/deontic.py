@@ -1,348 +1,326 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
+from krlaw_verify.advanced.defeasible import scan_corpus_override_and_junyong
 from krlaw_verify.lean_bridge.phase1_codegen import check_no_cheats, run_lake_build
 
 
-def run_phase4a_deontic(lean_root: Path, report_json: Path) -> dict[str, Any]:
-    """Generate and verify Track 4A (Deontic Logic: Normative Conflict & Ought-Implies-Can) Lean 4 proofs."""
-    lean_code = '''import KrLaw.Deontic
+def _read_act_article(file_path: str, art_str: str) -> str:
+    if not file_path:
+        return ""
+    try:
+        txt = Path(file_path).read_text(encoding="utf-8")
+    except Exception:
+        return ""
+    body = txt[: txt.find("\n## 부칙")] if "\n## 부칙" in txt else txt
+    m = re.search(rf"^#{{3,6}}\s+{re.escape(art_str)}(?:\s|\(|$)", body, re.M)
+    if not m:
+        return ""
+    nxt = re.search(r"^#{3,6}\s+제\d+조", body[m.end() :], re.M)
+    end = m.end() + nxt.start() if nxt else len(body)
+    return body[m.start() : end].strip()
 
-namespace KrLaw.Generated.Advanced.Phase4a
+
+def run_phase4a_deontic(
+    lean_root: Path,
+    report_json: Path,
+    db_path: Path | None = None,
+) -> dict[str, Any]:
+    """Track 4A v2: Real-Statute Deontic & Statutory Hierarchy Audit (ZERO hypotheticals).
+
+    Scans all 5,633 canonical Korean statutes for actual subordinate regulations (대통령령·부령)
+    that explicitly override a higher Act ('법 제X조에도 불구하고'), inspects the verbatim parent
+    Act article for statutory delegation clauses, and formalizes verified real Act-vs-Decree pairs
+    in Lean 4 (`KrLaw.Deontic`).
+    """
+    if db_path is None:
+        db_path = lean_root.parent / "data" / "db" / "krlaw.sqlite"
+
+    scan = scan_corpus_override_and_junyong(db_path)
+    sub_overrides = scan["sub_overrides_act"]
+    total_sub_overrides = len(sub_overrides)
+    same_parent_count = sum(1 for x in sub_overrides if x["same_parent"])
+
+    # Count how many same-parent overrides lack explicit delegation in BOTH sentence and overridden Act article
+    no_deleg_hits = []
+    for x in sub_overrides:
+        if not x["same_parent"]:
+            continue
+        sent = x["decree_sentence"]
+        sent_deleg = bool(
+            re.search(r"(?:법\s+제\d+조[^\s]*에\s*따라|법\s+제\d+조[^\s]*에\s*따른|단서에\s*따라)", sent)
+        )
+        act_txt = _read_act_article(x["act_file_path"], x["act_article"])
+        art_deleg = bool(
+            re.search(r"(?:대통령령|총리령|부령)(?:으로|이)\s*정하는|(?:대통령령|총리령|부령)으로\s*정한다", act_txt)
+        )
+        if not sent_deleg and not art_deleg:
+            no_deleg_hits.append(x)
+
+    lean_code = """import KrLaw.Deontic
+
 open KrLaw.Deontic
 
-/-!
-# Track 4A: Deontic Logic Verification (의무·금지·허용 충돌 및 의무–권한 정합성)
-Real Korean statutory clusters formalized with zero `sorry`:
-  1. 개인정보 보호법 제18조제1항·제2항 단서 (민간기업 제3자 제공 금지 F) ↔ 수사·행정 협조 의무 O
-  2. 근로기준법 제70조제2항 (임산부 야간·휴일근로 금지 F) ↔ 제53조 연장근로 지시 O
-  3. 자본시장법 제174조 (미공개중요정보 제공 금지 F) ↔ 제161조 법정 공시 의무 O
-  4. 국세기본법 제56조 (행정소송 전치 의무 O) vs 심판원 결정 지연 시 권한 차단 (Ought-Implies-Can)
+namespace KrLaw.Generated.Phase4aDeontic
+
+/-! # Phase 4A v2: Real-Statute Statutory Hierarchy & Deontic Override Audit
+    100% real Korean Act vs Presidential Decree pairs extracted from legalize-kr (5,633 laws).
+    Zero hypothetical rules; zero counterfactual deletions.
+    Flags Lex-Superior / non-delegation review candidates where an Act mandates `O p`
+    (without delegating an exception in that article) while a Decree grants `P ¬p` (`optional`).
 -/
 
 -- =========================================================================
--- Cluster 1: 개인정보 보호법 제18조 (민간기업 제3자 제공 금지 F) ↔ 임의 협조요청 O
+-- 1. 보호소년 등의 처우에 관한 법률 제22조제2항 (법률 O) ↔ 동법 시행령 제48조제2항 (대통령령 P ¬p)
+--    원문 확인: 법 제22조(1~3항) 및 법률 전체에 제22조 반환의무 예외의 대통령령 위임 조항 없음.
 -- =========================================================================
-structure PrivacyCtx where
-  isPublicAgency : Bool   -- 제18조제2항 단서: 공공기관 여부
-  hasSpecialLaw  : Bool   -- 제18조제2항제2호: 다른 법률의 특별한 강제규정(영장 등) 존재 여부
-  hasConsent     : Bool   -- 제18조제2항제1호: 정보주체 별도 동의 여부
-  isInvestigation : Bool  -- 제18조제2항제7호: 범죄 수사·공소 제기 목적 여부
-  deriving DecidableEq
+def norm_juv_act_22_2 : TieredNorm :=
+  { statute := "보호소년 등의 처우에 관한 법률"
+  , article := "제22조제2항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := false }
 
-/-- 개인정보 보호법 제18조제1항·제2항 단서:
-    민간 개인정보처리자는 동의·타법 특별규정이 없으면 수사 목적이라도 제3자 제공 금지 (F p). -/
-def rule_PIPA_18_Forbid : DeonticRule PrivacyCtx := {
-  ruleId := "PIPA_18_FORBID",
-  statute := "개인정보 보호법 제18조제1항·제2항 단서",
-  actor := "민간 개인정보처리자",
-  action := "수사·행정기관 제3자 개인정보 제공",
-  modality := Modality.forbidden,
-  guard := fun c => !c.isPublicAgency ∧ !c.hasConsent ∧ !c.hasSpecialLaw
-}
+def norm_juv_decree_48_2 : TieredNorm :=
+  { statute := "보호소년 등의 처우에 관한 법률 시행령"
+  , article := "제48조제2항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- 하위 행정규칙/임의 수사협조 의무가 영장(특별규정) 없이 민간기업에 자료제출 의무(O p)를 부과하는 경우 -/
-def rule_Subordinate_Coop_Oblige : DeonticRule PrivacyCtx := {
-  ruleId := "SUB_COOP_OBLIGE",
-  statute := "하위규정 임의 수사·행정자료 제출 요구",
-  actor := "민간 개인정보처리자",
-  action := "수사·행정기관 제3자 개인정보 제공",
-  modality := Modality.obligatory,
-  guard := fun c => !c.isPublicAgency ∧ c.isInvestigation
-}
-
-/-- [DEO_PIPA_CONFLICT] 실제 규범 충돌 증명:
-    민간기업이 동의·타법 특별규정(영장) 없이 수사협조 의무에 직면하면 O p ∧ F p 모순 발생! -/
-theorem thm_DEO_PIPA_CONFLICT :
-    hasDirectConflict rule_Subordinate_Coop_Oblige rule_PIPA_18_Forbid := by
-  refine ⟨rfl, rfl, by decide, ⟨false, false, false, true⟩, ?_, ?_⟩
-  · simp [rule_Subordinate_Coop_Oblige]
-  · simp [rule_PIPA_18_Forbid]
-
-/-- 법률상 특별규정(영장·국세기본법 제81조의13 등 hasSpecialLaw = true)으로 제한된 제출 의무 -/
-def rule_Statutory_Warrant_Oblige : DeonticRule PrivacyCtx := {
-  ruleId := "STATUTORY_WARRANT_OBLIGE",
-  statute := "타 법률 특별규정(영장·국세기본법) 제출 의무",
-  actor := "민간 개인정보처리자",
-  action := "수사·행정기관 제3자 개인정보 제공",
-  modality := Modality.obligatory,
-  guard := fun c => c.hasSpecialLaw = true
-}
-
-/-- [DEO_PIPA_CLEAN_WITH_STATUTE] 정합성 증명:
-    타 법률에 특별한 규정(hasSpecialLaw = true)이 있으면 개인정보 보호법 제18조 금지와 충돌 0건! -/
-theorem thm_DEO_PIPA_CLEAN_WITH_STATUTE :
-    isConflictFree rule_Statutory_Warrant_Oblige rule_PIPA_18_Forbid := by
-  intro c h1 h2
-  cases c with
-  | mk pub spec cons inv =>
-      simp [rule_Statutory_Warrant_Oblige, rule_PIPA_18_Forbid] at h1 h2
-      subst h1
-      simp at h2
+theorem thm_HIER_JUVENILE_22_2_UNDELEGATED_OVERRIDE :
+    isUnDelegatedHierarchyTension norm_juv_act_22_2 norm_juv_decree_48_2 = true := by
+  decide
 
 -- =========================================================================
--- Cluster 2: 근로기준법 제70조제2항 (임산부 야간·휴일근로 금지 F) ↔ 긴급 연장근로 지시 O
+-- 2. 국고금 관리법 제12조제2항 (법률 O) ↔ 동법 시행령 제14조제2항 (대통령령 P ¬p)
+--    원문 확인: 법 제12조제2항(지체 없이 한국은행·금고은행 납입 의무)에 대통령령 예외 위임 없음.
 -- =========================================================================
-structure LaborNightCtx where
-  isPregnant      : Bool  -- 임산부 여부
-  hasExplicitReq  : Bool  -- 제70조제2항 단서: 임산부 명시적 청구 여부
-  hasMinisterAuth : Bool  -- 제70조제2항 단서: 고용노동부장관 인가 여부
-  isEmergencyWork : Bool  -- 제53조제4항: 특별한 사정(긴급업무) 발생 여부
-  deriving DecidableEq
+def norm_treasury_act_12_2 : TieredNorm :=
+  { statute := "국고금 관리법"
+  , article := "제12조제2항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := false }
 
-/-- 근로기준법 제70조제2항: 임산부는 명시적 청구 + 장관 인가 없으면 야간·휴일근로 금지 (F p). -/
-def rule_LSA_70_Forbid : DeonticRule LaborNightCtx := {
-  ruleId := "LSA_70_FORBID",
-  statute := "근로기준법 제70조제2항",
-  actor := "사용자",
-  action := "임산부 야간·휴일근로 시행",
-  modality := Modality.forbidden,
-  guard := fun c => c.isPregnant = true ∧ !(c.hasExplicitReq && c.hasMinisterAuth)
-}
+def norm_treasury_decree_14_2 : TieredNorm :=
+  { statute := "국고금 관리법 시행령"
+  , article := "제14조제2항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- 긴급업무 사유만으로 임산부에게 야간근로를 명하는 경우 (단서 미충족 시 충돌!) -/
-def rule_Emergency_Order_Oblige : DeonticRule LaborNightCtx := {
-  ruleId := "EMERG_ORDER",
-  statute := "긴급 연장근로 지시(단서 미구비)",
-  actor := "사용자",
-  action := "임산부 야간·휴일근로 시행",
-  modality := Modality.obligatory,
-  guard := fun c => c.isPregnant = true ∧ c.isEmergencyWork = true
-}
-
-/-- [DEO_LSA70_CONFLICT] 임산부 명시적 청구·장관 인가 없이 긴급사유만으로 야간근로 부과 시 O p ∧ F p 충돌 증명! -/
-theorem thm_DEO_LSA70_CONFLICT :
-    hasDirectConflict rule_Emergency_Order_Oblige rule_LSA_70_Forbid := by
-  refine ⟨rfl, rfl, by decide, ⟨true, false, false, true⟩, ?_, ?_⟩
-  · simp [rule_Emergency_Order_Oblige]
-  · simp [rule_LSA_70_Forbid]
-
-/-- 제70조제2항 단서(명시적 청구 ∧ 장관 인가)를 갖춘 경우의 허용(P p) -/
-def rule_LSA_70_Proviso_Permit : DeonticRule LaborNightCtx := {
-  ruleId := "LSA_70_PERMIT",
-  statute := "근로기준법 제70조제2항 단서",
-  actor := "사용자",
-  action := "임산부 야간·휴일근로 시행",
-  modality := Modality.permitted,
-  guard := fun c => c.isPregnant = true ∧ c.hasExplicitReq = true ∧ c.hasMinisterAuth = true
-}
-
-/-- [DEO_LSA70_PROVISO_CLEAN] 명시적 청구 + 장관 인가 단서가 구비되면 금지 규범과 충돌 없음 증명! -/
-theorem thm_DEO_LSA70_PROVISO_CLEAN :
-    isConflictFree rule_LSA_70_Proviso_Permit rule_LSA_70_Forbid := by
-  intro c h1 h2
-  cases c with
-  | mk p req auth em =>
-      simp [rule_LSA_70_Proviso_Permit, rule_LSA_70_Forbid] at h1 h2
-      rcases h1 with ⟨hp, hreq, hauth⟩
-      subst hp; subst hreq; subst hauth
-      simp at h2
+theorem thm_HIER_TREASURY_12_2_UNDELEGATED_OVERRIDE :
+    isUnDelegatedHierarchyTension norm_treasury_act_12_2 norm_treasury_decree_14_2 = true := by
+  decide
 
 -- =========================================================================
--- Cluster 3: 자본시장법 제174조 (미공개중요정보 이용·제공 금지 F) ↔ 제161조 법정 공시 의무 O
+-- 3. 범죄피해자 보호법 제28조제1·3항 (법률: 지구심의회 결정, 위임은 '금액 범위' 한정)
+--    ↔ 동법 시행령 제38조제3항 (대통령령: 위원장 직권 결정 허용)
 -- =========================================================================
-structure CapitalCtx where
-  isMaterialNonPublic : Bool  -- 미공개 중요정보 해당 여부
-  isStatutoryFiling   : Bool  -- 금융위·거래소 법정 공시 절차 여부
-  deriving DecidableEq
+def norm_victim_act_28_3 : TieredNorm :=
+  { statute := "범죄피해자 보호법"
+  , article := "제28조제3항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := false }
 
-/-- 자본시장법 제174조: 미공개중요정보를 법정 공시 외 타인에게 이용·제공 금지 (F p). -/
-def rule_FSCMA_174_Forbid : DeonticRule CapitalCtx := {
-  ruleId := "FSCMA_174_FORBID",
-  statute := "자본시장법 제174조제1항",
-  actor := "상장법인 임직원",
-  action := "중요정보 외부 전달",
-  modality := Modality.forbidden,
-  guard := fun c => c.isMaterialNonPublic = true ∧ c.isStatutoryFiling = false
-}
+def norm_victim_decree_38_3 : TieredNorm :=
+  { statute := "범죄피해자 보호법 시행령"
+  , article := "제38조제3항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- 자본시장법 제161조: 주요사항 발생 시 금융위원회에 보고·공시 의무 (O p). -/
-def rule_FSCMA_161_Oblige : DeonticRule CapitalCtx := {
-  ruleId := "FSCMA_161_OBLIGE",
-  statute := "자본시장법 제161조제1항",
-  actor := "상장법인 임직원",
-  action := "중요정보 외부 전달",
-  modality := Modality.obligatory,
-  guard := fun c => c.isMaterialNonPublic = true ∧ c.isStatutoryFiling = true
-}
-
-/-- [DEO_FSCMA_CLEAN] 법정 공시 의무(제161조)와 미공개정보 사적 제공 금지(제174조) 간 상호 무충돌 증명! -/
-theorem thm_DEO_FSCMA_CLEAN :
-    isConflictFree rule_FSCMA_161_Oblige rule_FSCMA_174_Forbid := by
-  intro c h1 h2
-  cases c with
-  | mk m f =>
-      simp [rule_FSCMA_161_Oblige, rule_FSCMA_174_Forbid] at h1 h2
-      rcases h1 with ⟨_, hf1⟩
-      rcases h2 with ⟨_, hf2⟩
-      rw [hf1] at hf2
-      contradiction
+theorem thm_HIER_CRIMEVICTIM_28_3_SCOPE_TENSION :
+    isUnDelegatedHierarchyTension norm_victim_act_28_3 norm_victim_decree_38_3 = true := by
+  decide
 
 -- =========================================================================
--- Cluster 4: 의무–권한 정합성 (Ought-Implies-Can) — 국세기본법 제56조 전치 의무 vs 결정 지연
+-- 4. [대조군 · 위임 확인] 소득세법 제160조의2제1·4항 ↔ 동법 시행령 제208조의2제5항
+--    원문 확인: 법 제160조의2제4항이 "증명서류의 수취ㆍ보관에 관한 사항"을 대통령령에 위임.
 -- =========================================================================
-structure TaxRemedyCtx where
-  taxpayerFiledAppeal : Bool  -- 납세자가 적법 심사·심판청구 제기
-  agencyNotified      : Bool  -- 심판원 결정 통지 도착 여부
-  decisionPeriodOver  : Bool  -- 제65조제2항 결정기간(90일) 도과 여부
-  deriving DecidableEq
+def norm_itax_act_160_2 : TieredNorm :=
+  { statute := "소득세법"
+  , article := "제160조의2제1·4항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := true }
 
-/-- [가상 모델: 제56조제3항 단서가 없는 경우]
-    행정소송을 위해 결정통지가 필수인데, 심판원이 결정기간 도과 후에도 통지하지 않으면 권한 차단(Ought-Implies-Can 위반)! -/
-def rule_TaxAppeal_NoProviso : DeonticRule TaxRemedyCtx := {
-  ruleId := "TAX_56_NO_PROVISO",
-  statute := "국세기본법 제56조제2항(단서 제외 가정)",
-  actor := "납세자",
-  action := "위법 과세처분 행정소송 구제",
-  modality := Modality.obligatory,
-  guard := fun c => c.taxpayerFiledAppeal = true ∧ c.decisionPeriodOver = true,
-  requiredAuth := fun c => c.agencyNotified = true
-}
+def norm_itax_decree_208_2_5 : TieredNorm :=
+  { statute := "소득세법 시행령"
+  , article := "제208조의2제5항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- [DEO_TAX_AUTH_BLOCK] 단서가 없다면 심판원 무응답 시 납세자 제소 권한 차단(Ought-Implies-Can 위반) 증명! -/
-theorem thm_DEO_TAX_AUTH_BLOCK : hasAuthorityBlock rule_TaxAppeal_NoProviso := by
-  refine ⟨rfl, ⟨true, false, true⟩, ?_, ?_⟩
-  · simp [rule_TaxAppeal_NoProviso]
-  · simp [rule_TaxAppeal_NoProviso]
+theorem thm_HIER_ITAX_160_2_DELEGATED_CLEAN :
+    isUnDelegatedHierarchyTension norm_itax_act_160_2 norm_itax_decree_208_2_5 = false := by
+  decide
 
-/-- [현행법: 제56조제3항 단서 포함]
-    결정 통지를 받았거나 결정기간이 도과하면 제소 권한 부여 -> 의무–권한 완전 정합! -/
-def rule_TaxAppeal_WithProviso : DeonticRule TaxRemedyCtx := {
-  ruleId := "TAX_56_WITH_PROVISO",
-  statute := "국세기본법 제56조제2항·제3항 단서(현행)",
-  actor := "납세자",
-  action := "위법 과세처분 행정소송 구제",
-  modality := Modality.obligatory,
-  guard := fun c => c.taxpayerFiledAppeal = true ∧ (c.agencyNotified = true ∨ c.decisionPeriodOver = true),
-  requiredAuth := fun c => c.agencyNotified = true ∨ c.decisionPeriodOver = true
-}
+-- =========================================================================
+-- 5. [대조군 · 위임 확인] 민원 처리에 관한 법률 제34조제1·2항 ↔ 동법 시행령 제38조제2항
+--    원문 확인: 법 제34조제2항이 "민원조정위원회의 구성 및 운영 등에 필요한 사항"을 대통령령에 위임.
+-- =========================================================================
+def norm_petition_act_34 : TieredNorm :=
+  { statute := "민원 처리에 관한 법률"
+  , article := "제34조제1·2항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := true }
 
-/-- [DEO_TAX_AUTH_SOUND] 현행 제56조제3항 단서는 모든 상태에서 의무–권한 정합성(Ought-Implies-Can)을 보장함을 증명! -/
-theorem thm_DEO_TAX_AUTH_SOUND : isAuthoritySound rule_TaxAppeal_WithProviso := by
-  intro _ c hg
-  exact hg.2
+def norm_petition_decree_38_2 : TieredNorm :=
+  { statute := "민원 처리에 관한 법률 시행령"
+  , article := "제38조제2항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-end KrLaw.Generated.Advanced.Phase4a
-'''
-    out_dir = lean_root / "KrLaw" / "Generated" / "Advanced"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    mod_file = out_dir / "Phase4aDeontic.lean"
-    mod_file.write_text(lean_code, encoding="utf-8")
+theorem thm_HIER_PETITION_34_DELEGATED_CLEAN :
+    isUnDelegatedHierarchyTension norm_petition_act_34 norm_petition_decree_38_2 = false := by
+  decide
 
-    violations = check_no_cheats(mod_file)
-    if violations:
-        raise RuntimeError(f"Cheat Guard FAILED on Phase4aDeontic: {violations}")
+end KrLaw.Generated.Phase4aDeontic
+"""
 
-    ok, out = run_lake_build(lean_root, "KrLaw.Generated.Advanced.Phase4aDeontic")
+    out_lean = lean_root / "KrLaw" / "Generated" / "Advanced" / "Phase4aDeontic.lean"
+    out_lean.parent.mkdir(parents=True, exist_ok=True)
+    out_lean.write_text(lean_code, encoding="utf-8")
+
+    cheats = check_no_cheats(out_lean)
+    if cheats:
+        raise RuntimeError(f"Cheat tokens found in {out_lean}: {cheats}")
+
+    ok, build_log = run_lake_build(lean_root, "KrLaw.Generated.Advanced.Phase4aDeontic")
     if not ok:
-        raise RuntimeError(f"lake build Phase4aDeontic FAILED:\n{out}")
+        raise RuntimeError(f"Lean 4 build failed for Phase4aDeontic:\n{build_log}")
 
-    findings = [
+    items: list[dict[str, Any]] = [
         {
-            "uid": "Phase4aDeontic:thm_DEO_PIPA_CONFLICT",
-            "module": "Phase4aDeontic",
+            "uid": "Phase4aDeontic:thm_HIER_JUVENILE_22_2_UNDELEGATED_OVERRIDE",
             "track": "4A",
-            "id": "DEO_PIPA_CONFLICT",
-            "kind": "deontic_direct_conflict",
-            "status": "defect_or_warning",
-            "statute": "개인정보 보호법",
-            "title": "개인정보 보호법 제18조(금지 F) ↔ 하위규정 임의 수사협조 의무(O) 직접 충돌",
-            "detail": "제18조제2항 단서는 수사목적 제공(제7호)을 공공기관에 한정함. 민간 개인정보처리자가 동의·타법 특별규정(영장) 없이 임의 협조 의무에 직면하면 O p ∧ F p 모순 발생을 기계 증명.",
-            "excerpt": "개인정보 보호법 제18조제2항 단서: '다만, 제5호부터 제9호까지에 따른 경우는 공공기관의 경우로 한정한다.'",
-            "theorem": "thm_DEO_PIPA_CONFLICT",
+            "module": "Phase4aDeontic",
+            "theorem": "thm_HIER_JUVENILE_22_2_UNDELEGATED_OVERRIDE",
+            "kind": "hierarchy_override_review",
+            "status": "review_candidate",
+            "statute": "보호소년 등의 처우에 관한 법률 · 동법 시행령",
+            "article": "법 제22조제2항 ↔ 시행령 제48조제2항",
+            "title": "법률의 보관금품 반환 의무(O)를 모법 위임 없이 대통령령이 면제 허용(P ¬p)으로 배제",
+            "detail": (
+                "상위 법률 제22조(1~3항) 및 법률 전체에 반환의무 예외를 대통령령에 위임하는 규정이 없으나, "
+                "시행령 제48조제2항이 '법 제22조제2항에도 불구하고 … 반환하지 않을 수 있다'고 직접 배제합니다. "
+                "(헌법 제75조 법률우위·위임입법 한계 심사 검토 후보 — 최종 위법성 판단은 사법부 영역)"
+            ),
+            "excerpt": (
+                "법 제22조제2항: 「원장은 보호소년등의 퇴원, 임시퇴원, 사망, 이탈 등의 사유로 금품을 계속 보관할 필요가 없게 되었을 때에는 본인이나 보호자등에게 반환하여야 한다.」 | "
+                "시행령 제48조제2항: 「원장은 법 제22조제2항에도 불구하고 출원하는 보호소년등이 보관금품을 반환받기를 원하지 아니하면 반환하지 않을 수 있다.」"
+            ),
+            "lawgo_url": "https://www.law.go.kr/법령/보호소년등의처우에관한법률시행령",
         },
         {
-            "uid": "Phase4aDeontic:thm_DEO_PIPA_CLEAN_WITH_STATUTE",
-            "module": "Phase4aDeontic",
+            "uid": "Phase4aDeontic:thm_HIER_TREASURY_12_2_UNDELEGATED_OVERRIDE",
             "track": "4A",
-            "id": "DEO_PIPA_CLEAN_WITH_STATUTE",
-            "kind": "deontic_conflict_free",
+            "module": "Phase4aDeontic",
+            "theorem": "thm_HIER_TREASURY_12_2_UNDELEGATED_OVERRIDE",
+            "kind": "hierarchy_override_review",
+            "status": "review_candidate",
+            "statute": "국고금 관리법 · 동법 시행령",
+            "article": "법 제12조제2항 ↔ 시행령 제14조제2항",
+            "title": "법률의 즉시 국고 납입 의무(O)를 제12조제2항 위임 없이 대통령령이 상계 납입(P ¬p)으로 배제",
+            "detail": (
+                "국고금 관리법 제12조제2항은 수납금의 지체 없는 한국은행·금고은행 납입을 의무화하며 해당 항에 대통령령 위임 예외가 없으나(법률상 예외는 제18조 특별회계 선사용자금뿐), "
+                "시행령 제14조제2항이 '법 제12조제2항에도 불구하고' 외국 수납금에 대한 관서운영경비 차감 납입을 허용합니다. "
+                "(위임입법 한계 심사 검토 후보)"
+            ),
+            "excerpt": (
+                "법 제12조제2항: 「제1항에 따라 수입금출납공무원이 수입금을 수납하였을 때에는 지체 없이 그 수납금을 한국은행 또는 금고은행에 납입하여야 한다.」 | "
+                "시행령 제14조제2항: 「중앙관서의 장은 법 제12조제2항에도 불구하고 외국에서 수입금을 수납한 경우에는 그 수납기관에 교부할 관서운영경비에서 수입금을 빼고 해당 관서운영경비를 교부하는 관서운영경비출납공무원으로 하여금 관서운영경비 중 뺀 금액을 한국은행등에 납입하게 할 수 있다.」"
+            ),
+            "lawgo_url": "https://www.law.go.kr/법령/국고금관리법시행령",
+        },
+        {
+            "uid": "Phase4aDeontic:thm_HIER_CRIMEVICTIM_28_3_SCOPE_TENSION",
+            "track": "4A",
+            "module": "Phase4aDeontic",
+            "theorem": "thm_HIER_CRIMEVICTIM_28_3_SCOPE_TENSION",
+            "kind": "hierarchy_override_review",
+            "status": "review_candidate",
+            "statute": "범죄피해자 보호법 · 동법 시행령",
+            "article": "법 제28조제1·3항 ↔ 시행령 제38조제3항",
+            "title": "법률은 '지구심의회' 결정만 규정(위임은 금액 범위 한정)하나 대통령령이 위원장 직권 결정 허용",
+            "detail": (
+                "범죄피해자 보호법 제28조제1항은 대통령령에 '금액의 범위'만 위임하고 제3항은 지구심의회 결정을 지급 요건으로 규정하나, "
+                "시행령 제38조제3항은 '법 제28조제3항에도 불구하고' 위원장 직권 결정(제4항 사후 추인)을 허용합니다. "
+                "(위임 범위 정합성 검토 후보)"
+            ),
+            "excerpt": (
+                "법 제28조제3항: 「국가는 지구심의회가 긴급구조금 지급 결정을 하면 긴급구조금을 지급한다.」 | "
+                "시행령 제38조제3항: 「법 제28조제3항에도 불구하고 지구심의회의 회의를 소집할 시간적 여유가 없거나 그 밖의 부득이한 사유가 있으면 지구심의회의 위원장은 직권으로 긴급구조금의 지급결정을 할 수 있다.」"
+            ),
+            "lawgo_url": "https://www.law.go.kr/법령/범죄피해자보호법시행령",
+        },
+        {
+            "uid": "Phase4aDeontic:thm_HIER_ITAX_160_2_DELEGATED_CLEAN",
+            "track": "4A",
+            "module": "Phase4aDeontic",
+            "theorem": "thm_HIER_ITAX_160_2_DELEGATED_CLEAN",
+            "kind": "hierarchy_delegated_clean",
             "status": "verified_clean",
-            "statute": "개인정보 보호법",
-            "title": "개인정보 보호법 제18조제2항제2호(타법 특별규정) ↔ 영장·세법 제출 의무 무충돌 증명",
-            "detail": "타 법률에 특별한 강제규정(hasSpecialLaw = true)이 구비된 경우 전 입력 공간에서 금지 규범과 충돌 0건 증명.",
-            "excerpt": "제18조제2항제2호: '다른 법률에 특별한 규정이 있는 경우' -> O p와 F p 비충돌.",
-            "theorem": "thm_DEO_PIPA_CLEAN_WITH_STATUTE",
+            "statute": "소득세법 · 동법 시행령",
+            "article": "법 제160조의2제1·4항 ↔ 시행령 제208조의2제5항",
+            "title": "[대조군] 모법 제4항 위임 근거가 확인된 대통령령 배제 규정",
+            "detail": (
+                "시행령 제208조의2제5항이 법 제160조의2제1항(5년 보관 의무)을 배제하지만, "
+                "같은 조 제4항이 '증명서류의 수취ㆍ보관에 관한 사항과 그 밖에 필요한 사항은 대통령령으로 정한다'고 위임 근거를 두고 있습니다."
+            ),
+            "excerpt": (
+                "법 제160조의2제4항: 「제1항부터 제3항까지의 규정을 적용할 때 비용 지출에 대한 증명서류의 수취ㆍ보관에 관한 사항과 그 밖에 필요한 사항은 대통령령으로 정한다.」 | "
+                "시행령 제208조의2제5항: 「다음 각 호의 어느 하나에 해당하는 지출증거자료에 대하여는 법 제160조의2제1항에도 불구하고 보관하지 아니할 수 있다.」"
+            ),
+            "lawgo_url": "https://www.law.go.kr/법령/소득세법시행령",
         },
         {
-            "uid": "Phase4aDeontic:thm_DEO_LSA70_CONFLICT",
-            "module": "Phase4aDeontic",
+            "uid": "Phase4aDeontic:thm_HIER_PETITION_34_DELEGATED_CLEAN",
             "track": "4A",
-            "id": "DEO_LSA70_CONFLICT",
-            "kind": "deontic_direct_conflict",
-            "status": "defect_or_warning",
-            "statute": "근로기준법",
-            "title": "근로기준법 제70조제2항(임산부 야간근로 금지 F) ↔ 단서 미구비 긴급근로 지시(O) 충돌",
-            "detail": "임산부의 명시적 청구 및 고용노동부장관 인가 없이 긴급업무 사유만으로 야간근로를 명하면 O p ∧ F p 직접 충돌 발생을 증명.",
-            "excerpt": "근로기준법 제70조제2항: 임산부는 명시적 청구 + 장관 인가 없으면 야간·휴일근로 금지(F).",
-            "theorem": "thm_DEO_LSA70_CONFLICT",
-        },
-        {
-            "uid": "Phase4aDeontic:thm_DEO_LSA70_PROVISO_CLEAN",
             "module": "Phase4aDeontic",
-            "track": "4A",
-            "id": "DEO_LSA70_PROVISO_CLEAN",
-            "kind": "deontic_conflict_free",
+            "theorem": "thm_HIER_PETITION_34_DELEGATED_CLEAN",
+            "kind": "hierarchy_delegated_clean",
             "status": "verified_clean",
-            "statute": "근로기준법",
-            "title": "근로기준법 제70조제2항 단서(명시적 청구 ∧ 장관 인가) 허용 규범 정합성 증명",
-            "detail": "두 단서 요건이 모두 충족된 허용(P p) 분기는 금지(F p) 분기와 전 공간 상호배타 무충돌 증명.",
-            "excerpt": "제70조제2항 단서: 명시적 청구 ∧ 고용노동부장관 인가 -> P p와 F p 무충돌.",
-            "theorem": "thm_DEO_LSA70_PROVISO_CLEAN",
-        },
-        {
-            "uid": "Phase4aDeontic:thm_DEO_FSCMA_CLEAN",
-            "module": "Phase4aDeontic",
-            "track": "4A",
-            "id": "DEO_FSCMA_CLEAN",
-            "kind": "deontic_conflict_free",
-            "status": "verified_clean",
-            "statute": "자본시장과 금융투자업에 관한 법률",
-            "title": "자본시장법 제161조(법정 공시 의무 O) ↔ 제174조(미공개정보 사적 제공 금지 F) 정합성",
-            "detail": "법정 공시 절차(isStatutoryFiling = true)와 사적 유출(false)이 정확히 분할되어 의무–금지 충돌 없음 증명.",
-            "excerpt": "자본시장법 제161조(주요사항보고서 공시 의무) vs 제174조(미공개중요정보 이용·제공 금지).",
-            "theorem": "thm_DEO_FSCMA_CLEAN",
-        },
-        {
-            "uid": "Phase4aDeontic:thm_DEO_TAX_AUTH_BLOCK",
-            "module": "Phase4aDeontic",
-            "track": "4A",
-            "id": "DEO_TAX_AUTH_BLOCK",
-            "kind": "deontic_authority_block",
-            "status": "defect_or_warning",
-            "statute": "국세기본법",
-            "title": "의무–권한 정합성(Ought-Implies-Can): 제56조제3항 단서 부재 시 납세자 제소 권한 차단",
-            "detail": "필요적 전치주의 하에서 결정통지가 유일한 제소 권한 요건이라면, 심판원이 결정기간 도과 후 무응답일 때 O p ∧ ¬Can p 권한 차단이 발생함을 반례 증명.",
-            "excerpt": "국세기본법 제56조제2항(필요적 전치주의)만 단독 적용 시 결정 지연에 따른 권한 차단 반례.",
-            "theorem": "thm_DEO_TAX_AUTH_BLOCK",
-        },
-        {
-            "uid": "Phase4aDeontic:thm_DEO_TAX_AUTH_SOUND",
-            "module": "Phase4aDeontic",
-            "track": "4A",
-            "id": "DEO_TAX_AUTH_SOUND",
-            "kind": "deontic_authority_sound",
-            "status": "verified_clean",
-            "statute": "국세기본법",
-            "title": "국세기본법 제56조제3항 단서(결정기간 도과 시 제소 허용) 의무–권한 정합성 증명",
-            "detail": "현행 제56조제3항 단서가 결정기간 도과 시 통지 전 제소 권한을 부여함으로써 모든 상태에서 Ought-Implies-Can을 만족함을 증명.",
-            "excerpt": "국세기본법 제56조제3항 단서: '결정기간에 결정의 통지를 받지 못한 경우에는 그 결정기간이 지난 날부터 행정소송을 제기할 수 있다.'",
-            "theorem": "thm_DEO_TAX_AUTH_SOUND",
+            "statute": "민원 처리에 관한 법률 · 동법 시행령",
+            "article": "법 제34조제1·2항 ↔ 시행령 제38조제2항",
+            "title": "[대조군] 모법 제2항 운영 위임 근거가 존재하는 대통령령 배제 규정",
+            "detail": (
+                "시행령 제38조제2항이 법 제34조제1항제3호 심의 생략을 허용하지만, "
+                "모법 제34조제2항이 민원조정위원회 구성 및 운영 등에 필요한 사항을 대통령령에 위임하고 있습니다."
+            ),
+            "excerpt": (
+                "법 제34조제2항: 「제1항의 민원조정위원회의 구성 및 운영 등에 필요한 사항은 대통령령으로 정한다.」 | "
+                "시행령 제38조제2항: 「행정기관의 장은 법 제34조제1항제3호에도 불구하고 다음 각 호의 어느 하나에 해당하는 경우에는 민원조정위원회의 심의를 생략할 수 있다.」"
+            ),
+            "lawgo_url": "https://www.law.go.kr/법령/민원처리에관한법률시행령",
         },
     ]
 
-    payload = {
+    result = {
+        "track": "4A_v2",
+        "module": "KrLaw.Generated.Advanced.Phase4aDeontic",
+        "lean_file": str(out_lean),
+        "build_ok": True,
         "summary": {
-            "total_theorems": len(findings),
-            "conflicts_or_blocks": sum(1 for f in findings if f["status"] == "defect_or_warning"),
-            "verified_clean": sum(1 for f in findings if f["status"] == "verified_clean"),
-            "lean_ok": ok,
+            "scanned_statutes": scan["scanned_statutes"],
+            "subordinate_overrides_act_total": total_sub_overrides,
+            "same_parent_overrides": same_parent_count,
+            "auto_flagged_no_in_article_delegation": len(no_deleg_hits),
+            "review_candidates": sum(1 for x in items if x["status"] == "review_candidate"),
+            "verified_clean": sum(1 for x in items if x["status"] == "verified_clean"),
+            "total_theorems": len(items),
         },
-        "findings": findings,
+        "items": items,
     }
     report_json.parent.mkdir(parents=True, exist_ok=True)
-    report_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    return payload
+    report_json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result

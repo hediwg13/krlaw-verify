@@ -33,6 +33,21 @@ def isDirectedCycle (edges : List GraphEdge) (cycle : List String) : Bool :=
       | none => false
       | some last => isWalk edges cycle && hasEdge edges last first
 
+/-- Index of a node in a topological ordering (returns `none` if absent). -/
+def idxOf? (xs : List String) (target : String) : Option Nat :=
+  let rec go : List String → Nat → Option Nat
+    | [], _ => none
+    | x :: rest, i => if x == target then some i else go rest (i + 1)
+  go xs 0
+
+/-- Topological DAG Certificate: true iff every directed edge `(u, v)` in `edges`
+    strictly respects `idx(u) < idx(v)` in `order` (proving the graph is acyclic). -/
+def isValidTopoOrder (edges : List GraphEdge) (order : List String) : Bool :=
+  edges.all fun e =>
+    match idxOf? order e.src, idxOf? order e.tgt with
+    | some i, some j => i < j
+    | _, _ => false
+
 /-- A rule with explicit defeasible priority rank (higher rank wins). -/
 structure RankedRule (Ctx : Type) where
   ruleId : String

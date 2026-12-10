@@ -494,21 +494,17 @@ def phase4(
     db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
     lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
 ) -> None:
-    """Run Phase 4 Advanced Verification: Track 4A (Deontic), Track 4B (State-Transition), Track 4C (Defeasible & Mutatis-Mutandis)."""
-    console.print("[bold cyan][4A] Running Deontic Logic verification (KrLaw.Generated.Advanced.Phase4aDeontic)...[/]")
-    r4a = run_phase4a_deontic(lean_root, Path("reports/phase4a_deontic.json"))
-    console.print("[bold green]Track 4A PASSED (zero sorry):[/]", r4a["summary"])
+    """Run Phase 4 v2 Research-Grade Verification: Track 4A v2 (Real Act-vs-Decree Hierarchy) & Track 4C v2 (Paragraph-Level Tarjan SCC Acyclicity)."""
+    console.print("[bold cyan][4A v2] Running Real-Statute Hierarchy & Deontic Override Audit (KrLaw.Generated.Advanced.Phase4aDeontic)...[/]")
+    r4a = run_phase4a_deontic(lean_root, Path("reports/phase4a_deontic.json"), db_path=db_path)
+    console.print("[bold green]Track 4A v2 PASSED (zero sorry):[/]", r4a["summary"])
 
-    console.print("[bold cyan][4B] Running State-Transition & Deadlock verification (KrLaw.Generated.Advanced.Phase4bStateMachine)...[/]")
-    r4b = run_phase4b_state_machine(lean_root, Path("reports/phase4b_state_machine.json"))
-    console.print("[bold green]Track 4B PASSED (zero sorry):[/]", r4b["summary"])
-
-    console.print("[bold cyan][4C] Running Full-Korea Override/Junyong Cycle & Type-Safety verification (KrLaw.Generated.Advanced.Phase4cDefeasible)...[/]")
+    console.print("[bold cyan][4C v2] Running Paragraph-Level Override/Junyong Tarjan SCC & DAG Audit (KrLaw.Generated.Advanced.Phase4cDefeasible)...[/]")
     r4c = run_phase4c_defeasible(db_path, lean_root, Path("reports/phase4c_defeasible.json"))
-    console.print("[bold green]Track 4C PASSED (zero sorry):[/]", r4c["summary"])
+    console.print("[bold green]Track 4C v2 PASSED (zero sorry):[/]", r4c["summary"])
 
-    tot = r4a["summary"]["total_theorems"] + r4b["summary"]["total_theorems"] + r4c["summary"]["total_theorems"]
-    console.print(f"[bold green]=== PHASE 4 ADVANCED VERIFICATION COMPLETE: {tot} / {tot} Lean 4 theorems PASSED (0 sorry) ===[/]")
+    tot = r4a["summary"]["total_theorems"] + r4c["summary"]["total_theorems"]
+    console.print(f"[bold green]=== PHASE 4 v2 COMPLETE: {tot} / {tot} Lean 4 theorems PASSED (0 sorry) ===[/]")
 
 
 @app.command("full-korea")

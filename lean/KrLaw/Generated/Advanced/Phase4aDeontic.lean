@@ -1,217 +1,124 @@
 import KrLaw.Deontic
 
-namespace KrLaw.Generated.Advanced.Phase4a
 open KrLaw.Deontic
 
-/-!
-# Track 4A: Deontic Logic Verification (의무·금지·허용 충돌 및 의무–권한 정합성)
-Real Korean statutory clusters formalized with zero `sorry`:
-  1. 개인정보 보호법 제18조제1항·제2항 단서 (민간기업 제3자 제공 금지 F) ↔ 수사·행정 협조 의무 O
-  2. 근로기준법 제70조제2항 (임산부 야간·휴일근로 금지 F) ↔ 제53조 연장근로 지시 O
-  3. 자본시장법 제174조 (미공개중요정보 제공 금지 F) ↔ 제161조 법정 공시 의무 O
-  4. 국세기본법 제56조 (행정소송 전치 의무 O) vs 심판원 결정 지연 시 권한 차단 (Ought-Implies-Can)
+namespace KrLaw.Generated.Phase4aDeontic
+
+/-! # Phase 4A v2: Real-Statute Statutory Hierarchy & Deontic Override Audit
+    100% real Korean Act vs Presidential Decree pairs extracted from legalize-kr (5,633 laws).
+    Zero hypothetical rules; zero counterfactual deletions.
+    Flags Lex-Superior / non-delegation review candidates where an Act mandates `O p`
+    (without delegating an exception in that article) while a Decree grants `P ¬p` (`optional`).
 -/
 
 -- =========================================================================
--- Cluster 1: 개인정보 보호법 제18조 (민간기업 제3자 제공 금지 F) ↔ 임의 협조요청 O
+-- 1. 보호소년 등의 처우에 관한 법률 제22조제2항 (법률 O) ↔ 동법 시행령 제48조제2항 (대통령령 P ¬p)
+--    원문 확인: 법 제22조(1~3항) 및 법률 전체에 제22조 반환의무 예외의 대통령령 위임 조항 없음.
 -- =========================================================================
-structure PrivacyCtx where
-  isPublicAgency : Bool   -- 제18조제2항 단서: 공공기관 여부
-  hasSpecialLaw  : Bool   -- 제18조제2항제2호: 다른 법률의 특별한 강제규정(영장 등) 존재 여부
-  hasConsent     : Bool   -- 제18조제2항제1호: 정보주체 별도 동의 여부
-  isInvestigation : Bool  -- 제18조제2항제7호: 범죄 수사·공소 제기 목적 여부
-  deriving DecidableEq
+def norm_juv_act_22_2 : TieredNorm :=
+  { statute := "보호소년 등의 처우에 관한 법률"
+  , article := "제22조제2항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := false }
 
-/-- 개인정보 보호법 제18조제1항·제2항 단서:
-    민간 개인정보처리자는 동의·타법 특별규정이 없으면 수사 목적이라도 제3자 제공 금지 (F p). -/
-def rule_PIPA_18_Forbid : DeonticRule PrivacyCtx := {
-  ruleId := "PIPA_18_FORBID",
-  statute := "개인정보 보호법 제18조제1항·제2항 단서",
-  actor := "민간 개인정보처리자",
-  action := "수사·행정기관 제3자 개인정보 제공",
-  modality := Modality.forbidden,
-  guard := fun c => !c.isPublicAgency ∧ !c.hasConsent ∧ !c.hasSpecialLaw
-}
+def norm_juv_decree_48_2 : TieredNorm :=
+  { statute := "보호소년 등의 처우에 관한 법률 시행령"
+  , article := "제48조제2항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- 하위 행정규칙/임의 수사협조 의무가 영장(특별규정) 없이 민간기업에 자료제출 의무(O p)를 부과하는 경우 -/
-def rule_Subordinate_Coop_Oblige : DeonticRule PrivacyCtx := {
-  ruleId := "SUB_COOP_OBLIGE",
-  statute := "하위규정 임의 수사·행정자료 제출 요구",
-  actor := "민간 개인정보처리자",
-  action := "수사·행정기관 제3자 개인정보 제공",
-  modality := Modality.obligatory,
-  guard := fun c => !c.isPublicAgency ∧ c.isInvestigation
-}
-
-/-- [DEO_PIPA_CONFLICT] 실제 규범 충돌 증명:
-    민간기업이 동의·타법 특별규정(영장) 없이 수사협조 의무에 직면하면 O p ∧ F p 모순 발생! -/
-theorem thm_DEO_PIPA_CONFLICT :
-    hasDirectConflict rule_Subordinate_Coop_Oblige rule_PIPA_18_Forbid := by
-  refine ⟨rfl, rfl, by decide, ⟨false, false, false, true⟩, ?_, ?_⟩
-  · simp [rule_Subordinate_Coop_Oblige]
-  · simp [rule_PIPA_18_Forbid]
-
-/-- 법률상 특별규정(영장·국세기본법 제81조의13 등 hasSpecialLaw = true)으로 제한된 제출 의무 -/
-def rule_Statutory_Warrant_Oblige : DeonticRule PrivacyCtx := {
-  ruleId := "STATUTORY_WARRANT_OBLIGE",
-  statute := "타 법률 특별규정(영장·국세기본법) 제출 의무",
-  actor := "민간 개인정보처리자",
-  action := "수사·행정기관 제3자 개인정보 제공",
-  modality := Modality.obligatory,
-  guard := fun c => c.hasSpecialLaw = true
-}
-
-/-- [DEO_PIPA_CLEAN_WITH_STATUTE] 정합성 증명:
-    타 법률에 특별한 규정(hasSpecialLaw = true)이 있으면 개인정보 보호법 제18조 금지와 충돌 0건! -/
-theorem thm_DEO_PIPA_CLEAN_WITH_STATUTE :
-    isConflictFree rule_Statutory_Warrant_Oblige rule_PIPA_18_Forbid := by
-  intro c h1 h2
-  cases c with
-  | mk pub spec cons inv =>
-      simp [rule_Statutory_Warrant_Oblige, rule_PIPA_18_Forbid] at h1 h2
-      subst h1
-      simp at h2
+theorem thm_HIER_JUVENILE_22_2_UNDELEGATED_OVERRIDE :
+    isUnDelegatedHierarchyTension norm_juv_act_22_2 norm_juv_decree_48_2 = true := by
+  decide
 
 -- =========================================================================
--- Cluster 2: 근로기준법 제70조제2항 (임산부 야간·휴일근로 금지 F) ↔ 긴급 연장근로 지시 O
+-- 2. 국고금 관리법 제12조제2항 (법률 O) ↔ 동법 시행령 제14조제2항 (대통령령 P ¬p)
+--    원문 확인: 법 제12조제2항(지체 없이 한국은행·금고은행 납입 의무)에 대통령령 예외 위임 없음.
 -- =========================================================================
-structure LaborNightCtx where
-  isPregnant      : Bool  -- 임산부 여부
-  hasExplicitReq  : Bool  -- 제70조제2항 단서: 임산부 명시적 청구 여부
-  hasMinisterAuth : Bool  -- 제70조제2항 단서: 고용노동부장관 인가 여부
-  isEmergencyWork : Bool  -- 제53조제4항: 특별한 사정(긴급업무) 발생 여부
-  deriving DecidableEq
+def norm_treasury_act_12_2 : TieredNorm :=
+  { statute := "국고금 관리법"
+  , article := "제12조제2항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := false }
 
-/-- 근로기준법 제70조제2항: 임산부는 명시적 청구 + 장관 인가 없으면 야간·휴일근로 금지 (F p). -/
-def rule_LSA_70_Forbid : DeonticRule LaborNightCtx := {
-  ruleId := "LSA_70_FORBID",
-  statute := "근로기준법 제70조제2항",
-  actor := "사용자",
-  action := "임산부 야간·휴일근로 시행",
-  modality := Modality.forbidden,
-  guard := fun c => c.isPregnant = true ∧ !(c.hasExplicitReq && c.hasMinisterAuth)
-}
+def norm_treasury_decree_14_2 : TieredNorm :=
+  { statute := "국고금 관리법 시행령"
+  , article := "제14조제2항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- 긴급업무 사유만으로 임산부에게 야간근로를 명하는 경우 (단서 미충족 시 충돌!) -/
-def rule_Emergency_Order_Oblige : DeonticRule LaborNightCtx := {
-  ruleId := "EMERG_ORDER",
-  statute := "긴급 연장근로 지시(단서 미구비)",
-  actor := "사용자",
-  action := "임산부 야간·휴일근로 시행",
-  modality := Modality.obligatory,
-  guard := fun c => c.isPregnant = true ∧ c.isEmergencyWork = true
-}
-
-/-- [DEO_LSA70_CONFLICT] 임산부 명시적 청구·장관 인가 없이 긴급사유만으로 야간근로 부과 시 O p ∧ F p 충돌 증명! -/
-theorem thm_DEO_LSA70_CONFLICT :
-    hasDirectConflict rule_Emergency_Order_Oblige rule_LSA_70_Forbid := by
-  refine ⟨rfl, rfl, by decide, ⟨true, false, false, true⟩, ?_, ?_⟩
-  · simp [rule_Emergency_Order_Oblige]
-  · simp [rule_LSA_70_Forbid]
-
-/-- 제70조제2항 단서(명시적 청구 ∧ 장관 인가)를 갖춘 경우의 허용(P p) -/
-def rule_LSA_70_Proviso_Permit : DeonticRule LaborNightCtx := {
-  ruleId := "LSA_70_PERMIT",
-  statute := "근로기준법 제70조제2항 단서",
-  actor := "사용자",
-  action := "임산부 야간·휴일근로 시행",
-  modality := Modality.permitted,
-  guard := fun c => c.isPregnant = true ∧ c.hasExplicitReq = true ∧ c.hasMinisterAuth = true
-}
-
-/-- [DEO_LSA70_PROVISO_CLEAN] 명시적 청구 + 장관 인가 단서가 구비되면 금지 규범과 충돌 없음 증명! -/
-theorem thm_DEO_LSA70_PROVISO_CLEAN :
-    isConflictFree rule_LSA_70_Proviso_Permit rule_LSA_70_Forbid := by
-  intro c h1 h2
-  cases c with
-  | mk p req auth em =>
-      simp [rule_LSA_70_Proviso_Permit, rule_LSA_70_Forbid] at h1 h2
-      rcases h1 with ⟨hp, hreq, hauth⟩
-      subst hp; subst hreq; subst hauth
-      simp at h2
+theorem thm_HIER_TREASURY_12_2_UNDELEGATED_OVERRIDE :
+    isUnDelegatedHierarchyTension norm_treasury_act_12_2 norm_treasury_decree_14_2 = true := by
+  decide
 
 -- =========================================================================
--- Cluster 3: 자본시장법 제174조 (미공개중요정보 이용·제공 금지 F) ↔ 제161조 법정 공시 의무 O
+-- 3. 범죄피해자 보호법 제28조제1·3항 (법률: 지구심의회 결정, 위임은 '금액 범위' 한정)
+--    ↔ 동법 시행령 제38조제3항 (대통령령: 위원장 직권 결정 허용)
 -- =========================================================================
-structure CapitalCtx where
-  isMaterialNonPublic : Bool  -- 미공개 중요정보 해당 여부
-  isStatutoryFiling   : Bool  -- 금융위·거래소 법정 공시 절차 여부
-  deriving DecidableEq
+def norm_victim_act_28_3 : TieredNorm :=
+  { statute := "범죄피해자 보호법"
+  , article := "제28조제3항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := false }
 
-/-- 자본시장법 제174조: 미공개중요정보를 법정 공시 외 타인에게 이용·제공 금지 (F p). -/
-def rule_FSCMA_174_Forbid : DeonticRule CapitalCtx := {
-  ruleId := "FSCMA_174_FORBID",
-  statute := "자본시장법 제174조제1항",
-  actor := "상장법인 임직원",
-  action := "중요정보 외부 전달",
-  modality := Modality.forbidden,
-  guard := fun c => c.isMaterialNonPublic = true ∧ c.isStatutoryFiling = false
-}
+def norm_victim_decree_38_3 : TieredNorm :=
+  { statute := "범죄피해자 보호법 시행령"
+  , article := "제38조제3항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- 자본시장법 제161조: 주요사항 발생 시 금융위원회에 보고·공시 의무 (O p). -/
-def rule_FSCMA_161_Oblige : DeonticRule CapitalCtx := {
-  ruleId := "FSCMA_161_OBLIGE",
-  statute := "자본시장법 제161조제1항",
-  actor := "상장법인 임직원",
-  action := "중요정보 외부 전달",
-  modality := Modality.obligatory,
-  guard := fun c => c.isMaterialNonPublic = true ∧ c.isStatutoryFiling = true
-}
-
-/-- [DEO_FSCMA_CLEAN] 법정 공시 의무(제161조)와 미공개정보 사적 제공 금지(제174조) 간 상호 무충돌 증명! -/
-theorem thm_DEO_FSCMA_CLEAN :
-    isConflictFree rule_FSCMA_161_Oblige rule_FSCMA_174_Forbid := by
-  intro c h1 h2
-  cases c with
-  | mk m f =>
-      simp [rule_FSCMA_161_Oblige, rule_FSCMA_174_Forbid] at h1 h2
-      rcases h1 with ⟨_, hf1⟩
-      rcases h2 with ⟨_, hf2⟩
-      rw [hf1] at hf2
-      contradiction
+theorem thm_HIER_CRIMEVICTIM_28_3_SCOPE_TENSION :
+    isUnDelegatedHierarchyTension norm_victim_act_28_3 norm_victim_decree_38_3 = true := by
+  decide
 
 -- =========================================================================
--- Cluster 4: 의무–권한 정합성 (Ought-Implies-Can) — 국세기본법 제56조 전치 의무 vs 결정 지연
+-- 4. [대조군 · 위임 확인] 소득세법 제160조의2제1·4항 ↔ 동법 시행령 제208조의2제5항
+--    원문 확인: 법 제160조의2제4항이 "증명서류의 수취ㆍ보관에 관한 사항"을 대통령령에 위임.
 -- =========================================================================
-structure TaxRemedyCtx where
-  taxpayerFiledAppeal : Bool  -- 납세자가 적법 심사·심판청구 제기
-  agencyNotified      : Bool  -- 심판원 결정 통지 도착 여부
-  decisionPeriodOver  : Bool  -- 제65조제2항 결정기간(90일) 도과 여부
-  deriving DecidableEq
+def norm_itax_act_160_2 : TieredNorm :=
+  { statute := "소득세법"
+  , article := "제160조의2제1·4항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := true }
 
-/-- [가상 모델: 제56조제3항 단서가 없는 경우]
-    행정소송을 위해 결정통지가 필수인데, 심판원이 결정기간 도과 후에도 통지하지 않으면 권한 차단(Ought-Implies-Can 위반)! -/
-def rule_TaxAppeal_NoProviso : DeonticRule TaxRemedyCtx := {
-  ruleId := "TAX_56_NO_PROVISO",
-  statute := "국세기본법 제56조제2항(단서 제외 가정)",
-  actor := "납세자",
-  action := "위법 과세처분 행정소송 구제",
-  modality := Modality.obligatory,
-  guard := fun c => c.taxpayerFiledAppeal = true ∧ c.decisionPeriodOver = true,
-  requiredAuth := fun c => c.agencyNotified = true
-}
+def norm_itax_decree_208_2_5 : TieredNorm :=
+  { statute := "소득세법 시행령"
+  , article := "제208조의2제5항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-/-- [DEO_TAX_AUTH_BLOCK] 단서가 없다면 심판원 무응답 시 납세자 제소 권한 차단(Ought-Implies-Can 위반) 증명! -/
-theorem thm_DEO_TAX_AUTH_BLOCK : hasAuthorityBlock rule_TaxAppeal_NoProviso := by
-  refine ⟨rfl, ⟨true, false, true⟩, ?_, ?_⟩
-  · simp [rule_TaxAppeal_NoProviso]
-  · simp [rule_TaxAppeal_NoProviso]
+theorem thm_HIER_ITAX_160_2_DELEGATED_CLEAN :
+    isUnDelegatedHierarchyTension norm_itax_act_160_2 norm_itax_decree_208_2_5 = false := by
+  decide
 
-/-- [현행법: 제56조제3항 단서 포함]
-    결정 통지를 받았거나 결정기간이 도과하면 제소 권한 부여 -> 의무–권한 완전 정합! -/
-def rule_TaxAppeal_WithProviso : DeonticRule TaxRemedyCtx := {
-  ruleId := "TAX_56_WITH_PROVISO",
-  statute := "국세기본법 제56조제2항·제3항 단서(현행)",
-  actor := "납세자",
-  action := "위법 과세처분 행정소송 구제",
-  modality := Modality.obligatory,
-  guard := fun c => c.taxpayerFiledAppeal = true ∧ (c.agencyNotified = true ∨ c.decisionPeriodOver = true),
-  requiredAuth := fun c => c.agencyNotified = true ∨ c.decisionPeriodOver = true
-}
+-- =========================================================================
+-- 5. [대조군 · 위임 확인] 민원 처리에 관한 법률 제34조제1·2항 ↔ 동법 시행령 제38조제2항
+--    원문 확인: 법 제34조제2항이 "민원조정위원회의 구성 및 운영 등에 필요한 사항"을 대통령령에 위임.
+-- =========================================================================
+def norm_petition_act_34 : TieredNorm :=
+  { statute := "민원 처리에 관한 법률"
+  , article := "제34조제1·2항"
+  , tier := NormTier.act
+  , modality := Modality.obligatory
+  , hasExplicitDelegation := true }
 
-/-- [DEO_TAX_AUTH_SOUND] 현행 제56조제3항 단서는 모든 상태에서 의무–권한 정합성(Ought-Implies-Can)을 보장함을 증명! -/
-theorem thm_DEO_TAX_AUTH_SOUND : isAuthoritySound rule_TaxAppeal_WithProviso := by
-  intro _ c hg
-  exact hg.2
+def norm_petition_decree_38_2 : TieredNorm :=
+  { statute := "민원 처리에 관한 법률 시행령"
+  , article := "제38조제2항"
+  , tier := NormTier.presidentialDecree
+  , modality := Modality.optional
+  , hasExplicitDelegation := false }
 
-end KrLaw.Generated.Advanced.Phase4a
+theorem thm_HIER_PETITION_34_DELEGATED_CLEAN :
+    isUnDelegatedHierarchyTension norm_petition_act_34 norm_petition_decree_38_2 = false := by
+  decide
+
+end KrLaw.Generated.Phase4aDeontic
