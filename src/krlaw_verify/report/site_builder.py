@@ -231,7 +231,8 @@ def build_site_data(
             }
         )
 
-    # Phase 3B: All 6 domain prose clause specs (38 rules, 124 theorems)
+    # Phase 3B: All 6 domain prose clause specs — exclude policy cliffs (`cliff_reversal`),
+    # keeping ONLY genuine logical contradictions (overlaps/gaps) and verified invariants!
     p3b_sources = [
         ("Phase3bProseTax", reports_dir / "phase3b_prose_tax.json", "세법"),
         ("Phase3bLaborWelfare", reports_dir / "phase3b_labor_welfare.json", "노동·복지"),
@@ -242,8 +243,10 @@ def build_site_data(
     ]
     p3b_items: list[dict[str, Any]] = []
     for mod, json_path, group in p3b_sources:
-        lean_map = _extract_lean_theorems(lean_gen_dir / f"{mod}.lean", max_len=1000)
+        lean_map = _extract_lean_theorems(lean_gen_dir / f"{mod}.lean", max_len=1200)
         for d in _load_json_if_exists(json_path):
+            if d.get("kind") == "cliff_reversal":
+                continue
             thm = (d.get("lean_theorem_name") or "").split(".")[-1]
             st = d["statute_title"]
             _, dom = _classify_domain(st)
