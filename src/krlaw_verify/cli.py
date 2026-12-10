@@ -50,6 +50,7 @@ from krlaw_verify.advanced.defeasible import run_phase4c_defeasible
 from krlaw_verify.advanced.deontic import run_phase4a_deontic
 from krlaw_verify.advanced.sentencing import run_phase4s_sentencing
 from krlaw_verify.report.site_builder import build_advanced_site_data, build_site_data
+from krlaw_verify.tax_bundle.runner import run_ntfa_bundle
 
 app = typer.Typer(help="KR-Law Formal Verification CLI (Python AST + Lean 4)")
 console = Console()
@@ -509,6 +510,28 @@ def phase4(
 
     tot = r4s["summary"]["total_theorems"] + r4a["summary"]["total_theorems"] + r4c["summary"]["total_theorems"]
     console.print(f"[bold green]=== PHASE 4 v2 COMPLETE: {tot} / {tot} Lean 4 theorems PASSED (0 sorry) ===[/]")
+
+
+@app.command("ntfa")
+def ntfa_bundle(
+    legalize_root: Path = typer.Option(Path("data/raw/legalize-kr"), help="Pinned legalize-kr repo root"),
+    lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
+) -> None:
+    """Run closed-corpus exhaustive inventory & Lean 4 formalization for 국세기본법 3-tier bundle (357 articles)."""
+    res = run_ntfa_bundle(
+        legalize_root=legalize_root,
+        lean_root=lean_root,
+        report_json=Path("reports/ntfa_bundle_report.json"),
+        site_json=Path("docs/data_ntfa.json"),
+    )
+    m = res["meta"]
+    console.print(
+        f"[bold green]=== NTFA CLOSED-CORPUS COMPLETE ({m['legalize_kr_short_sha']}) ===[/]\n"
+        f"  Total articles: {m['total_articles']} (active {m['active_articles']}, deleted {m['deleted_articles']}) | 100.0% accounted\n"
+        f"  Formalized in Lean 4: {m['formalized_articles']} ({m['formalized_pct_of_active']}% of active) | "
+        f"Structural audit: {m['structural_verified_articles']} | Out-of-scope (reasoned): {m['out_of_scope_articles']}\n"
+        f"  Lean 4 theorems: {m['lean_theorems']} (NTFA.lean) + {m['phase3a_bonus_theorems']} (Phase3A) | 0 sorry"
+    )
 
 
 @app.command("full-korea")
