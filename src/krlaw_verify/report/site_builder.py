@@ -69,10 +69,13 @@ FIN_KEYS = (
 )
 
 
+SIX_CODES_EXACT = {"대한민국헌법", "민법", "형법", "상법", "민사소송법", "형사소송법"}
+
+
 def _classify_domain(title: str) -> tuple[str, str]:
     norm = re.sub(r"\s+", "", title)
-    if norm == "민법":
-        return "민법", "민법"
+    if norm in SIX_CODES_EXACT:
+        return "대한민국 육법", norm
     if any(norm.startswith(k) for k in TAX_KEYS):
         if norm.startswith("지방세"):
             return "세법", "지방세"
@@ -228,13 +231,14 @@ def build_site_data(
             }
         )
 
-    # Phase 3B: All 5 domain prose clause specs (27 rules, 90 theorems)
+    # Phase 3B: All 6 domain prose clause specs (38 rules, 124 theorems)
     p3b_sources = [
         ("Phase3bProseTax", reports_dir / "phase3b_prose_tax.json", "세법"),
         ("Phase3bLaborWelfare", reports_dir / "phase3b_labor_welfare.json", "노동·복지"),
         ("Phase3bRealEstate", reports_dir / "phase3b_real_estate.json", "부동산·건축"),
         ("Phase3bFinance", reports_dir / "phase3b_finance.json", "금융·자본시장"),
-        ("Phase3bCivilCode", reports_dir / "phase3b_civil_code.json", "민법"),
+        ("Phase3bCivilCode", reports_dir / "phase3b_civil_code.json", "대한민국 육법"),
+        ("Phase3bSixCodes", reports_dir / "phase3b_six_codes.json", "대한민국 육법"),
     ]
     p3b_items: list[dict[str, Any]] = []
     for mod, json_path, group in p3b_sources:
@@ -254,7 +258,7 @@ def build_site_data(
                     "status": d["status"],
                     "statute": st,
                     "domain_group": group,
-                    "domain": dom if group != "민법" else "민법",
+                    "domain": dom,
                     "article": d["article_ref"],
                     "description": d["description"],
                     "detail": d.get("detail", ""),
@@ -322,7 +326,7 @@ def build_site_data(
             "phase3_by_kind": dict(p3_kind_counts),
             "by_domain_group": {
                 g: _group_stats(g)
-                for g in ("기타 전 법령", "세법", "부동산·건축", "금융·자본시장", "노동·복지", "민법")
+                for g in ("기타 전 법령", "세법", "부동산·건축", "금융·자본시장", "노동·복지", "대한민국 육법")
             },
             "top_deleted_statutes": Counter(x["source_statute"] for x in p1_del).most_common(10),
         },

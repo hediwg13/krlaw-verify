@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KR-LAW VERIFY — 대한민국 전 법령 정형 검증 보고서 (5,633개 현행 법령 · 7,972개 Lean 4 정리)</title>
-  <meta name="description" content="대한민국 전체 현행 법령 5,633개(레지스트리 5,786개, 113만 조항, 49.6만 인용)를 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 전수 기계 검증한 7,972개 정리 보고서" />
+  <title>KR-LAW VERIFY — 대한민국 전 법령 &amp; 육법 정형 검증 보고서 (5,633개 법령 · 8,006개 Lean 4 정리)</title>
+  <meta name="description" content="대한민국 전체 현행 법령 5,633개 및 대한민국 육법(헌법·민법·형법·상법·민소법·형소법)을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 전수 기계 검증한 8,006개 정리 보고서" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -634,12 +634,13 @@
         슬라이더를 움직여 <strong>딱 1원·1일·1시간·0.01%p 차이</strong>로 세액·퇴직금·최우선변제금·중개보수·채권효력이 뒤집히는 순간을 직접 확인해 보세요.
       </p>
       <div class="card" style="margin-bottom:20px; border-left:4px solid var(--crimson); background:#fffaf9;">
-        <span class="badge crimson">전 법령 특이 발견 · Hall of Fame</span>
-        <h3>달력에 없는 '6월 31일' 5건 · 민법 36년 묵은 상대인용 버그 · 제주특별법 삭제 인용 102건</h3>
+        <span class="badge crimson">전 법령 &amp; 대한민국 육법 특이 발견 · Hall of Fame</span>
+        <h3>달력에 없는 '6월 31일' 5건 · 형사소송법 제249조 공소시효 문언 중복 2건 · 폐지된 간통죄(형법 제241조) 인용</h3>
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; font-size:13px;">
-          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0011')">📅 주택건설기준규칙 본문 "2023년 6월 31일"</button>
-          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0008')">📅 고압가스안전관리법규칙 "2010년 6월 31일"</button>
-          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0010')">📅 물류시설법 "2008년 6월 31일"</button>
+          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0011')">📅 주택건설기준규칙 "2023년 6월 31일"</button>
+          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_IMPRISON_DIS_LITERAL_OVERLAP')">⚖️ 형소법 제249조 징역 공소시효 중복</button>
+          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_SUSP_DIS_SUSP_OVERLAP')">⚖️ 형소법 제249조 자격정지 공소시효 중복</button>
+          <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea18:thm_DEL_6823')">🚨 형소법 제229조 → 삭제된 간통죄 인용</button>
           <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_META_0001')">⏰ 미술진흥법 시행규칙 공포 전 시행</button>
           <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase2Korea02:thm_GAP_0735')">⏳ 군인사법 시행규칙 부칙 56일 공백</button>
         </div>
@@ -928,12 +929,12 @@
         <select id="filter-kind"><option value="">전체 유형</option></select>
         <select id="filter-domain">
           <option value="">전체 영역 (5,633개 현행 법령)</option>
+          <option value="GROUP:대한민국 육법">대한민국 육법 (헌법·민법·형법·상법·민소법·형소법)</option>
           <option value="GROUP:기타 전 법령">일반 행정·기타 전 법령</option>
           <option value="GROUP:세법">세법 (72개)</option>
           <option value="GROUP:부동산·건축">부동산·건축 (49개)</option>
           <option value="GROUP:금융·자본시장">금융·자본시장 (41개)</option>
           <option value="GROUP:노동·복지">노동·복지 (49개)</option>
-          <option value="GROUP:민법">민법 (제1~1118조)</option>
         </select>
         <select id="filter-tier">
           <option value="">전체 계층</option>
@@ -1221,14 +1222,14 @@ uv run krlaw build-site</pre>
       const gRe = (a.by_domain_group && a.by_domain_group["부동산·건축"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       const gFin = (a.by_domain_group && a.by_domain_group["금융·자본시장"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       const gLab = (a.by_domain_group && a.by_domain_group["노동·복지"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
-      const gCiv = (a.by_domain_group && a.by_domain_group["민법"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
+      const gSix = (a.by_domain_group && a.by_domain_group["대한민국 육법"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       renderBarChart("chart-domain", [
         { label: `일반 행정·기타 전 법령 (P1 ${fmtNum(gOther.phase1)} · P2 ${gOther.phase2})`, val: gOther.phase1 + gOther.phase2 + gOther.phase3a + gOther.phase3b, color: "#57534e" },
         { label: `세법 (P1 ${gTax.phase1} · P2 ${gTax.phase2} · P3 ${gTax.phase3a + gTax.phase3b})`, val: gTax.phase1 + gTax.phase2 + gTax.phase3a + gTax.phase3b, color: "#3730a3" },
         { label: `부동산·건축 (P1 ${gRe.phase1} · P2 ${gRe.phase2} · P3B ${gRe.phase3b})`, val: gRe.phase1 + gRe.phase2 + gRe.phase3a + gRe.phase3b, color: "#b91c1c" },
         { label: `금융·자본시장 (P1 ${gFin.phase1} · P3 ${gFin.phase3a + gFin.phase3b})`, val: gFin.phase1 + gFin.phase2 + gFin.phase3a + gFin.phase3b, color: "#15803d" },
         { label: `노동·복지 (P1 ${gLab.phase1} · P2 ${gLab.phase2} · P3B ${gLab.phase3b})`, val: gLab.phase1 + gLab.phase2 + gLab.phase3a + gLab.phase3b, color: "#0284c7" },
-        { label: `민법 (P1 ${gCiv.phase1} · P3B ${gCiv.phase3b})`, val: gCiv.phase1 + gCiv.phase2 + gCiv.phase3a + gCiv.phase3b, color: "#7c3aed" },
+        { label: `대한민국 육법 (P1 ${gSix.phase1} · P3B ${gSix.phase3b})`, val: gSix.phase1 + gSix.phase2 + gSix.phase3a + gSix.phase3b, color: "#7c3aed" },
       ]);
     }
 
@@ -1408,7 +1409,7 @@ uv run krlaw build-site</pre>
     }
 
     function domainBadge(item) {
-      const map = { "세법": "amber", "노동·복지": "indigo", "부동산·건축": "crimson", "금융·자본시장": "emerald", "민법": "indigo" };
+      const map = { "세법": "amber", "노동·복지": "indigo", "부동산·건축": "crimson", "금융·자본시장": "emerald", "대한민국 육법": "indigo", "기타 전 법령": "amber" };
       const cls = map[item.domain_group] || "amber";
       return `<span class="badge ${cls}" style="font-size:10.5px; margin-left:4px;">${esc(item.domain)}</span>`;
     }

@@ -1,7 +1,7 @@
 # KR-LAW VERIFY — 대한민국 전 법령 정형 검증 (Python AST + Z3 + Lean 4)
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](https://lean-lang.org/)
-[![Theorems Verified](https://img.shields.io/badge/Theorems-7%2C972%20Verified%20(0%20sorry)-15803d)](https://hediwg13.github.io/krlaw-verify/)
+[![Theorems Verified](https://img.shields.io/badge/Theorems-8%2C006%20Verified%20(0%20sorry)-15803d)](https://hediwg13.github.io/krlaw-verify/)
 [![Statutes](https://img.shields.io/badge/Statutes-5%2C633%20Korean%20Laws-3730a3)](https://hediwg13.github.io/krlaw-verify/)
 [![Tests](https://img.shields.io/badge/pytest-12%2F12%20passed-brightgreen)](#빠른-실행)
 

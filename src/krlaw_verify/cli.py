@@ -24,6 +24,7 @@ from krlaw_verify.analyzer.phase3b_prose import (
     REAL_ESTATE_PROSE_SPECS,
     REAL_LABOR_WELFARE_PROSE_SPECS,
     REAL_TAX_PROSE_SPECS,
+    SIX_CODES_PROSE_SPECS,
     extract_prose_candidates,
     verify_prose_rule_with_z3,
 )
@@ -154,6 +155,15 @@ CIVIL_CODE_FAMILIES = [
     "민법",
 ]
 
+SIX_CODES_FAMILIES = [
+    "대한민국헌법",
+    "민법",
+    "형법",
+    "상법",
+    "민사소송법",
+    "형사소송법",
+]
+
 
 def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> list[str]:
     if families:
@@ -170,6 +180,8 @@ def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> l
         return FINANCE_FAMILIES
     if preset == "civil-code":
         return CIVIL_CODE_FAMILIES
+    if preset == "six-codes":
+        return SIX_CODES_FAMILIES
     return DEFAULT_TAX_FAMILIES
 
 
@@ -413,6 +425,8 @@ def phase3b(
         specs = FINANCE_PROSE_SPECS
     elif preset == "civil-code":
         specs = CIVIL_CODE_PROSE_SPECS
+    elif preset == "six-codes":
+        specs = SIX_CODES_PROSE_SPECS
     else:
         specs = REAL_TAX_PROSE_SPECS
     all_results = []

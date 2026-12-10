@@ -1830,4 +1830,603 @@ CIVIL_CODE_PROSE_SPECS: list[ProseRuleSpec] = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Korean Six Codes (대한민국 육법: 헌법 · 형법 · 상법 · 민사소송법 · 형사소송법)
+# ---------------------------------------------------------------------------
+
+SIX_CODES_PROSE_SPECS: list[ProseRuleSpec] = [
+    ProseRuleSpec(
+        rule_id="PROSE_CONST_QUORUM_49_53_130",
+        statute_title="대한민국헌법",
+        article_ref="제49조·제53조제4항·제130조제1항 (국회 일반의결·거부권 재의결·개헌 3단계 의결정족수)",
+        line_no=345,
+        scale=1,
+        unit_label="의결코드",
+        korean_excerpt=(
+            "제49조(일반): 재적(300) 과반 출석 & 출석 과반 찬성(가부동수 부결) / "
+            "제53조④(재의결): 재적 과반 출석 & 출석 2/3 이상 / 제130조①(개헌): 재적 2/3(200석) 이상"
+        ),
+        variables=[
+            ProseVarSpec(name="mode", var_type="Int", min_val=0, max_val=2, description="0=일반의결, 1=거부권 재의결, 2=헌법개정"),
+            ProseVarSpec(name="attended", var_type="Int", min_val=0, max_val=300, description="출석의원 수(재적 300석)"),
+            ProseVarSpec(name="yesVotes", var_type="Int", min_val=0, max_val=300, description="찬성표 수"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="pass_general",
+                condition_expr="mode == 0 and attended > 150 and yesVotes * 2 > attended",
+                result_expr="100",
+                korean_clause="제49조 일반의결 가결: 출석 > 150 & 찬성 > 출석/2",
+            ),
+            ProseBranchSpec(
+                name="pass_veto_override",
+                condition_expr="mode == 1 and attended > 150 and yesVotes * 3 >= attended * 2",
+                result_expr="100",
+                korean_clause="제53조④ 거부권 재의결 확정: 출석 > 150 & 찬성 ≥ 출석×2/3",
+            ),
+            ProseBranchSpec(
+                name="pass_amendment",
+                condition_expr="mode == 2 and yesVotes >= 200",
+                result_expr="100",
+                korean_clause="제130조① 헌법개정안 가결: 재적 300석 중 2/3(200표) 이상",
+            ),
+            ProseBranchSpec(
+                name="rejected",
+                condition_expr=(
+                    "(mode == 0 and (attended <= 150 or yesVotes * 2 <= attended)) or "
+                    "(mode == 1 and (attended <= 150 or yesVotes * 3 < attended * 2)) or "
+                    "(mode == 2 and yesVotes < 200)"
+                ),
+                result_expr="0",
+                korean_clause="부결(가부동수·정족수 미달 포함, 0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(안건유형 × 출석 × 찬성) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="3종 가결 ↔ 부결 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_TIE",
+                kind="cliff_reversal",
+                description="제49조 일반의결(출석 300명): 찬성 150표(가부동수 부결) → 151표(가결) 1표 경계",
+                var_name="yesVotes",
+                boundary=151,
+                step=1,
+                branch_left=3,
+                branch_right=0,
+                fixed_vars={"mode": 0, "attended": 300},
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_VETO",
+                kind="cliff_reversal",
+                description="제53조④ 거부권 재의결(출석 300명): 찬성 199표(폐기) → 200표(법률 확정) 1표 경계",
+                var_name="yesVotes",
+                boundary=200,
+                step=1,
+                branch_left=3,
+                branch_right=1,
+                fixed_vars={"mode": 1, "attended": 300},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CONST_IMPEACH_65",
+        statute_title="대한민국헌법",
+        article_ref="제65조제2항 본문·단서 (탄핵소추 의결 정족수: 일반 과반 151표 vs 대통령 단서 2/3 200표)",
+        line_no=447,
+        scale=1,
+        unit_label="의결코드",
+        korean_excerpt=(
+            "본문(국무총리·장관·법관 등): 재적 과반(151표) 찬성 / "
+            "단서(대통령): 재적 3분의 2(200표) 이상 찬성"
+        ),
+        variables=[
+            ProseVarSpec(name="yesVotes", var_type="Int", min_val=0, max_val=300, description="탄핵소추 찬성표 수(재적 300석)"),
+            ProseVarSpec(name="isPresident", var_type="Bool", description="제65조제2항 단서 대통령 대상 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="impeach_general",
+                condition_expr="not isPresident and yesVotes >= 151",
+                result_expr="100",
+                korean_clause="일반 공직자 탄핵소추 가결(재적 과반 151표 이상)",
+            ),
+            ProseBranchSpec(
+                name="impeach_president",
+                condition_expr="isPresident and yesVotes >= 200",
+                result_expr="100",
+                korean_clause="단서: 대통령 탄핵소추 가결(재적 2/3 200표 이상)",
+            ),
+            ProseBranchSpec(
+                name="impeach_failed",
+                condition_expr="(not isPresident and yesVotes < 151) or (isPresident and yesVotes < 200)",
+                result_expr="0",
+                korean_clause="탄핵소추 부결(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(찬성표 × 대통령단서) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="일반가결·대통령가결·부결 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_PRES",
+                kind="cliff_reversal",
+                description="대통령 탄핵소추: 199표(부결) → 200표(권한정지·소추 가결) 1표 경계",
+                var_name="yesVotes",
+                boundary=200,
+                step=1,
+                branch_left=2,
+                branch_right=1,
+                fixed_vars={"isPresident": True},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CRIM_AGE_INSANITY_9_10",
+        statute_title="형법",
+        article_ref="제9조·제10조제1항~제3항 (형사미성년자 14세 + 심신장애 + 원인에 있어서 자유로운 행위 단서)",
+        line_no=72,
+        scale=1,
+        unit_label="책임도",
+        korean_excerpt=(
+            "제9조: 14세 미만 불벌(0) / 제10조① 심신상실 불벌(0) / 제10조② 심신미약 임의감경(50) / "
+            "제10조③: 위험 예견 자의 심신장애 야기 시 전2항 미적용(100)"
+        ),
+        variables=[
+            ProseVarSpec(name="age", var_type="Int", min_val=0, max_val=120, description="행위 시 만 연령(세)"),
+            ProseVarSpec(name="mentalState", var_type="Int", min_val=0, max_val=2, description="0=정상, 1=심신미약, 2=심신상실"),
+            ProseVarSpec(name="selfInduced", var_type="Bool", description="제10조제3항 자의 야기(원인에 있어서 자유로운 행위)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="minor_under_14",
+                condition_expr="age < 14",
+                result_expr="0",
+                korean_clause="제9조 형사미성년자(14세 미만): 불벌(0)",
+            ),
+            ProseBranchSpec(
+                name="insane_exempt",
+                condition_expr="age >= 14 and mentalState == 2 and not selfInduced",
+                result_expr="0",
+                korean_clause="제10조① 심신상실(비자의): 불벌(0)",
+            ),
+            ProseBranchSpec(
+                name="diminished_mitig",
+                condition_expr="age >= 14 and mentalState == 1 and not selfInduced",
+                result_expr="50",
+                korean_clause="제10조② 심신미약(비자의): 임의적 형 감경(50)",
+            ),
+            ProseBranchSpec(
+                name="full_liability",
+                condition_expr="age >= 14 and (mentalState == 0 or selfInduced)",
+                result_expr="100",
+                korean_clause="완전 형사책임(정상 또는 제10조③ 자의 야기 단서, 100)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(연령 × 심신상태 × 자의야기) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="형사미성년·심신상실·심신미약·완전책임 4분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_AGE14",
+                kind="cliff_reversal",
+                description="만 13세(촉법소년·불벌) → 만 14세 경계에서 형사처벌 책임 전면 개시",
+                var_name="age",
+                boundary=14,
+                step=1,
+                branch_left=0,
+                branch_right=3,
+                fixed_vars={"mentalState": 0, "selfInduced": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CRIM_PROBATION_62",
+        statute_title="형법",
+        article_ref="제62조제1항 본문·단서 (집행유예 3년 이하 징역·금고 요건 + 3년 결격기간 단서)",
+        line_no=414,
+        scale=1,
+        unit_label="허용코드",
+        korean_excerpt=(
+            "본문: 3년(36개월) 이하의 징역·금고 선고 시 집행유예 가능(100) / "
+            "단서: 금고 이상 확정~집행종료 후 3년 이내 범한 죄는 집행유예 불가(0)"
+        ),
+        variables=[
+            ProseVarSpec(name="prisonMonths", var_type="Int", min_val=1, max_val=240, description="선고 징역·금고형(개월)"),
+            ProseVarSpec(name="inDisqual", var_type="Bool", description="제62조제1항 단서 결격기간(금고↑ 종료 후 3년 내) 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="probation_eligible",
+                condition_expr="prisonMonths <= 36 and not inDisqual",
+                result_expr="100",
+                korean_clause="집행유예 가능: 선고형 ≤ 36개월 & 결격기간 미해당(100)",
+            ),
+            ProseBranchSpec(
+                name="probation_barred",
+                condition_expr="prisonMonths > 36 or inDisqual",
+                result_expr="0",
+                korean_clause="집행유예 불가(실형): 3년 초과 또는 단서 결격기간 해당(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(선고형 × 결격단서) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="집행유예 가능 ↔ 불가 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_36M",
+                kind="cliff_reversal",
+                description="징역 3년(36개월) → 3년 1개월(37개월) 경계에서 집행유예 자격 전면 소멸(실형 강제)",
+                var_name="prisonMonths",
+                boundary=37,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"inDisqual": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_COMM_AGM_368_434",
+        statute_title="상법",
+        article_ref="제368조제1항·제434조 (주주총회 보통결의 과반/1/4 vs 특별결의 2/3/1/3 정족수)",
+        line_no=3148,
+        scale=1,
+        unit_label="결의코드",
+        korean_excerpt=(
+            "제368조① 보통결의: 출석 과반 & 발행주식총수(1,200주) 1/4(300주) 이상 / "
+            "제434조 특별결의: 출석 2/3 이상 & 발행총수 1/3(400주) 이상"
+        ),
+        variables=[
+            ProseVarSpec(name="attended", var_type="Int", min_val=0, max_val=1200, description="출석 의결권 주식수(총 1,200주)"),
+            ProseVarSpec(name="yesShares", var_type="Int", min_val=0, max_val=1200, description="찬성 의결권 주식수"),
+            ProseVarSpec(name="isSpecial", var_type="Bool", description="제434조 특별결의(정관변경·합병 등) 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="ordinary_pass",
+                condition_expr="not isSpecial and yesShares * 2 > attended and yesShares >= 300",
+                result_expr="100",
+                korean_clause="제368조① 보통결의 가결: 출석 과반 & 발행총수 1/4(300주) 이상",
+            ),
+            ProseBranchSpec(
+                name="special_pass",
+                condition_expr="isSpecial and yesShares * 3 >= attended * 2 and yesShares >= 400",
+                result_expr="100",
+                korean_clause="제434조 특별결의 가결: 출석 2/3 이상 & 발행총수 1/3(400주) 이상",
+            ),
+            ProseBranchSpec(
+                name="rejected",
+                condition_expr=(
+                    "(not isSpecial and (yesShares * 2 <= attended or yesShares < 300)) or "
+                    "(isSpecial and (yesShares * 3 < attended * 2 or yesShares < 400))"
+                ),
+                result_expr="0",
+                korean_clause="결의 부결(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(출석 × 찬성 × 특별결의) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="보통가결·특별가결·부결 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_SPECIAL",
+                kind="cliff_reversal",
+                description="제434조 특별결의(출석 600주): 찬성 399주(부결) → 400주(가결) 1주 경계",
+                var_name="yesShares",
+                boundary=400,
+                step=1,
+                branch_left=2,
+                branch_right=1,
+                fixed_vars={"attended": 600, "isSpecial": True},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_COMM_PRESCRIPTION_64",
+        statute_title="상법",
+        article_ref="제64조 본문·단서 (상사소멸시효 5년 원칙 vs 타법 단기시효 우선 단서)",
+        line_no=385,
+        scale=1,
+        unit_label="효력",
+        korean_excerpt=(
+            "본문: 상행위 채권은 5년간 불행사 시 소멸 / "
+            "단서: 다른 법령에 이보다 단기의 시효 규정이 있으면 그 단기시효(예: 1년·3년) 우선 적용"
+        ),
+        variables=[
+            ProseVarSpec(name="elapsedYears", var_type="Int", min_val=0, max_val=20, description="채권 불행사 경과연수"),
+            ProseVarSpec(name="shortLimit", var_type="Int", min_val=1, max_val=10, description="타법 단기시효 기간(없으면 10)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="alive",
+                condition_expr="(shortLimit < 5 and elapsedYears < shortLimit) or (shortLimit >= 5 and elapsedYears < 5)",
+                result_expr="100",
+                korean_clause="상사채권 존속(min(5년, 타법단기) 미만, 100)",
+            ),
+            ProseBranchSpec(
+                name="extinguished",
+                condition_expr="(shortLimit < 5 and elapsedYears >= shortLimit) or (shortLimit >= 5 and elapsedYears >= 5)",
+                result_expr="0",
+                korean_clause="상사소멸시효 완성(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(경과연수 × 단기시효단서) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="존속 ↔ 시효완성 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_5YR",
+                kind="cliff_reversal",
+                description="일반 상사채권 4년→5년 경계에서 소멸시효 완성",
+                var_name="elapsedYears",
+                boundary=5,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"shortLimit": 10},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVPROC_APPEAL_173_396",
+        statute_title="민사소송법",
+        article_ref="제396조·제173조제1항 본문·단서 (항소 불변기간 14일 + 추후보완 국내 14일 vs 외국 단서 30일)",
+        line_no=1152,
+        scale=1,
+        unit_label="적법도",
+        korean_excerpt=(
+            "제396조: 판결서 송달 후 14일(2주) 불변기간 / "
+            "제173조①: 귀책사유 없을 시 사유종료 후 14일 내 추후보완(다만, 외국 체류 당사자는 30일)"
+        ),
+        variables=[
+            ProseVarSpec(name="daysSinceServe", var_type="Int", min_val=0, max_val=365, description="판결서 송달 후 경과일수"),
+            ProseVarSpec(name="noFault", var_type="Bool", description="당사자 귀책사유 없음 여부"),
+            ProseVarSpec(name="daysSinceCure", var_type="Int", min_val=0, max_val=365, description="장애사유 종료 후 경과일수"),
+            ProseVarSpec(name="wasAbroad", var_type="Bool", description="제173조제1항 단서 외국 체류 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="timely_appeal",
+                condition_expr="daysSinceServe <= 14",
+                result_expr="100",
+                korean_clause="제396조: 14일 이내 적법 항소(100)",
+            ),
+            ProseBranchSpec(
+                name="cured_domestic",
+                condition_expr="daysSinceServe > 14 and noFault and not wasAbroad and daysSinceCure <= 14",
+                result_expr="100",
+                korean_clause="제173조① 본문: 국내 추후보완(사유종료 14일 내, 100)",
+            ),
+            ProseBranchSpec(
+                name="cured_abroad",
+                condition_expr="daysSinceServe > 14 and noFault and wasAbroad and daysSinceCure <= 30",
+                result_expr="100",
+                korean_clause="제173조① 단서: 외국 체류 추후보완(사유종료 30일 내, 100)",
+            ),
+            ProseBranchSpec(
+                name="dismissed",
+                condition_expr=(
+                    "daysSinceServe > 14 and ("
+                    "not noFault or (not wasAbroad and daysSinceCure > 14) or (wasAbroad and daysSinceCure > 30))"
+                ),
+                result_expr="0",
+                korean_clause="불변기간 도과 항소 각하(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="4변수(송달일·무과실·사유종료일·외국단서) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="적법·국내보완·외국보완·각하 4분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_14D",
+                kind="cliff_reversal",
+                description="판결서 송달 후 14일 → 15일(+1일) 도과 시 항소권 전면 소멸(각하)",
+                var_name="daysSinceServe",
+                boundary=15,
+                step=1,
+                branch_left=0,
+                branch_right=3,
+                fixed_vars={"noFault": False, "daysSinceCure": 0, "wasAbroad": False},
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_ABROAD30",
+                kind="cliff_reversal",
+                description="제173조① 단서 외국 체류 당사자 추후보완 30일 → 31일 경계 각하",
+                var_name="daysSinceCure",
+                boundary=31,
+                step=1,
+                branch_left=2,
+                branch_right=3,
+                fixed_vars={"daysSinceServe": 40, "noFault": True, "wasAbroad": True},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVPROC_RETRIAL_456",
+        statute_title="민사소송법",
+        article_ref="제456조제1항·제3항 (재심의 소 이중 제척기간: 사유 안 날 30일 ∧ 판결확정 5년)",
+        line_no=2939,
+        scale=1,
+        unit_label="적법도",
+        korean_excerpt="제1항: 재심사유 안 날부터 30일 이내 / 제3항: 판결 확정 후 5년(1,825일) 경과 시 제기 불가",
+        variables=[
+            ProseVarSpec(name="daysAware", var_type="Int", min_val=0, max_val=365, description="재심사유 안 날로부터 경과일수"),
+            ProseVarSpec(name="daysFinal", var_type="Int", min_val=0, max_val=3650, description="판결 확정일로부터 경과일수"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="retrial_valid",
+                condition_expr="daysAware <= 30 and daysFinal <= 1825",
+                result_expr="100",
+                korean_clause="재심의 소 적법 제기(안 날 30일 이내 & 확정 5년 이내)",
+            ),
+            ProseBranchSpec(
+                name="retrial_barred",
+                condition_expr="daysAware > 30 or daysFinal > 1825",
+                result_expr="0",
+                korean_clause="제척기간 도과 재심 각하(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(안날 × 확정일) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="적법 ↔ 각하 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_30D",
+                kind="cliff_reversal",
+                description="재심사유 인지 후 30일 → 31일(+1일) 도과 시 재심 각하 절벽",
+                var_name="daysAware",
+                boundary=31,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"daysFinal": 100},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CRIMPROC_LIMIT_249_IMPRISON",
+        statute_title="형사소송법",
+        article_ref="제249조제1항제3호·제4호·제5호 (징역·금고 공소시효 문언 중복 결함 실증!)",
+        line_no=2255,
+        scale=1,
+        unit_label="년",
+        korean_excerpt=(
+            "제3호: 장기 10년 이상 -> 10년 / 제4호(문언 그대로): 장기 10년 미만 -> 7년 (하한 '5년 이상' 누락!) / "
+            "제5호(문언 그대로): 장기 5년 미만 -> 5년 [Z3가 1~4년 구간 중복 반례 포착!]"
+        ),
+        variables=[
+            ProseVarSpec(name="maxYears", var_type="Int", min_val=1, max_val=50, description="법정형 징역·금고 장기(년)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="item3_ge10",
+                condition_expr="maxYears >= 10",
+                result_expr="10",
+                korean_clause="제3호: 장기 10년 이상 -> 공소시효 10년",
+            ),
+            ProseBranchSpec(
+                name="item4_lt10_literal",
+                condition_expr="maxYears < 10",
+                result_expr="7",
+                korean_clause="제4호(문언 그대로): 장기 10년 미만 -> 공소시효 7년 ('5년 이상' 하한 누락!)",
+            ),
+            ProseBranchSpec(
+                name="item5_lt5_literal",
+                condition_expr="maxYears < 5",
+                result_expr="5",
+                korean_clause="제5호(문언 그대로): 장기 5년 미만 -> 공소시효 5년",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="법정형 장기(1~50년) 전 구간 완전성"),
+            ProseCheckSpec(
+                check_id="DIS_LITERAL_OVERLAP",
+                kind="disjointness",
+                description="제4호('10년 미만'→7년) ↔ 제5호('5년 미만'→5년) 문언 그대로 중복 반례 검출!",
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CRIMPROC_LIMIT_249_SUSP",
+        statute_title="형사소송법",
+        article_ref="제249조제1항제5호·제6호·제7호 (자격정지 공소시효 문언 중복 결함 실증!)",
+        line_no=2255,
+        scale=1,
+        unit_label="년",
+        korean_excerpt=(
+            "제5호: 장기 10년 이상의 자격정지 -> 5년 / 제6호(문언 그대로): 장기 5년 이상의 자격정지 -> 3년 (상한 '10년 미만' 누락!) / "
+            "제7호: 장기 5년 미만의 자격정지 -> 1년 [Z3가 10년 이상 중복 반례 포착!]"
+        ),
+        variables=[
+            ProseVarSpec(name="suspYears", var_type="Int", min_val=1, max_val=30, description="법정형 자격정지 장기(년)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="item5_ge10_literal",
+                condition_expr="suspYears >= 10",
+                result_expr="5",
+                korean_clause="제5호(문언 그대로): 장기 10년 이상의 자격정지 -> 공소시효 5년",
+            ),
+            ProseBranchSpec(
+                name="item6_ge5_literal",
+                condition_expr="suspYears >= 5",
+                result_expr="3",
+                korean_clause="제6호(문언 그대로): 장기 5년 이상의 자격정지 -> 공소시효 3년 ('10년 미만' 상한 누락!)",
+            ),
+            ProseBranchSpec(
+                name="item7_lt5",
+                condition_expr="suspYears < 5",
+                result_expr="1",
+                korean_clause="제7호: 장기 5년 미만의 자격정지 -> 공소시효 1년",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="자격정지 장기(1~30년) 전 구간 완전성"),
+            ProseCheckSpec(
+                check_id="DIS_SUSP_OVERLAP",
+                kind="disjointness",
+                description="제5호('10년 이상'→5년) ↔ 제6호('5년 이상'→3년) 문언 그대로 중복 반례 검출!",
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CRIMPROC_DETENTION_92",
+        statute_title="형사소송법",
+        article_ref="제92조제1항·제2항 본문·단서 (구속기간 최대 한도: 1심 6개월 vs 상소심 단서 8개월)",
+        line_no=708,
+        scale=1,
+        unit_label="적법도",
+        korean_excerpt=(
+            "제1항·제2항 본문: 기본 2개월 + 2개월 단위 2차 갱신(최대 6개월) / "
+            "제2항 단서: 상소심 추가심리 필요 시 3차 갱신(최대 8개월)"
+        ),
+        variables=[
+            ProseVarSpec(name="monthsDetained", var_type="Int", min_val=0, max_val=18, description="심급 내 구속기간(개월)"),
+            ProseVarSpec(name="isAppellate", var_type="Bool", description="제2항 단서 상소심 추가심리 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="valid_trial",
+                condition_expr="not isAppellate and monthsDetained <= 6",
+                result_expr="100",
+                korean_clause="1심 적법 구속(최대 6개월 이내, 100)",
+            ),
+            ProseBranchSpec(
+                name="valid_appellate",
+                condition_expr="isAppellate and monthsDetained <= 8",
+                result_expr="100",
+                korean_clause="단서: 상소심 적법 구속(3차 갱신 최대 8개월 이내, 100)",
+            ),
+            ProseBranchSpec(
+                name="must_release",
+                condition_expr="(not isAppellate and monthsDetained > 6) or (isAppellate and monthsDetained > 8)",
+                result_expr="0",
+                korean_clause="구속기간 만료(즉시 석방 의무, 0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(구속기간 × 상소심단서) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="1심적법·상소심적법·만료석방 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_6M",
+                kind="cliff_reversal",
+                description="1심 구속 6개월 → 7개월 경계에서 구속기간 만료(즉시 석방 의무)",
+                var_name="monthsDetained",
+                boundary=7,
+                step=1,
+                branch_left=0,
+                branch_right=2,
+                fixed_vars={"isAppellate": False},
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_8M",
+                kind="cliff_reversal",
+                description="상소심 단서 구속 8개월 → 9개월 경계에서 구속기간 만료(즉시 석방 의무)",
+                var_name="monthsDetained",
+                boundary=9,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+                fixed_vars={"isAppellate": True},
+            ),
+        ],
+    ),
+]
+
+
+
 
