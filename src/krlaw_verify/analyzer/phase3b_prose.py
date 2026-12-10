@@ -903,3 +903,551 @@ REAL_LABOR_WELFARE_PROSE_SPECS: list[ProseRuleSpec] = [
     ),
 ]
 
+
+# ---------------------------------------------------------------------------
+# Real Estate / Construction / Housing Prose Clause Specs (2순위: 부동산·건축·주거)
+# ---------------------------------------------------------------------------
+
+REAL_ESTATE_PROSE_SPECS: list[ProseRuleSpec] = [
+    ProseRuleSpec(
+        rule_id="PROSE_HOUSING_LEASE_PRIORITY",
+        statute_title="주택임대차보호법 시행령",
+        article_ref="제10조제1항·제11조제1호 (서울 소액임차인 최우선변제 1억6,500만원 수직 절벽)",
+        line_no=160,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "제11조제1호(서울): 보증금 1억6,500만원 이하 임차인에 한하여 "
+            "제10조제1항제1호: 최대 5,500만원 최우선변제 / 1억6,500만원 1원 초과 시 0원 전액 탈락"
+        ),
+        variables=[
+            ProseVarSpec(name="deposit", var_type="Int", min_val=0, description="서울 주택 임대차 보증금(원)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="full_deposit",
+                condition_expr="deposit <= 55000000",
+                result_expr="deposit",
+                korean_clause="보증금 ≤ 5,500만원: 보증금 전액 최우선변제",
+            ),
+            ProseBranchSpec(
+                name="capped_55m",
+                condition_expr="deposit > 55000000 and deposit <= 165000000",
+                result_expr="55000000",
+                korean_clause="5,500만원 < 보증금 ≤ 1억6,500만원: 5,500만원 한도 최우선변제",
+            ),
+            ProseBranchSpec(
+                name="ineligible_zero",
+                condition_expr="deposit > 165000000",
+                result_expr="0",
+                korean_clause="보증금 > 1억6,500만원: 소액임차인 제외(최우선변제 0원)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="보증금 전 구간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="전액·한도·배제 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CONT_55M",
+                kind="boundary_continuity",
+                description="5,500만원 상한 진입 경계 연속성",
+                var_name="deposit",
+                boundary=55000000,
+                branch_left=0,
+                branch_right=1,
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_165M",
+                kind="cliff_reversal",
+                description="서울 보증금 1억6,500만원 → 1억6,500만1원 1원 초과 시 최우선변제 5,500만원 전액 증발 절벽",
+                var_name="deposit",
+                boundary=165000001,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_BROKERAGE_RENT_50M",
+        statute_title="공인중개사법 시행규칙",
+        article_ref="제20조제5항제1호 본문·단서 (임대차 환산거래금액 5,000만원 ×70/×100 수직 점프)",
+        line_no=310,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "본문: 거래금액 = 보증금 + 월차임 × 100 / "
+            "다만, 합산금액이 5천만원 미만인 경우에는 보증금 + 월차임 × 70 적용"
+        ),
+        variables=[
+            ProseVarSpec(name="deposit", var_type="Int", min_val=0, description="임대차 보증금(원)"),
+            ProseVarSpec(name="rent", var_type="Int", min_val=0, description="월 차임(원)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="proviso_70x",
+                condition_expr="deposit + rent * 100 < 50000000",
+                result_expr="deposit + rent * 70",
+                korean_clause="단서: (보증금 + 월세×100) < 5천만원 -> 보증금 + 월세×70",
+            ),
+            ProseBranchSpec(
+                name="main_100x",
+                condition_expr="deposit + rent * 100 >= 50000000",
+                result_expr="deposit + rent * 100",
+                korean_clause="본문: (보증금 + 월세×100) ≥ 5천만원 -> 보증금 + 월세×100",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(보증금 × 월세) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="단서(×70) ↔ 본문(×100) 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_50M",
+                kind="cliff_reversal",
+                description="보증금 1,000만원에서 월세 399,999원→400,000원(+1원) 시 중개보수 환산거래금액 +1,200만원(+31.6%) 수직 점프",
+                var_name="rent",
+                boundary=400000,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"deposit": 10000000},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_COMM_LEASE_900M",
+        statute_title="상가건물 임대차보호법 시행령",
+        article_ref="제2조제1항제1호·법 제2조 (서울 상가 환산보증금 9억원 적용범위 경계)",
+        line_no=25,
+        scale=1,
+        unit_label="보호등급",
+        korean_excerpt=(
+            "서울특별시 환산보증금(보증금 + 월차임×100) ≤ 9억원 -> 법 전면적용(5% 증액상한·우선변제 포함) / "
+            "9억원 초과 -> 대항력·갱신요구권·권리금 특례만 일부 적용"
+        ),
+        variables=[
+            ProseVarSpec(name="deposit", var_type="Int", min_val=0, description="상가 보증금(원)"),
+            ProseVarSpec(name="rent", var_type="Int", min_val=0, description="월 차임(원)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="full_protection",
+                condition_expr="deposit + rent * 100 <= 900000000",
+                result_expr="100",
+                korean_clause="환산보증금 ≤ 9억원: 상가임대차법 전면 보호(100)",
+            ),
+            ProseBranchSpec(
+                name="partial_only",
+                condition_expr="deposit + rent * 100 > 900000000",
+                result_expr="40",
+                korean_clause="환산보증금 > 9억원: 5% 증액상한 등 배제, 특례 일부만 보호(40)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(보증금 × 월세) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="전면보호 ↔ 일부보호 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_900M",
+                kind="cliff_reversal",
+                description="서울 환산보증금 9억원 1원 초과 시 5% 임대료 상한·우선변제 등 핵심 보호 일괄 배제",
+                var_name="deposit",
+                boundary=900000001,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"rent": 0},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_HOUSING_RENEWAL_6_3",
+        statute_title="주택임대차보호법",
+        article_ref="제6조의3제1항 본문·각 호 (계약갱신요구권 6~2개월 기간 + 실거주·2기연체 거절 단서)",
+        line_no=135,
+        scale=1,
+        unit_label="년",
+        korean_excerpt=(
+            "만료 6개월~2개월 전(60~180일) 갱신요구 시 2년 연장 / "
+            "다만, 2기 차임연체 또는 임대인(직계존비속) 실거주 사유 시 정당 거절"
+        ),
+        variables=[
+            ProseVarSpec(name="daysBeforeEnd", var_type="Int", min_val=0, max_val=730, description="계약만료 전 잔여일수"),
+            ProseVarSpec(name="actualResidence", var_type="Bool", description="제8호 임대인 실거주 사유"),
+            ProseVarSpec(name="rentArrears2", var_type="Bool", description="제1호 2기 차임 연체 사유"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="renewal_granted",
+                condition_expr="daysBeforeEnd >= 60 and daysBeforeEnd <= 180 and not actualResidence and not rentArrears2",
+                result_expr="2",
+                korean_clause="기간 충족(60~180일) & 거절사유 없음 -> 2년 계약갱신 보장",
+            ),
+            ProseBranchSpec(
+                name="refused_statutory",
+                condition_expr="daysBeforeEnd >= 60 and daysBeforeEnd <= 180 and (actualResidence or rentArrears2)",
+                result_expr="0",
+                korean_clause="제1항 각 호 정당 거절(실거주 또는 2기 연체) -> 갱신 불가(0년)",
+            ),
+            ProseBranchSpec(
+                name="out_of_window",
+                condition_expr="daysBeforeEnd < 60 or daysBeforeEnd > 180",
+                result_expr="0",
+                korean_clause="행사기간(6~2개월 전) 도과·미도래 -> 갱신요구 불가(0년)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(잔여일수 × 실거주 × 2기연체) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="갱신인정·정당거절·기간도과 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_60D",
+                kind="cliff_reversal",
+                description="만료 60일 전 → 59일 전 하루 경과로 2년 계약갱신요구권 전면 소멸",
+                var_name="daysBeforeEnd",
+                boundary=60,
+                step=1,
+                branch_left=2,
+                branch_right=0,
+                fixed_vars={"actualResidence": False, "rentArrears2": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_RENT_CAP_5PCT",
+        statute_title="주택임대차보호법",
+        article_ref="제7조제1항·제2항 (차임·보증금 1년 내 증액 금지 & 5% 상한)",
+        line_no=168,
+        scale=100,
+        unit_label="%",
+        korean_excerpt=(
+            "제1항: 계약·증액 후 1년(12개월) 이내 증액청구 불가 / "
+            "제2항: 증액청구는 약정 차임·보증금의 20분의 1(5% = 500bps) 초과 금지"
+        ),
+        variables=[
+            ProseVarSpec(name="monthsElapsed", var_type="Int", min_val=0, max_val=120, description="직전 계약·증액 후 경과월수"),
+            ProseVarSpec(name="reqBps", var_type="Int", min_val=0, max_val=10000, description="청구 증액률(bps, 500=5%)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="barred_1yr",
+                condition_expr="monthsElapsed < 12",
+                result_expr="0",
+                korean_clause="제1항 후단: 12개월 미만 -> 증액청구 전면 금지(0%)",
+            ),
+            ProseBranchSpec(
+                name="within_5pct",
+                condition_expr="monthsElapsed >= 12 and reqBps <= 500",
+                result_expr="reqBps",
+                korean_clause="12개월 이상 & 5% 이하 -> 청구 증액률 유효",
+            ),
+            ProseBranchSpec(
+                name="capped_5pct",
+                condition_expr="monthsElapsed >= 12 and reqBps > 500",
+                result_expr="500",
+                korean_clause="제2항: 5% 초과 청구 -> 5%(500bps) 상한 강제 제한",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(경과월수 × 청구증액률) 전 구간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="1년금지·유효·5%상한 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CONT_5PCT",
+                kind="boundary_continuity",
+                description="5% 상한 경계(500bps) 연속성 검증",
+                var_name="reqBps",
+                boundary=500,
+                branch_left=1,
+                branch_right=2,
+                fixed_vars={"monthsElapsed": 12},
+            ),
+        ],
+    ),
+]
+
+
+# ---------------------------------------------------------------------------
+# Finance / Capital Markets Prose Clause Specs (3순위: 금융·자본시장)
+# ---------------------------------------------------------------------------
+
+FINANCE_PROSE_SPECS: list[ProseRuleSpec] = [
+    ProseRuleSpec(
+        rule_id="PROSE_LOAN_USURY_20_60",
+        statute_title="대부업 등의 등록 및 금융이용자 보호에 관한 법률 시행령",
+        article_ref="제5조·제5조의2 (최고이자율 연 20% 초과 무효 & 연 60% 초과 대부계약 전부 무효 절벽)",
+        line_no=160,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "제5조: 연 20%(2,000bps) 초과 이자 부분 무효 / "
+            "제5조의2: 연 60%(6,000bps) 초과 시 반사회적 대부계약으로 원금·이자 전부 무효 (원금 1,000만원 기준)"
+        ),
+        variables=[
+            ProseVarSpec(name="rateBps", var_type="Int", min_val=0, max_val=20000, description="약정 연이자율(bps, 2000=20%, 6000=60%)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="legal_rate",
+                condition_expr="rateBps <= 2000",
+                result_expr="10000000 + 1000 * rateBps",
+                korean_clause="연 20% 이하: 원금 1,000만원 + 약정이자 전액 유효",
+            ),
+            ProseBranchSpec(
+                name="excess_interest_void",
+                condition_expr="rateBps > 2000 and rateBps <= 6000",
+                result_expr="12000000",
+                korean_clause="연 20% 초과 ~ 60% 이하: 20% 초과 이자만 무효 (1,200만원 유효)",
+            ),
+            ProseBranchSpec(
+                name="contract_all_void",
+                condition_expr="rateBps > 6000",
+                result_expr="0",
+                korean_clause="제5조의2: 연 60% 초과 -> 반사회적 대부계약 원금·이자 전부 무효(0원)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="약정 이자율 전 구간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="적법·초과무효·전부무효 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CONT_20PCT",
+                kind="boundary_continuity",
+                description="연 20% 최고이자율 상한 경계(2,000bps) 연속성",
+                var_name="rateBps",
+                boundary=2000,
+                branch_left=0,
+                branch_right=1,
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_60PCT",
+                kind="cliff_reversal",
+                description="연 60.00% → 60.01%(+1bp) 경계에서 채권 회수액 1,200만원 → 0원 전부 무효 수직 절벽",
+                var_name="rateBps",
+                boundary=6001,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_DEPOSIT_INS_100M",
+        statute_title="예금자보호법",
+        article_ref="제32조제1항·제2항 & 시행령 제18조제3항 (1억원 보호한도 + 퇴직연금 채무공제 배제 단서)",
+        line_no=480,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "법 제32조: 예금채권 - 채무(한도 1억원, 2025.1.21 개정) / "
+            "시행령 제18조제3항: 확정기여형·IRP 퇴직연금은 채무 공제 배제(다만 담보제공·서면동의 시 공제)"
+        ),
+        variables=[
+            ProseVarSpec(name="deposit", var_type="Int", min_val=0, description="예금채권 합계액(원)"),
+            ProseVarSpec(name="debt", var_type="Int", min_val=0, description="부보금융회사 채무 합계액(원)"),
+            ProseVarSpec(name="isRetirement", var_type="Bool", description="DC/IRP 퇴직연금 계좌 여부"),
+            ProseVarSpec(name="hasConsent", var_type="Bool", description="담보제공·서면동의 단서 해당 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="ret_under_cap",
+                condition_expr="isRetirement and not hasConsent and deposit <= 100000000",
+                result_expr="deposit",
+                korean_clause="퇴직연금(비동의) & 1억 이하: 채무 공제 없이 전액 보호",
+            ),
+            ProseBranchSpec(
+                name="ret_capped",
+                condition_expr="isRetirement and not hasConsent and deposit > 100000000",
+                result_expr="100000000",
+                korean_clause="퇴직연금(비동의) & 1억 초과: 1억원 한도 보호",
+            ),
+            ProseBranchSpec(
+                name="gen_zero",
+                condition_expr="(not isRetirement or hasConsent) and deposit <= debt",
+                result_expr="0",
+                korean_clause="일반예금(또는 동의) & 예금 ≤ 채무: 상계 후 보호액 0원",
+            ),
+            ProseBranchSpec(
+                name="gen_under_cap",
+                condition_expr="(not isRetirement or hasConsent) and deposit > debt and deposit - debt <= 100000000",
+                result_expr="deposit - debt",
+                korean_clause="일반예금 & 순예금 ≤ 1억: (예금 - 채무) 전액 보호",
+            ),
+            ProseBranchSpec(
+                name="gen_capped",
+                condition_expr="(not isRetirement or hasConsent) and deposit - debt > 100000000",
+                result_expr="100000000",
+                korean_clause="일반예금 & 순예금 > 1억: 1억원 한도 보호",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(예금 × 채무 × 퇴직연금 × 동의단서) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="5개 분기 상호배타성 검증"),
+            ProseCheckSpec(
+                check_id="CONT_100M",
+                kind="boundary_continuity",
+                description="1억원 보호한도 진입 경계 연속성",
+                var_name="deposit",
+                boundary=100000000,
+                branch_left=0,
+                branch_right=1,
+                fixed_vars={"debt": 50000000, "isRetirement": True, "hasConsent": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_EXT_AUDIT_5",
+        statute_title="주식회사 등의 외부감사에 관한 법률 시행령",
+        article_ref="제5조제1항 (자산 500억·매출 500억·4개 지표 중 2개 이상 외부감사 대상 4변수 조합)",
+        line_no=75,
+        scale=1,
+        unit_label="의무코드",
+        korean_excerpt=(
+            "자산 ≥ 500억 OR 매출 ≥ 500억 OR "
+            "[자산 ≥ 120억, 부채 ≥ 70억, 매출 ≥ 100억, 종업원 ≥ 100명] 중 2개 이상 해당 시 외부감사 의무"
+        ),
+        variables=[
+            ProseVarSpec(name="assets", var_type="Int", min_val=0, description="직전 사업연도 말 자산총액(억원)"),
+            ProseVarSpec(name="rev", var_type="Int", min_val=0, description="직전 사업연도 매출액(억원)"),
+            ProseVarSpec(name="debt", var_type="Int", min_val=0, description="직전 사업연도 말 부채총액(억원)"),
+            ProseVarSpec(name="emp", var_type="Int", min_val=0, description="종업원 수(명)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="audit_required",
+                condition_expr=(
+                    "assets >= 500 or rev >= 500 or "
+                    "(assets >= 120 and debt >= 70) or (assets >= 120 and rev >= 100) or "
+                    "(assets >= 120 and emp >= 100) or (debt >= 70 and rev >= 100) or "
+                    "(debt >= 70 and emp >= 100) or (rev >= 100 and emp >= 100)"
+                ),
+                result_expr="100",
+                korean_clause="외부감사 의무 대상(100): 단독 기준 또는 4개 지표 중 2개 이상 충족",
+            ),
+            ProseBranchSpec(
+                name="audit_exempt",
+                condition_expr=(
+                    "assets < 500 and rev < 500 and not ("
+                    "(assets >= 120 and debt >= 70) or (assets >= 120 and rev >= 100) or "
+                    "(assets >= 120 and emp >= 100) or (debt >= 70 and rev >= 100) or "
+                    "(debt >= 70 and emp >= 100) or (rev >= 100 and emp >= 100))"
+                ),
+                result_expr="0",
+                korean_clause="외부감사 면제(0): 모든 기준 미충족",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="4변수(자산·매출·부채·종업원) 조합 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="외감 대상 ↔ 면제 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_EMP100",
+                kind="cliff_reversal",
+                description="자산 120억원 기업이 종업원 99명 → 100명(+1명) 증가 시 외부감사 의무 즉시 발동",
+                var_name="emp",
+                boundary=100,
+                step=1,
+                branch_left=1,
+                branch_right=0,
+                fixed_vars={"assets": 120, "debt": 50, "rev": 80},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CAPITAL_5PCT_147",
+        statute_title="자본시장과 금융투자업에 관한 법률",
+        article_ref="제147조제1항 (주권상장법인 5% 대량보유 보고 의무 + ETF 제외 단서)",
+        line_no=3210,
+        scale=100,
+        unit_label="%기준",
+        korean_excerpt=(
+            "주권상장법인 주식등 5%(500bps) 이상 보유 시 5일 이내 금융위·거래소 보고 / "
+            "제234조 상장지수집합투자기구(ETF) 투자회사 주식은 제외"
+        ),
+        variables=[
+            ProseVarSpec(name="stakeBps", var_type="Int", min_val=0, max_val=10000, description="보유 지분율(bps, 500=5%)"),
+            ProseVarSpec(name="isEtf", var_type="Bool", description="제234조 ETF 투자회사 주식 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="etf_excluded",
+                condition_expr="isEtf",
+                result_expr="0",
+                korean_clause="제147조제1항 괄호 단서: ETF 투자회사 주식 보고 제외",
+            ),
+            ProseBranchSpec(
+                name="below_5pct",
+                condition_expr="not isEtf and stakeBps < 500",
+                result_expr="0",
+                korean_clause="지분율 5% 미만: 대량보유 보고 의무 없음",
+            ),
+            ProseBranchSpec(
+                name="report_5pct",
+                condition_expr="not isEtf and stakeBps >= 500",
+                result_expr="500",
+                korean_clause="지분율 5% 이상: 5일 이내 금융위·거래소 보고 의무 발동",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(지분율 × ETF단서) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="ETF제외·5%미만·보고의무 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_5PCT",
+                kind="cliff_reversal",
+                description="지분율 4.99% → 5.00%(+1bp) 경계에서 5일 내 대량보유 공시 의무 즉시 발동",
+                var_name="stakeBps",
+                boundary=500,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+                fixed_vars={"isEtf": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_AML_CTR_10M",
+        statute_title="특정 금융거래정보의 보고 및 이용 등에 관한 법률 시행령",
+        article_ref="제8조의2 (고액현금거래보고 CTR 1,000만원 경계 + 100만원 이하 원화송금 제외 단서)",
+        line_no=210,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "1거래일 동일인 현금거래 합산 1,000만원 이상 시 FIU 보고 의무 / "
+            "제4항제1호: 100만원 이하 원화 송금(무통장입금 포함)은 합산 제외"
+        ),
+        variables=[
+            ProseVarSpec(name="dailyCash", var_type="Int", min_val=0, description="1거래일 현금거래액(원)"),
+            ProseVarSpec(name="isSmallWire", var_type="Bool", description="원화 송금(무통장입금) 거래 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="excluded_small_wire",
+                condition_expr="isSmallWire and dailyCash <= 1000000",
+                result_expr="0",
+                korean_clause="제4항제1호: 100만원 이하 원화 송금 합산 제외",
+            ),
+            ProseBranchSpec(
+                name="below_10m",
+                condition_expr="(not isSmallWire or dailyCash > 1000000) and dailyCash < 10000000",
+                result_expr="0",
+                korean_clause="1,000만원 미만: CTR 보고 대상 아님",
+            ),
+            ProseBranchSpec(
+                name="ctr_required",
+                condition_expr="(not isSmallWire or dailyCash > 1000000) and dailyCash >= 10000000",
+                result_expr="10000000",
+                korean_clause="1,000만원 이상: 고액현금거래보고(CTR) 의무 발동",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(거래액 × 원화송금단서) 전 공간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="제외·미만·CTR보고 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_10M",
+                kind="cliff_reversal",
+                description="1일 현금거래 9,999,999원 → 10,000,000원(+1원) 경계에서 FIU 고액현금거래보고 의무 즉시 발동",
+                var_name="dailyCash",
+                boundary=10000000,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+                fixed_vars={"isSmallWire": False},
+            ),
+        ],
+    ),
+]
+
+

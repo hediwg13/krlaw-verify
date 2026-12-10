@@ -1,0 +1,3046 @@
+[
+  {
+    "defect_id": "MISS_0001",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001525",
+    "source_statute_title": "외국환거래법",
+    "source_ref": {
+      "article": 9,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": 1,
+      "item_sub": 0
+    },
+    "target_statute_id": "001525",
+    "target_statute_title": "외국환거래법",
+    "target_ref": {
+      "article": 71,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제71조",
+    "context_snippet": "자\"는 \"외국환중개\"로 본다), 제447조제2항 및 제449조제1항(제29호 중 제71조를 위반한 자에 한정한다)ㆍ제4항",
+    "line_no": 177,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0001",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0002",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001525",
+    "source_statute_title": "외국환거래법",
+    "source_ref": {
+      "article": 9,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "001525",
+    "target_statute_title": "외국환거래법",
+    "target_ref": {
+      "article": 57,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제57조",
+    "context_snippet": ", 제28조, 제44조, 제47조(제1항 중 제18조에 관한 부분은 제외한다), 제57조(제3항은 제외하며, 이 경우 \"금융상품직접판매업자\"는 \"외국환중개회사\"로 본다)",
+    "line_no": 178,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0002",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0003",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001525",
+    "source_statute_title": "외국환거래법",
+    "source_ref": {
+      "article": 9,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "001525",
+    "target_statute_title": "외국환거래법",
+    "target_ref": {
+      "article": 64,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제64조",
+    "context_snippet": "항은 제외하며, 이 경우 \"금융상품직접판매업자\"는 \"외국환중개회사\"로 본다)부터 제64조까지 및 제69조제1항(제1호부터 제5호까지 및 제12호에 한정한다)ㆍ제2항(제1",
+    "line_no": 178,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0003",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0004",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001525",
+    "source_statute_title": "외국환거래법",
+    "source_ref": {
+      "article": 9,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "001525",
+    "target_statute_title": "외국환거래법",
+    "target_ref": {
+      "article": 69,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제69조제1항",
+    "context_snippet": "이 경우 \"금융상품직접판매업자\"는 \"외국환중개회사\"로 본다)부터 제64조까지 및 제69조제1항(제1호부터 제5호까지 및 제12호에 한정한다)ㆍ제2항(제1호 및 제2호에 한정한",
+    "line_no": 178,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0004",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0005",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 5,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제5조제2항",
+    "context_snippet": "상호회사에 관하여는 「상업등기법」 제3조, 제5조제2항ㆍ제3항, 제6조부터 제11조까지, 제14조, 제17조부터 제30조까지, 제53조",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0005",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0006",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 61,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제61조제2항",
+    "context_snippet": "제11조까지, 제14조, 제17조부터 제30조까지, 제53조부터 제55조까지, 제61조제2항, 제66조, 제67조, 제94조, 제95조, 제102조, 제114조부터 제128",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0006",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0007",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 94,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제94조",
+    "context_snippet": "제30조까지, 제53조부터 제55조까지, 제61조제2항, 제66조, 제67조, 제94조, 제95조, 제102조, 제114조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0007",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0008",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 95,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제95조",
+    "context_snippet": "지, 제53조부터 제55조까지, 제61조제2항, 제66조, 제67조, 제94조, 제95조, 제102조, 제114조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0008",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0009",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 102,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제102조",
+    "context_snippet": "조부터 제55조까지, 제61조제2항, 제66조, 제67조, 제94조, 제95조, 제102조, 제114조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0009",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0010",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 114,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제114조",
+    "context_snippet": "조까지, 제61조제2항, 제66조, 제67조, 제94조, 제95조, 제102조, 제114조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0010",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0011",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 128,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제128조",
+    "context_snippet": "조제2항, 제66조, 제67조, 제94조, 제95조, 제102조, 제114조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0011",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0012",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 45,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 131,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제131조",
+    "context_snippet": ", 제67조, 제94조, 제95조, 제102조, 제114조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 447,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0012",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0013",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 64,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001702",
+    "target_statute_title": "상법",
+    "target_ref": {
+      "article": 452,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제452조",
+    "context_snippet": "제447조, 제447조의2부터 제447조의4까지, 제448조부터 제450조까지, 제452조 및 제468조를 준용한다.",
+    "line_no": 548,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2011,
+      "month": 4,
+      "day": 14
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0013",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0014",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 79,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001532",
+    "target_statute_title": "보험업법",
+    "target_ref": {
+      "article": 16,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제16조",
+    "context_snippet": "외국상호회사 국내지점에 관하여는 「상법」 제1편제3장(제16조는 제외한다), 제22조ㆍ제23조 및 제24조, 제26조, 제1편제5장ㆍ제6장,",
+    "line_no": 672,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0014",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0015",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 5,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제5조제2항",
+    "context_snippet": "외국상호회사의 국내지점에 관하여는 「상업등기법」 제3조, 제5조제2항ㆍ제3항, 제7조부터 제11조까지, 제14조, 제17조부터 제19조까지, 제22조",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0015",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0016",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 61,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제61조제2항",
+    "context_snippet": "지, 제22조부터 제24조까지, 제26조부터 제30조까지, 제53조, 제55조, 제61조제2항, 제66조, 제67조, 제113조부터 제119조까지, 제121조부터 제128조까",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0016",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0017",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 113,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제113조",
+    "context_snippet": "조부터 제30조까지, 제53조, 제55조, 제61조제2항, 제66조, 제67조, 제113조부터 제119조까지, 제121조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0017",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0018",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 119,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제119조",
+    "context_snippet": "까지, 제53조, 제55조, 제61조제2항, 제66조, 제67조, 제113조부터 제119조까지, 제121조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0018",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0019",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 121,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제121조",
+    "context_snippet": "제55조, 제61조제2항, 제66조, 제67조, 제113조부터 제119조까지, 제121조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0019",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0020",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 128,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제128조",
+    "context_snippet": "61조제2항, 제66조, 제67조, 제113조부터 제119조까지, 제121조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0020",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0021",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 80,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010503",
+    "target_statute_title": "상업등기법",
+    "target_ref": {
+      "article": 131,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제131조",
+    "context_snippet": "6조, 제67조, 제113조부터 제119조까지, 제121조부터 제128조까지 및 제131조를 준용한다.",
+    "line_no": 680,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0021",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0022",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001532",
+    "source_statute_title": "보험업법",
+    "source_ref": {
+      "article": 111,
+      "article_sub": 0,
+      "paragraph": 5,
+      "item": 1,
+      "item_sub": 0
+    },
+    "target_statute_id": "012338",
+    "target_statute_title": "금융회사의 지배구조에 관한 법률",
+    "target_ref": {
+      "article": 58,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제58조",
+    "context_snippet": "다만, 「금융회사의 지배구조에 관한 법률」 제33조제7항(제58조에 따라 준용되는 경우를 포함한다)에 해당하는 경우는 제외한다.",
+    "line_no": 1297,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0022",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0023",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "001539",
+    "source_statute_title": "상호저축은행법",
+    "source_ref": {
+      "article": 37,
+      "article_sub": 3,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001586",
+    "target_statute_title": "국세기본법",
+    "target_ref": {
+      "article": 39,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "「국세기본법」 제39조제2항",
+    "context_snippet": "상호저축은행의 과점주주(「국세기본법」 제39조제2항에 규정된 과점주주에 해당하는 자를 말한다)는 상호저축은행의 경영에 영향력을 행사",
+    "line_no": 919,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0023",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0024",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "001539",
+    "source_statute_title": "상호저축은행법",
+    "source_ref": {
+      "article": 40,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 5,
+      "item_sub": 2
+    },
+    "target_statute_id": "001539",
+    "target_statute_title": "상호저축은행법",
+    "target_ref": {
+      "article": 18,
+      "article_sub": 5,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제18조의5제3항",
+    "context_snippet": "제18조의5제3항을 위반하여 대출과 관련된 신용등급 또는 개인신용평점의 하락 가능성을 알리는 경고",
+    "line_no": 1063,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2020,
+      "month": 3,
+      "day": 24
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0024",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0025",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "001549",
+    "source_statute_title": "은행법",
+    "source_ref": {
+      "article": 33,
+      "article_sub": 3,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": null,
+    "target_statute_title": "공사채 등록법",
+    "target_ref": null,
+    "raw_text": "「공사채 등록법」 제3조",
+    "context_snippet": "비상장은행은 은행지주회사주식 전환형 조건부자본증권을 발행하는 경우 「공사채 등록법」 제3조에 따른 등록기관에 등록하여 발행하여야 한다.",
+    "line_no": 550,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0025",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0026",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "003654",
+    "source_statute_title": "보험업법 시행령",
+    "source_ref": {
+      "article": 6,
+      "article_sub": 2,
+      "paragraph": 2,
+      "item": 11,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 22,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "같은 법 제22조",
+    "context_snippet": "「자본시장과 금융투자업에 관한 법률」에 따른 금융투자업자(같은 법 제22조에 따른 겸영금융투자업자는 제외한다), 증권금융회사, 종합금융회사 및 자금중개회사",
+    "line_no": 189,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0026",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0027",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "003654",
+    "source_statute_title": "보험업법 시행령",
+    "source_ref": {
+      "article": 102,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 11,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 131,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제131조의2",
+    "context_snippet": "법 제131조(법 제132조에서 준용하는 경우를 포함한다) 및 제131조의2에 따른 조치, 명령 등에 관한 사무",
+    "line_no": 2294,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0027",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0028",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "003654",
+    "source_statute_title": "보험업법 시행령",
+    "source_ref": {
+      "article": 102,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": 9,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 135,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제135조",
+    "context_snippet": "법 제133조ㆍ제134조(법 제136조에서 준용하는 경우를 포함한다), 제135조 및 제179조에 따른 자료 제출, 검사, 제재, 통보 및 이에 따른 사후조치 등",
+    "line_no": 2311,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0028",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0029",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "003654",
+    "source_statute_title": "보험업법 시행령",
+    "source_ref": {
+      "article": 102,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": 9,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 179,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제179조",
+    "context_snippet": "133조ㆍ제134조(법 제136조에서 준용하는 경우를 포함한다), 제135조 및 제179조에 따른 자료 제출, 검사, 제재, 통보 및 이에 따른 사후조치 등에 관한 사무",
+    "line_no": 2311,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0029",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0030",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "003654",
+    "source_statute_title": "보험업법 시행령",
+    "source_ref": {
+      "article": 102,
+      "article_sub": 0,
+      "paragraph": 5,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 726,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제726조의2",
+    "context_snippet": "「상법」 제719조(「상법」 제726조에서 준용하는 재보험계약을 포함한다) 및 제726조의2에 따라 제3자에게 배상할 책임을 이행하기 위한 사무: 제3자에 관한 건강정보 또",
+    "line_no": 2337,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0030",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0031",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "003825",
+    "source_statute_title": "상호저축은행법 시행령",
+    "source_ref": {
+      "article": 26,
+      "article_sub": 2,
+      "paragraph": 3,
+      "item": 4,
+      "item_sub": 0
+    },
+    "target_statute_id": "003825",
+    "target_statute_title": "상호저축은행법 시행령",
+    "target_ref": {
+      "article": 8,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": 10,
+      "item_sub": 0
+    },
+    "raw_text": "이 영 제8조의2제10호",
+    "context_snippet": "법 제11조제2항 및 이 영 제8조의2제10호 각 목의 어느 하나에 해당하는 행위의 확인에 관한 사무",
+    "line_no": 1023,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2021,
+      "month": 3,
+      "day": 23
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0031",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0032",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "004105",
+    "source_statute_title": "신용정보의 이용 및 보호에 관한 법률 시행령",
+    "source_ref": {
+      "article": 2,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": 5,
+      "item_sub": 0
+    },
+    "target_statute_id": "001532",
+    "target_statute_title": "보험업법",
+    "target_ref": {
+      "article": 100,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 1,
+      "item_sub": 0
+    },
+    "raw_text": "같은 법 제100조제1항제1호",
+    "context_snippet": "「보험업법」 제2조제13호에 따른 신용공여 및 같은 법 제100조제1항제1호에 따른 대출등",
+    "line_no": 114,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2020,
+      "month": 3,
+      "day": 24
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0032",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0033",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "004186",
+    "source_statute_title": "여신전문금융업법 시행령",
+    "source_ref": {
+      "article": 19,
+      "article_sub": 23,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010366",
+    "target_statute_title": "전자금융거래법 시행령",
+    "target_ref": {
+      "article": 11,
+      "article_sub": 2,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "「전자금융거래법 시행령」 제11조의2제2항",
+    "context_snippet": "에 대한 계획에 포함되어야 하는 사항, 해당 계획의 제출시기ㆍ방법 등에 대해서는 「전자금융거래법 시행령」 제11조의2제2항부터 제4항까지의 규정을 준용한다.",
+    "line_no": 891,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0033",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0034",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "004186",
+    "source_statute_title": "여신전문금융업법 시행령",
+    "source_ref": {
+      "article": 23,
+      "article_sub": 3,
+      "paragraph": 1,
+      "item": 6,
+      "item_sub": 0
+    },
+    "target_statute_id": "000536",
+    "target_statute_title": "여신전문금융업법",
+    "target_ref": {
+      "article": 6,
+      "article_sub": 8,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제6조의8제2항",
+    "context_snippet": "법 제14조의5제4항에 따른 조사 및 제6조의8제2항에 따른 제출 요구",
+    "line_no": 983,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0034",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0035",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "004186",
+    "source_statute_title": "여신전문금융업법 시행령",
+    "source_ref": {
+      "article": 24,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 4,
+      "item_sub": 0
+    },
+    "target_statute_id": "004186",
+    "target_statute_title": "여신전문금융업법 시행령",
+    "target_ref": {
+      "article": 19,
+      "article_sub": 11,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "이 영 제19조의11제1항",
+    "context_snippet": "14조의5제5항, 제49조의2제3항ㆍ제4항, 제50조제3항ㆍ제4항, 제54조 및 이 영 제19조의11제1항에 따른 신고, 보고 등에 관한 사무",
+    "line_no": 1021,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2016,
+      "month": 7,
+      "day": 28
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0035",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0036",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "004186",
+    "source_statute_title": "여신전문금융업법 시행령",
+    "source_ref": {
+      "article": 25,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": 8,
+      "item_sub": 0
+    },
+    "target_statute_id": "004186",
+    "target_statute_title": "여신전문금융업법 시행령",
+    "target_ref": {
+      "article": 19,
+      "article_sub": 9,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제19조의9",
+    "context_snippet": "제19조의9에 따른 감사위원회의 위원구성 요건: 2014년 1월 1일",
+    "line_no": 1051,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2016,
+      "month": 7,
+      "day": 28
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0036",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0037",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "004273",
+    "source_statute_title": "외국환거래법 시행령",
+    "source_ref": {
+      "article": 21,
+      "article_sub": 11,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": null,
+    "target_statute_title": "근로자의 날 제정에 관한 법률",
+    "target_ref": null,
+    "raw_text": "「근로자의 날 제정에 관한 법률」",
+    "context_snippet": "처리결과의 통지 및 재부과ㆍ징수에 따른 납부에 관한 기한이 공휴일, 토요일이거나 「근로자의 날 제정에 관한 법률」에 따른 근로자의 날일 때에는 공휴일, 토요일 또는 근로자의 날의 다음 날을 기한",
+    "line_no": 694,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0037",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0038",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "007282",
+    "source_statute_title": "보험업법 시행규칙",
+    "source_ref": {
+      "article": 13,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": 3,
+      "item_sub": 0
+    },
+    "target_statute_id": "001532",
+    "target_statute_title": "보험업법",
+    "target_ref": {
+      "article": 19,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제19조",
+    "context_snippet": "법 제18조ㆍ제19조 및 「상법」 제232조ㆍ제363조에 따른 공고 및 이의제출 등 그 밖에 필요한",
+    "line_no": 236,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0038",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0039",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "007282",
+    "source_statute_title": "보험업법 시행규칙",
+    "source_ref": {
+      "article": 24,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 41,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "영 제41조제3항제2호",
+    "context_snippet": "영 제41조제3항제2호에서 \"총리령으로 정하는 보험중개사의 권한과 지위에 관한 사항\"이란 다음 각 호의",
+    "line_no": 311,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2021,
+      "month": 3,
+      "day": 23
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0039",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0040",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "007282",
+    "source_statute_title": "보험업법 시행규칙",
+    "source_ref": {
+      "article": 25,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 41,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "영 제41조제3항제3호",
+    "context_snippet": "영 제41조제3항제3호에서 \"총리령으로 정하는 보험중개사의 손해배상에 관한 사항\"이란 다음 각 호의 사",
+    "line_no": 319,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2021,
+      "month": 3,
+      "day": 23
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0040",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0041",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "007282",
+    "source_statute_title": "보험업법 시행규칙",
+    "source_ref": {
+      "article": 26,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 41,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "영 제41조제3항제5호",
+    "context_snippet": "영 제41조제3항제5호에서 \"총리령으로 정하는 보험중개사의 준수사항\"이란 다음 각 호의 사항을 말한다.",
+    "line_no": 327,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2021,
+      "month": 3,
+      "day": 23
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0041",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0042",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "007282",
+    "source_statute_title": "보험업법 시행규칙",
+    "source_ref": {
+      "article": 57,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 99,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": 2,
+      "item_sub": 0
+    },
+    "raw_text": "영 제99조제2호",
+    "context_snippet": "영 제99조제2호 및 제3호에서 \"총리령으로 정하는 이해관계를 가진 자\"란 다음 각 호의 어느 하",
+    "line_no": 635,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0042",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0043",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "007397",
+    "source_statute_title": "상호저축은행법 시행규칙",
+    "source_ref": {
+      "article": 8,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "003825",
+    "target_statute_title": "상호저축은행법 시행령",
+    "target_ref": {
+      "article": 31,
+      "article_sub": 0,
+      "paragraph": 4,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "영 제31조제4항",
+    "context_snippet": "영 제31조제4항의 규정에 의한 과태료의 징수절차에 관하여는 세입징수관사무처리규칙을 준용한다.",
+    "line_no": 79,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0043",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0044",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "009365",
+    "source_statute_title": "대부업 등의 등록 및 금융이용자 보호에 관한 법률 시행령",
+    "source_ref": {
+      "article": 2,
+      "article_sub": 12,
+      "paragraph": null,
+      "item": 9,
+      "item_sub": 0
+    },
+    "target_statute_id": null,
+    "target_statute_title": "기술신용보증기금법",
+    "target_ref": null,
+    "raw_text": "「기술신용보증기금법」",
+    "context_snippet": "「기술신용보증기금법」",
+    "line_no": 274,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0044",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0045",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "010366",
+    "source_statute_title": "전자금융거래법 시행령",
+    "source_ref": {
+      "article": 11,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": null,
+    "target_statute_title": "전자상거래 등에서의 소비자보호 등에 관한 법률",
+    "target_ref": null,
+    "raw_text": "「전자상거래 등에서의 소비자보호 등에 관한 법률」",
+    "context_snippet": "「전자상거래 등에서의 소비자보호 등에 관한 법률」",
+    "line_no": 218,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0045",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0046",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010366",
+    "source_statute_title": "전자금융거래법 시행령",
+    "source_ref": {
+      "article": 15,
+      "article_sub": 0,
+      "paragraph": 7,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010199",
+    "target_statute_title": "전자금융거래법",
+    "target_ref": {
+      "article": 28,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": 2,
+      "item_sub": 0
+    },
+    "raw_text": "법 제28조제3항제2호",
+    "context_snippet": "법 제28조제3항제2호에서 \"대통령령이 정하는 전자지급결제대행에 관한 업무\"라 함은 전자금융거래와 관련",
+    "line_no": 531,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2025,
+      "month": 12,
+      "day": 16
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0046",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0047",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 42,
+      "article_sub": 0,
+      "paragraph": 8,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "013704",
+    "target_statute_title": "금융소비자 보호에 관한 법률",
+    "target_ref": {
+      "article": 123,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제123조제1항",
+    "context_snippet": "을 한 내용을 「금융소비자 보호에 관한 법률」 제23조제1항에 따른 계약서류 및 제123조제1항에 따른 투자설명서(집합투자업자의 경우 제124조제2항제3호에 따른 간이투자설명서",
+    "line_no": 876,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0047",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0048",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 117,
+      "article_sub": 6,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 28,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제28조",
+    "context_snippet": "제28조, 제28조의2, 제29조, 제30조, 제31조는 온라인소액투자중개업자에 대하여",
+    "line_no": 2062,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0048",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0049",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 117,
+      "article_sub": 6,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 29,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제29조",
+    "context_snippet": "제28조, 제28조의2, 제29조, 제30조, 제31조는 온라인소액투자중개업자에 대하여 적용하지 아니한다.",
+    "line_no": 2062,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0049",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0050",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 117,
+      "article_sub": 9,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 57,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제57조",
+    "context_snippet": "는 온라인소액증권발행인이 투자광고를 하는 경우 이 조에서 규정하지 아니한 사항은 제57조를 준용한다.",
+    "line_no": 2115,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2020,
+      "month": 3,
+      "day": 24
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0050",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0051",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 165,
+      "article_sub": 12,
+      "paragraph": 7,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001702",
+    "target_statute_title": "상법",
+    "target_ref": {
+      "article": 370,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제370조제1항",
+    "context_snippet": "「상법」 제340조제1항, 제344조제1항, 제354조제1항, 제370조제1항, 제457조제2항, 제458조, 제464조 및 제625조제3호의 적용에 관하여는",
+    "line_no": 2904,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2011,
+      "month": 4,
+      "day": 14
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0051",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0052",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 165,
+      "article_sub": 12,
+      "paragraph": 7,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001702",
+    "target_statute_title": "상법",
+    "target_ref": {
+      "article": 457,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제457조제2항",
+    "context_snippet": "「상법」 제340조제1항, 제344조제1항, 제354조제1항, 제370조제1항, 제457조제2항, 제458조, 제464조 및 제625조제3호의 적용에 관하여는 분기배당을 같은",
+    "line_no": 2904,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2011,
+      "month": 4,
+      "day": 14
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0052",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0053",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 165,
+      "article_sub": 12,
+      "paragraph": 7,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001702",
+    "target_statute_title": "상법",
+    "target_ref": {
+      "article": 635,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 22,
+      "item_sub": 2
+    },
+    "raw_text": "같은 법 제635조제1항제22호의2",
+    "context_snippet": "용에 관하여는 분기배당을 같은 법 제462조제1항에 따른 이익의 배당으로 보고, 같은 법 제635조제1항제22호의2의 적용에 관하여는 제3항의 기간을 같은 법 제464조의2제1항의 기간으로 본다.",
+    "line_no": 2904,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0053",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0054",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 539,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제539조",
+    "context_snippet": "536조제2항 및 제541조제2항을 준용하는 경우에 한한다) 및 같은 조 제2항(제539조를 준용하는 경우에 한한다) 중 \"법원\"은 각각 \"금융위원회\"로 본다.",
+    "line_no": 3850,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0054",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0055",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 568,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제568조",
+    "context_snippet": "0조(제341조의3, 제342조 및 제343조제1항을 준용하는 경우에 한한다), 제568조부터 제570조까지, 제575조 단서, 제583조(제449조제1항ㆍ제2항, 제45",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0055",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0056",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 570,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제570조",
+    "context_snippet": "의3, 제342조 및 제343조제1항을 준용하는 경우에 한한다), 제568조부터 제570조까지, 제575조 단서, 제583조(제449조제1항ㆍ제2항, 제450조, 제458",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0056",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0057",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 575,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제575조",
+    "context_snippet": "및 제343조제1항을 준용하는 경우에 한한다), 제568조부터 제570조까지, 제575조 단서, 제583조(제449조제1항ㆍ제2항, 제450조, 제458조부터 제460조",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0057",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0058",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 583,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제583조",
+    "context_snippet": "항을 준용하는 경우에 한한다), 제568조부터 제570조까지, 제575조 단서, 제583조(제449조제1항ㆍ제2항, 제450조, 제458조부터 제460조까지의 규정을 준용",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0058",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0059",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 450,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제450조",
+    "context_snippet": "68조부터 제570조까지, 제575조 단서, 제583조(제449조제1항ㆍ제2항, 제450조, 제458조부터 제460조까지의 규정을 준용하는 경우에 한한다), 제584조부터",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0059",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0060",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 458,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제458조",
+    "context_snippet": "570조까지, 제575조 단서, 제583조(제449조제1항ㆍ제2항, 제450조, 제458조부터 제460조까지의 규정을 준용하는 경우에 한한다), 제584조부터 제592조까",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0060",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0061",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 460,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제460조",
+    "context_snippet": "제575조 단서, 제583조(제449조제1항ㆍ제2항, 제450조, 제458조부터 제460조까지의 규정을 준용하는 경우에 한한다), 제584조부터 제592조까지, 제597조",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0061",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0062",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 584,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제584조",
+    "context_snippet": ", 제450조, 제458조부터 제460조까지의 규정을 준용하는 경우에 한한다), 제584조부터 제592조까지, 제597조(제439조제1항 및 제2항을 준용하는 경우에 한한",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0062",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0063",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 592,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제592조",
+    "context_snippet": "제458조부터 제460조까지의 규정을 준용하는 경우에 한한다), 제584조부터 제592조까지, 제597조(제439조제1항 및 제2항을 준용하는 경우에 한한다) 및 제60",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0063",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0064",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 597,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제597조",
+    "context_snippet": "제460조까지의 규정을 준용하는 경우에 한한다), 제584조부터 제592조까지, 제597조(제439조제1항 및 제2항을 준용하는 경우에 한한다) 및 제607조는 투자유한회",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0064",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0065",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 212,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 607,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제607조",
+    "context_snippet": "92조까지, 제597조(제439조제1항 및 제2항을 준용하는 경우에 한한다) 및 제607조는 투자유한회사에는 적용하지 아니한다.",
+    "line_no": 3852,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0065",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0066",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 217,
+      "article_sub": 7,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 287,
+      "article_sub": 14,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제287조의14",
+    "context_snippet": "에 있어서 같은 법 제287조의13(제200조의2를 준용하는 경우로 한정한다), 제287조의14(제277조를 준용하는 경우로 한정한다), 제287조의17(제205조를 준용하는",
+    "line_no": 3982,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0066",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0067",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 217,
+      "article_sub": 7,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 277,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제277조",
+    "context_snippet": "법 제287조의13(제200조의2를 준용하는 경우로 한정한다), 제287조의14(제277조를 준용하는 경우로 한정한다), 제287조의17(제205조를 준용하는 경우로 한정",
+    "line_no": 3982,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 24
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0067",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0068",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 217,
+      "article_sub": 7,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 287,
+      "article_sub": 17,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제287조의17",
+    "context_snippet": "는 경우로 한정한다), 제287조의14(제277조를 준용하는 경우로 한정한다), 제287조의17(제205조를 준용하는 경우로 한정한다), 제287조의45(제259조제4항을 준용",
+    "line_no": 3982,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0068",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0069",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 217,
+      "article_sub": 7,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 287,
+      "article_sub": 45,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제287조의45",
+    "context_snippet": "는 경우로 한정한다), 제287조의17(제205조를 준용하는 경우로 한정한다), 제287조의45(제259조제4항을 준용하는 경우로 한정한다) 중 \"법원\"은 각각 \"금융위원회\"로",
+    "line_no": 3982,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0069",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0070",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 217,
+      "article_sub": 7,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 259,
+      "article_sub": 0,
+      "paragraph": 4,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제259조제4항",
+    "context_snippet": "다), 제287조의17(제205조를 준용하는 경우로 한정한다), 제287조의45(제259조제4항을 준용하는 경우로 한정한다) 중 \"법원\"은 각각 \"금융위원회\"로 본다.",
+    "line_no": 3982,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0070",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0071",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 223,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 277,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제277조",
+    "context_snippet": "제86조의8제2항(제200조의2를 준용하는 경우로 한정한다), 같은 조 제3항(제277조를 준용하는 경우로 한정한다) 중 \"법원\"은 각각 \"금융위원회\"로 본다.",
+    "line_no": 4056,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 24
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0071",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0072",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 237,
+      "article_sub": 0,
+      "paragraph": 8,
+      "item": 4,
+      "item_sub": 0
+    },
+    "target_statute_id": "001702",
+    "target_statute_title": "상법",
+    "target_ref": {
+      "article": 189,
+      "article_sub": 0,
+      "paragraph": 9,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제189조제9항",
+    "context_snippet": "자ㆍ주주의 질권자로서 권리를 행사할 자를 정하기 위하여 「상법」 제354조제1항(제189조제9항에서 준용하는 경우를 포함한다.",
+    "line_no": 4267,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0072",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0073",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 300,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 517,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제517조",
+    "context_snippet": "른 명령에 특별한 규정이 있는 것을 제외하고는 「상법」 중 주식회사에 관한 규정(제517조부터 제521조의2까지의 규정을 제외한다)을 준용한다.",
+    "line_no": 5655,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0073",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0074",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 300,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 521,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제521조의2",
+    "context_snippet": "한 규정이 있는 것을 제외하고는 「상법」 중 주식회사에 관한 규정(제517조부터 제521조의2까지의 규정을 제외한다)을 준용한다.",
+    "line_no": 5655,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0074",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0075",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 335,
+      "article_sub": 5,
+      "paragraph": 5,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 335,
+      "article_sub": 2,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제335조의2제2항",
+    "context_snippet": "본인가를 신청하는 경우에는 제4항에 따른 예비인가의 조건을 이행하였는지 여부와 제335조의2제2항 각 호의 요건을 갖추었는지 여부를 확인한 후 본인가 여부를 결정하여야 한다.",
+    "line_no": 6330,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0075",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0076",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010513",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "source_ref": {
+      "article": 340,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "001702",
+    "target_statute_title": "상법",
+    "target_ref": {
+      "article": 470,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "「상법」 제470조",
+    "context_snippet": "종합금융회사는 「상법」 제470조에 불구하고 자기자본의 10배의 범위에서 채권을 발행할 수 있다.",
+    "line_no": 6539,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2011,
+      "month": 4,
+      "day": 14
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0076",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0077",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 3,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 4,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 2,
+      "item_sub": 0
+    },
+    "raw_text": "법 제4조제1항제2호",
+    "context_snippet": "법 제4조제1항제2호에서 \"대통령령으로 정하는 증권\"이란 「상법」에 따른 합자회사ㆍ유한책임회사ㆍ합자조",
+    "line_no": 233,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2026,
+      "month": 2,
+      "day": 3
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0077",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0078",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 36,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 47,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제47조제3항",
+    "context_snippet": "융위원회는 금융투자업자가 법 제33조제2항 또는 제3항에 따라 공시하는 사항 중 법 제47조제3항에 따른 중요사항(이하 \"중요사항\"이라 한다)에 관하여 거짓의 사실을 공시하거나",
+    "line_no": 1146,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2020,
+      "month": 3,
+      "day": 24
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0078",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0079",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 87,
+      "article_sub": 0,
+      "paragraph": 4,
+      "item": 8,
+      "item_sub": 5
+    },
+    "target_statute_id": "010817",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "target_ref": {
+      "article": 221,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 4,
+      "item_sub": 0
+    },
+    "raw_text": "제221조제1항제4호",
+    "context_snippet": "항, 제216조제3항 및 제217조의6제2항에서 준용하는 경우를 포함한다) 또는 제221조제1항제4호(법 제227조제3항에서 준용하는 경우를 포함한다)에 따른 해지나 해산을 회피할",
+    "line_no": 2539,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0079",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0080",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 118,
+      "article_sub": 16,
+      "paragraph": 1,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 23,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제23조제1항",
+    "context_snippet": "회사의 기관, 대주주(법 제23조제1항의 대주주를 말한다.",
+    "line_no": 3417,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0080",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0081",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 153,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": null,
+    "target_statute_title": "근로자의 날 제정에 관한 법률",
+    "target_ref": null,
+    "raw_text": "「근로자의 날 제정에 관한 법률」",
+    "context_snippet": "「근로자의 날 제정에 관한 법률」에 따른 근로자의 날",
+    "line_no": 4355,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0081",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0082",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 154,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 1,
+      "item_sub": 0
+    },
+    "target_statute_id": "010817",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "target_ref": {
+      "article": 402,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제402조",
+    "context_snippet": "「상법」 제385조제2항(같은 법 제415조에서 준용하는 경우를 포함한다) 또는 제402조에 따른 권리를 행사하는 경우에는 적용하지 않는다.",
+    "line_no": 4397,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0082",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0083",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 172,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 171,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": 2,
+      "item_sub": 0
+    },
+    "raw_text": "제171조제3항제2호",
+    "context_snippet": "법 제161조제1항제3호ㆍ제4호 및 제171조제3항제2호의 사항에 관하여는 관할 법원",
+    "line_no": 4702,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0083",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0084",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 224,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": 1,
+      "item_sub": 2
+    },
+    "target_statute_id": null,
+    "target_statute_title": "공익법인 설립ㆍ운영에 관한 법률",
+    "target_ref": null,
+    "raw_text": "「공익법인 설립ㆍ운영에 관한 법률」 제2조",
+    "context_snippet": "「공익법인 설립ㆍ운영에 관한 법률」 제2조에 따른 공익법인",
+    "line_no": 6100,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0084",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0085",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 231,
+      "article_sub": 2,
+      "paragraph": null,
+      "item": 1,
+      "item_sub": 2
+    },
+    "target_statute_id": null,
+    "target_statute_title": "공익법인 설립ㆍ운영에 관한 법률",
+    "target_ref": null,
+    "raw_text": "「공익법인 설립ㆍ운영에 관한 법률」 제2조",
+    "context_snippet": "「공익법인 설립ㆍ운영에 관한 법률」 제2조에 따른 공익법인",
+    "line_no": 6229,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0085",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0086",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 273,
+      "article_sub": 0,
+      "paragraph": 6,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "003654",
+    "target_statute_title": "보험업법 시행령",
+    "target_ref": {
+      "article": 16,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 2,
+      "item_sub": 0
+    },
+    "raw_text": "「보험업법 시행령」 제16조제1항제2호",
+    "context_snippet": "「보험업법 시행령」 제16조제1항제2호에 따른 유동화자산의 관리업무",
+    "line_no": 7876,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2023,
+      "month": 5,
+      "day": 16
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0086",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0087",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 280,
+      "article_sub": 0,
+      "paragraph": 5,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 258,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 8,
+      "item_sub": 0
+    },
+    "raw_text": "법 제258조제1항제8호",
+    "context_snippet": "법 제258조제1항제8호에서 \"대통령령으로 정하는 이해상충방지체계\"란 다음 각 호의 것을 말한다.",
+    "line_no": 8045,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0087",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0088",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 354,
+      "article_sub": 3,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010817",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "target_ref": {
+      "article": 373,
+      "article_sub": 2,
+      "paragraph": 2,
+      "item": 2,
+      "item_sub": 0
+    },
+    "raw_text": "제373조의2제2항제2호",
+    "context_snippet": "제373조의2제2항제2호에서 \"대통령령으로 정하는 금액\"이란 별표 17의2에 따른 시장개설 단위별 최저자",
+    "line_no": 9692,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0088",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0089",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 371,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "010817",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "target_ref": {
+      "article": 443,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제443조",
+    "context_snippet": "법 제10편(제443조부터 제448조까지)에 따라 처벌을 받은 경우",
+    "line_no": 10107,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0089",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0090",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 371,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": 2,
+      "item_sub": 0
+    },
+    "target_statute_id": "010817",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "target_ref": {
+      "article": 448,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제448조",
+    "context_snippet": "법 제10편(제443조부터 제448조까지)에 따라 처벌을 받은 경우",
+    "line_no": 10107,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0090",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0091",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010817",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행령",
+    "source_ref": {
+      "article": 373,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 9,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 101,
+      "article_sub": 0,
+      "paragraph": 4,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제101조제4항",
+    "context_snippet": "법 별표 1 제113호에 해당하는 경우로서 법 제98조제1항(법 제101조제4항에서 준용하는 경우를 포함한다)을 위반하여 같은 항 각 호의 어느 하나에 해당하는",
+    "line_no": 10149,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2024,
+      "month": 2,
+      "day": 13
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0091",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0092",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010820",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행규칙",
+    "source_ref": {
+      "article": 9,
+      "article_sub": 0,
+      "paragraph": 2,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 28,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제28조제2항",
+    "context_snippet": "집합투자업자의 준법감시인(법 제28조제2항에 따른 준법감시인을 말한다)은 제1항에 따라 작성한 취득ㆍ처분 등의 주문서와 자",
+    "line_no": 138,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0092",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0093",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010820",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행규칙",
+    "source_ref": {
+      "article": 11,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": 1,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 22,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제22조제1호",
+    "context_snippet": "법 제22조제1호에 따른 은행",
+    "line_no": 167,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2015,
+      "month": 7,
+      "day": 31
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0093",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "DEL_0094",
+    "kind": "deleted_target_ref",
+    "source_statute_id": "010820",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행규칙",
+    "source_ref": {
+      "article": 33,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "010513",
+    "target_statute_title": "자본시장과 금융투자업에 관한 법률",
+    "target_ref": {
+      "article": 319,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "법 제319조제8항",
+    "context_snippet": "법 제319조제8항에 따른 실질수익자증명서의 발행에 관하여는 제32조를 준용한다.",
+    "line_no": 424,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": {
+      "year": 2016,
+      "month": 3,
+      "day": 22
+    },
+    "lean_theorem_name": "KrLaw.Generated.thm_DEL_0094",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "UNK_0095",
+    "kind": "unknown_statute_ref",
+    "source_statute_id": "010820",
+    "source_statute_title": "자본시장과 금융투자업에 관한 법률 시행규칙",
+    "source_ref": {
+      "article": 36,
+      "article_sub": 0,
+      "paragraph": 1,
+      "item": 4,
+      "item_sub": 0
+    },
+    "target_statute_id": null,
+    "target_statute_title": "근로자복지기본법",
+    "target_ref": null,
+    "raw_text": "「근로자복지기본법」",
+    "context_snippet": "「근로자복지기본법」에 따른 우리사주조합",
+    "line_no": 490,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_UNK_0095",
+    "lean_verified": true
+  },
+  {
+    "defect_id": "MISS_0096",
+    "kind": "dangling_provision_ref",
+    "source_statute_id": "012338",
+    "source_statute_title": "금융회사의 지배구조에 관한 법률",
+    "source_ref": {
+      "article": 33,
+      "article_sub": 0,
+      "paragraph": 3,
+      "item": null,
+      "item_sub": 0
+    },
+    "target_statute_id": "012338",
+    "target_statute_title": "금융회사의 지배구조에 관한 법률",
+    "target_ref": {
+      "article": 539,
+      "article_sub": 0,
+      "paragraph": null,
+      "item": null,
+      "item_sub": 0
+    },
+    "raw_text": "제539조",
+    "context_snippet": "자는 「상법」 제385조(같은 법 제415조에서 준용하는 경우를 포함한다) 및 제539조에 따른 주주의 권리를 행사할 수 있다.",
+    "line_no": 569,
+    "invalid_date": null,
+    "promulgation_date": null,
+    "enforcement_date": null,
+    "target_deleted_date": null,
+    "lean_theorem_name": "KrLaw.Generated.thm_MISS_0096",
+    "lean_verified": true
+  }
+]

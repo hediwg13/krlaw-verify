@@ -19,6 +19,8 @@ from krlaw_verify.analyzer.phase1_scanner import scan_phase1_defects
 from krlaw_verify.analyzer.phase2_scanner import scan_phase2_temporal
 from krlaw_verify.analyzer.phase3_z3 import scan_phase3_brackets
 from krlaw_verify.analyzer.phase3b_prose import (
+    FINANCE_PROSE_SPECS,
+    REAL_ESTATE_PROSE_SPECS,
     REAL_LABOR_WELFARE_PROSE_SPECS,
     REAL_TAX_PROSE_SPECS,
     extract_prose_candidates,
@@ -104,6 +106,47 @@ LABOR_WELFARE_FAMILIES = [
     "기초연금법",
 ]
 
+REAL_ESTATE_FAMILIES = [
+    "건축법",
+    "주택법",
+    "주택임대차보호법",
+    "상가건물임대차보호법",
+    "도시및주거환경정비법",
+    "국토의계획및이용에관한법률",
+    "공인중개사법",
+    "부동산거래신고등에관한법률",
+    "공동주택관리법",
+    "도시개발법",
+    "공공주택특별법",
+    "민간임대주택에관한특별법",
+    "건설산업기본법",
+    "부동산등기법",
+    "집합건물의소유및관리에관한법률",
+    "개발이익환수에관한법률",
+    "농지법",
+    "산지관리법",
+]
+
+FINANCE_FAMILIES = [
+    "자본시장과금융투자업에관한법률",
+    "은행법",
+    "보험업법",
+    "여신전문금융업법",
+    "금융소비자보호에관한법률",
+    "전자금융거래법",
+    "가상자산이용자보호등에관한법률",
+    "신용정보의이용및보호에관한법률",
+    "특정금융거래정보의보고및이용등에관한법률",
+    "예금자보호법",
+    "대부업등의등록및금융이용자보호에관한법률",
+    "외국환거래법",
+    "금융실명거래및비밀보장에관한법률",
+    "금융회사의지배구조에관한법률",
+    "상호저축은행법",
+    "주식회사등의외부감사에관한법률",
+    "독점규제및공정거래에관한법률",
+]
+
 
 def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> list[str]:
     if families:
@@ -114,6 +157,10 @@ def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> l
         return ALL_TAX_FAMILIES
     if preset == "labor-welfare":
         return LABOR_WELFARE_FAMILIES
+    if preset == "real-estate":
+        return REAL_ESTATE_FAMILIES
+    if preset == "finance":
+        return FINANCE_FAMILIES
     return DEFAULT_TAX_FAMILIES
 
 
@@ -349,7 +396,14 @@ def phase3b(
     )
     console.print(f"[bold cyan]Extracted {len(candidates)} top prose proviso/quantitative candidate articles -> {bundles_path}[/]")
 
-    specs = REAL_LABOR_WELFARE_PROSE_SPECS if preset == "labor-welfare" else REAL_TAX_PROSE_SPECS
+    if preset == "labor-welfare":
+        specs = REAL_LABOR_WELFARE_PROSE_SPECS
+    elif preset == "real-estate":
+        specs = REAL_ESTATE_PROSE_SPECS
+    elif preset == "finance":
+        specs = FINANCE_PROSE_SPECS
+    else:
+        specs = REAL_TAX_PROSE_SPECS
     all_results = []
     for spec in specs:
         all_results.extend(verify_prose_rule_with_z3(spec))

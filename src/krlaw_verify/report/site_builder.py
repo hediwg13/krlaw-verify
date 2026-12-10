@@ -44,18 +44,49 @@ SOCIAL_WELFARE_PREFIXES = (
     "기초연금",
 )
 
+HOUSING_LEASE_PREFIXES = (
+    "주택법",
+    "주택임대차",
+    "상가건물",
+    "공동주택",
+    "공공주택",
+    "민간임대주택",
+    "집합건물",
+    "공인중개사",
+    "부동산거래신고",
+    "부동산등기",
+)
+
+CAPITAL_MARKET_PREFIXES = (
+    "자본시장",
+    "주식회사등의외부감사",
+    "독점규제",
+    "가상자산",
+    "외국환거래",
+)
+
 
 def _statute_domain(title: str, group: str) -> str:
+    norm = re.sub(r"\s+", "", title)
     if group == "세법":
-        if title.startswith("지방세"):
+        if norm.startswith("지방세"):
             return "지방세"
-        if title.startswith("관세"):
+        if norm.startswith("관세"):
             return "관세"
         return "국세"
-    norm = re.sub(r"\s+", "", title)
-    if any(norm.startswith(p) for p in SOCIAL_WELFARE_PREFIXES):
-        return "사회보험·복지"
-    return "노동·고용"
+    if group == "노동·복지":
+        if any(norm.startswith(p) for p in SOCIAL_WELFARE_PREFIXES):
+            return "사회보험·복지"
+        return "노동·고용"
+    if group == "부동산·건축":
+        if any(norm.startswith(p) for p in HOUSING_LEASE_PREFIXES):
+            return "주거·임대차"
+        return "건축·도시·토지"
+    if group == "금융·자본시장":
+        if any(norm.startswith(p) for p in CAPITAL_MARKET_PREFIXES):
+            return "자본시장·공정"
+        return "은행·보험·여신"
+    return group
 
 
 def _lawgo_url(title: str) -> str:
@@ -74,7 +105,7 @@ def build_site_data(
     lean_gen_dir: Path,
     out_dir: Path,
 ) -> Path:
-    """Compile multi-domain Phase 1~3B JSON reports + Lean 4 theorem snippets into docs/data.json."""
+    """Compile 4-domain Phase 1~3B JSON reports + Lean 4 theorem snippets into docs/data.json."""
     out_dir.mkdir(parents=True, exist_ok=True)
 
     def fmt_ref(r: dict[str, Any] | None) -> str:
@@ -96,10 +127,12 @@ def build_site_data(
             return ""
         return f"{d['year']:04d}-{d['month']:02d}-{d['day']:02d}"
 
-    # Phase 1 sources
+    # Phase 1 sources (4 domains)
     p1_sources = [
         ("Phase1AllTax", reports_dir / "phase1_all_tax.json", "세법"),
         ("Phase1LaborWelfare", reports_dir / "phase1_labor_welfare.json", "노동·복지"),
+        ("Phase1RealEstate", reports_dir / "phase1_real_estate.json", "부동산·건축"),
+        ("Phase1Finance", reports_dir / "phase1_finance.json", "금융·자본시장"),
     ]
     p1_items: list[dict[str, Any]] = []
     for mod, json_path, group in p1_sources:
@@ -131,10 +164,12 @@ def build_site_data(
                 }
             )
 
-    # Phase 2 sources
+    # Phase 2 sources (4 domains)
     p2_sources = [
         ("Phase2AllTax", reports_dir / "phase2_all_tax.json", "세법"),
         ("Phase2LaborWelfare", reports_dir / "phase2_labor_welfare.json", "노동·복지"),
+        ("Phase2RealEstate", reports_dir / "phase2_real_estate.json", "부동산·건축"),
+        ("Phase2Finance", reports_dir / "phase2_finance.json", "금융·자본시장"),
     ]
     p2_items: list[dict[str, Any]] = []
     for mod, json_path, group in p2_sources:
@@ -169,10 +204,12 @@ def build_site_data(
                 }
             )
 
-    # Phase 3A sources
+    # Phase 3A sources (4 domains)
     p3_sources = [
         ("Phase3AllTax", reports_dir / "phase3_all_tax.json", "세법"),
         ("Phase3LaborWelfare", reports_dir / "phase3_labor_welfare.json", "노동·복지"),
+        ("Phase3RealEstate", reports_dir / "phase3_real_estate.json", "부동산·건축"),
+        ("Phase3Finance", reports_dir / "phase3_finance.json", "금융·자본시장"),
     ]
     p3_items: list[dict[str, Any]] = []
     for mod, json_path, group in p3_sources:
@@ -200,10 +237,12 @@ def build_site_data(
                 }
             )
 
-    # Phase 3B sources
+    # Phase 3B sources (4 domains)
     p3b_sources = [
         ("Phase3bProseTax", reports_dir / "phase3b_prose_tax.json", "세법"),
         ("Phase3bLaborWelfare", reports_dir / "phase3b_labor_welfare.json", "노동·복지"),
+        ("Phase3bRealEstate", reports_dir / "phase3b_real_estate.json", "부동산·건축"),
+        ("Phase3bFinance", reports_dir / "phase3b_finance.json", "금융·자본시장"),
     ]
     p3b_items: list[dict[str, Any]] = []
     for mod, json_path, group in p3b_sources:
@@ -233,7 +272,7 @@ def build_site_data(
                 }
             )
 
-    # Compute root-cause analytics across all verified domains
+    # Compute root-cause analytics across all 4 verified domains
     p1_tier_counts = Counter(x["tier"] for x in p1_items)
     p1_kind_counts = Counter(x["kind"] for x in p1_items)
     p1_del = [x for x in p1_items if x["kind"] == "deleted_target_ref"]
@@ -268,13 +307,15 @@ def build_site_data(
             "z3_version": "5.5.0",
             "registry_statutes": 5786,
             "registry_provisions": 1133114,
-            "scanned_families": 40,
-            "scanned_statutes": 121,
+            "scanned_families": 75,
+            "scanned_statutes": 211,
             "tax_statutes": 72,
             "labor_welfare_statutes": 49,
-            "citations_checked": 51086,
-            "articles_scanned": 10648,
-            "addenda_scanned": 1313,
+            "real_estate_statutes": 49,
+            "finance_statutes": 41,
+            "citations_checked": 84675,
+            "articles_scanned": 17998,
+            "addenda_scanned": 2214,
             "tables_verified": len({x["table_id"] for x in p3_items}),
             "total_theorems": len(p1_items) + len(p2_items) + len(p3_items) + len(p3b_items),
             "sorry_count": 0,
@@ -290,6 +331,8 @@ def build_site_data(
             "by_domain_group": {
                 "세법": _group_stats("세법"),
                 "노동·복지": _group_stats("노동·복지"),
+                "부동산·건축": _group_stats("부동산·건축"),
+                "금융·자본시장": _group_stats("금융·자본시장"),
             },
             "top_statutes_p1": Counter(x["source_statute"] for x in p1_items).most_common(8),
         },

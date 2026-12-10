@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KR-LAW VERIFY — 대한민국 법령 정형 검증 보고서 (세법·노동·복지 121개 법령 | Lean 4 + Z3)</title>
-  <meta name="description" content="대한민국 세법 72개와 노동·고용·사회보험·복지 49개 등 총 121개 현행 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,247개 정리 보고서" />
+  <title>KR-LAW VERIFY — 대한민국 법령 정형 검증 보고서 (세법·노동·부동산·금융 211개 법령 | Lean 4 + Z3)</title>
+  <meta name="description" content="대한민국 세법·노동복지·부동산건축·금융자본시장 4대 영역 211개 현행 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,493개 정리 보고서" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -570,11 +570,11 @@
   <main class="container">
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,247 / 1,247 THEOREMS VERIFIED · 0 SORRY</div>
-      <h1>대한민국 법령을 컴파일하다:<br/>세법·노동·복지 121개 법령의 깨진 참조·만료 일몰·수직 절벽 정형 검증</h1>
+      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,493 / 1,493 THEOREMS VERIFIED · 0 SORRY</div>
+      <h1>대한민국 법령을 컴파일하다:<br/>세법·노동·부동산·금융 211개 법령의 깨진 참조·만료 일몰·수직 절벽 정형 검증</h1>
       <p class="hero-lead">
-        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 <strong>세법 24개 군(72개 법령)</strong>과
-        <strong>노동·고용·사회보험·복지 16개 군(49개 법령)</strong> 등 총 <strong>121개 현행 법령</strong>(5,786개 전 법령 레지스트리 교차 대조)을
+        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 <strong>세법(72) · 노동·복지(49) · 부동산·건축(49) · 금융·자본시장(41)</strong> 등
+        <strong>4대 영역 75개 법령군 · 211개 현행 법령</strong>(5,786개 전 법령 레지스트리 교차 대조)을
         <strong>Python AST + Z3 SMT 솔버 + Lean 4 정리 증명기</strong>로 기계 검증했습니다.
         발견된 모든 결함과 무결성 명제는 <code>sorry</code> 없이 <code>lake build</code>를 통과한 수학적 정리로 뒷받침됩니다.
       </p>
@@ -583,12 +583,12 @@
         <span>·</span>
         <span>레지스트리: 5,786개 법령 / 1,133,114개 조항</span>
         <span>·</span>
-        <span>검증 범위: 세법 72 + 노동·복지 49 = 121개 법령</span>
+        <span>검증 범위: 4대 영역 211개 법령 / 인용 84,675건</span>
         <span>·</span>
         <span>엔진: Lean 4.36.0 + Z3 5.5.0</span>
       </div>
       <div class="hero-actions">
-        <a href="#explorer" class="btn btn-primary" id="hero-cta">전체 1,247건 데이터 탐색하기 ↓</a>
+        <a href="#explorer" class="btn btn-primary" id="hero-cta">전체 1,493건 데이터 탐색하기 ↓</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub 저장소 · Lean 4 소스 보기 ↗</a>
       </div>
     </div>
@@ -598,8 +598,8 @@
       <div class="sec-label">01 · Risultati in breve</div>
       <h2>핵심 검증 지표</h2>
       <p class="sec-desc">
-        단순 정규식 탐지가 아니라, Phase 1(참조 무결성) · Phase 2(시점·부칙 정합성) · Phase 3A(정량 구간표 49개) ·
-        Phase 3B(문장형 단서 조문 11개)의 모든 결과를 Lean 4 커널이 기계 검증했습니다.
+        단순 정규식 탐지가 아니라, Phase 1(참조 무결성) · Phase 2(시점·부칙 정합성) · Phase 3A(정량 구간표 50개) ·
+        Phase 3B(문장형 단서 조문 21개)의 모든 결과를 Lean 4 커널이 기계 검증했습니다.
       </p>
       <div class="kpi-grid" id="kpi-grid"></div>
     </section>
@@ -607,9 +607,9 @@
     <!-- Visual Defect Matrix -->
     <section id="matrix">
       <div class="sec-label">02 · Visual Defect Matrix</div>
-      <h2>법령 결함 매트릭스 (타일 1개 = Lean 4 증명 1건)</h2>
+      <h2>4대 영역 법령 결함 매트릭스 (타일 1개 = Lean 4 증명 1건)</h2>
       <p class="sec-desc">
-        세법 72개와 노동·복지 49개 법령에서 검출된 Phase 1 참조 결함, Phase 2 만료 일몰 잔존, Phase 3A/3B 수직 절벽·반례를
+        세법(72)·노동복지(49)·부동산건축(49)·금융자본시장(41) 211개 법령에서 검출된 Phase 1 참조 결함, Phase 2 만료 일몰 잔존, Phase 3A/3B 수직 절벽·반례를
         한눈에 배치했습니다. 각 사각형에 마우스를 올리면 조문 요약이 나타나고, 클릭하면 실제 Lean 4 증명 코드를 바로 확인할 수 있습니다.
       </p>
       <div class="matrix-card">
@@ -625,10 +625,10 @@
     <!-- Interactive Cliff Deep Dives -->
     <section id="cliffs">
       <div class="sec-label">03 · Deep Dives — Z3 + Lean 4 Counterexamples</div>
-      <h2>현행 세법·노동법에서 포착한 실제 수직 절벽 시뮬레이터</h2>
+      <h2>4대 영역 현행 법령에서 포착한 실제 수직 절벽 시뮬레이터</h2>
       <p class="sec-desc">
-        Z3 SMT 솔버가 무한한 정수·불리언 입력 공간에서 반례를 탐색하고 Lean 4 <code>omega</code>가 증명한 실제 현행 법령의 불연속 경계 4곳입니다.
-        슬라이더를 움직여 <strong>1원·1일·1시간·1%p 차이</strong>로 세액·장려금·퇴직금·연차가 급변하는 순간을 직접 확인해 보세요.
+        Z3 SMT 솔버가 무한한 정수·불리언 입력 공간에서 반례를 탐색하고 Lean 4 <code>omega</code>가 증명한 세법·노동·부동산·금융 6개 현행 법령의 수직 절벽입니다.
+        슬라이더를 움직여 <strong>딱 1원·1일·1시간·0.01%p 차이</strong>로 세액·퇴직금·최우선변제금·중개보수·채권효력이 뒤집히는 순간을 직접 확인해 보세요.
       </p>
       <div class="split-grid">
         <!-- Simulator 1: 상속세 및 증여세법 시행규칙 제10조의3 -->
@@ -749,39 +749,94 @@
           </div>
         </div>
 
-        <!-- Simulator 4: 근로기준법 제60조 연차 유급휴가 -->
+        <!-- Simulator 4: 주택임대차보호법 시행령 제10조·제11조 -->
         <div class="card">
-          <span class="badge indigo">노동법 · Phase 3B · thm_PROSE_LSA_60_LEAVE_CLIFF_ATT80</span>
-          <h3>근로기준법 제60조 제1항·제2항<br/>(출근율 79%→80% 연차 유급휴가 +4일 수직 점프)</h3>
+          <span class="badge crimson">부동산 · Phase 3B · thm_PROSE_HOUSING_LEASE_PRIORITY_CLIFF_165M</span>
+          <h3>주택임대차보호법 시행령 제10조·제11조<br/>(서울 소액임차인 1억6,500만원 -5,500만원 절벽)</h3>
           <p style="font-size:13.5px; color:var(--muted); margin:0;">
-            1년 이상 근로자가 연간 출근율 <strong>80% 이상</strong>이면 15일(근속 가산 포함 최대 25일)의 유급휴가를 받지만,
-            <strong>79%</strong>에 머물면 제2항이 적용되어 1개월 개근 시 1일(최대 11일)로 급감하는 1%p 경계 절벽입니다.
+            서울 주택 임차인은 보증금이 <strong>1억6,500만원 이하</strong>이면 경매 시 최대 <strong>5,500만원</strong>을 최우선변제받지만,
+            보증금이 <strong>1억6,500만 1원</strong>이 되는 순간 소액임차인에서 전면 탈락해 최우선변제금이 <strong>0원</strong>으로 수직 낙하합니다.
           </p>
           <div class="sim-box">
             <div class="sim-row">
-              <span>연간 출근율 (<code>attPct</code>)</span>
-              <span class="sim-val" id="s4-att">79%</span>
+              <span>서울 주택 보증금 (<code>deposit</code>)</span>
+              <span class="sim-val" id="s4-dep">165,000,000원</span>
             </div>
-            <input type="range" id="s4-slider-a" min="70" max="90" step="1" value="79" />
-            <div class="sim-row" style="margin-top:8px;">
-              <span>개근 월수 (79% 이하 적용, <code>monthsPerfect</code>)</span>
-              <span class="sim-val" id="s4-mon">11개월</span>
-            </div>
-            <input type="range" id="s4-slider-m" min="6" max="11" step="1" value="11" />
+            <input type="range" id="s4-slider" min="164500000" max="165500000" step="1" value="165000000" />
             <div class="sim-row" style="margin-top:10px;">
-              <span>부여 연차 유급휴가 일수 (1년 근속 기준)</span>
-              <span class="sim-val" id="s4-val" style="font-size:16px; color:var(--orange);">11일</span>
+              <span>경매 시 최우선변제 보호액</span>
+              <span class="sim-val" id="s4-val" style="font-size:16px; color:var(--emerald);">55,000,000원</span>
             </div>
             <div class="sim-alert ok" id="s4-alert"></div>
             <div class="sim-presets">
-              <button type="button" onclick="setS4(79, 11)">출근율 79% (11일)</button>
-              <button type="button" onclick="setS4(80, 11)">출근율 80% (15일, +4일!)</button>
-              <button type="button" onclick="setS4(79, 9)">79%·9개월 개근 (9일)</button>
+              <button type="button" onclick="setS4(165000000)">1억6,500만원 (5,500만 보호)</button>
+              <button type="button" onclick="setS4(165000001)">1억6,500만1원 (+1원→0원!)</button>
             </div>
           </div>
           <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
-            <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
-            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bLaborWelfare:thm_PROSE_LSA_60_LEAVE_CLIFF_ATT80')">Lean 4 증명 보기</button>
+            <a href="https://www.law.go.kr/법령/주택임대차보호법시행령" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bRealEstate:thm_PROSE_HOUSING_LEASE_PRIORITY_CLIFF_165M')">Lean 4 증명 보기</button>
+          </div>
+        </div>
+
+        <!-- Simulator 5: 공인중개사법 시행규칙 제20조제5항제1호 -->
+        <div class="card">
+          <span class="badge orange">부동산 · Phase 3B · thm_PROSE_BROKERAGE_RENT_50M_CLIFF_50M</span>
+          <h3>공인중개사법 시행규칙 제20조제5항제1호<br/>(월세 +1원에 중개보수 환산액 +1,200만원 점프)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            <code>보증금 + 월세×100</code>이 5,000만원 미만이면 단서에 따라 <code>×70</code>을 적용하지만,
+            5,000만원 이상이면 본문 <code>×100</code>으로 전환됩니다. 보증금 1,000만원에서 월세가 <strong>399,999원→400,000원(+1원)</strong>이 되면 환산거래금액이 <strong>+1,200만원(+31.6%)</strong> 수직 점프합니다.
+          </p>
+          <div class="sim-box">
+            <div class="sim-row">
+              <span>월 차임 (<code>rent</code>, 보증금 1,000만원 고정)</span>
+              <span class="sim-val" id="s5-rent">399,999원</span>
+            </div>
+            <input type="range" id="s5-slider" min="395000" max="405000" step="1" value="399999" />
+            <div class="sim-row" style="margin-top:10px;">
+              <span>중개보수 산정 환산거래금액</span>
+              <span class="sim-val" id="s5-val" style="font-size:16px; color:var(--emerald);">37,999,930원</span>
+            </div>
+            <div class="sim-alert ok" id="s5-alert"></div>
+            <div class="sim-presets">
+              <button type="button" onclick="setS5(399999)">월세 399,999원 (×70 단서)</button>
+              <button type="button" onclick="setS5(400000)">월세 400,000원 (+1원→×100!)</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <a href="https://www.law.go.kr/법령/공인중개사법시행규칙" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bRealEstate:thm_PROSE_BROKERAGE_RENT_50M_CLIFF_50M')">Lean 4 증명 보기</button>
+          </div>
+        </div>
+
+        <!-- Simulator 6: 대부업법 시행령 제5조·제5조의2 -->
+        <div class="card">
+          <span class="badge crimson">금융 · Phase 3B · thm_PROSE_LOAN_USURY_20_60_CLIFF_60PCT</span>
+          <h3>대부업법 시행령 제5조·제5조의2<br/>(연 20% 이자제한 → 연 60% 원금·이자 전부무효)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            약정이자율이 <strong>연 20% 초과~60% 이하</strong>이면 초과 이자만 무효(원금+20% 유효)이지만,
+            신설 제5조의2에 따라 <strong>연 60%를 단 0.01%p라도 초과</strong>하는 순간 반사회적 대부계약으로 <strong>원금·이자 전액(0원)</strong>이 무효화됩니다.
+          </p>
+          <div class="sim-box">
+            <div class="sim-row">
+              <span>약정 연이자율 (<code>rateBps</code>, 원금 1,000만원)</span>
+              <span class="sim-val" id="s6-rate">60.00%</span>
+            </div>
+            <input type="range" id="s6-slider" min="1500" max="6500" step="1" value="6000" />
+            <div class="sim-row" style="margin-top:10px;">
+              <span>법적 유효 채권 회수액 (원리금)</span>
+              <span class="sim-val" id="s6-val" style="font-size:16px; color:var(--emerald);">12,000,000원</span>
+            </div>
+            <div class="sim-alert ok" id="s6-alert"></div>
+            <div class="sim-presets">
+              <button type="button" onclick="setS6(2000)">연 20.00% (적법 상한)</button>
+              <button type="button" onclick="setS6(6000)">연 60.00% (1,200만 유효)</button>
+              <button type="button" onclick="setS6(6001)">연 60.01% (+1bp→0원!)</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <a href="https://www.law.go.kr/법령/대부업등의등록및금융이용자보호에관한법률시행령" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bFinance:thm_PROSE_LOAN_USURY_20_60_CLIFF_60PCT')">Lean 4 증명 보기</button>
           </div>
         </div>
       </div>
@@ -790,10 +845,10 @@
     <!-- Root Cause Analysis -->
     <section id="causes">
       <div class="sec-label">04 · Root Cause &amp; Cross-Domain Analysis</div>
-      <h2>왜 이런 문제가 생기는가? (세법 vs 노동·복지 교차 분석)</h2>
+      <h2>왜 이런 문제가 생기는가? (4대 영역 교차 분석)</h2>
       <p class="sec-desc">
         한국 법령 결함의 대부분은 법리 충돌이 아니라, <strong>자동 컴파일러·GC·단위 테스트 없이 수동 텍스트 패치가 수십 년간 누적된 입법 구조</strong>에서 비롯됩니다.
-        세법과 노동·복지 법령을 나란히 비교하면 영역별 구조적 차이도 선명하게 드러납니다.
+        세법·노동·부동산·금융 4대 영역을 나란히 비교하면 각 영역 고유의 입법 기술 부채 패턴이 선명하게 드러납니다.
       </p>
       <div class="split-grid">
         <div class="card">
@@ -810,8 +865,8 @@
           <span class="badge orange">원인 2 · 부처 간 타법 개정 단절</span>
           <h3 id="cause-cross-title">삭제 조항 인용의 다수가 타 부처 소관 법률</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            세법·복지법이 국토부·복지부·행안부·고용부 법령을 교차 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
-            하위 법령의 참조까지 일괄 정비되지 않습니다.
+            세법·부동산·금융법이 상법·지방세법·산안법 등 타 부처 법령을 교차 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
+            연쇄 참조까지 일괄 정비되지 않습니다.
           </p>
           <div class="bar-list" id="chart-cross"></div>
         </div>
@@ -820,18 +875,18 @@
           <span class="badge amber">원인 3 · 일몰 특례의 GC 부재</span>
           <h3 id="cause-sunset-title">만료 일몰 조항이 5~10년 이상 본문에 방치</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            세법의 부과제척기간(5~10년) 사후관리나 고용보험법의 한시 지원금(2018년 만료 제28조의2)이
-            종료 후에도 본문과 신청 서식에 남아 기술 부채를 키웁니다.
+            세법의 부과제척기간(5~10년) 사후관리, 고용보험법의 한시 지원금(2018년 만료), 주택법·도시개발법의 만료 특례가
+            종료 후에도 본문과 하위 규칙에 방치됩니다.
           </p>
           <div class="bar-list" id="chart-sunset"></div>
         </div>
 
         <div class="card">
-          <span class="badge indigo">영역 비교 · 세법 72개 vs 노동·복지 49개</span>
-          <h3>세법은 일몰·구간표 부채, 노동·복지는 문장형 문턱 절벽</h3>
+          <span class="badge indigo">영역 비교 · 4대 영역 211개 법령</span>
+          <h3>세법은 일몰 부채, 부동산·금융은 타법 삭제, 노동은 문턱 절벽</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            세법은 매년 일몰 연장·신설이 반복되어 Phase 2 일몰 부채(142건)가 압도적인 반면,
-            노동·복지 법령은 일몰이 적은 대신(2건) 365일·15시간·5명·24개월·228만원 같은 문장형 수급 절벽이 집중되어 있습니다.
+            세법은 일몰·구간표 부채가 압도적이고, 부동산·금융은 상법·산안법·국토법 간 교차 삭제 인용(각 105·96건)이 두드러지며,
+            노동·복지와 임대차법은 365일·15시간·1.65억·60% 같은 문장형 수직 절벽이 집중됩니다.
           </p>
           <div class="bar-list" id="chart-domain"></div>
         </div>
@@ -843,29 +898,35 @@
       <div class="sec-label">05 · Tutti i risultati</div>
       <h2>전체 검증 데이터 탐색기</h2>
       <p class="sec-desc">
-        Phase 1~3B의 전체 <strong id="exp-total-label">1,247건</strong> 결과를 영역·유형·계층별로 검색·필터링하고,
+        4대 영역 Phase 1~3B의 전체 <strong id="exp-total-label">1,493건</strong> 결과를 영역·유형·계층별로 검색·필터링하고,
         각 행의 <code>Lean 4 증명</code> 버튼을 눌러 실제 <code>lake build</code>를 통과한 증명 코드를 바로 열람할 수 있습니다.
       </p>
 
       <div class="tabs" id="explorer-tabs">
-        <button class="tab-btn active" data-tab="phase1">Phase 1 · 참조 결함 (<span id="cnt-p1">366</span>)</button>
-        <button class="tab-btn" data-tab="phase2">Phase 2 · 시점·일몰·부칙 (<span id="cnt-p2">613</span>)</button>
-        <button class="tab-btn" data-tab="phase3a">Phase 3A · 구간표 49개 (<span id="cnt-p3a">232</span>)</button>
-        <button class="tab-btn" data-tab="phase3b">Phase 3B · 문장형 단서 (<span id="cnt-p3b">36</span>)</button>
+        <button class="tab-btn active" data-tab="phase1">Phase 1 · 참조 결함 (<span id="cnt-p1">567</span>)</button>
+        <button class="tab-btn" data-tab="phase2">Phase 2 · 시점·일몰·부칙 (<span id="cnt-p2">623</span>)</button>
+        <button class="tab-btn" data-tab="phase3a">Phase 3A · 구간표 50개 (<span id="cnt-p3a">235</span>)</button>
+        <button class="tab-btn" data-tab="phase3b">Phase 3B · 문장형 단서 (<span id="cnt-p3b">68</span>)</button>
       </div>
 
       <div class="filters">
-        <input type="text" id="search-input" placeholder="법령명, 조문번호, 원문 키워드 검색 (예: 근로기준법, 고용보험법, 소득세법, 제60조)..." />
+        <input type="text" id="search-input" placeholder="법령명, 조문번호, 원문 키워드 검색 (예: 건축법, 자본시장법, 주택임대차, 대부업, 근로기준법)..." />
         <select id="filter-kind"><option value="">전체 유형</option></select>
         <select id="filter-domain">
-          <option value="">전체 영역 (121개 법령)</option>
+          <option value="">전체 영역 (211개 법령)</option>
           <option value="GROUP:세법">세법 전체 (72개)</option>
           <option value="GROUP:노동·복지">노동·복지 전체 (49개)</option>
+          <option value="GROUP:부동산·건축">부동산·건축 전체 (49개)</option>
+          <option value="GROUP:금융·자본시장">금융·자본시장 전체 (41개)</option>
           <option value="국세">└ 국세</option>
           <option value="지방세">└ 지방세</option>
           <option value="관세">└ 관세</option>
           <option value="노동·고용">└ 노동·고용</option>
           <option value="사회보험·복지">└ 사회보험·복지</option>
+          <option value="주거·임대차">└ 주거·임대차</option>
+          <option value="건축·도시·토지">└ 건축·도시·토지</option>
+          <option value="자본시장·공정">└ 자본시장·공정</option>
+          <option value="은행·보험·여신">└ 은행·보험·여신</option>
         </select>
         <select id="filter-tier">
           <option value="">전체 계층</option>
@@ -925,10 +986,13 @@ uv run krlaw phase2  --preset all-tax --module-name Phase2AllTax
 uv run krlaw phase3  --preset all-tax --module-name Phase3AllTax
 uv run krlaw phase3b --preset all-tax --module-name Phase3bProseTax
 
-# 2) 노동·고용·사회보험·복지 16개 군 (49개 법령) 검증
-uv run krlaw scan    --preset labor-welfare --refresh --module-name Phase1LaborWelfare
-uv run krlaw phase2  --preset labor-welfare --module-name Phase2LaborWelfare
-uv run krlaw phase3b --preset labor-welfare --module-name Phase3bLaborWelfare
+# 2) 노동·복지(49) · 부동산·건축(49) · 금융·자본시장(41) 확장 검증
+for p in labor-welfare real-estate finance; do
+  uv run krlaw scan    --preset $p --refresh
+  uv run krlaw phase2  --preset $p
+  uv run krlaw phase3  --preset $p
+  uv run krlaw phase3b --preset $p
+done
 uv run krlaw build-site</pre>
         </div>
       </div>
@@ -1027,10 +1091,10 @@ uv run krlaw build-site</pre>
 
       const cards = [
         { label: "기계 검증된 Lean 4 정리", num: fmtNum(meta.total_theorems), cls: "emerald", sub: `lake build 100% PASS · sorry ${meta.sorry_count}건` },
-        { label: "검증 법령 (세법 + 노동·복지)", num: `${meta.scanned_statutes}개`, cls: "indigo", sub: `${meta.scanned_families}개 법령군 (세법 ${meta.tax_statutes} · 노동·복지 ${meta.labor_welfare_statutes}) · 인용 ${fmtNum(meta.citations_checked)}건` },
+        { label: "검증 법령 (4대 영역)", num: `${meta.scanned_statutes}개`, cls: "indigo", sub: `${meta.scanned_families}개 법령군 (세법 ${meta.tax_statutes} · 노동 ${meta.labor_welfare_statutes} · 부동산 ${meta.real_estate_statutes} · 금융 ${meta.finance_statutes}) · 인용 ${fmtNum(meta.citations_checked)}건` },
         { label: "Phase 1 참조·형식 결함", num: `${fmtNum(p1Total)}건`, cls: "crimson", sub: `삭제 ${analytics.phase1_by_kind.deleted_target_ref||0} · 미존재 ${analytics.phase1_by_kind.dangling_provision_ref||0} · 법령명 ${analytics.phase1_by_kind.unknown_statute_ref||0}` },
         { label: "Phase 2 만료 일몰 잔존", num: `${fmtNum(p2Sun)}건`, cls: "amber", sub: `현행→만료 인용 ${fmtNum(analytics.phase2_by_kind.active_cites_expired_sunset||0)}건` },
-        { label: "Phase 3 구간표 · 수직 절벽", num: `${meta.tables_verified}표 / ${p3Cliff}건`, cls: "crimson", sub: "세법 49표 무결 + 세법·노동·복지 수직 절벽 포착" },
+        { label: "Phase 3 구간표 · 수직 절벽", num: `${meta.tables_verified}표 / ${p3Cliff}건`, cls: "crimson", sub: "50개 구간표 무결 + 4대 영역 수직 절벽 포착" },
       ];
       document.getElementById("kpi-grid").innerHTML = cards.map(c => `
         <div class="kpi-card">
@@ -1141,10 +1205,14 @@ uv run krlaw build-site</pre>
       ]);
 
       const gTax = (a.by_domain_group && a.by_domain_group["세법"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
+      const gRe = (a.by_domain_group && a.by_domain_group["부동산·건축"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
+      const gFin = (a.by_domain_group && a.by_domain_group["금융·자본시장"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       const gLab = (a.by_domain_group && a.by_domain_group["노동·복지"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       renderBarChart("chart-domain", [
-        { label: "세법 72개 (P1 315 · P2 606 · P3 253)", val: gTax.phase1 + gTax.phase2 + gTax.phase3a + gTax.phase3b, color: "#3730a3" },
-        { label: "노동·복지 49개 (P1 51 · P2 7 · P3B 15)", val: gLab.phase1 + gLab.phase2 + gLab.phase3a + gLab.phase3b, color: "#0284c7" },
+        { label: `세법 72개 (P1 ${gTax.phase1} · P2 ${gTax.phase2} · P3 ${gTax.phase3a + gTax.phase3b})`, val: gTax.phase1 + gTax.phase2 + gTax.phase3a + gTax.phase3b, color: "#3730a3" },
+        { label: `부동산·건축 49개 (P1 ${gRe.phase1} · P2 ${gRe.phase2} · P3B ${gRe.phase3b})`, val: gRe.phase1 + gRe.phase2 + gRe.phase3a + gRe.phase3b, color: "#b91c1c" },
+        { label: `금융·자본시장 41개 (P1 ${gFin.phase1} · P2 ${gFin.phase2} · P3 ${gFin.phase3a + gFin.phase3b})`, val: gFin.phase1 + gFin.phase2 + gFin.phase3a + gFin.phase3b, color: "#15803d" },
+        { label: `노동·복지 49개 (P1 ${gLab.phase1} · P2 ${gLab.phase2} · P3B ${gLab.phase3b})`, val: gLab.phase1 + gLab.phase2 + gLab.phase3a + gLab.phase3b, color: "#0284c7" },
       ]);
     }
 
@@ -1229,28 +1297,67 @@ uv run krlaw build-site</pre>
     };
 
     function updateS4() {
-      const att = Number(document.getElementById("s4-slider-a").value);
-      const mon = Number(document.getElementById("s4-slider-m").value);
-      document.getElementById("s4-att").textContent = `${att}%`;
-      document.getElementById("s4-mon").textContent = `${mon}개월`;
-      const leave = att >= 80 ? 15 : mon;
+      const dep = Number(document.getElementById("s4-slider").value);
+      document.getElementById("s4-dep").textContent = fmtNum(dep) + "원";
+      const protect = dep <= 165000000 ? Math.min(dep, 55000000) : 0;
       const valEl = document.getElementById("s4-val");
-      valEl.textContent = `${leave}일`;
-      valEl.style.color = att >= 80 ? "var(--emerald)" : "var(--orange)";
+      valEl.textContent = fmtNum(protect) + "원";
+      valEl.style.color = protect > 0 ? "var(--emerald)" : "var(--crimson)";
       const alertEl = document.getElementById("s4-alert");
-      if (att < 80) {
+      if (dep > 165000000) {
         alertEl.className = "sim-alert warn";
-        alertEl.textContent = `⚠ 제2항 적용 (${leave}일): 출근율이 80%에 ${80 - att}%p 못 미쳐 제1항(15일) 대비 ${15 - leave}일이 즉시 차감됩니다.`;
+        alertEl.textContent = `⚠ 최우선변제 전액 상실(0원)! 보증금이 1억6,500만원을 ${fmtNum(dep - 165000000)}원 초과하면서 5,500만원 보호가 즉시 증발했습니다.`;
       } else {
         alertEl.className = "sim-alert ok";
-        alertEl.textContent = `✓ 제1항 적용 (15일): 79% 대비 출근율 1%p 차이로 연차가 최소 +4일(+36%) 수직 점프했습니다.`;
+        alertEl.textContent = "✓ 서울 소액임차인 보호 구간(최대 5,500만원): 1억6,500만1원이 되는 순간 0원으로 급락합니다.";
       }
     }
-    window.setS4 = function(a, m) {
-      document.getElementById("s4-slider-a").value = a;
-      document.getElementById("s4-slider-m").value = m;
-      updateS4();
-    };
+    window.setS4 = function(v) { document.getElementById("s4-slider").value = v; updateS4(); };
+
+    function updateS5() {
+      const rent = Number(document.getElementById("s5-slider").value);
+      const dep = 10000000;
+      document.getElementById("s5-rent").textContent = fmtNum(rent) + "원";
+      const base = dep + rent * 100;
+      const calc = base < 50000000 ? dep + rent * 70 : base;
+      const valEl = document.getElementById("s5-val");
+      valEl.textContent = fmtNum(calc) + "원";
+      valEl.style.color = base < 50000000 ? "var(--emerald)" : "var(--crimson)";
+      const alertEl = document.getElementById("s5-alert");
+      if (base >= 50000000) {
+        const jump = calc - (dep + 399999 * 70);
+        alertEl.className = "sim-alert warn";
+        alertEl.textContent = `⚠ 환산배율 ×70 → ×100 수직 점프! 월세 399,999원 대비 거래금액이 +${fmtNum(jump)}원 급등했습니다.`;
+      } else {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = "✓ 5,000만원 미만 단서(×70) 적용: 월세 400,000원에 닿는 순간 거래금액이 5,000만원으로 수직 점프합니다.";
+      }
+    }
+    window.setS5 = function(v) { document.getElementById("s5-slider").value = v; updateS5(); };
+
+    function updateS6() {
+      const bps = Number(document.getElementById("s6-slider").value);
+      document.getElementById("s6-rate").textContent = (bps / 100).toFixed(2) + "%";
+      let validAmt = 0;
+      if (bps <= 2000) validAmt = 10000000 + 1000 * bps;
+      else if (bps <= 6000) validAmt = 12000000;
+      else validAmt = 0;
+      const valEl = document.getElementById("s6-val");
+      valEl.textContent = fmtNum(validAmt) + "원";
+      valEl.style.color = validAmt > 0 ? "var(--emerald)" : "var(--crimson)";
+      const alertEl = document.getElementById("s6-alert");
+      if (bps > 6000) {
+        alertEl.className = "sim-alert warn";
+        alertEl.textContent = "⚠ 반사회적 대부계약(제5조의2) 발동! 연 60% 초과로 원금·이자 1,200만원 전액이 무효(0원) 처리됩니다.";
+      } else if (bps > 2000) {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = "연 20% 초과~60% 이하 구간: 20% 초과 이자만 무효(원금+20% 유효). 연 60.01%에서 원금까지 전부 무효화됩니다.";
+      } else {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = "✓ 법정 최고이자율(연 20%) 이내 적법 대부계약 구간";
+      }
+    }
+    window.setS6 = function(v) { document.getElementById("s6-slider").value = v; updateS6(); };
 
     /* Explorer */
     function populateKindFilter() {
@@ -1285,7 +1392,8 @@ uv run krlaw build-site</pre>
     }
 
     function domainBadge(item) {
-      const cls = item.domain_group === "노동·복지" ? "indigo" : "amber";
+      const map = { "세법": "amber", "노동·복지": "indigo", "부동산·건축": "crimson", "금융·자본시장": "emerald" };
+      const cls = map[item.domain_group] || "amber";
       return `<span class="badge ${cls}" style="font-size:10.5px; margin-left:4px;">${esc(item.domain)}</span>`;
     }
 
@@ -1429,6 +1537,8 @@ uv run krlaw build-site</pre>
       updateS2();
       updateS3();
       updateS4();
+      updateS5();
+      updateS6();
       populateKindFilter();
       renderExplorer();
 
@@ -1437,8 +1547,9 @@ uv run krlaw build-site</pre>
       document.getElementById("s2-n").addEventListener("change", updateS2);
       document.getElementById("s3-slider-d").addEventListener("input", updateS3);
       document.getElementById("s3-slider-h").addEventListener("input", updateS3);
-      document.getElementById("s4-slider-a").addEventListener("input", updateS4);
-      document.getElementById("s4-slider-m").addEventListener("input", updateS4);
+      document.getElementById("s4-slider").addEventListener("input", updateS4);
+      document.getElementById("s5-slider").addEventListener("input", updateS5);
+      document.getElementById("s6-slider").addEventListener("input", updateS6);
 
       document.getElementById("explorer-tabs").addEventListener("click", e => {
         const b = e.target.closest(".tab-btn");
