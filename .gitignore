@@ -1,0 +1,22 @@
+# Python & uv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# External raw legalize-kr clone & generated SQLite DB (reproducible via git clone + krlaw ingest)
+data/raw/
+data/db/
+data/cache/
+
+# Lean 4 build artifacts (reproducible via lake build)
+lean/.lake/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp

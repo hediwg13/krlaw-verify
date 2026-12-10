@@ -1,0 +1,386 @@
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Optional
+
+import typer
+from rich.console import Console
+from rich.table import Table
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+from krlaw_verify.analyzer.db import build_sqlite_db, refresh_citations_for_families
+from krlaw_verify.analyzer.phase1_scanner import scan_phase1_defects
+from krlaw_verify.analyzer.phase2_scanner import scan_phase2_temporal
+from krlaw_verify.analyzer.phase3_z3 import scan_phase3_brackets
+from krlaw_verify.analyzer.phase3b_prose import (
+    REAL_TAX_PROSE_SPECS,
+    extract_prose_candidates,
+    verify_prose_rule_with_z3,
+)
+from krlaw_verify.ingest.legalize_loader import parse_frontmatter_date
+from krlaw_verify.lean_bridge.phase1_codegen import (
+    check_no_cheats,
+    generate_phase1_lean_module,
+    run_lake_build,
+)
+from krlaw_verify.lean_bridge.phase2_codegen import generate_phase2_lean_module
+from krlaw_verify.lean_bridge.phase3_codegen import generate_phase3_lean_module
+from krlaw_verify.lean_bridge.phase3b_loop import (
+    generate_phase3b_lean_module,
+    run_agent_compile_loop,
+    write_phase3b_report,
+)
+from krlaw_verify.models import DateVal
+from krlaw_verify.report.markdown_reporter import write_phase1_report
+from krlaw_verify.report.phase2_reporter import write_phase2_report
+from krlaw_verify.report.phase3_reporter import write_phase3_report
+from krlaw_verify.report.site_builder import build_site_data
+
+app = typer.Typer(help="KR-Law Formal Verification CLI (Python AST + Lean 4)")
+console = Console()
+
+DEFAULT_TAX_FAMILIES = [
+    "국세기본법",
+    "소득세법",
+    "조세특례제한법",
+]
+
+NATIONAL_TAX_FAMILIES = [
+    "국세기본법",
+    "국세징수법",
+    "조세특례제한법",
+    "소득세법",
+    "법인세법",
+    "부가가치세법",
+    "상속세및증여세법",
+    "종합부동산세법",
+    "개별소비세법",
+    "주세법",
+    "인지세법",
+    "증권거래세법",
+    "교육세법",
+    "농어촌특별세법",
+    "교통ㆍ에너지ㆍ환경세법",
+    "국제조세조정에관한법률",
+    "조세범처벌법",
+    "조세범처벌절차법",
+    "과세자료의제출및관리에관한법률",
+]
+
+
+LOCAL_AND_CUSTOMS_FAMILIES = [
+    "지방세기본법",
+    "지방세법",
+    "지방세징수법",
+    "지방세특례제한법",
+    "관세법",
+]
+
+ALL_TAX_FAMILIES = NATIONAL_TAX_FAMILIES + LOCAL_AND_CUSTOMS_FAMILIES
+
+
+def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> list[str]:
+    if families:
+        return families
+    if preset == "national-tax":
+        return NATIONAL_TAX_FAMILIES
+    if preset == "all-tax":
+        return ALL_TAX_FAMILIES
+    return DEFAULT_TAX_FAMILIES
+
+
+@app.command()
+def ingest(
+    raw_root: Path = typer.Option(Path("data/raw/legalize-kr"), help="Path to legalize-kr repo"),
+    db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="Output SQLite DB path"),
+    families: Optional[list[str]] = typer.Option(None, "--family", "-f", help="Law families to extract citations for"),
+    all_citations: bool = typer.Option(False, help="Extract citations for ALL 5,700+ statutes"),
+) -> None:
+    """Ingest legalize-kr statutes into SQLite registry."""
+    fams = families if families else (None if all_citations else DEFAULT_TAX_FAMILIES)
+    console.print(f"[bold cyan]Ingesting[/] {raw_root} -> {db_path} (citation families={fams or 'ALL'})")
+    stats = build_sqlite_db(raw_root, db_path, citation_families=fams, all_citations=all_citations)
+    console.print("[bold green]Done:[/]", stats)
+
+
+@app.command()
+def scan(
+    db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
+    families: Optional[list[str]] = typer.Option(None, "--family", "-f", help="Law families to scan"),
+    preset: Optional[str] = typer.Option(None, help="Preset family bundle: pilot | national-tax"),
+    lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
+    module_name: str = typer.Option("Phase1TaxPilot", help="Generated Lean 4 module name"),
+    report_path: Path = typer.Option(Path("reports/phase1_tax_pilot.md"), help="Markdown report path"),
+    json_path: Path = typer.Option(Path("reports/phase1_tax_pilot.json"), help="JSON defects output"),
+    prove: bool = typer.Option(True, help="Generate Lean 4 theorems and run lake build"),
+    max_prove: Optional[int] = typer.Option(None, help="Cap number of defects to prove in Lean"),
+    refresh: bool = typer.Option(False, help="Re-parse citations for target families before scanning"),
+) -> None:
+    """Run Phase 1 scan + deterministic Lean 4 verification + Markdown report."""
+    fams = _resolve_families(families, preset)
+    if refresh:
+        ref_stats = refresh_citations_for_families(db_path, fams)
+        console.print("[bold cyan]Refreshed citations:[/]", ref_stats)
+    defects, summary = scan_phase1_defects(db_path, families=fams)
+
+    table = Table(title="Phase 1 Scan Summary")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Count", justify="right", style="magenta")
+    for k, v in summary.items():
+        table.add_row(k, f"{v:,}")
+    console.print(table)
+
+    lean_ok = False
+    lean_mod_rel = ""
+    if prove and defects:
+        mod_file, proved_subset = generate_phase1_lean_module(
+            defects, db_path, lean_root, module_name=module_name, max_defects=max_prove
+        )
+        lean_mod_rel = str(mod_file)
+        violations = check_no_cheats(mod_file)
+        if violations:
+            console.print("[bold red]Cheat Guard FAILED:[/]", violations)
+            raise typer.Exit(code=1)
+
+        target_mod = f"KrLaw.Generated.{module_name}"
+        console.print(f"[bold cyan]Running lake build {target_mod} ({len(proved_subset)} theorems)...[/]")
+        lean_ok, build_out = run_lake_build(lean_root, target_mod)
+        if lean_ok:
+            for d in proved_subset:
+                d.lean_verified = True
+            console.print("[bold green]lake build PASSED (zero sorry/axiom)![/]")
+        else:
+            console.print("[bold red]lake build FAILED:[/]")
+            print(build_out)
+    elif prove and not defects:
+        lean_ok = True
+        console.print("[green]No defects found; verifying KrLaw base library...[/]")
+        lean_ok, _ = run_lake_build(lean_root, "KrLaw")
+
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(
+        json.dumps([d.model_dump(mode="json") for d in defects], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    write_phase1_report(
+        defects=defects,
+        summary=summary,
+        output_path=report_path,
+        lean_module_path=lean_mod_rel,
+        lean_build_ok=lean_ok,
+    )
+    console.print(f"[bold green]Report written to[/] {report_path}")
+
+
+@app.command()
+def phase2(
+    db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
+    families: Optional[list[str]] = typer.Option(None, "--family", "-f", help="Law families to scan"),
+    preset: Optional[str] = typer.Option(None, help="Preset family bundle: pilot | national-tax"),
+    as_of: str = typer.Option("2026-12-10", help="Reference date YYYY-MM-DD"),
+    lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
+    module_name: str = typer.Option("Phase2TaxPilot", help="Generated Lean 4 module name"),
+    report_path: Path = typer.Option(Path("reports/phase2_tax_pilot.md"), help="Markdown report path"),
+    json_path: Path = typer.Option(Path("reports/phase2_tax_pilot.json"), help="JSON output"),
+    prove: bool = typer.Option(True, help="Generate Lean 4 omega theorems and run lake build"),
+) -> None:
+    """Run Phase 2 temporal/addenda consistency scan + Lean 4 `omega` verification."""
+    fams = _resolve_families(families, preset)
+    ref_dv = parse_frontmatter_date(as_of) or DateVal(year=2026, month=12, day=10)
+    findings, summary = scan_phase2_temporal(db_path, families=fams, as_of=ref_dv)
+
+    table = Table(title=f"Phase 2 Temporal Scan Summary (as of {ref_dv.format_iso()})")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Count", justify="right", style="magenta")
+    for k, v in summary.items():
+        table.add_row(k, f"{v:,}")
+    console.print(table)
+
+    lean_ok = False
+    lean_mod_rel = ""
+    if prove and findings:
+        mod_file, proved_subset = generate_phase2_lean_module(
+            findings, lean_root, module_name=module_name
+        )
+        lean_mod_rel = str(mod_file)
+        violations = check_no_cheats(mod_file)
+        if violations:
+            console.print("[bold red]Cheat Guard FAILED:[/]", violations)
+            raise typer.Exit(code=1)
+
+        target_mod = f"KrLaw.Generated.{module_name}"
+        console.print(
+            f"[bold cyan]Running lake build {target_mod} ({len(proved_subset)} omega theorems)...[/]"
+        )
+        lean_ok, build_out = run_lake_build(lean_root, target_mod)
+        if lean_ok:
+            for f in proved_subset:
+                f.lean_verified = True
+            console.print("[bold green]lake build PASSED (zero sorry/axiom)![/]")
+        else:
+            console.print("[bold red]lake build FAILED:[/]")
+            print(build_out)
+
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(
+        json.dumps([f.model_dump(mode="json") for f in findings], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    write_phase2_report(
+        findings=findings,
+        summary=summary,
+        as_of=ref_dv,
+        output_path=report_path,
+        lean_module_path=lean_mod_rel,
+        lean_build_ok=lean_ok,
+    )
+    console.print(f"[bold green]Phase 2 report written to[/] {report_path}")
+
+
+@app.command()
+def phase3(
+    db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
+    families: Optional[list[str]] = typer.Option(None, "--family", "-f", help="Law families to scan"),
+    preset: Optional[str] = typer.Option("national-tax", help="Preset family bundle: pilot | national-tax"),
+    lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
+    module_name: str = typer.Option("Phase3NationalTax", help="Generated Lean 4 module name"),
+    report_path: Path = typer.Option(Path("reports/phase3_national_tax.md"), help="Markdown report path"),
+    json_path: Path = typer.Option(Path("reports/phase3_national_tax.json"), help="JSON output"),
+    prove: bool = typer.Option(True, help="Generate Lean 4 omega theorems and run lake build"),
+) -> None:
+    """Run Phase 3 quantitative bracket & formula verification (Z3 explorer -> Lean 4 `omega` prover)."""
+    fams = _resolve_families(families, preset)
+    tables, findings, table_domains, summary = scan_phase3_brackets(db_path, families=fams)
+
+    table = Table(title="Phase 3 Quantitative Logic Summary (Z3 + Lean 4)")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Count", justify="right", style="magenta")
+    for k, v in summary.items():
+        table.add_row(k, f"{v:,}")
+    console.print(table)
+
+    lean_ok = False
+    lean_mod_rel = ""
+    if prove and findings:
+        mod_file, proved_subset = generate_phase3_lean_module(
+            tables, findings, table_domains, lean_root, module_name=module_name
+        )
+        lean_mod_rel = str(mod_file)
+        violations = check_no_cheats(mod_file)
+        if violations:
+            console.print("[bold red]Cheat Guard FAILED:[/]", violations)
+            raise typer.Exit(code=1)
+
+        target_mod = f"KrLaw.Generated.{module_name}"
+        console.print(
+            f"[bold cyan]Running lake build {target_mod} ({len(proved_subset)} omega theorems)...[/]"
+        )
+        lean_ok, build_out = run_lake_build(lean_root, target_mod)
+        if lean_ok:
+            for f in proved_subset:
+                f.lean_verified = True
+            console.print("[bold green]lake build PASSED (zero sorry/axiom)![/]")
+        else:
+            console.print("[bold red]lake build FAILED:[/]")
+            print(build_out)
+
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(
+        json.dumps([f.model_dump(mode="json") for f in findings], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    write_phase3_report(
+        tables=tables,
+        findings=findings,
+        summary=summary,
+        output_path=report_path,
+        lean_module_path=lean_mod_rel,
+        lean_build_ok=lean_ok,
+    )
+    console.print(f"[bold green]Phase 3 report written to[/] {report_path}")
+
+
+@app.command()
+def phase3b(
+    db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
+    families: Optional[list[str]] = typer.Option(None, "--family", "-f", help="Law families to scan"),
+    preset: Optional[str] = typer.Option("all-tax", help="Preset family bundle: pilot | national-tax | all-tax"),
+    lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
+    module_name: str = typer.Option("Phase3bProseTax", help="Generated Lean 4 module name"),
+    bundles_path: Path = typer.Option(Path("data/candidates/phase3b_bundles.json"), help="Exported prose candidate bundles"),
+    report_path: Path = typer.Option(Path("reports/phase3b_prose_tax.md"), help="Markdown report path"),
+    json_path: Path = typer.Option(Path("reports/phase3b_prose_tax.json"), help="JSON output"),
+) -> None:
+    """Run Phase 3B prose clause extraction + LLM Spec -> Z3 Explorer -> Lean 4 `lake build` loop."""
+    fams = _resolve_families(families, preset)
+    candidates = extract_prose_candidates(db_path, fams, top_k=50)
+    bundles_path.parent.mkdir(parents=True, exist_ok=True)
+    bundles_path.write_text(
+        json.dumps([c.model_dump(mode="json") for c in candidates], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    console.print(f"[bold cyan]Extracted {len(candidates)} top prose proviso/quantitative candidate articles -> {bundles_path}[/]")
+
+    all_results = []
+    for spec in REAL_TAX_PROSE_SPECS:
+        all_results.extend(verify_prose_rule_with_z3(spec))
+
+    table = Table(title="Phase 3B Prose Clause Logic Summary (LLM Spec -> Z3 -> Lean 4)")
+    table.add_column("Rule / Provision", style="cyan")
+    table.add_column("Check", style="white")
+    table.add_column("Status", style="magenta")
+    for r in all_results:
+        badge = "[yellow]CLIFF/COUNTEREXAMPLE[/]" if r.status == "counterexample_found" else "[green]VERIFIED CLEAN[/]"
+        table.add_row(f"{r.statute_title} {r.article_ref[:22]}", r.check_id, badge)
+    console.print(table)
+
+    mod_file = generate_phase3b_lean_module(
+        REAL_TAX_PROSE_SPECS, all_results, lean_root, module_name=module_name
+    )
+    target_mod = f"KrLaw.Generated.{module_name}"
+    console.print(f"[bold cyan]Running Agent Compile Loop on {target_mod} ({len(all_results)} theorems)...[/]")
+    ok, attempts, out = run_agent_compile_loop(mod_file, lean_root, target_mod, max_retries=5)
+    if ok:
+        for r in all_results:
+            r.lean_verified = True
+        console.print(f"[bold green]lake build PASSED on attempt {attempts} (zero sorry/axiom)![/]")
+    else:
+        console.print(f"[bold red]lake build FAILED after {attempts} attempts:[/]")
+        print(out)
+
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(
+        json.dumps([r.model_dump(mode="json") for r in all_results], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    write_phase3b_report(
+        specs=REAL_TAX_PROSE_SPECS,
+        results=all_results,
+        candidate_count=len(candidates),
+        output_path=report_path,
+        lean_module_path=str(mod_file),
+        lean_build_ok=ok,
+        attempts=attempts,
+    )
+    console.print(f"[bold green]Phase 3B report written to[/] {report_path}")
+
+
+@app.command("build-site")
+def build_site(
+    reports_dir: Path = typer.Option(Path("reports"), help="Reports directory"),
+    lean_gen_dir: Path = typer.Option(Path("lean/KrLaw/Generated"), help="Generated Lean proofs directory"),
+    out_dir: Path = typer.Option(Path("docs"), help="Output static site directory (GitHub Pages /docs)"),
+) -> None:
+    """Compile Phase 1~3B JSON reports and Lean 4 proofs into docs/data.json for the web report."""
+    data_path = build_site_data(reports_dir, lean_gen_dir, out_dir)
+    console.print(f"[bold green]Site data built ->[/] {data_path} ({data_path.stat().st_size / 1024:.1f} KB)")
+
+
+if __name__ == "__main__":
+    app()

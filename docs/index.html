@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KR-LAW VERIFY — 대한민국 세법 정형 검증 보고서 (Lean 4 + Z3)</title>
+  <meta name="description" content="대한민국 국세·지방세·관세 72개 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,190개 정리 보고서" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f3;
+      --paper: #ffffff;
+      --ink: #161614;
+      --muted: #57534e;
+      --subtle: #78716c;
+      --border: #e7e5e0;
+      --border-strong: #d6d3cb;
+      --crimson: #b91c1c;
+      --crimson-bg: #fef2f2;
+      --orange: #c2410c;
+      --orange-bg: #fff7ed;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --emerald: #15803d;
+      --emerald-bg: #f0fdf4;
+      --indigo: #3730a3;
+      --indigo-bg: #eef2ff;
+      --mono-bg: #18181b;
+      --mono-fg: #e4e4e7;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--indigo); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 247, 243, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--crimson);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid #bbf7d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.22;
+      font-weight: 900;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 0 26px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--subtle);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #f1f0ec; text-decoration: none; }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: #2d2d2a; color: #fff; }
+
+    /* Sections */
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .sec-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.015em;
+    }
+    .sec-desc {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-card .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+    }
+    .kpi-card .num {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .kpi-card .sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .num.crimson { color: var(--crimson); }
+    .num.emerald { color: var(--emerald); }
+    .num.amber { color: var(--amber); }
+    .num.indigo { color: var(--indigo); }
+
+    /* Visual Defect Matrix (dvns-law signature) */
+    .matrix-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .matrix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .matrix-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 0;
+    }
+    .tile {
+      width: 13px;
+      height: 13px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .tile:hover { transform: scale(1.45); z-index: 5; outline: 2px solid var(--ink); }
+    .tile.deleted_target_ref { background: #dc2626; }
+    .tile.dangling_provision_ref { background: #ea580c; }
+    .tile.unknown_statute_ref { background: #d97706; }
+    .tile.expired_sunset_provision { background: #7c3aed; }
+    .tile.formula_cliff { background: #0f172a; }
+    .matrix-hint {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--subtle);
+      min-height: 22px;
+      font-family: "JetBrains Mono", "Noto Sans KR", monospace;
+    }
+
+    /* Deep Dive Cards & Interactive Cliff Simulators */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 19px;
+      margin: 8px 0 10px;
+      line-height: 1.35;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", "Noto Sans KR", monospace;
+    }
+    .badge.crimson { background: var(--crimson-bg); color: var(--crimson); border: 1px solid #fecaca; }
+    .badge.orange { background: var(--orange-bg); color: var(--orange); border: 1px solid #fed7aa; }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+    .badge.emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #bbf7d0; }
+    .badge.indigo { background: var(--indigo-bg); color: var(--indigo); border: 1px solid #c7d2fe; }
+
+    .sim-box {
+      margin-top: 16px;
+      padding: 16px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .sim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .sim-val {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+    .sim-alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sim-alert.warn { background: var(--crimson-bg); color: var(--crimson); border: 1px solid #fecaca; }
+    .sim-alert.ok { background: var(--emerald-bg); color: var(--emerald); border: 1px solid #bbf7d0; }
+    .sim-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .sim-presets button {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .sim-presets button:hover { background: var(--ink); color: #fff; }
+
+    /* Bar Charts for Root Cause Analysis */
+    .bar-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .bar-item .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: #efede8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Explorer */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filters input, .filters select {
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--paper);
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+    .filters input { flex: 1; min-width: 220px; }
+
+    .table-wrap {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #f5f4f0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+    .snippet { color: var(--muted); font-size: 12.5px; max-width: 340px; }
+    .proof-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #bbf7d0;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .proof-btn:hover { background: #dcfce7; }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .page-btns { display: flex; gap: 8px; }
+    .page-btns button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .page-btns button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Code block */
+    pre.code-box {
+      background: var(--mono-bg);
+      color: var(--mono-fg);
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 12px 0 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 18, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border-radius: 14px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 36px 0 56px;
+      font-size: 13px;
+      color: var(--subtle);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>KR-LAW VERIFY</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#summary">요약 지표</a>
+        <a href="#matrix">결함 매트릭스</a>
+        <a href="#cliffs">실제 세액 절벽</a>
+        <a href="#causes">원인 분석</a>
+        <a href="#explorer">전체 데이터 탐색</a>
+        <a href="#method">방법론·재현</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,190 / 1,190 THEOREMS VERIFIED · 0 SORRY</div>
+      <h1>대한민국 세법을 컴파일하다:<br/>72개 세법의 깨진 참조·만료 일몰·세액 절벽 정형 검증</h1>
+      <p class="hero-lead">
+        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 국세 19개·지방세 4개·관세 1개 등
+        <strong>72개 현행 세법</strong>(5,786개 전체 법령 레지스트리 교차 대조)을
+        <strong>Python AST + Z3 SMT 솔버 + Lean 4 정리 증명기</strong>로 기계 검증했습니다.
+        발견된 모든 결함과 무결성 명제는 <code>sorry</code> 없이 <code>lake build</code>를 통과한 수학적 정리로 뒷받침됩니다.
+      </p>
+      <div class="hero-meta" id="hero-meta">
+        <span>데이터 기준: legalize-kr (2026-12-10)</span>
+        <span>·</span>
+        <span>레지스트리: 5,786개 법령 / 1,133,114개 조항</span>
+        <span>·</span>
+        <span>검증 엔진: Lean 4.36.0 + Z3 5.5.0</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">전체 1,190건 데이터 탐색하기 ↓</a>
+        <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub 저장소 · Lean 4 소스 보기 ↗</a>
+      </div>
+    </div>
+
+    <!-- Summary KPIs -->
+    <section id="summary">
+      <div class="sec-label">01 · Risultati in breve</div>
+      <h2>핵심 검증 지표</h2>
+      <p class="sec-desc">
+        단순 정규식 탐지가 아니라, Phase 1(참조 무결성) · Phase 2(시점·부칙 정합성) · Phase 3A(정량 구간표 49개) ·
+        Phase 3B(문장형 단서 조문)의 모든 결과를 Lean 4 커널이 기계 검증했습니다.
+      </p>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- Visual Defect Matrix -->
+    <section id="matrix">
+      <div class="sec-label">02 · Visual Defect Matrix</div>
+      <h2>세법 결함 매트릭스 (타일 1개 = Lean 4 증명 1건)</h2>
+      <p class="sec-desc">
+        72개 현행 세법에서 검출된 Phase 1 참조 결함(331건), Phase 2 만료 일몰 잔존(142건), Phase 3A 산식 절벽(2건)을
+        한눈에 배치했습니다. 각 사각형에 마우스를 올리면 조문 요약이 나타나고, 클릭하면 실제 Lean 4 증명 코드를 바로 확인할 수 있습니다.
+      </p>
+      <div class="matrix-card">
+        <div class="matrix-header">
+          <strong style="font-size:14px;">총 <span id="matrix-count">475</span>건의 구조·시점·산식 결함 타일</strong>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>삭제 조항 인용 (99)</span>
+            <span class="legend-item"><span class="swatch" style="background:#ea580c"></span>미존재 조항 인용 (114)</span>
+            <span class="legend-item"><span class="swatch" style="background:#d97706"></span>폐지·제명변경 법령 (118)</span>
+            <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>만료 일몰 잔존 (142)</span>
+            <span class="legend-item"><span class="swatch" style="background:#0f172a"></span>누진산식 절벽 (2)</span>
+          </div>
+        </div>
+        <div class="matrix-grid" id="matrix-grid"></div>
+        <div class="matrix-hint" id="matrix-hint">타일 위에 마우스를 올리거나 클릭해 상세 내용과 Lean 4 증명을 확인하세요.</div>
+      </div>
+    </section>
+
+    <!-- Interactive Tax Cliff Deep Dives -->
+    <section id="cliffs">
+      <div class="sec-label">03 · Deep Dives — Z3 + Lean 4 Counterexamples</div>
+      <h2>현행 세법에서 포착한 실제 세액 절벽 시뮬레이터</h2>
+      <p class="sec-desc">
+        Z3 SMT 솔버가 무한한 정수 입력 공간에서 반례를 탐색하고 Lean 4 <code>omega</code>가 증명한 실제 현행 세법의 불연속 지점 2곳입니다.
+        슬라이더를 움직여 <strong>딱 1원 차이</strong>로 세액·장려금이 역전되는 순간을 직접 확인해 보세요.
+      </p>
+      <div class="split-grid">
+        <!-- Simulator 1: 상속세 및 증여세법 시행규칙 제10조의3 -->
+        <div class="card">
+          <span class="badge crimson">Phase 3A · 산식 불연속 · thm_LCLF_0043</span>
+          <h3>상속세 및 증여세법 시행규칙 제10조의3<br/>(초과배당 소득세 상당액 -4,000원 역전)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            1구간(<code>5,760만원 이하</code>)은 <code>14%</code>로 경계값이 <strong>8,064,000원</strong>이지만,
+            2구간(<code>5,760만원 초과</code>) 기초세액이 만원 단위 절사된 <strong>806만원</strong>으로 기재되어
+            배당을 1원 더 받으면 세금이 3,999.76원 줄어들고, 8,800만원에서 다시 +4,000원 급등합니다.
+          </p>
+          <div class="sim-box">
+            <div class="sim-row">
+              <span>초과배당금액 (<code>x</code>)</span>
+              <span class="sim-val" id="s1-x">57,600,000원</span>
+            </div>
+            <input type="range" id="s1-slider" min="57580000" max="57620000" step="1" value="57600000" />
+            <div class="sim-row" style="margin-top:10px;">
+              <span>적용 구간</span>
+              <span class="sim-val" id="s1-bracket">1구간 (5,760만원 이하 × 14%)</span>
+            </div>
+            <div class="sim-row">
+              <span>산출 소득세 상당액</span>
+              <span class="sim-val" id="s1-tax" style="font-size:16px; color:var(--crimson);">8,064,000.00원</span>
+            </div>
+            <div class="sim-alert ok" id="s1-alert">경계선(57,600,000원): 1원만 늘려 57,600,001원으로 올려보세요!</div>
+            <div class="sim-presets">
+              <button type="button" onclick="setS1(57600000)">57,600,000원</button>
+              <button type="button" onclick="setS1(57600001)">57,600,001원 (+1원!)</button>
+              <button type="button" onclick="setS1(57616667)">57,616,667원 (역전 해소)</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <a href="https://www.law.go.kr/법령/상속세및증여세법시행규칙" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <button type="button" class="proof-btn" onclick="openTheoremByName('thm_LCLF_0043')">Lean 4 증명 보기</button>
+          </div>
+        </div>
+
+        <!-- Simulator 2: 조세특례제한법 제100조의29 자녀장려금 -->
+        <div class="card">
+          <span class="badge orange">Phase 3B · 문장형 절벽 · thm_PROSE_CHILD_EITC_100_29_CLIFF_70M</span>
+          <h3>조세특례제한법 제100조의29 제1항<br/>(자녀장려금 7,000만원 -50만원 수직 낙하)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            홑벌이 가구는 2,100만~7,000만원 미만 구간에서 자녀 1인당 100만원→50만원까지 점감되다가,
+            <strong>7,000만원에 도달하는 순간 0원으로 수직 절단</strong>됩니다.
+            소득이 1원 늘어나면서 가처분소득이 50만~150만원(다자녀) 급감하는 구조적 절벽입니다.
+          </p>
+          <div class="sim-box">
+            <div class="sim-row">
+              <span>총급여액 등 (<code>x</code>)</span>
+              <span class="sim-val" id="s2-x">69,999,999원</span>
+            </div>
+            <input type="range" id="s2-slider" min="69900000" max="70100000" step="1" value="69999999" />
+            <div class="sim-row" style="margin-top:10px;">
+              <span>부양자녀 수 (<code>n</code>)</span>
+              <span class="sim-val">
+                <select id="s2-n" style="padding:2px 8px; border-radius:6px; border:1px solid var(--border-strong);">
+                  <option value="1" selected>1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                </select>
+              </span>
+            </div>
+            <div class="sim-row">
+              <span>산정 자녀장려금</span>
+              <span class="sim-val" id="s2-val" style="font-size:16px; color:var(--emerald);">500,000원</span>
+            </div>
+            <div class="sim-alert ok" id="s2-alert">7,000만원 미만: 1원만 늘려 70,000,000원으로 올려보세요!</div>
+            <div class="sim-presets">
+              <button type="button" onclick="setS2(69999999)">69,999,999원</button>
+              <button type="button" onclick="setS2(70000000)">70,000,000원 (+1원!)</button>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
+            <a href="https://www.law.go.kr/법령/조세특례제한법" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
+            <button type="button" class="proof-btn" onclick="openTheoremByName('thm_PROSE_CHILD_EITC_100_29_CLIFF_70M')">Lean 4 증명 보기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Root Cause Analysis -->
+    <section id="causes">
+      <div class="sec-label">04 · Root Cause Analysis</div>
+      <h2>왜 이런 문제가 생기는가? (데이터 기반 원인 분석)</h2>
+      <p class="sec-desc">
+        한국 세법 결함의 대부분은 법리 충돌이 아니라, <strong>자동 컴파일러·GC·단위 테스트 없이 수동 텍스트 패치가 수십 년간 누적된 입법 구조</strong>에서 비롯됩니다.
+      </p>
+      <div class="split-grid">
+        <div class="card">
+          <span class="badge crimson">원인 1 · 비동기 하위법령 동기화</span>
+          <h3>Phase 1 결함의 78.5%가 시행령·시행규칙에 집중</h3>
+          <p style="font-size:13.5px; color:var(--muted);">
+            국회가 매년 12월 법률을 개정하고 행정부가 2~3월 시행령·시행규칙을 뒤따라 고치는 3단계 비동기 과정에서
+            서식·위임 조항의 삭제 모법 링크가 누락됩니다.
+          </p>
+          <div class="bar-list" id="chart-tier"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge orange">원인 2 · 부처 간 타법 개정 단절</span>
+          <h3>삭제 조항 인용의 68.7%가 타 부처 소관 법률</h3>
+          <p style="font-size:13.5px; color:var(--muted);">
+            세법이 감면 요건으로 국토부·복지부·과기부·농림부 법령을 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
+            세법 하위 법령의 참조까지 일괄 정비되지 않습니다.
+          </p>
+          <div class="bar-list" id="chart-cross"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge amber">원인 3 · 일몰 특례의 GC(가비지 컬렉션) 부재</span>
+          <h3>만료 일몰 조항의 79.6%가 5년 이상 본문 방치</h3>
+          <p style="font-size:13.5px; color:var(--muted);">
+            부과제척기간(5~10년) 사후관리 때문에 남겨 둔 특례 조항이 기한 종료 후에도 일괄 삭제되지 않아,
+            현행 조문이 13년 전 만료된 조항의 용어를 계속 인용하는 기술 부채가 쌓입니다.
+          </p>
+          <div class="bar-list" id="chart-sunset"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Interactive Explorer -->
+    <section id="explorer">
+      <div class="sec-label">05 · Tutti i risultati</div>
+      <h2>전체 검증 데이터 탐색기</h2>
+      <p class="sec-desc">
+        Phase 1~3B의 전체 <strong>1,190건</strong> 결과를 검색·필터링하고, 각 행의 <code>Lean 4 증명</code> 버튼을 눌러
+        실제 <code>lake build</code>를 통과한 증명 코드를 바로 열람할 수 있습니다.
+      </p>
+
+      <div class="tabs" id="explorer-tabs">
+        <button class="tab-btn active" data-tab="phase1">Phase 1 · 참조 결함 (<span id="cnt-p1">331</span>)</button>
+        <button class="tab-btn" data-tab="phase2">Phase 2 · 시점·일몰·부칙 (<span id="cnt-p2">606</span>)</button>
+        <button class="tab-btn" data-tab="phase3a">Phase 3A · 구간표 49개 (<span id="cnt-p3a">232</span>)</button>
+        <button class="tab-btn" data-tab="phase3b">Phase 3B · 문장형 단서 (<span id="cnt-p3b">21</span>)</button>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="search-input" placeholder="법령명, 조문번호, 원문 키워드 검색 (예: 소득세법, 아동복지법, 제10조의3)..." />
+        <select id="filter-kind"><option value="">전체 유형</option></select>
+        <select id="filter-domain">
+          <option value="">전체 영역</option>
+          <option value="국세">국세</option>
+          <option value="지방세">지방세</option>
+          <option value="관세">관세</option>
+        </select>
+        <select id="filter-tier">
+          <option value="">전체 계층</option>
+          <option value="법률">법률</option>
+          <option value="시행령">시행령</option>
+          <option value="시행규칙">시행규칙</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="exp-thead"></thead>
+          <tbody id="exp-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <div id="page-info">로딩 중...</div>
+        <div class="page-btns">
+          <button id="prev-page">← 이전</button>
+          <button id="next-page">다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & Reproducibility -->
+    <section id="method">
+      <div class="sec-label">06 · Metodo &amp; Riproducibilità</div>
+      <h2>검증 방법론 및 재현 가이드</h2>
+      <p class="sec-desc">
+        이 보고서의 모든 숫자와 1,190개 정리는 오픈소스 저장소에서 누구나 로컬로 재현할 수 있습니다.
+        <code>sorry</code>, <code>admit</code>, 무단 <code>axiom</code>은 자동 치팅 차단기(Cheat Guard)로 원천 차단합니다.
+      </p>
+      <div class="split-grid">
+        <div class="card">
+          <h3>파이프라인 설계</h3>
+          <ul style="font-size:14px; color:var(--muted); padding-left:18px; margin:10px 0 0;">
+            <li><strong>원천 데이터</strong>: <code>legalize-kr/legalize-kr</code> 전 현행 법령 5,786개 (1,133,114개 조·항·호) SQLite 인덱싱</li>
+            <li><strong>Phase 1 (참조 무결성)</strong>: 가지번호·약칭(<code>법/영/규칙</code>)·연쇄인용·종전규정 예외를 파싱해 <code>KrLaw/Predicates.lean</code>의 <code>by decide</code> 정리 생성</li>
+            <li><strong>Phase 2 (시점·부칙)</strong>: 그레고리력 정수 일수(<code>Date.toEpochDay</code>) + <code>TimeInterval</code>로 일몰·경과조치 경계를 <code>omega</code> 택틱으로 증명</li>
+            <li><strong>Phase 3A/3B (수치·단서 논리)</strong>: <code>z3-solver</code>가 정확 정수 공간에서 사각지대·중복·절벽 반례를 탐색하고, Lean 4 <code>omega</code>가 독립 검증</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>로컬 재현 명령어</h3>
+          <pre class="code-box">git clone https://github.com/hediwg13/krlaw-verify.git
+cd krlaw-verify
+uv sync
+uv run pytest -v
+
+# legalize-kr 확보 후 전 법령 인덱싱 및 72개 세법 검증
+git clone --depth 1 https://github.com/legalize-kr/legalize-kr.git data/raw/legalize-kr
+uv run krlaw ingest
+uv run krlaw scan   --preset all-tax --refresh --module-name Phase1AllTax
+uv run krlaw phase2 --preset all-tax --module-name Phase2AllTax
+uv run krlaw phase3 --preset all-tax --module-name Phase3AllTax
+uv run krlaw phase3b --preset all-tax
+uv run krlaw build-site</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>KR-LAW VERIFY</strong> · 대한민국 법령 정형 검증 오픈소스 프로젝트 ·
+      데이터 출처: 국가법령정보센터 / <a href="https://github.com/legalize-kr/legalize-kr" target="_blank" rel="noopener">legalize-kr</a> ·
+      영감: <a href="https://www.dovevannoinostrisoldi.com/studi/dvns-law" target="_blank" rel="noopener">dvns-law</a> ·
+      <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">GitHub 저장소</a>
+    </div>
+  </footer>
+
+  <!-- Lean 4 Theorem Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <span class="badge emerald" id="modal-badge">✓ Lean 4 Verified · zero sorry</span>
+          <h3 id="modal-title" style="margin:8px 0 4px; font-family:'Noto Serif KR',serif;"></h3>
+          <div id="modal-sub" style="font-size:13px; color:var(--muted);"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕ 닫기</button>
+      </div>
+      <div id="modal-snippet" style="font-size:13.5px; padding:12px 14px; background:#faf9f6; border:1px solid var(--border); border-radius:8px; margin-bottom:12px;"></div>
+      <div style="font-size:12px; font-weight:700; color:var(--subtle); margin-bottom:4px; font-family:'JetBrains Mono',monospace;">LEAN 4 MACHINE-CHECKED PROOF</div>
+      <pre class="code-box" id="modal-code"></pre>
+      <div style="margin-top:14px; text-align:right;">
+        <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn" style="font-size:13px; padding:7px 14px;">국가법령정보센터 원문 보기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let ALL_BY_THEOREM = {};
+    let currentTab = "phase1";
+    let currentPage = 1;
+    const PAGE_SIZE = 25;
+
+    const KIND_LABELS = {
+      deleted_target_ref: "삭제 조항 인용",
+      dangling_provision_ref: "미존재 조항 인용",
+      unknown_statute_ref: "폐지·제명변경 법령",
+      expired_sunset_provision: "만료 일몰 잔존",
+      active_cites_expired_sunset: "현행→만료 인용",
+      addenda_temporal_gap: "부칙 시행 공백",
+      addenda_temporal_overlap: "부칙 시행 중복",
+      addenda_boundary_verified: "부칙 무결 증명",
+      bracket_gap: "구간 사각지대",
+      bracket_overlap: "구간 중복",
+      formula_cliff: "누진산식 절벽",
+      exhaustive_verified: "완전성 무결",
+      disjoint_verified: "상호배타 무결",
+      continuous_verified: "산식 연속 무결",
+      exhaustiveness: "완전성",
+      disjointness: "상호배타성",
+      boundary_continuity: "경계 연속성",
+      cliff_reversal: "수직 절벽/역전",
+    };
+
+    const KIND_BADGE = {
+      deleted_target_ref: "crimson",
+      dangling_provision_ref: "orange",
+      unknown_statute_ref: "amber",
+      expired_sunset_provision: "amber",
+      active_cites_expired_sunset: "orange",
+      addenda_temporal_gap: "crimson",
+      addenda_boundary_verified: "emerald",
+      formula_cliff: "crimson",
+      exhaustive_verified: "emerald",
+      disjoint_verified: "emerald",
+      continuous_verified: "emerald",
+      counterexample_found: "crimson",
+      verified_clean: "emerald",
+    };
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function fmtNum(n) { return Number(n).toLocaleString("ko-KR"); }
+
+    function renderKPIs(meta, analytics) {
+      const p1Total = DATA.phase1.length;
+      const p2Sun = analytics.phase2_by_kind.expired_sunset_provision || 0;
+      const p3Cliff = (analytics.phase3_by_kind.formula_cliff || 0) + DATA.phase3b.filter(x => x.status === "counterexample_found").length;
+      const cards = [
+        { label: "기계 검증된 Lean 4 정리", num: fmtNum(meta.total_theorems), cls: "emerald", sub: `lake build 100% PASS · sorry ${meta.sorry_count}건` },
+        { label: "검증 세법 (국세·지방세·관세)", num: `${meta.scanned_statutes}개`, cls: "indigo", sub: `${meta.scanned_families}개 법령군 · 인용 ${fmtNum(meta.citations_checked)}건` },
+        { label: "Phase 1 참조·형식 결함", num: `${fmtNum(p1Total)}건`, cls: "crimson", sub: `삭제 ${analytics.phase1_by_kind.deleted_target_ref||0} · 미존재 ${analytics.phase1_by_kind.dangling_provision_ref||0} · 법령명 ${analytics.phase1_by_kind.unknown_statute_ref||0}` },
+        { label: "Phase 2 만료 일몰 잔존", num: `${fmtNum(p2Sun)}건`, cls: "amber", sub: `현행→만료 인용 ${fmtNum(analytics.phase2_by_kind.active_cites_expired_sunset||0)}건` },
+        { label: "Phase 3 구간표 · 세액 절벽", num: `${meta.tables_verified}표 / ${p3Cliff}건`, cls: "crimson", sub: "49개 표 전수 무결성 확인 + 실제 절벽 포착" },
+      ];
+      document.getElementById("kpi-grid").innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <div class="label">${c.label}</div>
+          <div class="num ${c.cls}">${c.num}</div>
+          <div class="sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderMatrix() {
+      const items = [
+        ...DATA.phase1.map(x => ({ kind: x.kind, title: `${x.source_statute} ${x.source_ref}`, desc: `${KIND_LABELS[x.kind]} → ${x.target_statute} ${x.target_ref}`, theorem: x.theorem })),
+        ...DATA.phase2.filter(x => x.kind === "expired_sunset_provision").map(x => ({ kind: x.kind, title: `${x.statute} ${x.article_ref}`, desc: `만료 일몰 (${x.end_date}) — ${x.article_title}`, theorem: x.theorem })),
+        ...DATA.phase3a.filter(x => x.kind === "formula_cliff").map(x => ({ kind: x.kind, title: `${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
+      ];
+      document.getElementById("matrix-count").textContent = fmtNum(items.length);
+      const grid = document.getElementById("matrix-grid");
+      const hint = document.getElementById("matrix-hint");
+      grid.innerHTML = items.map((it, idx) =>
+        `<div class="tile ${it.kind}" data-idx="${idx}" title="${esc(it.title)}"></div>`
+      ).join("");
+      grid.addEventListener("mouseover", e => {
+        const t = e.target.closest(".tile");
+        if (!t) return;
+        const it = items[Number(t.dataset.idx)];
+        hint.textContent = `[${it.theorem}] ${it.title} — ${it.desc}`;
+      });
+      grid.addEventListener("click", e => {
+        const t = e.target.closest(".tile");
+        if (!t) return;
+        const it = items[Number(t.dataset.idx)];
+        openTheoremByName(it.theorem);
+      });
+    }
+
+    function renderBarChart(elId, rows, color) {
+      const total = rows.reduce((a, b) => a + b.val, 0) || 1;
+      document.getElementById(elId).innerHTML = rows.map(r => {
+        const pct = ((r.val / total) * 100).toFixed(1);
+        return `
+          <div class="bar-item">
+            <div class="bar-top">
+              <span><strong>${esc(r.label)}</strong></span>
+              <span class="mono">${fmtNum(r.val)}건 (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%; background:${r.color || color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAnalytics(a) {
+      renderBarChart("chart-tier", [
+        { label: "시행령 (대통령령)", val: a.phase1_by_tier["시행령"] || 0, color: "#b91c1c" },
+        { label: "시행규칙 (부령)", val: a.phase1_by_tier["시행규칙"] || 0, color: "#ea580c" },
+        { label: "법률", val: a.phase1_by_tier["법률"] || 0, color: "#57534e" },
+      ]);
+      renderBarChart("chart-cross", [
+        { label: "타 부처 소관 법령 인용", val: a.deleted_same_vs_cross.cross_ministry || 0, color: "#c2410c" },
+        { label: "같은 법령군 내부 (모법↔영↔규칙)", val: a.deleted_same_vs_cross.same_family || 0, color: "#78716c" },
+      ]);
+      renderBarChart("chart-sunset", [
+        { label: "10년 이상 경과 (≤2015)", val: a.sunset_age_buckets["10년+ (≤2015)"] || 0, color: "#991b1b" },
+        { label: "5~10년 경과 (2016~2020)", val: a.sunset_age_buckets["5~10년 (2016~2020)"] || 0, color: "#d97706" },
+        { label: "1~5년 경과 (2021~2025)", val: a.sunset_age_buckets["1~5년 (2021~2025)"] || 0, color: "#a16207" },
+      ]);
+    }
+
+    /* Interactive Simulators */
+    function updateS1() {
+      const x = Number(document.getElementById("s1-slider").value);
+      document.getElementById("s1-x").textContent = fmtNum(x) + "원";
+      let tax, bracket;
+      if (x <= 57600000) {
+        tax = x * 0.14;
+        bracket = "1구간 (5,760만원 이하 × 14%)";
+      } else {
+        tax = 8060000 + (x - 57600000) * 0.24;
+        bracket = "2구간 (806만원 + 초과분 × 24%)";
+      }
+      document.getElementById("s1-bracket").textContent = bracket;
+      document.getElementById("s1-tax").textContent = tax.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "원";
+      const alertEl = document.getElementById("s1-alert");
+      if (x > 57600000 && tax < 8064000) {
+        const diff = 8064000 - tax;
+        alertEl.className = "sim-alert warn";
+        alertEl.textContent = `⚠ 세액 역전 발생! 57,600,000원일 때보다 배당을 ${fmtNum(x - 57600000)}원 더 받았는데 세액은 ${diff.toLocaleString("ko-KR", {maximumFractionDigits:2})}원 적습니다.`;
+      } else if (x === 57600000) {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = "경계선(57,600,000원): 여기서 1원만 늘려 57,600,001원으로 이동해 보세요!";
+      } else {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = x < 57600000 ? "1구간 정상 구간 (14%)" : "역전 해소 구간 (57,616,667원 이상)";
+      }
+    }
+    window.setS1 = function(v) { document.getElementById("s1-slider").value = v; updateS1(); };
+
+    function updateS2() {
+      const x = Number(document.getElementById("s2-slider").value);
+      const n = Number(document.getElementById("s2-n").value);
+      document.getElementById("s2-x").textContent = fmtNum(x) + "원";
+      let benefit = 0;
+      if (x < 70000000) {
+        benefit = n * (1000000 - ((x - 21000000) * 50) / 4900);
+      }
+      const valEl = document.getElementById("s2-val");
+      valEl.textContent = Math.round(benefit).toLocaleString("ko-KR") + "원";
+      valEl.style.color = benefit > 0 ? "var(--emerald)" : "var(--crimson)";
+      const alertEl = document.getElementById("s2-alert");
+      if (x >= 70000000) {
+        const loss = n * 500000;
+        alertEl.className = "sim-alert warn";
+        alertEl.textContent = `⚠ 수직 소득 절벽! 69,999,999원 대비 소득 ${fmtNum(x - 69999999)}원 증가로 장려금 ${fmtNum(loss)}원이 전액 증발했습니다.`;
+      } else {
+        alertEl.className = "sim-alert ok";
+        alertEl.textContent = `자녀 ${n}명 지급 구간: 70,000,000원에 닿는 순간 ${fmtNum(n*500000)}원이 한 번에 사라집니다.`;
+      }
+    }
+    window.setS2 = function(v) { document.getElementById("s2-slider").value = v; updateS2(); };
+
+    /* Explorer */
+    function populateKindFilter() {
+      const arr = DATA[currentTab];
+      const kinds = [...new Set(arr.map(x => x.kind))];
+      const sel = document.getElementById("filter-kind");
+      sel.innerHTML = `<option value="">전체 유형 (${arr.length})</option>` +
+        kinds.map(k => `<option value="${k}">${KIND_LABELS[k] || k}</option>`).join("");
+    }
+
+    function getFiltered() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const fk = document.getElementById("filter-kind").value;
+      const fd = document.getElementById("filter-domain").value;
+      const ft = document.getElementById("filter-tier").value;
+      return DATA[currentTab].filter(item => {
+        if (fk && item.kind !== fk) return false;
+        if (fd && item.domain !== fd) return false;
+        if (ft && item.tier && item.tier !== ft) return false;
+        if (q) {
+          const blob = JSON.stringify(item).toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderExplorer() {
+      const rows = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const slice = rows.slice(start, start + PAGE_SIZE);
+
+      const thead = document.getElementById("exp-thead");
+      const tbody = document.getElementById("exp-tbody");
+
+      if (currentTab === "phase1") {
+        thead.innerHTML = `<tr><th>ID / 유형</th><th>원천 법령·조항</th><th>피인용 대상</th><th>문맥 발췌</th><th>Lean 4 증명</th></tr>`;
+        tbody.innerHTML = slice.map(r => `
+          <tr>
+            <td>
+              <div class="mono">${esc(r.id)}</div>
+              <span class="badge ${KIND_BADGE[r.kind]||'amber'}" style="margin-top:4px;">${KIND_LABELS[r.kind]||r.kind}</span>
+            </td>
+            <td>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.source_statute)}</strong></a><br/>
+              <span class="mono">${esc(r.source_ref)} (L${r.line_no})</span>
+            </td>
+            <td>
+              <strong>${esc(r.target_statute)}</strong> ${esc(r.target_ref)}
+              ${r.target_deleted_date ? `<br/><span class="mono" style="color:var(--crimson);">삭제 ${r.target_deleted_date}</span>` : ""}
+            </td>
+            <td class="snippet">${esc(r.snippet)}</td>
+            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+          </tr>
+        `).join("");
+      } else if (currentTab === "phase2") {
+        thead.innerHTML = `<tr><th>ID / 유형</th><th>법령·조문</th><th>시점 / 대상</th><th>원문 발췌</th><th>Lean 4 증명</th></tr>`;
+        tbody.innerHTML = slice.map(r => `
+          <tr>
+            <td>
+              <div class="mono">${esc(r.id)}</div>
+              <span class="badge ${KIND_BADGE[r.kind]||'amber'}" style="margin-top:4px;">${KIND_LABELS[r.kind]||r.kind}</span>
+            </td>
+            <td>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a><br/>
+              <span class="mono">${esc(r.article_ref)}</span> ${r.article_title ? `<span style="color:var(--subtle);font-size:12px;">(${esc(r.article_title)})</span>` : ""}
+            </td>
+            <td class="mono">
+              ${r.target_statute ? `→ ${esc(r.target_statute)} ${esc(r.target_ref)}<br/>` : ""}
+              ${r.end_date ? `종료: ${r.end_date}` : ""}
+              ${r.addenda_no ? `<br/>부칙 ${esc(r.addenda_no)} (시행 ${r.start_date})` : ""}
+              ${r.days_delta ? `<br/>경과/차이: ${fmtNum(r.days_delta)}일` : ""}
+            </td>
+            <td class="snippet">${esc(r.snippet)}</td>
+            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+          </tr>
+        `).join("");
+      } else if (currentTab === "phase3a") {
+        thead.innerHTML = `<tr><th>ID / 결과</th><th>법령·조문 (표)</th><th>경계값</th><th>Z3 검증 상세</th><th>Lean 4 증명</th></tr>`;
+        tbody.innerHTML = slice.map(r => `
+          <tr>
+            <td>
+              <div class="mono">${esc(r.id)}</div>
+              <span class="badge ${KIND_BADGE[r.kind]||'emerald'}" style="margin-top:4px;">${KIND_LABELS[r.kind]||r.kind}</span>
+            </td>
+            <td>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a><br/>
+              <span>${esc(r.article)}</span> <span class="mono">(L${r.line_no})</span>
+            </td>
+            <td class="mono">${r.witness_x !== null ? fmtNum(r.witness_x) + "원" : "전 구간"}</td>
+            <td class="snippet">${esc(r.detail)}</td>
+            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+          </tr>
+        `).join("");
+      } else {
+        thead.innerHTML = `<tr><th>검사 / 상태</th><th>법령·조문</th><th>검증 성질</th><th>Z3 결과 상세</th><th>Lean 4 증명</th></tr>`;
+        tbody.innerHTML = slice.map(r => `
+          <tr>
+            <td>
+              <div class="mono">${esc(r.check_id)}</div>
+              <span class="badge ${KIND_BADGE[r.status]||'emerald'}" style="margin-top:4px;">${r.status === "counterexample_found" ? "절벽/반례" : "무결 증명"}</span>
+            </td>
+            <td>
+              <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a><br/>
+              <span>${esc(r.article)}</span>
+            </td>
+            <td>${esc(r.description)}</td>
+            <td class="snippet">${esc(r.detail)}</td>
+            <td><button class="proof-btn" onclick="openTheoremByName('${esc(r.theorem)}')">✓ ${esc(r.theorem)}</button></td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("page-info").textContent =
+        `검색 결과 ${fmtNum(rows.length)}건 중 ${rows.length ? fmtNum(start + 1) : 0}–${fmtNum(Math.min(start + PAGE_SIZE, rows.length))} 표시 (${currentPage} / ${totalPages} 페이지)`;
+      document.getElementById("prev-page").disabled = currentPage <= 1;
+      document.getElementById("next-page").disabled = currentPage >= totalPages;
+    }
+
+    window.openTheoremByName = function(thmName) {
+      const item = ALL_BY_THEOREM[thmName];
+      if (!item) return;
+      document.getElementById("modal-title").textContent =
+        (item.source_statute || item.statute) + " " + (item.source_ref || item.article_ref || item.article || "");
+      document.getElementById("modal-sub").textContent =
+        `정리명: ${thmName} · 유형: ${KIND_LABELS[item.kind] || item.kind}`;
+      document.getElementById("modal-snippet").textContent =
+        item.detail || item.snippet || item.description || item.raw_text || "";
+      document.getElementById("modal-code").textContent =
+        item.lean_code || `-- ${thmName}: verified in KrLaw.Generated`;
+      document.getElementById("modal-link").href = item.lawgo_url || "https://www.law.go.kr";
+      document.getElementById("modal-backdrop").classList.add("open");
+    };
+
+    window.closeModal = function() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    };
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    async function init() {
+      const res = await fetch("data.json");
+      DATA = await res.json();
+
+      for (const list of [DATA.phase1, DATA.phase2, DATA.phase3a, DATA.phase3b]) {
+        for (const it of list) {
+          if (it.theorem) ALL_BY_THEOREM[it.theorem] = it;
+        }
+      }
+
+      document.getElementById("cnt-p1").textContent = fmtNum(DATA.phase1.length);
+      document.getElementById("cnt-p2").textContent = fmtNum(DATA.phase2.length);
+      document.getElementById("cnt-p3a").textContent = fmtNum(DATA.phase3a.length);
+      document.getElementById("cnt-p3b").textContent = fmtNum(DATA.phase3b.length);
+
+      renderKPIs(DATA.meta, DATA.analytics);
+      renderMatrix();
+      renderAnalytics(DATA.analytics);
+      updateS1();
+      updateS2();
+      populateKindFilter();
+      renderExplorer();
+
+      document.getElementById("s1-slider").addEventListener("input", updateS1);
+      document.getElementById("s2-slider").addEventListener("input", updateS2);
+      document.getElementById("s2-n").addEventListener("change", updateS2);
+
+      document.getElementById("explorer-tabs").addEventListener("click", e => {
+        const b = e.target.closest(".tab-btn");
+        if (!b) return;
+        document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        currentTab = b.dataset.tab;
+        currentPage = 1;
+        document.getElementById("filter-tier").style.display =
+          (currentTab === "phase1" || currentTab === "phase2") ? "" : "none";
+        populateKindFilter();
+        renderExplorer();
+      });
+
+      for (const id of ["search-input", "filter-kind", "filter-domain", "filter-tier"]) {
+        document.getElementById(id).addEventListener("input", () => { currentPage = 1; renderExplorer(); });
+        document.getElementById(id).addEventListener("change", () => { currentPage = 1; renderExplorer(); });
+      }
+      document.getElementById("prev-page").addEventListener("click", () => { currentPage--; renderExplorer(); });
+      document.getElementById("next-page").addEventListener("click", () => { currentPage++; renderExplorer(); });
+    }
+
+    init().catch(err => {
+      document.getElementById("page-info").textContent = "데이터 로딩 오류: " + err.message;
+    });
+  </script>
+</body>
+</html>
