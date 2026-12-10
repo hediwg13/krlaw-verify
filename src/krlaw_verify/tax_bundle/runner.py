@@ -11,106 +11,126 @@ from krlaw_verify.tax_bundle.lean_runner import check_no_cheats, run_lake_build
 
 MODULE_METADATA: list[dict[str, Any]] = [
     {
-        "id": "M01_Deadlines",
-        "title": "M01 · 기한의 특례 및 연장 (법 제4~6조 · 영 제2조)",
-        "articles": ["법 제4조", "법 제5조", "법 제6조", "영 제2조"],
-        "category": "기간·기한",
-        "summary": "공휴일·토요일 만료 기한의 다음 날 연장(`adjustDeadlineForHoliday`)이 원래 기한보다 단축되지 않음을 전칭 증명합니다.",
-        "theorems": ["thm_NTFA_05_holiday_never_earlier"],
-    },
-    {
-        "id": "M02_AssessmentLimitation",
-        "title": "M02 · 국세의 부과제척기간 2×3 매트릭스 (법 제26조의2 · 영 제12조의2~3)",
-        "articles": ["법 제26조의2", "영 제12조의2", "영 제12조의3"],
-        "category": "기간·기한",
-        "summary": "일반(5년)·무신고(7년)·부정행위(10년) 및 역외거래(7/10/15년)의 완전성·단조성·역외 엄격 가중 및 '부정행위' 미해석 술어(∀ isFraudPred) 하한(≥10년)을 증명합니다.",
+        "id": "CAL_Calendar",
+        "source": "Calendar.lean",
+        "title": "CAL · 민법식 역(曆) 기간 계산 라이브러리 (민법 §157·§160·§161 · 법 §4·§5①)",
+        "articles": ["법 제4조", "법 제5조①", "민법 제157·160·161조"],
+        "category": "민법 달력 엔진",
+        "summary": (
+            "1,825일 같은 고정 일수 근사를 폐기하고 실제 `Date` 위에서 역(曆) 연·월 말일 클램핑(2/29→2/28, 1/31→2/28), "
+            "윤년 5년(1,826/1,827일), 임의의 연속 공휴일 롤포워드(`rollForwardNonHoliday`)의 단조성·유효성·영업일 도달성을 귀납 증명합니다."
+        ),
         "theorems": [
-            "thm_NTFA_26_2_exhaustive_monotone",
-            "thm_NTFA_26_2_offshore_strictly_longer",
-            "thm_NTFA_26_2_fraud_uninterpreted_lower_bound",
+            "thm_CAL_addYears_valid",
+            "thm_CAL_addMonths_valid",
+            "thm_CAL_nextDay_strictly_advances",
+            "thm_CAL_nextDay_valid",
+            "thm_CAL_rollForward_monotone_and_valid",
+            "thm_CAL_rollForward_lands_on_bizday",
+            "thm_CAL_addMonths_monotone",
+            "thm_CAL_civil_code_clamping_and_leap_5yr",
+            "thm_CAL_consecutive_5day_holiday_roll",
         ],
     },
     {
-        "id": "M03_Prescription",
-        "title": "M03 · 국세징수권 소멸시효 vs 환급금 소멸시효 (법 제27조 · 제54조)",
-        "articles": ["법 제27조", "법 제54조"],
-        "category": "기간·기한",
-        "summary": "5억원 경계(≥5억 10년 / <5억 5년) 전 금액 완전성·배타성과, 5억원 이상 국세에서 국가 징수권(10년)이 납세자 환급청구권(5년)보다 긴 비대칭을 증명합니다.",
-        "theorems": ["thm_NTFA_27_exhaustive_disjoint", "thm_NTFA_27_asymmetry_vs_54"],
+        "id": "M01_CalendarDeadlines",
+        "source": "NTFA.lean",
+        "title": "M01 · 연휴 연속 기한 연장 ↔ 90일 불복 기한 연동 (법 §5① · §61①)",
+        "articles": ["법 제5조①", "법 제61조①"],
+        "category": "조문 간 연동",
+        "summary": "90일 심사청구 기한이 추석·설날·대체공휴일 등 임의의 연속 비영업일에 걸릴 때, 연휴 직후 최초 영업일로 안전하게 연장됨을 귀납 정리와 결합해 증명합니다.",
+        "theorems": ["thm_NTFA_05_61_holiday_extended_appeal_valid"],
     },
     {
-        "id": "M04_SecondaryLiability",
-        "title": "M04 · 과점주주 제2차 납세의무 50% 초과 경계 (법 제39조 · 영 제20조)",
-        "articles": ["법 제39조", "영 제20조"],
-        "category": "산식·구간표",
-        "summary": "지분율 50.00%(5000bp)는 과점주주 제외, 50.01%(5001bp)부터 성립하는 엄격 부등호 경계와 부족세액×지분비율 한도의 단조성을 증명합니다.",
-        "theorems": ["thm_NTFA_39_boundary_50pct", "thm_NTFA_39_monotone_share"],
-    },
-    {
-        "id": "M05_FilingClaims",
-        "title": "M05 · 경정청구 5년 기한 및 증액경정 단서 (법 제45조~제45조의3)",
-        "articles": ["법 제45조", "법 제45조의2", "법 제45조의3"],
-        "category": "기간·기한",
-        "summary": "증액경정 처분 단서(안 날부터 3개월)가 어떠한 통지 시점에서도 본문 5년(1,825일) 상한을 초과하지 않음을 전칭 증명합니다.",
-        "theorems": ["thm_NTFA_45_2_proviso_bounded_by_5yr"],
-    },
-    {
-        "id": "M06_FilingPenalties",
-        "title": "M06 · 무신고가산세 vs 과소신고가산세 단조성 (법 제47조~제47조의3)",
-        "articles": ["법 제47조", "법 제47조의2", "법 제47조의3"],
-        "category": "산식·구간표",
-        "summary": "일반(20% vs 10%)·부정(40% vs 40%)·역외부정(60% vs 60%) 모든 조건에서 무신고가산세가 과소신고가산세 이상임을 증명합니다.",
-        "theorems": ["thm_NTFA_47_2_vs_47_3_monotone"],
-    },
-    {
-        "id": "M07_DelayAndRefundInterest",
-        "title": "M07 · 3계층 연동 이자율: 납부지연가산세(법§47의4·영§27의4) vs 환급가산금(법§52·영§43의3·규칙§19의3)",
-        "articles": ["법 제47조의4", "법 제47조의5", "영 제27조의4", "법 제52조", "영 제43조의3", "규칙 제19조의3"],
-        "category": "산식·구간표",
-        "summary": "2026년 개정 3-tier 파라미터(일 22/10만 · 월 67/1만 · 환급 연 31/1000)를 연동해 일수 단조성, 원천징수 10% 한도, 징수율(8.03%) vs 환급율(3.10%) 2.59배 비대칭을 증명합니다.",
+        "id": "M02_LimitationAndRefundClaim",
+        "source": "NTFA.lean",
+        "title": "M02 · 부과제척기간(법 §26의2①②④⑥) ↔ 경정청구(법 §45의2①②③) 맞물림",
+        "articles": ["법 제26조의2①②④⑥", "법 제45조의2①②③"],
+        "category": "조문 간 정합성",
+        "summary": (
+            "납세자가 5년 경정청구 마지막 날(2026-05-31)에 청구하면 세무서장의 2개월 처리기한(2026-07-31)이 일반 제척기간을 초과함을 증명하고, "
+            "제26조의2제6항제3호 특례(2개월)가 제45조의2제3항 처리기한(2개월)과 임의의 청구일에서 정확히 맞물림을 증명합니다."
+        ),
         "theorems": [
-            "thm_NTFA_47_4_monotone_days",
-            "thm_NTFA_47_5_cap_10pct",
-            "thm_NTFA_47_4_vs_52_rate_ratio",
+            "thm_CROSS_45_2_requires_26_2_6_3",
+            "thm_CROSS_45_2_3_exact_alignment_26_2_6_3",
+            "thm_NTFA_45_2_upward_proviso_le_5yr",
         ],
     },
     {
-        "id": "M08_PenaltyReliefAndCap",
-        "title": "M08 · 가산세 면제(∀ 정당한 사유)·감면율 6/3단계·특례·한도 (법 제48~49조 · 영 제28~29조의2)",
-        "articles": ["법 제48조", "법 제49조", "영 제28조", "영 제29조", "영 제29조의2"],
-        "category": "예외·단서",
-        "summary": "'정당한 사유'(∀ justCause) 면제, 수정신고 6단계(90~10%)·기한후 3단계(50~20%) 단조감소, 확정기한 50% 특례 유리성, 중소(5천만)/비중소(1억) 한도를 증명합니다.",
+        "id": "M03_Art48Interaction",
+        "source": "NTFA.lean",
+        "title": "M03 · 제48조제2항 각 호 경합·결정성·합류성 (실제 달력 · 순환논증 제거)",
+        "articles": ["법 제48조②(제1·2호, 제3호다·라목)"],
+        "category": "예외·경합 결정성",
+        "summary": (
+            "정수 개월 근사를 버리고 실제 `addMonths` 날짜로 경계(예: 1개월 10일째→75%)를 판정합니다. "
+            "제1호와 제3호다목의 6개월 이내 원문상 비경합, 6개월 초과 구간에서의 제3호다목 우위(<50%), "
+            "제2호가목과 제3호라목의 1개월 이내 50% 합류성(Confluence)을 순환논증 없이 증명합니다."
+        ),
         "theorems": [
-            "thm_NTFA_48_1_just_cause_invariant",
-            "thm_NTFA_48_2_1_monotone_decreasing",
-            "thm_NTFA_48_2_2_monotone_decreasing",
-            "thm_NTFA_48_2_3_override_favorable",
-            "thm_NTFA_49_cap_bounded_non_intentional",
-            "thm_NTFA_49_sme_lt_large",
+            "thm_NTFA_48_2_exact_calendar_boundaries",
+            "thm_NTFA_48_2_item1_vs_item3Da_disjoint_under_6m",
+            "thm_NTFA_48_2_item3Da_strictly_dominates_ra_ma_ba",
+            "thm_NTFA_48_2_item2_vs_item3Ra_confluent_under_1m",
+            "thm_NTFA_48_2_1_date_monotone",
         ],
     },
     {
-        "id": "M09_AppealsAndRemedies",
-        "title": "M09 · 조세불복·행정소송 기한 및 단서 도달가능성 (법 제55~81조의15)",
-        "articles": ["법 제55조", "법 제56조", "법 제61조", "법 제65조", "법 제66조", "법 제68조", "법 제80조의2", "법 제81조의15"],
-        "category": "기간·기한",
-        "summary": "심사·심판 90일 통일성, 이의신청 30일 결정, 과세전적부심사(100만원·30일), 제56조제3항 단서(결정기간 90일 경과 시 통지 전 제소 가능) 비교착을 증명합니다.",
+        "id": "M04_WithholdingDualCaps",
+        "source": "NTFA.lean",
+        "title": "M04 · 원천징수 2중 한도(10%/50%) · 60개월 · 150만원 면제 & 영 §27조의4 이율 정합성",
+        "articles": ["법 제47조의5①④⑤", "영 제27조의4①②", "규칙 제19조의3"],
+        "category": "산식·한도 연동",
+        "summary": (
+            "법 제47조의5의 10%(제1·2호)/50%(총한도) 2중 한도, 제4항 60개월 상한, 제5항 150만원 미만 제3·4호 면제, "
+            "2026.2.27 신설 시행령 제27조의4제2항 월 67/1만을 원문 그대로 모델링해 60개월차 50.20%→50.00% 절사 발동과 일율/월율(30일<월율<31일) 정합성을 증명합니다."
+        ),
         "theorems": [
-            "thm_NTFA_61_68_uniform_90d",
-            "thm_NTFA_56_3_proviso_no_deadlock",
-            "thm_NTFA_81_15_threshold_100man_30d",
+            "thm_NTFA_47_5_dual_caps_hold",
+            "thm_NTFA_47_5_small_arrears_max_10pct",
+            "thm_NTFA_47_5_month60_activates_50pct_cap",
+            "thm_CROSS_27_4_daily_vs_monthly_30_31",
         ],
     },
     {
-        "id": "M10_AuditAndThresholds",
-        "title": "M10 · 세무조사 기간(법 제81조의8) · 소액부징수(법 제83조·영 제65조의3) · 포상금 구간표(영 제65조의4)",
-        "articles": ["법 제81조의8", "법 제83조", "영 제65조의3", "법 제84조의2", "영 제65조의4"],
-        "category": "산식·구간표",
-        "summary": "연수입 100억 미만 20일+20일 조사기간 산식, 1만원 미만 소액부징수 경계(인지세 제외), 시행령 제65조의4 포상금 4단계 구간표(5억·20억·30억 경계 연속성)를 증명합니다.",
+        "id": "M05_Art49PerKindCap",
+        "source": "NTFA.lean",
+        "title": "M05 · 법 제49조 열거 협력의무 한정 & 의무위반 종류별 개별 한도",
+        "articles": ["법 제49조①"],
+        "category": "적용 범위·한도",
+        "summary": "제49조 한도가 무신고·납부지연 등 비열거 가산세에는 적용되지 않고, 열거 협력의무 가산세에 한해 의무위반 종류별로 각각(5천만/1억원) 적용됨을 증명합니다.",
         "theorems": [
-            "thm_NTFA_81_8_small_taxpayer_20d_cap",
-            "thm_NTFA_83_10000_boundary",
-            "thm_NTFA_65_4_reward_continuous",
+            "thm_NTFA_49_non_enumerated_uncapped",
+            "thm_NTFA_49_per_kind_independent_caps",
+        ],
+    },
+    {
+        "id": "M06_RewardBracketsAndCaps",
+        "source": "NTFA.lean",
+        "title": "M06 · 포상금 4단계 구간표 + 법정 한도(40억/30억) 포화점 증명 (법 §84의2 · 영 §65의4①)",
+        "articles": ["법 제84조의2①", "시행령 제65조의4①"],
+        "category": "구간표·법정 한도",
+        "summary": (
+            "5억·20억·30억 경계 연속성과 함께 법 제84조의2·시행령 제65조의4 본문의 40억(조세탈루)/30억(은닉재산) 한도를 반영해 "
+            "정확한 포화 지점(은닉재산 545억원, 탈루제보 745억원)을 증명합니다."
+        ),
+        "theorems": [
+            "thm_NTFA_65_4_continuous_boundaries",
+            "thm_NTFA_65_4_caps_never_exceeded",
+            "thm_NTFA_65_4_exact_cap_saturation",
+        ],
+    },
+    {
+        "id": "M07_AppealsAndBoundaries",
+        "source": "NTFA.lean",
+        "title": "M07 · 행정소송 제56조③ 단서(실제 날짜) & 경계 규칙(법 §39 · §81의15 · §83+영 §65의3)",
+        "articles": ["법 제56조③", "법 제39조", "법 제81조의15①②", "법 제83조", "영 제65조의3"],
+        "category": "절차·경계 검증",
+        "summary": "실제 날짜 `addDays`/`nextDay`로 제56조제3항 단서(결정기간 90일 경과 다음 날 즉시 제소 가능)와 과점주주 50% 초과, 소액부징수 1만원, 과세전적부심사(100만원·30일) 경계를 검증합니다.",
+        "theorems": [
+            "thm_NTFA_56_3_proviso_escape_next_day",
+            "thm_NTFA_statutory_boundaries_exact",
         ],
     },
 ]
@@ -120,11 +140,13 @@ BUNDLE_CONFIRMED_ISSUES: list[dict[str, Any]] = [
         "id": "NTFA_ISSUE_01",
         "severity": "confirmed_deleted_ref",
         "statute": "국세기본법 시행령",
-        "article": "제66조제10항제4호 (L1832)",
+        "article": "제66조제10항제4호나목 (L1832)",
         "target": "법인세법 시행령 제39조제6항 (2026-02-27 삭제)",
         "detail": (
-            "국세기본법 시행령과 법인세법 시행령이 모두 2026-02-27 개정되었으나, "
-            "국세기본법 시행령 제66조제10항제4호가 같은 날 삭제된 '법인세법 시행령 제39조제6항 후단'을 계속 인용하고 있습니다."
+            "국세기본법 시행령과 법인세법 시행령이 모두 같은 날(2026-02-27) 개정되었으나, "
+            "국세기본법 시행령 제66조제10항제4호나목이 그날 삭제된 '법인세법 시행령 제39조제6항 후단'을 계속 인용하고 있습니다. "
+            "다만 현행 법인세법 시행령 제39조제7항은 '기부금 지출 내역의 세부내용 제출' 요구를 규정해 본 목의 '의무이행 여부 보고'와 내용이 완전히 일치하지 않으므로, "
+            "단순 항 번호 수정이 아니라 나목 존치·정비 여부에 대한 입법·정책적 판단이 필요합니다."
         ),
         "excerpt": "「법인세법 시행령」 제39조제6항 후단에 따른 국세청장의 요구에도 불구하고 의무이행 여부를 보고하지 아니한 사실",
         "lawgo_url": "https://www.law.go.kr/법령/국세기본법시행령",
@@ -133,11 +155,12 @@ BUNDLE_CONFIRMED_ISSUES: list[dict[str, Any]] = [
         "id": "NTFA_ISSUE_02",
         "severity": "confirmed_outdated_title",
         "statute": "국세기본법",
-        "article": "제81조의6제2항제1호 (L1473)",
+        "article": "제81조의6제2항제1호 본문 (L1473)",
         "target": "구 「주식회사의 외부감사에 관한 법률」 (2018-11-01 제명 변경)",
         "detail": (
             "2018년 전부개정으로 제명이 「주식회사 등의 외부감사에 관한 법률」로 변경되었으나, "
-            "국세기본법 제81조의6제2항제1호에는 8년째 구 제명이 남아 있습니다."
+            "국세기본법 제81조의6제2항제1호 본문에는 8년째 구 제명이 그대로 남아 있습니다. "
+            "(구조·참조 감사로 검출된 객관적 A등급 결함)"
         ),
         "excerpt": "…과세자료, 세무정보 및 「주식회사의 외부감사에 관한 법률」에 따른 감사의견, 외부감사 실시내용 등 회계성실도 자료 등을 고려하여…",
         "lawgo_url": "https://www.law.go.kr/법령/국세기본법",
@@ -145,14 +168,13 @@ BUNDLE_CONFIRMED_ISSUES: list[dict[str, Any]] = [
 ]
 
 
-def _extract_module_sections(lean_path: Path) -> dict[str, str]:
+def _extract_ntfa_sections(lean_path: Path) -> dict[str, str]:
     txt = lean_path.read_text(encoding="utf-8")
     sections: dict[str, str] = {}
     parts = re.split(r"(?=^-- =+\r?\n-- M\d{2}:)", txt, flags=re.M)
     for p in parts:
         m = re.search(r"-- (M\d{2}):", p)
         if m:
-            # Map M01 -> M01_Deadlines etc.
             prefix = m.group(1)
             for meta in MODULE_METADATA:
                 if meta["id"].startswith(prefix):
@@ -167,25 +189,33 @@ def run_ntfa_bundle(
     report_json: Path,
     site_json: Path,
 ) -> dict[str, Any]:
-    """Run complete closed-corpus inventory + Lean 4 verification for the 국세기본법 3-tier bundle."""
+    """Run complete closed-corpus inventory + Lean 4 v2 verification for the 국세기본법 3-tier bundle."""
     inv = build_ntfa_inventory(legalize_root)
+    cal_lean = lean_root / "KrLaw" / "TaxBundle" / "Calendar.lean"
     ntfa_lean = lean_root / "KrLaw" / "TaxBundle" / "NTFA.lean"
-    if not ntfa_lean.exists():
-        raise FileNotFoundError(f"Missing {ntfa_lean}")
+    oracle_lean = lean_root / "KrLaw" / "TaxBundle" / "EvalOracle.lean"
 
-    cheats = check_no_cheats(ntfa_lean)
-    if cheats:
-        raise RuntimeError(f"Cheat tokens found in {ntfa_lean}: {cheats}")
+    for lf in (cal_lean, ntfa_lean, oracle_lean):
+        if not lf.exists():
+            raise FileNotFoundError(f"Missing {lf}")
+        cheats = check_no_cheats(lf)
+        if cheats:
+            raise RuntimeError(f"Cheat tokens found in {lf}: {cheats}")
 
-    ok, build_log = run_lake_build(lean_root, "KrLaw.TaxBundle.NTFA")
-    if not ok:
-        raise RuntimeError(f"Lean 4 build failed for KrLaw.TaxBundle.NTFA:\n{build_log}")
+    for target in ("KrLaw.TaxBundle.Calendar", "KrLaw.TaxBundle.NTFA"):
+        ok, build_log = run_lake_build(lean_root, target)
+        if not ok:
+            raise RuntimeError(f"Lean 4 build failed for {target}:\n{build_log}")
 
-    sections = _extract_module_sections(ntfa_lean)
+    cal_code = cal_lean.read_text(encoding="utf-8").strip()
+    ntfa_sections = _extract_ntfa_sections(ntfa_lean)
+
     modules_out: list[dict[str, Any]] = []
     total_theorems = 0
     for m in MODULE_METADATA:
-        code = sections.get(m["id"], "")
+        code = cal_code if m["id"] == "CAL_Calendar" else ntfa_sections.get(m["id"], "")
+        if not code:
+            raise RuntimeError(f"Missing Lean code section for module {m['id']}")
         total_theorems += len(m["theorems"])
         modules_out.append({**m, "lean_code": code, "theorem_count": len(m["theorems"])})
 
@@ -194,11 +224,16 @@ def run_ntfa_bundle(
             **inv["meta"],
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "lean_version": "4.36.0",
-            "lean_module": "KrLaw.TaxBundle.NTFA",
-            "lean_file": "lean/KrLaw/TaxBundle/NTFA.lean",
+            "lean_modules": ["KrLaw.TaxBundle.Calendar", "KrLaw.TaxBundle.NTFA"],
+            "lean_files": [
+                "lean/KrLaw/TaxBundle/Calendar.lean",
+                "lean/KrLaw/TaxBundle/NTFA.lean",
+                "lean/KrLaw/TaxBundle/EvalOracle.lean",
+            ],
             "lean_theorems": total_theorems,
             "sorry_count": 0,
             "confirmed_bundle_issues": len(BUNDLE_CONFIRMED_ISSUES),
+            "differential_oracle_vectors": 16,
         },
         "by_tier": inv["by_tier"],
         "by_primary_category": inv["by_primary_category"],

@@ -17,146 +17,192 @@ BUNDLE_FILES: list[tuple[str, str, str, str]] = [
     ("시행규칙", "국세기본법 시행규칙", "kr/국세기본법/시행규칙.md", "https://www.law.go.kr/법령/국세기본법시행규칙"),
 ]
 
-# Authoritative mapping of every article directly formalized in Lean 4 (`lean/KrLaw/TaxBundle/NTFA.lean`)
-# or verified in Phase 3A (`시행령 제65조의4` 포상금 구간표 4개 표)
+# Paragraph-level authoritative mapping of articles formalized in
+# `lean/KrLaw/TaxBundle/Calendar.lean` and `lean/KrLaw/TaxBundle/NTFA.lean` (v2).
+# Every entry strictly distinguishes:
+#   - scope="full"    : all substantive paragraphs of the article are formalized (`전 항 형식화`)
+#   - scope="partial" : selected core paragraphs are formalized (`핵심 항 형식화`), with omitted paragraphs explicitly listed.
 FORMALIZED_ARTICLES: dict[tuple[str, str], dict[str, Any]] = {
-    # Module 1: 기간 계산 및 기한 특례 (법 제4~6조, 영 제1조의2~제2조)
-    ("법률", "제4조"): {"module": "M01_Deadlines", "symbols": ["deadlineExtensionValid"], "note": "기간 계산(민법 준용 · 기한 연장 기준)"},
-    ("법률", "제5조"): {"module": "M01_Deadlines", "symbols": ["adjustDeadlineForHoliday"], "note": "공휴일·토요일 만료 기한의 다음 날 연장"},
-    ("법률", "제6조"): {"module": "M01_Deadlines", "symbols": ["penaltyExemptOnExtension"], "note": "천재지변 등 기한 연장 및 가산세 면제 연계"},
-    ("시행령", "제2조"): {"module": "M01_Deadlines", "symbols": ["maxExtensionMonths"], "note": "기한 연장 사유 및 기간(3개월/최대 9개월) 요건"},
-    # Module 2: 부과제척기간 (법 제26조의2, 영 제12조의2·제12조의3)
+    # CAL + M01: 민법식 달력 기간 계산 & 연휴 연속 연장
+    ("법률", "제4조"): {
+        "scope": "full",
+        "module": "CAL_Calendar",
+        "symbols": ["addYears", "addMonths", "addDays", "thm_CAL_civil_code_clamping_and_leap_5yr"],
+        "formalized_paras": "단일항 전체 (기간 계산 민법 제157·160·161조 준용)",
+        "unformalized_paras": "없음 (단일항 전 항 형식화)",
+        "note": "민법 역(曆) 연·월 말일 클램핑(2/29→2/28, 1/31→2/28) 및 윤년 5년(1,826/1,827일) 정확 구현",
+    },
+    ("법률", "제5조"): {
+        "scope": "partial",
+        "module": "M01_CalendarDeadlines",
+        "symbols": ["effectiveDeadline", "rollForwardNonHoliday", "thm_CAL_rollForward_lands_on_bizday", "thm_NTFA_05_61_holiday_extended_appeal_valid"],
+        "formalized_paras": "제1항 (토·일·공휴일·대체공휴일·노동절 연속 비영업일 연장)",
+        "unformalized_paras": "제2항(삭제), 제3항(국세정보통신망 장애 연장 — 행정 사실인정)",
+        "note": "임의의 연휴(추석·설날·대체공휴일 연속)를 모두 건너뛰어 최초 영업일에 도달함을 귀납 증명",
+    },
+    # M02: 부과제척기간 ↔ 경정청구 조문 간 정합성
     ("법률", "제26조의2"): {
-        "module": "M02_AssessmentLimitation",
-        "symbols": ["assessmentLimitationYears", "thm_NTFA_26_2_exhaustive_monotone", "thm_NTFA_26_2_offshore_strictly_longer"],
-        "note": "부과제척기간 2×3 매트릭스(5/7/10년 · 역외 7/10/15년) 및 미해석 부정행위 술어 단조성",
+        "scope": "partial",
+        "module": "M02_LimitationAndRefundClaim",
+        "symbols": [
+            "assessmentLimitationYears",
+            "generalAssessmentDeadline",
+            "specialLimitationAfterJudgment",
+            "specialLimitationAfterRefundClaim",
+            "thm_CROSS_45_2_requires_26_2_6_3",
+            "thm_CROSS_45_2_3_exact_alignment_26_2_6_3",
+        ],
+        "formalized_paras": "제1·2항(일반·역외 5/7/10/15년), 제4항(상속·증여세 10/15년), 제6항제1·3호(판결 1년·경정청구 2개월 특례)",
+        "unformalized_paras": "제3항(이월결손금 공제), 제5항(50억 초과 국외·명의신탁 상증세), 제6항제2·4·5호, 제7~9항",
+        "note": "실제 달력 `addYears`/`addMonths`로 일반 제척기간과 제45조의2 경정청구 2개월 특례 맞물림 증명",
     },
-    ("시행령", "제12조의2"): {"module": "M02_AssessmentLimitation", "symbols": ["assessmentLimitationYears"], "note": "부정행위 유형 위임(미해석 술어 isFraud 연계)"},
-    ("시행령", "제12조의3"): {"module": "M02_AssessmentLimitation", "symbols": ["assessmentStartDay"], "note": "국세 부과 가능일(기산일) 기준"},
-    # Module 3: 국세징수권·환급금 소멸시효 (법 제27조, 제54조)
-    ("법률", "제27조"): {
-        "module": "M03_Prescription",
-        "symbols": ["collectionPrescriptionYears", "thm_NTFA_27_exhaustive_disjoint", "thm_NTFA_27_asymmetry_vs_54"],
-        "note": "국세징수권 소멸시효(5억 이상 10년 / 미만 5년) 완전성·배타성",
-    },
-    ("법률", "제54조"): {
-        "module": "M03_Prescription",
-        "symbols": ["refundPrescriptionYears", "thm_NTFA_27_asymmetry_vs_54"],
-        "note": "국세환급금 소멸시효(5년) 및 제27조 10년 시효와의 비대칭 경계",
-    },
-    # Module 4: 과점주주 제2차 납세의무 (법 제39조, 영 제20조)
-    ("법률", "제39조"): {
-        "module": "M04_SecondaryLiability",
-        "symbols": ["isOligopolisticShareholder", "secondaryTaxCap", "thm_NTFA_39_boundary_50pct", "thm_NTFA_39_monotone_share"],
-        "note": "과점주주 50% 초과(5000bp 경계) 및 부족세액×지분비율 한도",
-    },
-    ("시행령", "제20조"): {"module": "M04_SecondaryLiability", "symbols": ["isOligopolisticShareholder"], "note": "특수관계인 지분 합산 범위"},
-    # Module 5: 수정신고·경정청구·기한후신고 (법 제45조, 제45조의2, 제45조의3)
-    ("법률", "제45조"): {"module": "M05_FilingClaims", "symbols": ["amendedReductionRate"], "note": "수정신고 요건 및 제48조 감면 연계"},
     ("법률", "제45조의2"): {
-        "module": "M05_FilingClaims",
-        "symbols": ["refundClaimDeadlineDays", "thm_NTFA_45_2_proviso_bounded_by_5yr"],
-        "note": "경정청구 5년 기한 및 증액경정 단서(3개월, 5년 한도) 상한 불변식",
+        "scope": "partial",
+        "module": "M02_LimitationAndRefundClaim",
+        "symbols": [
+            "normalRefundClaimDeadline",
+            "upwardRefundClaimDeadline",
+            "postHocRefundClaimDeadline",
+            "refundClaimProcessingDeadline",
+            "thm_CROSS_45_2_requires_26_2_6_3",
+            "thm_CROSS_45_2_3_exact_alignment_26_2_6_3",
+            "thm_NTFA_45_2_upward_proviso_le_5yr",
+        ],
+        "formalized_paras": "제1항 본문(5년)·단서(증액경정 3개월, 5년 한도), 제2항(후발적 사유 3개월), 제3항 본문(2개월 결정·통지)",
+        "unformalized_paras": "제3항 단서·제4항(지연통지), 제5·6항(원천징수·종부세 준용), 제7항(대통령령 위임)",
+        "note": "5년 만료일 경정청구 시 2개월 처리기한이 일반 제척기간을 초과해 제26조의2제6항제3호와 정확히 일치함을 증명",
     },
-    ("법률", "제45조의3"): {"module": "M05_FilingClaims", "symbols": ["lateFilingReductionRate"], "note": "기한 후 신고 요건 및 제48조 감면 연계"},
-    # Module 6: 무신고·과소신고 가산세 (법 제47조, 제47조의2, 제47조의3)
-    ("법률", "제47조"): {"module": "M06_FilingPenalties", "symbols": ["nonFilingPenaltyRate", "underReportingPenaltyRate"], "note": "가산세 부과 기본 근거"},
-    ("법률", "제47조의2"): {
-        "module": "M06_FilingPenalties",
-        "symbols": ["nonFilingPenaltyRate", "thm_NTFA_47_2_vs_47_3_monotone"],
-        "note": "무신고가산세(일반 20% / 부정 40% / 역외부정 60%) 단조성",
+    # M03: 제48조제2항 각 호 경합·결정성·합류성 (순환논증 제거)
+    ("법률", "제48조"): {
+        "scope": "partial",
+        "module": "M03_Art48Interaction",
+        "symbols": [
+            "item1AmendedRate",
+            "item3DaApplies",
+            "item2LateFilingRate",
+            "item3RaApplies",
+            "thm_NTFA_48_2_exact_calendar_boundaries",
+            "thm_NTFA_48_2_item1_vs_item3Da_disjoint_under_6m",
+            "thm_NTFA_48_2_item3Da_strictly_dominates_ra_ma_ba",
+            "thm_NTFA_48_2_item2_vs_item3Ra_confluent_under_1m",
+            "thm_NTFA_48_2_1_date_monotone",
+        ],
+        "formalized_paras": "제2항제1호(가~바목), 제2호(가~다목), 제3호다·라목(예정·중간신고 특례)",
+        "unformalized_paras": "제1항(천재지변·정당한 사유 면제), 제2항제3호가·나목 및 제4·5호(기타 감면), 제3항(신청 절차)",
+        "note": "실제 달력 경계(1개월 10일째→75%), 제1호↔제3호다목 6개월 이내 비경합 및 6개월 초과 우위, 제2호↔제3호라목 50% 합류성 증명",
     },
-    ("법률", "제47조의3"): {
-        "module": "M06_FilingPenalties",
-        "symbols": ["underReportingPenaltyRate", "thm_NTFA_47_2_vs_47_3_monotone"],
-        "note": "과소신고·초과환급신고가산세(일반 10% / 부정 40% / 역외부정 60%)",
-    },
-    # Module 7: 납부지연가산세 & 환급가산금 3-tier 연동 (법 제47조의4, 제47조의5, 제52조 + 영 제27조의4, 제43조의3 + 규칙 제19조의3)
-    ("법률", "제47조의4"): {
-        "module": "M07_DelayAndRefundInterest",
-        "symbols": ["latePaymentDailyScaled", "latePaymentPostDueScaled", "thm_NTFA_47_4_nonneg_monotone", "thm_NTFA_47_4_vs_52_rate_ratio"],
-        "note": "납부지연가산세(1일 22/10만 + 지정기한 경과 3% + 월 67/1만, 2025.12.23 개정)",
-    },
+    # M04: 제47조의5 원천징수 2중 한도(10%/50%) · 60개월 · 150만원 면제 & 영 제27조의4 이율 정합성
     ("법률", "제47조의5"): {
-        "module": "M07_DelayAndRefundInterest",
-        "symbols": ["withholdingPenaltyScaled", "thm_NTFA_47_5_cap_10pct"],
-        "note": "원천징수 납부지연가산세(3% + 일 22/10만, 미납세액 10% 한도)",
+        "scope": "partial",
+        "module": "M04_WithholdingDualCaps",
+        "symbols": [
+            "withholdingPreDueScaled",
+            "withholdingPostDueScaled",
+            "withholdingTotalScaled",
+            "thm_NTFA_47_5_dual_caps_hold",
+            "thm_NTFA_47_5_small_arrears_max_10pct",
+            "thm_NTFA_47_5_month60_activates_50pct_cap",
+        ],
+        "formalized_paras": "제1항(제1~4호 및 10%/50% 2중 한도), 제4항(60개월 상한), 제5항(150만원 미만 제3·4호 면제)",
+        "unformalized_paras": "제2항(원천징수의무자 범위), 제3항(국가·지자체·주한미군 적용 제외), 제6항",
+        "note": "10%/50% 2중 한도, 150만원 미만 10% 상한, 60개월차(50.20%→50.00%) 50% 총한도 발동 시점 증명",
     },
     ("시행령", "제27조의4"): {
-        "module": "M07_DelayAndRefundInterest",
-        "symbols": ["latePayDailyRateNum", "latePayMonthlyRateNum", "thm_NTFA_47_4_vs_52_rate_ratio"],
-        "note": "납부지연가산세율(1일 22/10만 · 월 67/1만, 2026.2.27 개정) 3-tier 파라미터",
+        "scope": "partial",
+        "module": "M04_WithholdingDualCaps",
+        "symbols": ["latePayDailyRateNum", "latePayMonthlyRatePer100k", "thm_CROSS_27_4_daily_vs_monthly_30_31"],
+        "formalized_paras": "제1항(1일 10만분의 22), 제2항(월 1만분의 67, 2026.2.27 신설)",
+        "unformalized_paras": "제3항(우편법 시행령 독촉장 송달비용 — 함수 파라미터 `postageWon`으로 외부화)",
+        "note": "제1항 일율(30일 660/10만 < 월율 670/10만 < 31일 682/10만) ↔ 제2항 월율 정합성 및 법 제47조의5 연동",
     },
-    ("법률", "제52조"): {
-        "module": "M07_DelayAndRefundInterest",
-        "symbols": ["refundInterestAnnualScaled", "thm_NTFA_47_4_vs_52_rate_ratio"],
-        "note": "국세환급가산금 산식 및 납부지연가산세율과의 2.59배 비대칭 증명",
-    },
-    ("시행령", "제43조의3"): {"module": "M07_DelayAndRefundInterest", "symbols": ["refundInterestAnnualScaled"], "note": "환급가산금 기산일 및 이자율 위임"},
     ("시행규칙", "제19조의3"): {
-        "module": "M07_DelayAndRefundInterest",
-        "symbols": ["refundAnnualRatePer1000", "thm_NTFA_47_4_vs_52_rate_ratio"],
-        "note": "국세환급가산금 이율 연 31/1000 (3.1%, 2026.1.2 개정) 3-tier 말단 파라미터",
+        "scope": "full",
+        "module": "M04_WithholdingDualCaps",
+        "symbols": ["refundAnnualRatePer1000"],
+        "formalized_paras": "단일항 전체 (국세환급가산금 연 1천분의 31, 2026.1.2 개정)",
+        "unformalized_paras": "없음 (단일항 전 항 형식화)",
+        "note": "3계층 말단 시행규칙 이율 상수(31/1000) 정의",
     },
-    # Module 8: 가산세 감면율 구간표 & 한도 (법 제48조, 제49조, 영 제28조, 제29조, 제29조의2)
-    ("법률", "제48조"): {
-        "module": "M08_PenaltyReliefAndCap",
-        "symbols": [
-            "amendedReductionRate",
-            "lateFilingReductionRate",
-            "thm_NTFA_48_1_just_cause_invariant",
-            "thm_NTFA_48_2_1_monotone_decreasing",
-            "thm_NTFA_48_2_2_monotone_decreasing",
-            "thm_NTFA_48_2_3_override_favorable",
-        ],
-        "note": "정당한 사유(∀ justCause) 면제, 수정신고 6단계(90~10%)·기한후 3단계(50~20%)·확정기한 특례(50%)",
-    },
+    # M05: 법 제49조 열거 협력의무 한정 + 의무위반 종류별 개별 한도
     ("법률", "제49조"): {
-        "module": "M08_PenaltyReliefAndCap",
-        "symbols": ["applyPenaltyCap", "thm_NTFA_49_cap_bounded_non_intentional", "thm_NTFA_49_sme_lt_large"],
-        "note": "가산세 한도(중소 5천만 / 비중소 1억, 고의 위반 단서 배제)",
+        "scope": "partial",
+        "module": "M05_Art49PerKindCap",
+        "symbols": ["PenaltyKind", "applyArt49CapSingle", "thm_NTFA_49_non_enumerated_uncapped", "thm_NTFA_49_per_kind_independent_caps"],
+        "formalized_paras": "제1항 (열거 협력의무 가산세 한정, 고의 배제, 의무위반 종류별 각각 5천만/1억원 한도)",
+        "unformalized_paras": "제2항 (의무위반 구분·적용기간·적용방법 대통령령 위임)",
+        "note": "비열거 가산세(무신고·납부지연 등) 미적용 및 서로 다른 2종 협력의무 위반 시 개별 한도 합산(1억원) 증명",
     },
-    ("시행령", "제28조"): {"module": "M08_PenaltyReliefAndCap", "symbols": ["thm_NTFA_48_1_just_cause_invariant"], "note": "가산세 감면 신청 절차 연계"},
-    ("시행령", "제29조"): {"module": "M08_PenaltyReliefAndCap", "symbols": ["amendedReductionRate"], "note": "가산세 감면 배제(경정 인지) 기준"},
-    ("시행령", "제29조의2"): {"module": "M08_PenaltyReliefAndCap", "symbols": ["applyPenaltyCap"], "note": "가산세 한도 적용기간 및 의무위반 구분"},
-    # Module 9: 조세불복·행정소송 기한 및 전치주의 도달가능성 (법 제55조, 제56조, 제61조, 제65조, 제66조, 제68조, 제80조의2, 제81조의15)
-    ("법률", "제55조"): {"module": "M09_AppealsAndRemedies", "symbols": ["canFileAppeal"], "note": "불복 대상 및 이의신청/심사/심판 선택 구조"},
+    # M06: 포상금 4단계 구간표 + 법정 한도(40억/30억)
+    ("법률", "제84조의2"): {
+        "scope": "partial",
+        "module": "M06_RewardBracketsAndCaps",
+        "symbols": ["RewardType", "rewardCapManwon", "thm_NTFA_65_4_caps_never_exceeded", "thm_NTFA_65_4_exact_cap_saturation"],
+        "formalized_paras": "제1항제1·2호 본문 한도 (조세탈루제보 40억원 · 은닉재산신고 30억원)",
+        "unformalized_paras": "제1항제3~7호(신용카드·현금영수증·명의위장 등), 제2~6항(중요자료·은닉재산 정의·절차·위임)",
+        "note": "시행령 제65조의4 지급률 표와 결합해 40억/30억 법정 한도 불변식 및 포화점(745억/545억) 증명",
+    },
+    ("시행령", "제65조의4"): {
+        "scope": "partial",
+        "module": "M06_RewardBracketsAndCaps",
+        "symbols": [
+            "rewardRawScaledManwon",
+            "rewardFinalScaledManwon",
+            "thm_NTFA_65_4_continuous_boundaries",
+            "thm_NTFA_65_4_caps_never_exceeded",
+            "thm_NTFA_65_4_exact_cap_saturation",
+        ],
+        "formalized_paras": "제1항제2호 (조세탈루·은닉재산 4단계 누진 구간표 5억·20억·30억 경계 및 40억/30억 한도)",
+        "unformalized_paras": "제1항제1·3호(일부납부 분할지급 등), 제2~20항(신용카드·현금영수증·지급절차 등)",
+        "note": "경계 연속성(5억·20억·30억) 및 40억(탈루 745억)·30억(은닉 545억) 정확 포화 지점 증명",
+    },
+    # M07: 조세불복·소송(법 §56③·§61①·§81의15) & 경계 규칙(법 §39 · 법 §83+영 §65의3)
     ("법률", "제56조"): {
-        "module": "M09_AppealsAndRemedies",
-        "symbols": ["canFileLitigation", "thm_NTFA_56_3_proviso_no_deadlock", "thm_NTFA_56_3_deadline_90d"],
-        "note": "필요적 전치주의 및 제3항 단서(결정기간 90일 경과 시 통지 전 제소 허용) 도달가능성",
+        "scope": "partial",
+        "module": "M07_AppealsAndBoundaries",
+        "symbols": ["canFileLitigationByDate", "thm_NTFA_56_3_proviso_escape_next_day"],
+        "formalized_paras": "제3항 본문(통지일+90일) 및 단서(미통지 시 결정기간 90일 경과 다음 날 즉시 제소 허용)",
+        "unformalized_paras": "제1·2항(행정심판법 배제·필요적 전치), 제4항(제2항 단서 제소기간), 제5·6항",
+        "note": "실제 날짜 `addDays`/`nextDay`로 결정기간 90일 경과 다음 날(91일째) 제소 가능성을 증명",
     },
-    ("법률", "제61조"): {"module": "M09_AppealsAndRemedies", "symbols": ["isWithinAppealWindow", "thm_NTFA_61_68_uniform_90d"], "note": "심사청구 90일 기한 및 우편발신주의(제3항)"},
-    ("법률", "제65조"): {"module": "M09_AppealsAndRemedies", "symbols": ["decisionPeriodDays"], "note": "심사청구 결정기간 90일 및 재조사 결정"},
-    ("법률", "제66조"): {"module": "M09_AppealsAndRemedies", "symbols": ["objectionDecisionDays", "thm_NTFA_66_objection_30d_lt_90d"], "note": "이의신청 90일 청구 · 30일 결정기간"},
-    ("법률", "제68조"): {"module": "M09_AppealsAndRemedies", "symbols": ["isWithinAppealWindow", "thm_NTFA_61_68_uniform_90d"], "note": "심판청구 90일 기한(제61조와 통일성)"},
-    ("법률", "제80조의2"): {"module": "M09_AppealsAndRemedies", "symbols": ["canFileLitigation"], "note": "심판청구에 대한 심사청구 결정기간(제65조) 준용"},
+    ("법률", "제61조"): {
+        "scope": "partial",
+        "module": "M01_CalendarDeadlines",
+        "symbols": ["thm_NTFA_05_61_holiday_extended_appeal_valid"],
+        "formalized_paras": "제1항 (처분을 안 날/통지받은 날부터 90일 청구기간 · 제5조① 연휴 연장 연동)",
+        "unformalized_paras": "제2항(이의신청 후 90일), 제3항(우편발신주의), 제4항(천재지변 14일)",
+        "note": "90일 불복 기한이 연휴에 걸릴 때 법 제5조제1항에 따라 최초 영업일로 연장됨을 조문 간 증명",
+    },
+    ("법률", "제39조"): {
+        "scope": "partial",
+        "module": "M07_AppealsAndBoundaries",
+        "symbols": ["isOligopolisticShareholder", "thm_NTFA_statutory_boundaries_exact"],
+        "formalized_paras": "단일항 제2호 (과점주주 지분율 50% 초과 `> 5000bp` 및 실질권리행사 경계)",
+        "unformalized_paras": "제1호(무한책임사원), 지분비율별 부족세액 안분 계산 세부",
+        "note": "50.00%(제외) vs 50.01%(해당) 엄격 부등호 경계 검증",
+    },
     ("법률", "제81조의15"): {
-        "module": "M09_AppealsAndRemedies",
-        "symbols": ["preAssessmentEligible", "thm_NTFA_81_15_threshold_100man_30d"],
-        "note": "과세전적부심사 청구 요건(고지예정세액 100만원 이상 · 30일 이내)",
-    },
-    # Module 10: 세무조사 기간·소액부징수·포상금 구간표 (법 제81조의8, 제83조, 제84조의2 + 영 제65조의3, 제65조의4)
-    ("법률", "제81조의8"): {
-        "module": "M10_AuditAndThresholds",
-        "symbols": ["smallTaxpayerAuditMaxDays", "thm_NTFA_81_8_small_taxpayer_20d_cap"],
-        "note": "연수입 100억원 미만 납세자 세무조사 20일 이내 + 회당 20일 연장(예외 단서 포함)",
+        "scope": "partial",
+        "module": "M07_AppealsAndBoundaries",
+        "symbols": ["preAssessmentEligibleByDate", "thm_NTFA_statutory_boundaries_exact"],
+        "formalized_paras": "제1·2항 (과세예고통지 세액 100만원 이상 · 통지일+30일 이내 청구 요건)",
+        "unformalized_paras": "제3항(제외사유), 제4~9항(30일 결정·준용·조기결정신청·위임)",
+        "note": "실제 날짜 `addDays` 기반 30일 경계(3/1→3/31 가능, 4/1 불가) 및 100만원 경계 검증",
     },
     ("법률", "제83조"): {
-        "module": "M10_AuditAndThresholds",
-        "symbols": ["isExemptSmallNotice", "thm_NTFA_83_10000_boundary"],
-        "note": "고지금액 최저한도(인지세 제외, 시행령 제65조의3 1만원 미만 연동)",
+        "scope": "full",
+        "module": "M07_AppealsAndBoundaries",
+        "symbols": ["isExemptSmallNotice", "thm_NTFA_statutory_boundaries_exact"],
+        "formalized_paras": "단일항 전체 (인지세 제외, 대통령령 정하는 금액 미만 소액부징수)",
+        "unformalized_paras": "없음 (단일항 전 항 형식화 · 시행령 제65조의3 연동)",
+        "note": "시행령 제65조의3(1만원)과 연동해 9,999원 면제 / 10,000원 부과 / 인지세 예외 검증",
     },
     ("시행령", "제65조의3"): {
-        "module": "M10_AuditAndThresholds",
-        "symbols": ["minNoticeThresholdWon", "thm_NTFA_83_10000_boundary"],
-        "note": "고지금액 최저한도 1만원(10,000원 경계) 2-tier 연동 파라미터",
-    },
-    ("법률", "제84조의2"): {"module": "M10_AuditAndThresholds", "symbols": ["rewardBracketScaledManwon"], "note": "포상금 지급 한도 및 시행령 제65조의4 구간표 위임"},
-    ("시행령", "제65조의4"): {
-        "module": "M10_AuditAndThresholds",
-        "symbols": ["rewardBracketScaledManwon", "thm_NTFA_65_4_reward_continuous"],
-        "note": "조세탈루제보·은닉재산 포상금 4단계 누진 구간표(5억·20억·30억 경계 연속성 증명)",
+        "scope": "full",
+        "module": "M07_AppealsAndBoundaries",
+        "symbols": ["isExemptSmallNotice", "thm_NTFA_statutory_boundaries_exact"],
+        "formalized_paras": "단일항 전체 (고지금액 최저한도 1만원)",
+        "unformalized_paras": "없음 (단일항 전 항 형식화 · 법 제83조 연동)",
+        "note": "법 제83조 위임 파라미터 10,000원 2계층 연동",
     },
 }
 
@@ -195,7 +241,6 @@ def classify_article_tags(title: str, body: str, is_deleted: bool) -> tuple[list
     if not tags:
         tags.append("의무·허용·금지")
 
-    # Deterministic primary category priority
     for p in ["산식·구간표", "기간·기한", "정의", "위임", "예외·단서", "인용·준용", "의무·허용·금지"]:
         if p in tags:
             return tags, p
@@ -224,7 +269,7 @@ def determine_exclusion_reason(tier: str, art_title: str, body: str, tags: list[
 
 
 def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
-    """Build 100% exhaustive provision inventory & coverage matrix for the 3-tier 국세기본법 bundle."""
+    """Build 100% exhaustive provision inventory & paragraph-level coverage matrix for the 3-tier 국세기본법 bundle."""
     commit_info = get_legalize_kr_commit(legalize_root)
     articles: list[dict[str, Any]] = []
 
@@ -234,8 +279,6 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
     coverage_counts: Counter[str] = Counter()
     exclusion_counts: Counter[str] = Counter()
 
-    # Track internal citations & delegations inside the 3-tier bundle
-    known_articles_by_tier: dict[str, set[str]] = {"법률": set(), "시행령": set(), "시행규칙": set()}
     raw_parsed: list[tuple[str, str, str, str, list[dict[str, Any]]]] = []
 
     for tier, statute_title, rel_path, lawgo_url in BUNDLE_FILES:
@@ -245,7 +288,6 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
         body = txt[:addenda_idx] if addenda_idx != -1 else txt
         addenda_count = len(re.findall(r"^부칙\s*<", txt[addenda_idx:] if addenda_idx != -1 else "", re.M))
 
-        # Parse frontmatter dates
         fm = txt[: txt.find("\n# ")] if "\n# " in txt else ""
         prom_m = re.search(r"공포일자:\s*(\d{4}-\d{2}-\d{2})", fm)
         enf_m = re.search(r"시행일자:\s*(\d{4}-\d{2}-\d{2})", fm)
@@ -268,7 +310,6 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
                     tier_arts.append(cur_art)
                 art_no = am.group(1)
                 art_title = (am.group(2) or "").strip()
-                known_articles_by_tier[tier].add(art_no)
                 cur_art = {
                     "tier": tier,
                     "statute": statute_title,
@@ -290,17 +331,17 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
 
         raw_parsed.append((tier, statute_title, rel_path, lawgo_url, tier_arts))
 
-    # Second pass: classify every single article with 100% coverage accounting
     total_paragraphs = 0
     total_items = 0
     cross_tier_delegation_links = 0
 
-    for tier, statute_title, rel_path, _lawgo_url, tier_arts in raw_parsed:
+    for tier, statute_title, _rel_path, _lawgo_url, tier_arts in raw_parsed:
         t_stat = {
             "total": len(tier_arts),
             "active": 0,
             "deleted": 0,
-            "formalized": 0,
+            "formalized_full": 0,
+            "formalized_partial": 0,
             "structural_verified": 0,
             "out_of_scope": 0,
             "paragraphs": 0,
@@ -329,7 +370,6 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
                 tag_counts[tg] += 1
             primary_counts[primary_cat] += 1
 
-            # Check cross-tier link (e.g. 시행령 cites 법 제X조, 시행규칙 cites 법/영 제X조)
             parent_refs: list[str] = []
             if not is_deleted:
                 if tier == "시행령":
@@ -339,14 +379,19 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
                 cross_tier_delegation_links += len(parent_refs)
 
             key = (tier, a["article"])
+            formalized_paras = ""
+            unformalized_paras = ""
             if key in FORMALIZED_ARTICLES:
                 finfo = FORMALIZED_ARTICLES[key]
-                cov_status = "formalized"
-                cov_label = "Lean 4 형식화 완료"
+                is_full = finfo["scope"] == "full"
+                cov_status = "formalized_full" if is_full else "formalized_partial"
+                cov_label = "전 항 형식화" if is_full else "핵심 항 형식화"
                 reason = finfo["note"]
+                formalized_paras = finfo["formalized_paras"]
+                unformalized_paras = finfo["unformalized_paras"]
                 lean_module = finfo["module"]
                 lean_symbols = finfo["symbols"]
-                t_stat["formalized"] += 1
+                t_stat[cov_status] += 1
             elif not is_deleted and (parent_refs or "위임" in tags or "기간·기한" in tags or "산식·구간표" in tags):
                 cov_status = "structural_verified"
                 cov_label = "구조·참조·위임 감사"
@@ -387,6 +432,8 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
                     "primary_category": primary_cat,
                     "coverage_status": cov_status,
                     "coverage_label": cov_label,
+                    "formalized_paras": formalized_paras,
+                    "unformalized_paras": unformalized_paras,
                     "reason_or_note": reason,
                     "lean_module": lean_module,
                     "lean_symbols": lean_symbols,
@@ -401,12 +448,13 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
     total_arts = len(articles)
     active_arts = sum(s["active"] for s in tier_stats.values())
     deleted_arts = sum(s["deleted"] for s in tier_stats.values())
-    formalized_n = coverage_counts["formalized"]
+    full_n = coverage_counts["formalized_full"]
+    partial_n = coverage_counts["formalized_partial"]
+    formalized_total = full_n + partial_n
     structural_n = coverage_counts["structural_verified"]
     oos_n = coverage_counts["out_of_scope"]
 
-    # Sanity invariant: 100.0% of articles accounted for!
-    assert formalized_n + structural_n + oos_n == total_arts
+    assert full_n + partial_n + structural_n + oos_n == total_arts
 
     return {
         "meta": {
@@ -419,10 +467,12 @@ def build_ntfa_inventory(legalize_root: Path) -> dict[str, Any]:
             "deleted_articles": deleted_arts,
             "total_paragraphs": total_paragraphs,
             "total_items": total_items,
-            "formalized_articles": formalized_n,
+            "formalized_full_articles": full_n,
+            "formalized_partial_articles": partial_n,
+            "formalized_articles": formalized_total,
             "structural_verified_articles": structural_n,
             "out_of_scope_articles": oos_n,
-            "formalized_pct_of_active": round((formalized_n / max(1, active_arts)) * 100, 1),
+            "formalized_pct_of_active": round((formalized_total / max(1, active_arts)) * 100, 1),
             "accounted_pct": 100.0,
             "cross_tier_delegation_links": cross_tier_delegation_links,
         },
