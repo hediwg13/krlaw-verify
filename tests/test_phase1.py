@@ -169,3 +169,21 @@ def test_synthetic_fault_injection_end_to_end_lean_proof(tmp_path: Path) -> None
     finally:
         if mod_file.exists():
             mod_file.unlink()
+
+
+def test_relative_article_reference_catches_deleted_article() -> None:
+    """Ensure relative references like 민법 제919조 '전3조' resolve against ordered articles including deleted ones."""
+    lines = [
+        "##### 제916조 (자의 특유재산과 그 관리)",
+        "자가 자기의 명의로 취득한 재산은 그 특유재산으로 한다.",
+        "##### 제917조",
+        "삭제 <1990.1.13>",
+        "##### 제918조 (제삼자가 무상으로 자에게 수여한 재산의 관리)",
+        "무상으로 자에게 재산을 수여한 제삼자가 반대할 수 있다.",
+        "##### 제919조 (위임에 관한 규정의 준용)",
+        "제691조, 제692조의 규정은 전3조의 재산관리에 준용한다.",
+    ]
+    provs, _ = parse_body_provisions(lines, 1, None)
+    cits = extract_citations_for_statute("민법", "민법", "법률", provs)
+    rel_targets = {c.target_ref.article for c in cits if c.raw_text == "전3조" and c.target_ref}
+    assert rel_targets == {916, 917, 918}

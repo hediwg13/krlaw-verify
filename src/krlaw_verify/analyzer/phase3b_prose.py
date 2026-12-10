@@ -1451,3 +1451,383 @@ FINANCE_PROSE_SPECS: list[ProseRuleSpec] = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Korean Civil Code (민법 제1편 총칙 ~ 제5편 상속) Prose Clause Specs
+# ---------------------------------------------------------------------------
+
+CIVIL_CODE_PROSE_SPECS: list[ProseRuleSpec] = [
+    ProseRuleSpec(
+        rule_id="PROSE_CIVIL_AGE_CAPACITY",
+        statute_title="민법",
+        article_ref="제4조·제807조·제1061조 (성년 19세 · 혼인적령 18세 · 유언적령 17세 3단 능력 계단)",
+        line_no=42,
+        scale=1,
+        unit_label="단계",
+        korean_excerpt=(
+            "제1061조: 17세 미만 유언 불가(0) / 17세: 유언 가능(10) / "
+            "제807조: 18세: 부모동의 혼인+유언 가능(20) / 제4조: 19세 성년: 완전행위능력(30)"
+        ),
+        variables=[
+            ProseVarSpec(name="age", var_type="Int", min_val=0, max_val=130, description="만 연령(세)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="under_17",
+                condition_expr="age < 17",
+                result_expr="0",
+                korean_clause="17세 미만: 미성년자(단독행위·혼인·유언 모두 불가, 0)",
+            ),
+            ProseBranchSpec(
+                name="age_17_will",
+                condition_expr="age == 17",
+                result_expr="10",
+                korean_clause="17세: 제1061조 유언능력 취득(동의 불요, 10)",
+            ),
+            ProseBranchSpec(
+                name="age_18_marriage",
+                condition_expr="age == 18",
+                result_expr="20",
+                korean_clause="18세: 제807조 혼인적령 도달(부모 동의 시 혼인 가능, 20)",
+            ),
+            ProseBranchSpec(
+                name="adult_19",
+                condition_expr="age >= 19",
+                result_expr="30",
+                korean_clause="19세 이상: 제4조 성년(완전행위능력, 30)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="만 연령(0~130세) 전 구간 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="4단계 능력 구간 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_17",
+                kind="cliff_reversal",
+                description="만 16세 → 17세 경계에서 제1061조 단독 유언능력 즉시 취득",
+                var_name="age",
+                boundary=17,
+                step=1,
+                branch_left=0,
+                branch_right=1,
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_18",
+                kind="cliff_reversal",
+                description="만 17세 → 18세 경계에서 제807조 혼인적령 도달",
+                var_name="age",
+                boundary=18,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_19",
+                kind="cliff_reversal",
+                description="만 18세 → 19세 경계에서 제4조 성년(완전행위능력) 취득",
+                var_name="age",
+                boundary=19,
+                step=1,
+                branch_left=2,
+                branch_right=3,
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVIL_PRESCRIPTION_162",
+        statute_title="민법",
+        article_ref="제162조~제165조 (채권 소멸시효 10년·3년·1년 + 확정판결 10년 연장 단서)",
+        line_no=940,
+        scale=1,
+        unit_label="효력",
+        korean_excerpt=(
+            "제162조 일반채권 10년 / 제163조 단기 3년 / 제164조 단기 1년 / "
+            "제165조: 판결로 확정된 채권은 단기소멸시효에 해당해도 10년으로 연장"
+        ),
+        variables=[
+            ProseVarSpec(name="elapsedYears", var_type="Int", min_val=0, max_val=30, description="권리 불행사 경과연수"),
+            ProseVarSpec(name="claimType", var_type="Int", min_val=0, max_val=2, description="0=일반(10년), 1=단기3년, 2=단기1년"),
+            ProseVarSpec(name="hasJudgment", var_type="Bool", description="제165조 판결 확정 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="alive_10yr",
+                condition_expr="(hasJudgment or claimType == 0) and elapsedYears < 10",
+                result_expr="100",
+                korean_clause="일반채권 또는 확정판결 채권 & 10년 미만: 채권 존속(100)",
+            ),
+            ProseBranchSpec(
+                name="alive_3yr",
+                condition_expr="not hasJudgment and claimType == 1 and elapsedYears < 3",
+                result_expr="100",
+                korean_clause="제163조 단기3년 채권(비판결) & 3년 미만: 채권 존속(100)",
+            ),
+            ProseBranchSpec(
+                name="alive_1yr",
+                condition_expr="not hasJudgment and claimType == 2 and elapsedYears < 1",
+                result_expr="100",
+                korean_clause="제164조 단기1년 채권(비판결) & 1년 미만: 채권 존속(100)",
+            ),
+            ProseBranchSpec(
+                name="extinguished",
+                condition_expr=(
+                    "((hasJudgment or claimType == 0) and elapsedYears >= 10) or "
+                    "(not hasJudgment and claimType == 1 and elapsedYears >= 3) or "
+                    "(not hasJudgment and claimType == 2 and elapsedYears >= 1)"
+                ),
+                result_expr="0",
+                korean_clause="소멸시효 완성: 채권 소멸(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(경과연수 × 채권유형 × 판결확정) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="존속 3분기 ↔ 시효완성 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_1YR",
+                kind="cliff_reversal",
+                description="제164조 단기 1년 채권(음식료·숙박료) 0년→1년 경계에서 즉시 시효 소멸",
+                var_name="elapsedYears",
+                boundary=1,
+                step=1,
+                branch_left=2,
+                branch_right=3,
+                fixed_vars={"claimType": 2, "hasJudgment": False},
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_10YR",
+                kind="cliff_reversal",
+                description="일반채권(또는 확정판결 채권) 9년→10년 경계에서 시효 완성 소멸",
+                var_name="elapsedYears",
+                boundary=10,
+                step=1,
+                branch_left=0,
+                branch_right=3,
+                fixed_vars={"claimType": 0, "hasJudgment": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVIL_ADVERSE_POSS_245",
+        statute_title="민법",
+        article_ref="제245조제1항·제2항 (부동산 점유취득시효 20년 vs 등기부취득시효 10년)",
+        line_no=1401,
+        scale=1,
+        unit_label="권리",
+        korean_excerpt=(
+            "제1항: 20년간 자주·평온·공연 점유 -> 소유권 취득 / "
+            "제2항: 소유자 등기 + 10년간 선의·무과실 점유 -> 소유권 취득"
+        ),
+        variables=[
+            ProseVarSpec(name="years", var_type="Int", min_val=0, max_val=50, description="부동산 자주·평온·공연 점유기간(년)"),
+            ProseVarSpec(name="isRegistered", var_type="Bool", description="부동산 소유자 등기 여부"),
+            ProseVarSpec(name="goodFaithNoFault", var_type="Bool", description="선의·무과실 점유 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="reg_10yr",
+                condition_expr="isRegistered and goodFaithNoFault and years >= 10",
+                result_expr="100",
+                korean_clause="제2항 등기부취득시효 완성(10년 이상 + 등기 + 선의무과실)",
+            ),
+            ProseBranchSpec(
+                name="poss_20yr",
+                condition_expr="(not isRegistered or not goodFaithNoFault) and years >= 20",
+                result_expr="100",
+                korean_clause="제1항 일반 점유취득시효 완성(20년 이상)",
+            ),
+            ProseBranchSpec(
+                name="not_acquired",
+                condition_expr=(
+                    "(isRegistered and goodFaithNoFault and years < 10) or "
+                    "((not isRegistered or not goodFaithNoFault) and years < 20)"
+                ),
+                result_expr="0",
+                korean_clause="취득시효 미완성(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(점유기간 × 등기 × 선의무과실) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="등기부취득·점유취득·미완성 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_10YR",
+                kind="cliff_reversal",
+                description="등기+선의·무과실 점유 9년→10년 경계에서 소유권 취득시효 완성",
+                var_name="years",
+                boundary=10,
+                step=1,
+                branch_left=2,
+                branch_right=0,
+                fixed_vars={"isRegistered": True, "goodFaithNoFault": True},
+            ),
+            ProseCheckSpec(
+                check_id="CLIFF_20YR",
+                kind="cliff_reversal",
+                description="일반 부동산 점유 19년→20년 경계에서 소유권 취득시효 완성",
+                var_name="years",
+                boundary=20,
+                step=1,
+                branch_left=2,
+                branch_right=1,
+                fixed_vars={"isRegistered": False, "goodFaithNoFault": False},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVIL_TORT_766",
+        statute_title="민법",
+        article_ref="제766조제1항~제3항 (불법행위 손해배상 3년·10년 시효 + 미성년자 성범죄 시효정지)",
+        line_no=4182,
+        scale=1,
+        unit_label="효력",
+        korean_excerpt=(
+            "제1항 안 날로부터 3년 ∨ 제2항 한 날로부터 10년 경과 시 소멸 / "
+            "제3항(2020 신설): 미성년자 성적 침해는 성년(19세) 도달 전 시효 진행 정지"
+        ),
+        variables=[
+            ProseVarSpec(name="yearsAware", var_type="Int", min_val=0, max_val=30, description="손해·가해자 안 날로부터 경과(년)"),
+            ProseVarSpec(name="yearsAct", var_type="Int", min_val=0, max_val=30, description="불법행위 한 날로부터 경과(년)"),
+            ProseVarSpec(name="minorSexTort", var_type="Bool", description="제3항 미성년자 성적 침해 해당 여부"),
+            ProseVarSpec(name="victimAge", var_type="Int", min_val=0, max_val=100, description="피해자 현재 만 연령(세)"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="suspended_minor",
+                condition_expr="minorSexTort and victimAge < 19",
+                result_expr="100",
+                korean_clause="제3항: 미성년자 성적 침해 & 성년(19세) 전 -> 시효 정지(청구권 존속, 100)",
+            ),
+            ProseBranchSpec(
+                name="alive_normal",
+                condition_expr="(not minorSexTort or victimAge >= 19) and yearsAware < 3 and yearsAct < 10",
+                result_expr="100",
+                korean_clause="안 날 3년 미만 & 한 날 10년 미만 -> 청구권 존속(100)",
+            ),
+            ProseBranchSpec(
+                name="extinguished",
+                condition_expr="(not minorSexTort or victimAge >= 19) and (yearsAware >= 3 or yearsAct >= 10)",
+                result_expr="0",
+                korean_clause="안 날 3년 이상 또는 한 날 10년 이상 -> 손해배상청구권 소멸(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="4변수(안날·한날·성침해단서·연령) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="시효정지·존속·소멸 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_3YR",
+                kind="cliff_reversal",
+                description="손해·가해자 인지 후 2년→3년 경계에서 불법행위 손해배상청구권 소멸",
+                var_name="yearsAware",
+                boundary=3,
+                step=1,
+                branch_left=1,
+                branch_right=2,
+                fixed_vars={"yearsAct": 3, "minorSexTort": False, "victimAge": 30},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVIL_INHERIT_1019",
+        statute_title="민법",
+        article_ref="제1019조제1항·제3항 (상속포기·한정승인 3개월 + 특별한정승인 단서)",
+        line_no=5985,
+        scale=1,
+        unit_label="구제등급",
+        korean_excerpt=(
+            "제1항: 상속개시 안 날로부터 3월(90일) 내 포기·한정승인 가능 / "
+            "제3항: 중과실 없이 채무초과 몰랐으면 채무초과 안 날로부터 3월 내 특별한정승인 허용"
+        ),
+        variables=[
+            ProseVarSpec(name="daysAwareDeath", var_type="Int", min_val=0, max_val=3650, description="상속개시 안 날로부터 경과일수"),
+            ProseVarSpec(name="debtExceeds", var_type="Bool", description="상속채무 > 상속재산 초과 여부"),
+            ProseVarSpec(name="noGrossNegl", var_type="Bool", description="채무초과 미인지에 중대한 과실 없음"),
+            ProseVarSpec(name="daysAwareDebt", var_type="Int", min_val=0, max_val=3650, description="채무초과 안 날로부터 경과일수"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="normal_90d",
+                condition_expr="daysAwareDeath <= 90",
+                result_expr="100",
+                korean_clause="제1항: 90일 이내 -> 포기·한정승인·단순승인 자유 선택(100)",
+            ),
+            ProseBranchSpec(
+                name="special_limited",
+                condition_expr="daysAwareDeath > 90 and debtExceeds and noGrossNegl and daysAwareDebt <= 90",
+                result_expr="50",
+                korean_clause="제3항: 90일 도과 후 채무초과+무중과실+인지 90일 내 -> 특별한정승인 구제(50)",
+            ),
+            ProseBranchSpec(
+                name="deemed_simple",
+                condition_expr="daysAwareDeath > 90 and (not debtExceeds or not noGrossNegl or daysAwareDebt > 90)",
+                result_expr="0",
+                korean_clause="제1026조 단순승인 의제 -> 피상속인 채무 무한 승계(0)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="4변수(개시인지·채무초과·무중과실·채무인지) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="일반선택·특별한정승인·단순승인의제 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_90D",
+                kind="cliff_reversal",
+                description="상속개시 인지 90일→91일(+1일) 도과 시(중과실 있는 경우) 단순승인 의제로 채무 무한 승계 절벽",
+                var_name="daysAwareDeath",
+                boundary=91,
+                step=1,
+                branch_left=0,
+                branch_right=2,
+                fixed_vars={"debtExceeds": True, "noGrossNegl": False, "daysAwareDebt": 0},
+            ),
+        ],
+    ),
+    ProseRuleSpec(
+        rule_id="PROSE_CIVIL_GIFT_1YR_1114",
+        statute_title="민법",
+        article_ref="제1114조·제1112조 (유류분 증여 1년 산입 경계 + 쌍방 가해인식 단서)",
+        line_no=6508,
+        scale=1,
+        unit_label="원",
+        korean_excerpt=(
+            "제1114조: 상속개시 전 1년(365일) 내 증여만 유류분 기초재산에 산입 / "
+            "후단: 당사자 쌍방이 유류분권리자 손해 가할 것을 알고 한 증여는 1년 전 것도 산입 (1억원 증여 기준)"
+        ),
+        variables=[
+            ProseVarSpec(name="daysBeforeDeath", var_type="Int", min_val=0, max_val=3650, description="상속개시 전 증여 경과일수"),
+            ProseVarSpec(name="mutualHarmIntent", var_type="Bool", description="제1114조 후단 쌍방 가해 인식 여부"),
+        ],
+        branches=[
+            ProseBranchSpec(
+                name="included_1yr",
+                condition_expr="daysBeforeDeath <= 365",
+                result_expr="100000000",
+                korean_clause="전단: 상속개시 전 365일 이내 증여 -> 유류분 기초재산 1억원 전액 산입",
+            ),
+            ProseBranchSpec(
+                name="included_malice",
+                condition_expr="daysBeforeDeath > 365 and mutualHarmIntent",
+                result_expr="100000000",
+                korean_clause="후단: 1년 전 증여이나 쌍방 손해 인식 -> 1억원 전액 산입",
+            ),
+            ProseBranchSpec(
+                name="excluded",
+                condition_expr="daysBeforeDeath > 365 and not mutualHarmIntent",
+                result_expr="0",
+                korean_clause="1년 경과 + 선의 증여 -> 유류분 산입 제외(0원)",
+            ),
+        ],
+        checks=[
+            ProseCheckSpec(check_id="EXH", kind="exhaustiveness", description="(증여경과일수 × 쌍방가해인식) 전 상태 완전성"),
+            ProseCheckSpec(check_id="DIS", kind="disjointness", description="1년내산입·악의산입·제외 3분기 상호배타성"),
+            ProseCheckSpec(
+                check_id="CLIFF_365D",
+                kind="cliff_reversal",
+                description="선의 제3자 증여 시 상속개시 365일 전 → 366일 전 단 1일 차이로 유류분 산입액 1억원 → 0원 수직 절벽",
+                var_name="daysBeforeDeath",
+                boundary=366,
+                step=1,
+                branch_left=0,
+                branch_right=2,
+                fixed_vars={"mutualHarmIntent": False},
+            ),
+        ],
+    ),
+]
+
+
+

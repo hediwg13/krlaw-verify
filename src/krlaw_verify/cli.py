@@ -19,6 +19,7 @@ from krlaw_verify.analyzer.phase1_scanner import scan_phase1_defects
 from krlaw_verify.analyzer.phase2_scanner import scan_phase2_temporal
 from krlaw_verify.analyzer.phase3_z3 import scan_phase3_brackets
 from krlaw_verify.analyzer.phase3b_prose import (
+    CIVIL_CODE_PROSE_SPECS,
     FINANCE_PROSE_SPECS,
     REAL_ESTATE_PROSE_SPECS,
     REAL_LABOR_WELFARE_PROSE_SPECS,
@@ -148,6 +149,11 @@ FINANCE_FAMILIES = [
 ]
 
 
+CIVIL_CODE_FAMILIES = [
+    "민법",
+]
+
+
 def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> list[str]:
     if families:
         return families
@@ -161,6 +167,8 @@ def _resolve_families(families: Optional[list[str]], preset: Optional[str]) -> l
         return REAL_ESTATE_FAMILIES
     if preset == "finance":
         return FINANCE_FAMILIES
+    if preset == "civil-code":
+        return CIVIL_CODE_FAMILIES
     return DEFAULT_TAX_FAMILIES
 
 
@@ -402,6 +410,8 @@ def phase3b(
         specs = REAL_ESTATE_PROSE_SPECS
     elif preset == "finance":
         specs = FINANCE_PROSE_SPECS
+    elif preset == "civil-code":
+        specs = CIVIL_CODE_PROSE_SPECS
     else:
         specs = REAL_TAX_PROSE_SPECS
     all_results = []

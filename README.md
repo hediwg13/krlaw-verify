@@ -1,8 +1,8 @@
 # KR-LAW VERIFY — 대한민국 법령 정형 검증 (Python AST + Z3 + Lean 4)
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](https://lean-lang.org/)
-[![Theorems Verified](https://img.shields.io/badge/Theorems-1%2C493%20Verified%20(0%20sorry)-15803d)](https://hediwg13.github.io/krlaw-verify/)
-[![Tests](https://img.shields.io/badge/pytest-11%2F11%20passed-brightgreen)](#빠른-실행)
+[![Theorems Verified](https://img.shields.io/badge/Theorems-1%2C516%20Verified%20(0%20sorry)-15803d)](https://hediwg13.github.io/krlaw-verify/)
+[![Tests](https://img.shields.io/badge/pytest-12%2F12%20passed-brightgreen)](#빠른-실행)
 
 > 🌐 **인터랙티브 웹 리포트 보기**: **[https://hediwg13.github.io/krlaw-verify/](https://hediwg13.github.io/krlaw-verify/)**
 
@@ -16,7 +16,8 @@
 | **2. 노동·고용·사회보험·복지** (16군 · 49개) | 51 | 7 | 0 | 15 (5조문) | ✅ **73 PASS** |
 | **3. 부동산·건축·주거** (18군 · 49개) | 105 | 10 | 0 | 16 (5조문) | ✅ **131 PASS** |
 | **4. 금융·자본시장** (17군 · 41개) | 96 | 0 | 3 (1표) | 16 (5조문) | ✅ **115 PASS** |
-| **합계 (75군 · 211개 · 인용 84,675건)** | **567** | **623** | **235 (50표)** | **68 (21조문)** | ✅ **1,493 / 1,493 PASS** |
+| **5. 민법** (제1~1118조 · 5편 전편) | **1** (`전3조`) | 0 | 0 | **22** (6조문) | ✅ **23 PASS** |
+| **합계 (76군 · 212개 · 인용 85,369건)** | **568** | **623** | **235 (50표)** | **90 (27조문)** | ✅ **1,516 / 1,516 PASS** |
 
 ### 4대 영역 주요 발견 사례
 - **세법**: `상증세법 시행규칙 제10조의3` 초과배당 `5,760만원` 경계 `-4,000원` 역전(`thm_LCLF_0050`), `조특법 제100조의29` 자녀장려금 `7,000만원` `-50만원` 절벽, 만료 일몰 특례 142건 방치

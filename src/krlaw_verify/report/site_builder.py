@@ -86,6 +86,8 @@ def _statute_domain(title: str, group: str) -> str:
         if any(norm.startswith(p) for p in CAPITAL_MARKET_PREFIXES):
             return "자본시장·공정"
         return "은행·보험·여신"
+    if group == "민법":
+        return "민법"
     return group
 
 
@@ -127,12 +129,13 @@ def build_site_data(
             return ""
         return f"{d['year']:04d}-{d['month']:02d}-{d['day']:02d}"
 
-    # Phase 1 sources (4 domains)
+    # Phase 1 sources (5 domains)
     p1_sources = [
         ("Phase1AllTax", reports_dir / "phase1_all_tax.json", "세법"),
         ("Phase1LaborWelfare", reports_dir / "phase1_labor_welfare.json", "노동·복지"),
         ("Phase1RealEstate", reports_dir / "phase1_real_estate.json", "부동산·건축"),
         ("Phase1Finance", reports_dir / "phase1_finance.json", "금융·자본시장"),
+        ("Phase1CivilCode", reports_dir / "phase1_civil_code.json", "민법"),
     ]
     p1_items: list[dict[str, Any]] = []
     for mod, json_path, group in p1_sources:
@@ -237,12 +240,13 @@ def build_site_data(
                 }
             )
 
-    # Phase 3B sources (4 domains)
+    # Phase 3B sources (5 domains)
     p3b_sources = [
         ("Phase3bProseTax", reports_dir / "phase3b_prose_tax.json", "세법"),
         ("Phase3bLaborWelfare", reports_dir / "phase3b_labor_welfare.json", "노동·복지"),
         ("Phase3bRealEstate", reports_dir / "phase3b_real_estate.json", "부동산·건축"),
         ("Phase3bFinance", reports_dir / "phase3b_finance.json", "금융·자본시장"),
+        ("Phase3bCivilCode", reports_dir / "phase3b_civil_code.json", "민법"),
     ]
     p3b_items: list[dict[str, Any]] = []
     for mod, json_path, group in p3b_sources:
@@ -307,15 +311,16 @@ def build_site_data(
             "z3_version": "5.5.0",
             "registry_statutes": 5786,
             "registry_provisions": 1133114,
-            "scanned_families": 75,
-            "scanned_statutes": 211,
+            "scanned_families": 76,
+            "scanned_statutes": 212,
             "tax_statutes": 72,
             "labor_welfare_statutes": 49,
             "real_estate_statutes": 49,
             "finance_statutes": 41,
-            "citations_checked": 84675,
-            "articles_scanned": 17998,
-            "addenda_scanned": 2214,
+            "civil_code_statutes": 1,
+            "citations_checked": 85369,
+            "articles_scanned": 19114,
+            "addenda_scanned": 2220,
             "tables_verified": len({x["table_id"] for x in p3_items}),
             "total_theorems": len(p1_items) + len(p2_items) + len(p3_items) + len(p3b_items),
             "sorry_count": 0,
@@ -333,6 +338,7 @@ def build_site_data(
                 "노동·복지": _group_stats("노동·복지"),
                 "부동산·건축": _group_stats("부동산·건축"),
                 "금융·자본시장": _group_stats("금융·자본시장"),
+                "민법": _group_stats("민법"),
             },
             "top_statutes_p1": Counter(x["source_statute"] for x in p1_items).most_common(8),
         },

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KR-LAW VERIFY — 대한민국 법령 정형 검증 보고서 (세법·노동·부동산·금융 211개 법령 | Lean 4 + Z3)</title>
-  <meta name="description" content="대한민국 세법·노동복지·부동산건축·금융자본시장 4대 영역 211개 현행 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,493개 정리 보고서" />
+  <title>KR-LAW VERIFY — 대한민국 법령 정형 검증 보고서 (세법·노동·부동산·금융·민법 212개 법령 | Lean 4 + Z3)</title>
+  <meta name="description" content="대한민국 세법·노동복지·부동산건축·금융자본시장·민법 212개 현행 법령을 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 검증한 1,516개 정리 보고서" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -570,11 +570,11 @@
   <main class="container">
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,493 / 1,493 THEOREMS VERIFIED · 0 SORRY</div>
-      <h1>대한민국 법령을 컴파일하다:<br/>세법·노동·부동산·금융 211개 법령의 깨진 참조·만료 일몰·수직 절벽 정형 검증</h1>
+      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 1,516 / 1,516 THEOREMS VERIFIED · 0 SORRY</div>
+      <h1>대한민국 법령을 컴파일하다:<br/>세법·노동·부동산·금융·민법 212개 법령 정형 검증</h1>
       <p class="hero-lead">
-        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 <strong>세법(72) · 노동·복지(49) · 부동산·건축(49) · 금융·자본시장(41)</strong> 등
-        <strong>4대 영역 75개 법령군 · 211개 현행 법령</strong>(5,786개 전 법령 레지스트리 교차 대조)을
+        이탈리아 <em>dvns-law</em> 방법론을 대한민국 법령 체계에 적용해 <strong>세법(72) · 노동·복지(49) · 부동산·건축(49) · 금융·자본시장(41) · 민법(1, 5편 전편)</strong> 등
+        <strong>76개 법령군 · 212개 현행 법령</strong>(5,786개 전 법령 레지스트리 교차 대조)을
         <strong>Python AST + Z3 SMT 솔버 + Lean 4 정리 증명기</strong>로 기계 검증했습니다.
         발견된 모든 결함과 무결성 명제는 <code>sorry</code> 없이 <code>lake build</code>를 통과한 수학적 정리로 뒷받침됩니다.
       </p>
@@ -583,12 +583,12 @@
         <span>·</span>
         <span>레지스트리: 5,786개 법령 / 1,133,114개 조항</span>
         <span>·</span>
-        <span>검증 범위: 4대 영역 211개 법령 / 인용 84,675건</span>
+        <span>검증 범위: 5개 영역 212개 법령 / 인용 85,369건</span>
         <span>·</span>
         <span>엔진: Lean 4.36.0 + Z3 5.5.0</span>
       </div>
       <div class="hero-actions">
-        <a href="#explorer" class="btn btn-primary" id="hero-cta">전체 1,493건 데이터 탐색하기 ↓</a>
+        <a href="#explorer" class="btn btn-primary" id="hero-cta">전체 1,516건 데이터 탐색하기 ↓</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub 저장소 · Lean 4 소스 보기 ↗</a>
       </div>
     </div>
@@ -913,11 +913,12 @@
         <input type="text" id="search-input" placeholder="법령명, 조문번호, 원문 키워드 검색 (예: 건축법, 자본시장법, 주택임대차, 대부업, 근로기준법)..." />
         <select id="filter-kind"><option value="">전체 유형</option></select>
         <select id="filter-domain">
-          <option value="">전체 영역 (211개 법령)</option>
+          <option value="">전체 영역 (212개 법령)</option>
           <option value="GROUP:세법">세법 전체 (72개)</option>
           <option value="GROUP:노동·복지">노동·복지 전체 (49개)</option>
           <option value="GROUP:부동산·건축">부동산·건축 전체 (49개)</option>
           <option value="GROUP:금융·자본시장">금융·자본시장 전체 (41개)</option>
+          <option value="GROUP:민법">민법 (제1~1118조)</option>
           <option value="국세">└ 국세</option>
           <option value="지방세">└ 지방세</option>
           <option value="관세">└ 관세</option>
@@ -927,6 +928,7 @@
           <option value="건축·도시·토지">└ 건축·도시·토지</option>
           <option value="자본시장·공정">└ 자본시장·공정</option>
           <option value="은행·보험·여신">└ 은행·보험·여신</option>
+          <option value="민법">└ 민법</option>
         </select>
         <select id="filter-tier">
           <option value="">전체 계층</option>
@@ -1208,11 +1210,13 @@ uv run krlaw build-site</pre>
       const gRe = (a.by_domain_group && a.by_domain_group["부동산·건축"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       const gFin = (a.by_domain_group && a.by_domain_group["금융·자본시장"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       const gLab = (a.by_domain_group && a.by_domain_group["노동·복지"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
+      const gCiv = (a.by_domain_group && a.by_domain_group["민법"]) || { phase1: 0, phase2: 0, phase3a: 0, phase3b: 0 };
       renderBarChart("chart-domain", [
         { label: `세법 72개 (P1 ${gTax.phase1} · P2 ${gTax.phase2} · P3 ${gTax.phase3a + gTax.phase3b})`, val: gTax.phase1 + gTax.phase2 + gTax.phase3a + gTax.phase3b, color: "#3730a3" },
         { label: `부동산·건축 49개 (P1 ${gRe.phase1} · P2 ${gRe.phase2} · P3B ${gRe.phase3b})`, val: gRe.phase1 + gRe.phase2 + gRe.phase3a + gRe.phase3b, color: "#b91c1c" },
         { label: `금융·자본시장 41개 (P1 ${gFin.phase1} · P2 ${gFin.phase2} · P3 ${gFin.phase3a + gFin.phase3b})`, val: gFin.phase1 + gFin.phase2 + gFin.phase3a + gFin.phase3b, color: "#15803d" },
         { label: `노동·복지 49개 (P1 ${gLab.phase1} · P2 ${gLab.phase2} · P3B ${gLab.phase3b})`, val: gLab.phase1 + gLab.phase2 + gLab.phase3a + gLab.phase3b, color: "#0284c7" },
+        { label: `민법 제1~1118조 (P1 ${gCiv.phase1} · P3B ${gCiv.phase3b})`, val: gCiv.phase1 + gCiv.phase2 + gCiv.phase3a + gCiv.phase3b, color: "#7c3aed" },
       ]);
     }
 
@@ -1392,7 +1396,7 @@ uv run krlaw build-site</pre>
     }
 
     function domainBadge(item) {
-      const map = { "세법": "amber", "노동·복지": "indigo", "부동산·건축": "crimson", "금융·자본시장": "emerald" };
+      const map = { "세법": "amber", "노동·복지": "indigo", "부동산·건축": "crimson", "금융·자본시장": "emerald", "민법": "indigo" };
       const cls = map[item.domain_group] || "amber";
       return `<span class="badge ${cls}" style="font-size:10.5px; margin-left:4px;">${esc(item.domain)}</span>`;
     }

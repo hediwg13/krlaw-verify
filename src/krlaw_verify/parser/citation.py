@@ -66,6 +66,8 @@ NON_STATUTE_TITLE_RE = re.compile(
 )
 
 QUOTED_SPAN_RE = re.compile(r'"[^"\n]{1,120}"|“[^”\n]{1,120}”')
+# Relative article references common in classic Korean codes (민법, 상법, 형법): 전조, 전2조, 전3조 ...
+REL_ART_RE = re.compile(r'(?<![가-힣A-Za-z0-9])전([2-9])?조(?=(?:\s|$|[,.)\]의에와는과도을를로]|제\d+항))')
 
 
 def build_default_aliases(title: str, family_name: str, law_type: str) -> dict[str, str]:
@@ -141,6 +143,16 @@ def extract_citations_for_statute(
             global_aliases[alias_name] = target_law
 
     citations: list[Citation] = []
+    # Build ordered list of all article headings (including deleted ones) for 전조 / 전N조 resolution
+    ordered_articles: list[tuple[int, int]] = []
+    seen_arts: set[tuple[int, int]] = set()
+    for p in provisions:
+        ak = (p.ref.article, p.ref.article_sub)
+        if ak not in seen_arts:
+            seen_arts.add(ak)
+            ordered_articles.append(ak)
+    art_index = {ak: idx for idx, ak in enumerate(ordered_articles)}
+
     current_art_key: Optional[tuple[int, int]] = None
     article_aliases: dict[str, str] = {}
 
@@ -337,5 +349,30 @@ def extract_citations_for_statute(
                         is_same_statute=(normalize_statute_name(target_law) == norm_self),
                     )
                 )
+
+            # Resolve relative article references (전조 / 전2조 / 전3조) within the same statute
+            cur_idx = art_index.get(art_key)
+            if cur_idx is not None:
+                for rm in REL_ART_RE.finditer(sentence):
+                    rs, re_pos = rm.span()
+                    if any(qs <= rs and re_pos <= qe for qs, qe in quoted_spans):
+                        continue
+                    if _is_historical_context(sentence, rs):
+                        continue
+                    k = int(rm.group(1)) if rm.group(1) else 1
+                    if cur_idx >= k:
+                        for prev_art, prev_sub in ordered_articles[cur_idx - k : cur_idx]:
+                            citations.append(
+                                Citation(
+                                    source_ref=prov.ref,
+                                    raw_text=rm.group(0),
+                                    target_statute_name=statute_title,
+                                    target_ref=ArticleRef(article=prev_art, article_sub=prev_sub),
+                                    context_snippet=_snippet(sentence, rs, re_pos),
+                                    line_no=prov.line_no,
+                                    is_historical=False,
+                                    is_same_statute=True,
+                                )
+                            )
 
     return citations
