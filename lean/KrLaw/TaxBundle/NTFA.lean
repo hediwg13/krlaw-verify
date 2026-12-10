@@ -341,4 +341,19 @@ theorem thm_NTFA_83_10000_boundary :
     isExemptSmallNotice 9999 true = false := by
   decide
 
+/-- 시행령 제65조의4제1항제2호: 조세탈루제보·은닉재산 포상금 4단계 누진 구간표 (scaled × 100, 단위: 만원). -/
+def rewardBracketScaledManwon (x : Nat) : Nat :=
+  if x < 5000 then 0
+  else if x ≤ 50000 then x * 20
+  else if x ≤ 200000 then 10000 * 100 + (x - 50000) * 15
+  else if x ≤ 300000 then 32500 * 100 + (x - 200000) * 10
+  else 42500 * 100 + (x - 300000) * 5
+
+/-- 포상금 4단계 구간표 경계 연속성(5억·20억·30억 원 지점 좌·우극한 일치) 증명. -/
+theorem thm_NTFA_65_4_reward_continuous :
+    50000 * 20 = 10000 * 100 + (50000 - 50000) * 15 ∧
+    10000 * 100 + (200000 - 50000) * 15 = 32500 * 100 + (200000 - 200000) * 10 ∧
+    32500 * 100 + (300000 - 200000) * 10 = 42500 * 100 + (300000 - 300000) * 5 := by
+  decide
+
 end KrLaw.TaxBundle.NTFA

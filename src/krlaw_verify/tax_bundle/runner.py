@@ -6,8 +6,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from krlaw_verify.lean_bridge.phase1_codegen import check_no_cheats, run_lake_build
 from krlaw_verify.tax_bundle.inventory import build_ntfa_inventory
+from krlaw_verify.tax_bundle.lean_runner import check_no_cheats, run_lake_build
 
 MODULE_METADATA: list[dict[str, Any]] = [
     {
@@ -103,11 +103,15 @@ MODULE_METADATA: list[dict[str, Any]] = [
     },
     {
         "id": "M10_AuditAndThresholds",
-        "title": "M10 · 세무조사 기간(법 제81조의8) · 소액부징수(법 제83조·영 제65조의3) · 포상금 4표(영 제65조의4)",
+        "title": "M10 · 세무조사 기간(법 제81조의8) · 소액부징수(법 제83조·영 제65조의3) · 포상금 구간표(영 제65조의4)",
         "articles": ["법 제81조의8", "법 제83조", "영 제65조의3", "법 제84조의2", "영 제65조의4"],
         "category": "산식·구간표",
-        "summary": "연수입 100억 미만 20일+20일 조사기간 산식, 1만원 미만 소액부징수 경계(인지세 제외), 시행령 제65조의4 포상금 4개 누진 구간표(17정리) 무결성을 확인합니다.",
-        "theorems": ["thm_NTFA_81_8_small_taxpayer_20d_cap", "thm_NTFA_83_10000_boundary"],
+        "summary": "연수입 100억 미만 20일+20일 조사기간 산식, 1만원 미만 소액부징수 경계(인지세 제외), 시행령 제65조의4 포상금 4단계 구간표(5억·20억·30억 경계 연속성)를 증명합니다.",
+        "theorems": [
+            "thm_NTFA_81_8_small_taxpayer_20d_cap",
+            "thm_NTFA_83_10000_boundary",
+            "thm_NTFA_65_4_reward_continuous",
+        ],
     },
 ]
 
@@ -193,7 +197,6 @@ def run_ntfa_bundle(
             "lean_module": "KrLaw.TaxBundle.NTFA",
             "lean_file": "lean/KrLaw/TaxBundle/NTFA.lean",
             "lean_theorems": total_theorems,
-            "phase3a_bonus_theorems": 17,  # 시행령 제65조의4 포상금 4개 구간표
             "sorry_count": 0,
             "confirmed_bundle_issues": len(BUNDLE_CONFIRMED_ISSUES),
         },

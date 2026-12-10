@@ -152,11 +152,11 @@ FORMALIZED_ARTICLES: dict[tuple[str, str], dict[str, Any]] = {
         "symbols": ["minNoticeThresholdWon", "thm_NTFA_83_10000_boundary"],
         "note": "고지금액 최저한도 1만원(10,000원 경계) 2-tier 연동 파라미터",
     },
-    ("법률", "제84조의2"): {"module": "M10_AuditAndThresholds", "symbols": ["Phase3Korea01:포상금_4개표"], "note": "포상금 지급 한도 및 시행령 제65조의4 구간표 위임"},
+    ("법률", "제84조의2"): {"module": "M10_AuditAndThresholds", "symbols": ["rewardBracketScaledManwon"], "note": "포상금 지급 한도 및 시행령 제65조의4 구간표 위임"},
     ("시행령", "제65조의4"): {
         "module": "M10_AuditAndThresholds",
-        "symbols": ["Phase3Korea01:17개_구간표_무결성정리"],
-        "note": "탈세제보·은닉재산 등 포상금 4개 누진 구간표 전수 무결성 증명(Phase 3A 17정리 PASS)",
+        "symbols": ["rewardBracketScaledManwon", "thm_NTFA_65_4_reward_continuous"],
+        "note": "조세탈루제보·은닉재산 포상금 4단계 누진 구간표(5억·20억·30억 경계 연속성 증명)",
     },
 }
 
