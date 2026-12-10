@@ -7,6 +7,7 @@ from typing import Optional
 
 import z3
 
+from krlaw_verify.analyzer.db import select_canonical_modern_statutes
 from krlaw_verify.models import (
     BracketCondSpec,
     BracketTable,
@@ -248,7 +249,7 @@ def scan_phase3_brackets(
             families,
         ).fetchall()
     else:
-        source_rows = cur.execute("SELECT * FROM statutes ORDER BY family_name, law_type").fetchall()
+        source_rows = select_canonical_modern_statutes(conn)
     conn.close()
 
     all_tables: list[BracketTable] = []

@@ -222,6 +222,13 @@ def generate_phase1_lean_module(
 
 def run_lake_build(lean_root: Path, target: str) -> tuple[bool, str]:
     """Run `lake build <target>` inside `lean_root` and return (success, combined_output)."""
+    return run_lake_build_many(lean_root, [target])
+
+
+def run_lake_build_many(lean_root: Path, targets: list[str]) -> tuple[bool, str]:
+    """Run `lake build <t1> <t2> ...` in parallel inside `lean_root`."""
+    if not targets:
+        return True, "No targets to build"
     lake_exe = find_lake_executable()
     env = os.environ.copy()
     elan_bin = str(Path.home() / ".elan" / "bin")
@@ -229,7 +236,7 @@ def run_lake_build(lean_root: Path, target: str) -> tuple[bool, str]:
         env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
 
     proc = subprocess.run(
-        [lake_exe, "build", target],
+        [lake_exe, "build", *targets],
         cwd=str(lean_root),
         env=env,
         capture_output=True,

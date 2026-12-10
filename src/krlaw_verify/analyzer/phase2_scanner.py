@@ -7,6 +7,7 @@ import sqlite3
 from pathlib import Path
 from typing import Optional
 
+from krlaw_verify.analyzer.db import select_canonical_modern_statutes
 from krlaw_verify.ingest.legalize_loader import load_legalize_markdown, parse_frontmatter_date
 from krlaw_verify.models import (
     ArticleRef,
@@ -134,7 +135,7 @@ def scan_phase2_temporal(
             families,
         ).fetchall()
     else:
-        source_rows = cur.execute("SELECT * FROM statutes ORDER BY family_name, law_type").fetchall()
+        source_rows = select_canonical_modern_statutes(conn)
 
     findings: list[TemporalFinding] = []
     counter = 0
@@ -235,15 +236,24 @@ def scan_phase2_temporal(
     # --- 2. Cross-reference check: Active non-expired provision citing an expired sunset article ---
     if expired_sunset_index and source_rows:
         src_ids = [r["statute_id"] for r in source_rows]
-        ph = ",".join("?" for _ in src_ids)
+        src_id_set = set(src_ids)
         # Map normalized_title -> statute_id within pilot set
         norm_to_sid = {r["normalized_title"]: r["statute_id"] for r in source_rows}
 
         seen_mismatch: set[tuple] = set()
-        for crow in cur.execute(
-            f"SELECT * FROM citations WHERE source_statute_id IN ({ph}) AND is_historical = 0 AND tgt_article IS NOT NULL",
-            src_ids,
-        ).fetchall():
+        if families:
+            ph = ",".join("?" for _ in src_ids)
+            cit_iter = cur.execute(
+                f"SELECT * FROM citations WHERE source_statute_id IN ({ph}) AND is_historical = 0 AND tgt_article IS NOT NULL",
+                src_ids,
+            ).fetchall()
+        else:
+            cit_iter = cur.execute(
+                "SELECT * FROM citations WHERE is_historical = 0 AND tgt_article IS NOT NULL"
+            ).fetchall()
+        for crow in cit_iter:
+            if crow["source_statute_id"] not in src_id_set:
+                continue
             src_sid = crow["source_statute_id"]
             src_art = (crow["src_article"], crow["src_article_sub"])
             # Skip if source article itself is already expired

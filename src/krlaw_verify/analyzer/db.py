@@ -301,29 +301,81 @@ def build_sqlite_db(
     return stats
 
 
-def refresh_citations_for_families(db_path: Path, families: list[str]) -> dict[str, int]:
-    """Re-parse citations & date_mentions only for specified families in an existing SQLite DB."""
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
+def select_canonical_modern_statutes(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """Return one canonical modern active statute per normalized_title, excluding pre-1948/colonial files."""
     cur = conn.cursor()
-
-    placeholders = ",".join("?" for _ in families)
     rows = cur.execute(
-        f"SELECT statute_id, file_path FROM statutes WHERE family_name IN ({placeholders})",
-        families,
+        """
+        SELECT s.*,
+               (SELECT COUNT(*) FROM provisions p WHERE p.statute_id = s.statute_id) AS prov_cnt
+        FROM statutes s
+        ORDER BY s.family_name, s.law_type
+        """
     ).fetchall()
 
-    statute_ids = [r["statute_id"] for r in rows]
-    if statute_ids:
-        ph_id = ",".join("?" for _ in statute_ids)
-        cur.execute(f"DELETE FROM citations WHERE source_statute_id IN ({ph_id})", statute_ids)
-        cur.execute(f"DELETE FROM date_mentions WHERE statute_id IN ({ph_id})", statute_ids)
+    best_by_norm: dict[str, tuple[tuple[int, str, int], sqlite3.Row]] = {}
+    for row in rows:
+        fp = row["file_path"] or ""
+        if "조선총독부" in fp or "군정법령" in fp or "각령" in fp:
+            continue
+        enf = row["enforcement_date"] or "0000-00-00"
+        if enf != "0000-00-00" and enf < "1948-08-15":
+            continue
+        pcnt = int(row["prov_cnt"] or 0)
+        if pcnt == 0:
+            continue
+        rank = (1, enf, pcnt)
+        nt = row["normalized_title"]
+        prev = best_by_norm.get(nt)
+        if prev is None or rank > prev[0]:
+            best_by_norm[nt] = (rank, row)
+
+    return [pair[1] for pair in best_by_norm.values()]
+
+
+def refresh_citations_for_families(
+    db_path: Path,
+    families: Optional[list[str]] = None,
+    only_missing: bool = False,
+) -> dict[str, int]:
+    """Re-parse citations & date_mentions for specified families (or ALL statutes when families is None)."""
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode = WAL")
+    conn.execute("PRAGMA synchronous = OFF")
+    cur = conn.cursor()
+
+    if families:
+        placeholders = ",".join("?" for _ in families)
+        rows = cur.execute(
+            f"SELECT statute_id, file_path FROM statutes WHERE family_name IN ({placeholders})",
+            families,
+        ).fetchall()
+        statute_ids = [r["statute_id"] for r in rows]
+        if statute_ids:
+            ph_id = ",".join("?" for _ in statute_ids)
+            cur.execute(f"DELETE FROM citations WHERE source_statute_id IN ({ph_id})", statute_ids)
+            cur.execute(f"DELETE FROM date_mentions WHERE statute_id IN ({ph_id})", statute_ids)
+    else:
+        if only_missing:
+            existing = {
+                r[0] for r in cur.execute("SELECT DISTINCT source_statute_id FROM citations").fetchall()
+            }
+            all_rows = cur.execute("SELECT statute_id, file_path FROM statutes").fetchall()
+            rows = [r for r in all_rows if r["statute_id"] not in existing]
+        else:
+            cur.execute("DELETE FROM citations")
+            cur.execute("DELETE FROM date_mentions")
+            rows = cur.execute("SELECT statute_id, file_path FROM statutes").fetchall()
 
     cit_count = 0
     dm_count = 0
     for r in rows:
         sid = r["statute_id"]
-        doc = parse_statute_file(Path(r["file_path"]), extract_citations=True)
+        fp = Path(r["file_path"])
+        if not fp.exists():
+            continue
+        doc = parse_statute_file(fp, extract_citations=True)
         if doc.citations:
             cur.executemany(
                 """

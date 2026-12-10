@@ -4,6 +4,7 @@ import sqlite3
 from pathlib import Path
 from typing import Optional
 
+from krlaw_verify.analyzer.db import select_canonical_modern_statutes
 from krlaw_verify.ingest.legalize_loader import parse_frontmatter_date
 from krlaw_verify.models import ArticleRef, DateVal, Defect, DefectKind
 
@@ -62,7 +63,7 @@ def scan_phase1_defects(
             )
         )
     else:
-        source_rows = list(cur.execute("SELECT * FROM statutes ORDER BY family_name, law_type"))
+        source_rows = select_canonical_modern_statutes(conn)
 
     source_ids = [r["statute_id"] for r in source_rows]
     source_id_set = set(source_ids)
@@ -225,11 +226,18 @@ def scan_phase1_defects(
 
     # 2. Body/addenda impossible date mentions
     if source_ids:
-        ph = ",".join("?" for _ in source_ids)
-        dm_sql = f"SELECT * FROM date_mentions WHERE statute_id IN ({ph})"
-        if not include_addenda_dates:
-            dm_sql += " AND is_addenda = 0"
-        for row in cur.execute(dm_sql, source_ids):
+        if families:
+            ph = ",".join("?" for _ in source_ids)
+            dm_sql = f"SELECT * FROM date_mentions WHERE statute_id IN ({ph})"
+            if not include_addenda_dates:
+                dm_sql += " AND is_addenda = 0"
+            dm_rows = cur.execute(dm_sql, source_ids)
+        else:
+            dm_sql = "SELECT * FROM date_mentions" + ("" if include_addenda_dates else " WHERE is_addenda = 0")
+            dm_rows = cur.execute(dm_sql)
+        for row in dm_rows:
+            if row["statute_id"] not in source_id_set:
+                continue
             dv = DateVal(year=row["year"], month=row["month"], day=row["day"])
             if not dv.is_valid():
                 srow = statutes_by_id[row["statute_id"]]
@@ -265,11 +273,17 @@ def scan_phase1_defects(
     # 3. Cross-reference integrity checks
     citations_checked = 0
     if source_ids:
-        ph = ",".join("?" for _ in source_ids)
-        for row in cur.execute(
-            f"SELECT * FROM citations WHERE source_statute_id IN ({ph}) AND is_historical = 0",
-            source_ids,
-        ).fetchall():
+        if families:
+            ph = ",".join("?" for _ in source_ids)
+            cit_rows = cur.execute(
+                f"SELECT * FROM citations WHERE source_statute_id IN ({ph}) AND is_historical = 0",
+                source_ids,
+            ).fetchall()
+        else:
+            cit_rows = cur.execute("SELECT * FROM citations WHERE is_historical = 0").fetchall()
+        for row in cit_rows:
+            if row["source_statute_id"] not in source_id_set:
+                continue
             citations_checked += 1
             src_sid = row["source_statute_id"]
             src_statute = statutes_by_id[src_sid]

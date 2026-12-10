@@ -32,6 +32,7 @@ from krlaw_verify.lean_bridge.phase1_codegen import (
     check_no_cheats,
     generate_phase1_lean_module,
     run_lake_build,
+    run_lake_build_many,
 )
 from krlaw_verify.lean_bridge.phase2_codegen import generate_phase2_lean_module
 from krlaw_verify.lean_bridge.phase3_codegen import generate_phase3_lean_module
@@ -467,6 +468,208 @@ def build_site(
     """Compile Phase 1~3B JSON reports and Lean 4 proofs into docs/data.json for the web report."""
     data_path = build_site_data(reports_dir, lean_gen_dir, out_dir)
     console.print(f"[bold green]Site data built ->[/] {data_path} ({data_path.stat().st_size / 1024:.1f} KB)")
+
+
+@app.command("full-korea")
+def full_korea(
+    db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
+    lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
+    refresh: bool = typer.Option(True, help="Refresh citations & date mentions across ALL 5,786 statutes"),
+    prove: bool = typer.Option(True, help="Generate sharded Lean 4 proofs and verify with parallel lake build"),
+    shard_size: int = typer.Option(400, help="Theorems per Lean 4 shard module"),
+    as_of: str = typer.Option("2026-12-10", help="Reference date (YYYY-MM-DD)"),
+) -> None:
+    """Run FULL Republic of Korea statutory verification (all ~5,700 modern statutes) across Phase 1, 2, 3A + Lean 4."""
+    import time
+
+    t0 = time.time()
+    if refresh:
+        console.print("[bold cyan][1/4] Refreshing citations & date mentions across ALL 5,786 statutes...[/]")
+        ref_stats = refresh_citations_for_families(db_path, families=None, only_missing=False)
+        console.print(f"[bold green]Refreshed all statutes in {time.time()-t0:.1f}s:[/]", ref_stats)
+
+    # --- Phase 1 ---
+    t1 = time.time()
+    console.print("[bold cyan][2/4] Running Phase 1 full-corpus scan...[/]")
+    defects, p1_summary = scan_phase1_defects(db_path, families=None)
+    console.print(f"[bold green]Phase 1 scanned in {time.time()-t1:.1f}s:[/]", p1_summary)
+
+    p1_ok = True
+    p1_mods: list[str] = []
+    if prove and defects:
+        targets: list[str] = []
+        for idx in range(0, len(defects), shard_size):
+            chunk = defects[idx : idx + shard_size]
+            mod_name = f"Phase1Korea{(idx // shard_size) + 1:02d}"
+            mod_file, _ = generate_phase1_lean_module(chunk, db_path, lean_root, module_name=mod_name)
+            violations = check_no_cheats(mod_file)
+            if violations:
+                console.print(f"[bold red]Cheat Guard FAILED on {mod_name}:[/]", violations)
+                raise typer.Exit(code=1)
+            targets.append(f"KrLaw.Generated.{mod_name}")
+            p1_mods.append(mod_name)
+        console.print(
+            f"[bold cyan]Running parallel lake build on {len(targets)} Phase 1 shards ({len(defects):,} theorems)...[/]"
+        )
+        t_b = time.time()
+        p1_ok, out = run_lake_build_many(lean_root, targets)
+        if p1_ok:
+            for d in defects:
+                d.lean_verified = True
+            console.print(f"[bold green]Phase 1 lake build PASSED ({len(defects):,} theorems in {time.time()-t_b:.1f}s, 0 sorry)![/]")
+        else:
+            console.print("[bold red]Phase 1 lake build FAILED:[/]")
+            print(out[:4000])
+
+    Path("reports/phase1_full_korea.json").write_text(
+        json.dumps([d.model_dump(mode="json") for d in defects], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    write_phase1_report(
+        defects=defects,
+        summary=p1_summary,
+        output_path=Path("reports/phase1_full_korea.md"),
+        lean_module_path=f"lean/KrLaw/Generated/Phase1Korea01..{len(p1_mods):02d}.lean",
+        lean_build_ok=p1_ok,
+    )
+
+    # --- Phase 2 ---
+    t2 = time.time()
+    console.print("[bold cyan][3/4] Running Phase 2 full-corpus temporal & addenda scan...[/]")
+    ref_date = parse_frontmatter_date(as_of) or DateVal(year=2026, month=12, day=10)
+    p2_findings, p2_summary = scan_phase2_temporal(db_path, families=None, as_of=ref_date)
+    console.print(f"[bold green]Phase 2 scanned in {time.time()-t2:.1f}s:[/]", p2_summary)
+
+    p2_ok = True
+    p2_mods: list[str] = []
+    if prove and p2_findings:
+        targets = []
+        for idx in range(0, len(p2_findings), shard_size):
+            chunk = p2_findings[idx : idx + shard_size]
+            mod_name = f"Phase2Korea{(idx // shard_size) + 1:02d}"
+            mod_file, _ = generate_phase2_lean_module(chunk, lean_root, module_name=mod_name)
+            violations = check_no_cheats(mod_file)
+            if violations:
+                console.print(f"[bold red]Cheat Guard FAILED on {mod_name}:[/]", violations)
+                raise typer.Exit(code=1)
+            targets.append(f"KrLaw.Generated.{mod_name}")
+            p2_mods.append(mod_name)
+        console.print(
+            f"[bold cyan]Running parallel lake build on {len(targets)} Phase 2 shards ({len(p2_findings):,} omega theorems)...[/]"
+        )
+        t_b = time.time()
+        p2_ok, out = run_lake_build_many(lean_root, targets)
+        if p2_ok:
+            for f in p2_findings:
+                f.lean_verified = True
+            console.print(f"[bold green]Phase 2 lake build PASSED ({len(p2_findings):,} omega theorems in {time.time()-t_b:.1f}s, 0 sorry)![/]")
+        else:
+            console.print("[bold red]Phase 2 lake build FAILED:[/]")
+            print(out[:4000])
+
+    Path("reports/phase2_full_korea.json").write_text(
+        json.dumps([f.model_dump(mode="json") for f in p2_findings], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    write_phase2_report(
+        findings=p2_findings,
+        summary=p2_summary,
+        as_of=ref_date,
+        output_path=Path("reports/phase2_full_korea.md"),
+        lean_module_path=f"lean/KrLaw/Generated/Phase2Korea01..{len(p2_mods):02d}.lean",
+        lean_build_ok=p2_ok,
+    )
+
+    # --- Phase 3A ---
+    t3 = time.time()
+    console.print("[bold cyan][4/4] Running Phase 3A full-corpus bracket table extraction + Z3...[/]")
+    tables, p3_findings, table_domains, p3_summary = scan_phase3_brackets(db_path, families=None)
+    console.print(f"[bold green]Phase 3A scanned in {time.time()-t3:.1f}s:[/]", p3_summary)
+
+    p3_ok = True
+    p3_mods: list[str] = []
+    if prove and p3_findings:
+        # Shard by groups of tables so every shard has all table definitions needed by its findings
+        by_tid: dict[str, list] = {}
+        for f in p3_findings:
+            by_tid.setdefault(f.table_id, []).append(f)
+        shard_tables: list[list] = []
+        shard_findings: list[list] = []
+        cur_t: list = []
+        cur_f: list = []
+        for tb in tables:
+            fs = by_tid.get(tb.table_id, [])
+            if cur_f and len(cur_f) + len(fs) > 250:
+                shard_tables.append(cur_t)
+                shard_findings.append(cur_f)
+                cur_t, cur_f = [], []
+            cur_t.append(tb)
+            cur_f.extend(fs)
+        if cur_f:
+            shard_tables.append(cur_t)
+            shard_findings.append(cur_f)
+
+        targets = []
+        for s_idx, (stbs, sfs) in enumerate(zip(shard_tables, shard_findings), 1):
+            mod_name = f"Phase3Korea{s_idx:02d}"
+            mod_file, _ = generate_phase3_lean_module(
+                stbs, sfs, table_domains, lean_root, module_name=mod_name
+            )
+            violations = check_no_cheats(mod_file)
+            if violations:
+                console.print(f"[bold red]Cheat Guard FAILED on {mod_name}:[/]", violations)
+                raise typer.Exit(code=1)
+            targets.append(f"KrLaw.Generated.{mod_name}")
+            p3_mods.append(mod_name)
+        console.print(
+            f"[bold cyan]Running parallel lake build on {len(targets)} Phase 3A shards ({len(p3_findings):,} omega theorems)...[/]"
+        )
+        t_b = time.time()
+        p3_ok, out = run_lake_build_many(lean_root, targets)
+        if p3_ok:
+            for f in p3_findings:
+                f.lean_verified = True
+            console.print(f"[bold green]Phase 3A lake build PASSED ({len(p3_findings):,} omega theorems in {time.time()-t_b:.1f}s, 0 sorry)![/]")
+        else:
+            console.print("[bold red]Phase 3A lake build FAILED:[/]")
+            print(out[:4000])
+
+    Path("reports/phase3_full_korea.json").write_text(
+        json.dumps([f.model_dump(mode="json") for f in p3_findings], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    write_phase3_report(
+        tables=tables,
+        findings=p3_findings,
+        summary=p3_summary,
+        output_path=Path("reports/phase3_full_korea.md"),
+        lean_module_path=f"lean/KrLaw/Generated/Phase3Korea01..{len(p3_mods):02d}.lean",
+        lean_build_ok=p3_ok,
+    )
+
+    # Save full-korea summary metadata JSON
+    summary_payload = {
+        "elapsed_sec": round(time.time() - t0, 1),
+        "phase1": p1_summary,
+        "phase1_lean_ok": p1_ok,
+        "phase1_shards": p1_mods,
+        "phase2": p2_summary,
+        "phase2_lean_ok": p2_ok,
+        "phase2_shards": p2_mods,
+        "phase3a": p3_summary,
+        "phase3a_lean_ok": p3_ok,
+        "phase3a_shards": p3_mods,
+        "total_theorems": len(defects) + len(p2_findings) + len(p3_findings),
+    }
+    Path("reports/full_korea_summary.json").write_text(
+        json.dumps(summary_payload, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    console.print(
+        f"[bold green]=== FULL KOREA VERIFICATION COMPLETE in {time.time()-t0:.1f}s ===[/]\n"
+        f"Total Lean 4 theorems: {summary_payload['total_theorems']:,} "
+        f"(P1={len(defects):,}, P2={len(p2_findings):,}, P3A={len(p3_findings):,})"
+    )
 
 
 if __name__ == "__main__":
