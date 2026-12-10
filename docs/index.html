@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KR-LAW VERIFY — 대한민국 전 법령 정형 검증 &amp; Lean 4 증명 시각화 (5,633개 법령 · 7,969개 정리)</title>
-  <meta name="description" content="대한민국 전체 현행 법령 5,633개에서 실제 모순·오류·세액 역전만을 선별해 Python AST, Z3 SMT 솔버, Lean 4 정리 증명기로 기계 증명한 7,969개 정리 및 인터랙티브 Lean 4 증명 시각화" />
+  <title>KR-LAW VERIFY — 대한민국 현행 5,633개 법령 자동 감사 &amp; Lean 4 검증 (7,969개 정리)</title>
+  <meta name="description" content="legalize-kr 원본 5,786개 중 대한민국 현행 법령 5,633개의 세율표 역전, 6월 31일 불가능 날짜, 현행 본문 삭제 인용·일몰 정비 후보를 Python AST, Z3, Lean 4 커널로 감사한 오픈소스 리포트" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -814,17 +814,13 @@
           <span class="brand-dot"></span>
           <span>KR-LAW VERIFY</span>
         </div>
-        <div class="mode-switch" role="tablist">
-          <button type="button" class="mode-btn active" id="mode-basic-btn" onclick="switchWorkspace('basic')">기본 정형 검증 (Phase 1~3)</button>
-          <button type="button" class="mode-btn adv-tab" id="mode-adv-btn" onclick="switchWorkspace('advanced')">심화 법리 검증 (Phase 4 · 의무/상태/준용)</button>
-        </div>
       </div>
       <nav class="nav-links" id="basic-nav-links">
-        <a href="#summary">요약 지표</a>
-        <a href="#lean-studio">Lean 4 증명 시각화</a>
-        <a href="#reversals">실제 모순·역전 검증기</a>
-        <a href="#matrix">오류 매트릭스</a>
-        <a href="#causes">구조적 원인</a>
+        <a href="#scope">검증 범위·분해표</a>
+        <a href="#june31">6월 31일 5건</a>
+        <a href="#lean-studio">Lean 4 시각화</a>
+        <a href="#reversals">역전·문언 검증기</a>
+        <a href="#matrix">감사 매트릭스</a>
         <a href="#explorer">전체 7,969건 탐색</a>
       </nav>
     </div>
@@ -834,47 +830,222 @@
     <div id="view-basic">
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 7,969 / 7,969 THEOREMS VERIFIED · 0 SORRY</div>
-      <h1>대한민국 법령 전체를 컴파일하다:<br/>5,633개 현행 법령의 실제 모순·오류·역전 정형 증명</h1>
+      <div class="kicker" id="hero-badge">✓ LEAN 4.36.0 · 7,969 / 7,969 CHECKED THEOREMS · 0 SORRY (MACHINE-CHECKED AUDIT)</div>
+      <h1>대한민국 현행 법령 자동 감사 리포트:<br/>5,633개 법령의 산식 역전 · 불가능 날짜 · 참조 정합성 검증</h1>
       <p class="hero-lead">
-        이탈리아 <em>dvns-law</em> 방법론을 대한민국 전체 법령 체계(<strong>5,633개 현행 법령 · 496,681건 인용 · 194,932개 조문</strong>)에 적용했습니다.
-        입법자의 정책적 문턱(절벽)은 배제하고, <strong>달력에 없는 '6월 31일' 5건</strong>, <strong>형사소송법 제249조 공소시효 문언 중복 모순 2건</strong>,
-        <strong>상증세법 시행규칙 제10조의3 세액 역전(-4,000원)</strong>, <strong>삭제된 조항·형사벌칙 인용 1,023건</strong>,
-        <strong>부칙 법적 공백·중복 11건</strong> 등 명백한 구조적 오류·논리 모순만을 <strong>Z3 + Lean 4 커널</strong>로 <code>sorry</code> 없이 기계 증명했습니다.
+        <code>legalize-kr</code> 원본 <strong>5,786개 파일</strong> 중 중복·1948년 이전 법령 등 153개를 제외한
+        <strong>5,633개 대한민국 현행 법령(496,681건 본문 인용 · 194,932개 조문 · 55개 구간표)</strong>을
+        Python AST, Z3 SMT 솔버, Lean 4 커널로 전수 감사했습니다.
+        <strong>상증세법 시행규칙 제10조의3 세액 역전</strong>(5,760만원 경계 좌·우극한 <code>-4,000원</code>, 실제 <code>+1원</code> 증가 시 <code>-3,999.76원</code>)과
+        <strong>달력에 없는 '6월 31일' 5건</strong>을 확정 결함으로 확인했고, 삭제 조항 본문 인용(1,023건) 등
+        정비 검토 후보와 무결성 확인 정리까지 총 <strong>7,969개 Lean 4 정리</strong>로 기록했습니다.
       </p>
       <div class="hero-meta" id="hero-meta">
         <span>데이터 기준: legalize-kr (2026-12-10)</span>
         <span>·</span>
-        <span>전 법령 스캔: 5,633개 법령 / 496,681건 인용</span>
+        <span>스캔 범위: 원본 5,786개 중 현행 5,633개 법령 / 496,681건 인용</span>
         <span>·</span>
-        <span>엔진: Lean 4.36.0 + Z3 5.5.0 (전수 검증 240.8초)</span>
+        <span>엔진: Lean 4.36.0 + Z3 5.5.0 (전수 빌드 240.8초)</span>
       </div>
       <div class="hero-actions">
-        <a href="#lean-studio" class="btn btn-primary">Lean 4 기계 증명 시각화 보기 ↓</a>
+        <a href="#scope" class="btn btn-primary">검증 한계 · 7,969건 분해표 먼저 보기 ↓</a>
+        <a href="#june31" class="btn">'6월 31일' 5건 전체 원문 확인</a>
         <a href="#explorer" class="btn" id="hero-cta">전체 7,969건 데이터 탐색</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub · Lean 4 소스 ↗</a>
       </div>
     </div>
 
-    <!-- Summary KPIs -->
-    <section id="summary">
-      <div class="sec-label">01 · Risultati in breve — Contradictions, Errors &amp; Reversals Only</div>
-      <h2>대한민국 전 법령 핵심 검증 지표</h2>
+    <!-- Section 00: Trust Boundary & Complete Arithmetic Breakdown -->
+    <section id="scope">
+      <div class="sec-label">00 · Trust Boundary, Formalization Gap &amp; Exact Breakdown</div>
+      <h2>검증의 범위와 한계, 그리고 7,969건의 정확한 구성</h2>
       <p class="sec-desc">
-        정책적 문턱 절벽을 제외한 순수 <strong>형식 오류 · 논리 모순 · 산식 역전 · 무결성 증명</strong> 결과입니다.
-        모든 정리는 치팅 차단기(Cheat Guard)와 <code>lake build</code>를 통과했습니다.
+        <strong>"Lean 4 증명 · 0 sorry"</strong>는 <em>이미 형식화된 수식·조건의 기계적 검증에 빈틈이 없다</em>는 뜻이며,
+        한국어 자연어 조문을 논리식으로 옮긴 해석 자체가 법학적으로 옳다는 보증은 아닙니다.
+        또한 <strong>7,969건은 '오류 7,969건'이 아니라</strong> 확정 오류(7건), 문언 참고(2건), 자동 스캔 정비 검토 후보(7,619건), 무결성 확인 정리(341건)의 합계입니다.
       </p>
-      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="split-grid" style="margin-bottom:24px;">
+        <div class="card">
+          <span class="badge emerald">Lean 4 커널이 보장하는 것 (TCB)</span>
+          <h3>형식화된 명제의 계산·산술 무오류성</h3>
+          <ul style="font-size:13.5px; color:var(--muted); padding-left:18px; margin:8px 0 0; line-height:1.7;">
+            <li><strong>Phase 1 (<code>by decide</code>)</strong>: 달력 유효성(예: 6월 31일 불가)과 인덱싱된 레지스트리 상태 대조의 <strong>기계 검증 계산 감사</strong></li>
+            <li><strong>Phase 2 (<code>omega</code>)</strong>: 그레고리력 정수 일수(<code>Date.toEpochDay</code>) 구간 비교의 산술 검증</li>
+            <li><strong>Phase 3A/3B (<code>∀ / ∃ + omega</code>)</strong>: 구간표·조건식의 전 구간(<code>∀ x : Int</code>) 완전성·상호배타성·연속성 및 구체적 반례 검증</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge crimson">Lean 4가 보장하지 못하는 것 (Formalization Gap)</span>
+          <h3>자연어 번역 · 파서 정확도 · 법해석 타당성</h3>
+          <ul style="font-size:13.5px; color:var(--muted); padding-left:18px; margin:8px 0 0; line-height:1.7;">
+            <li><strong>자연어→논리식 번역</strong>: 한국어 조문의 목적론적·체계적 해석(예: 형소법 제249조의 계단식 해석)은 Lean이 검증하지 못합니다.</li>
+            <li><strong>정규식/AST 파서 한계</strong>: Phase 1의 미존재 조항·폐지 타법 후보는 제명 변경이나 파싱 누락이 섞일 수 있어 <em>정비 검토 후보</em>로 분류합니다.</li>
+            <li><strong>정책·의도적 존치 구분</strong>: 부과제척기간(5~10년) 사후관리용 일몰 특례나 소급시행 규칙은 의도된 입법일 수 있으므로 오류로 단정하지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>분류 (신뢰 등급)</th>
+              <th>단계 · 세부 항목</th>
+              <th style="text-align:right;">정리 수</th>
+              <th>포함 관계 및 해석 주의사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge crimson">확정 오기 · 산식 오류</span></td>
+              <td><strong>달력 불가능 날짜('6월 31일')</strong> (Phase 1) + <strong>세율표 산식 역전</strong> (Phase 3A)</td>
+              <td class="mono" style="text-align:right; font-weight:700; color:var(--crimson);">7건</td>
+              <td>6월 31일 <strong>5건</strong>(아래 원문 전문 공개) + 상증세법 시행규칙 제10조의3 역전 <strong>2건</strong> (구간 경계 불연속)</td>
+            </tr>
+            <tr>
+              <td><span class="badge indigo">문언 정비 참고 (실무 확립)</span></td>
+              <td><strong>형사소송법 제249조제1항</strong> 리터럴 구간 중복 (Phase 3B)</td>
+              <td class="mono" style="text-align:right; font-weight:700; color:var(--indigo);">2건</td>
+              <td>법원·실무는 계단식 배타 구간으로 확립 해석(오류 아님). 기계 파싱 시 문언 하한·상한 생략 참고 사례</td>
+            </tr>
+            <tr>
+              <td><span class="badge orange">정비 검토 후보 (Phase 1)</span></td>
+              <td>현행 본문 삭제 조항 인용 <strong>1,023</strong> · 공포 전 시행일 <strong>7</strong> · 미존재 조항 <strong>3,927</strong> · 미매칭 타법 <strong>1,919</strong></td>
+              <td class="mono" style="text-align:right; font-weight:700;">6,876건</td>
+              <td><code>1,023 ⊂ 6,881(P1) ⊂ 7,969</code>. <strong>부칙 및 '종전의/개정 전' 인용은 제외</strong>하고 현행 본문만 스캔했으나, 일부 경과 본문·제명 변경 포함 가능</td>
+            </tr>
+            <tr>
+              <td><span class="badge amber">정비 검토 후보 (Phase 2)</span></td>
+              <td>만료 일몰 <strong>176</strong> · 현행→만료 인용 <strong>556</strong> · 부칙 기준일 괴리/중복 <strong>11</strong></td>
+              <td class="mono" style="text-align:right; font-weight:700;">743건</td>
+              <td>세법 부과제척기간(5~10년) 사후관리 등 <strong>의도적 존치 다수 포함</strong>. 단순 방치 여부 개별 확인 필요</td>
+            </tr>
+            <tr>
+              <td><span class="badge emerald">무결성 확인 (오류 없음)</span></td>
+              <td>부칙 무결 <strong>5</strong> (P2) + 구간표 무결 <strong>251</strong> (P3A) + 문장 요건 무결 <strong>85</strong> (P3B)</td>
+              <td class="mono" style="text-align:right; font-weight:700; color:var(--emerald);">341건</td>
+              <td>오류가 발견되지 않고 형식화된 조건이 일관됨을 확인한 정리 (정책 절벽 37건은 애초에 보고서 제외)</td>
+            </tr>
+            <tr style="background:#faf9f6;">
+              <td><strong>합계 (전체 검증 정리)</strong></td>
+              <td><strong>Phase 1 (6,881) + Phase 2 (748) + Phase 3A (253) + Phase 3B (87)</strong></td>
+              <td class="mono" style="text-align:right; font-weight:700;">7,969건</td>
+              <td><code>7 + 2 + 6,876 + 743 + 341 = 7,969건</code> · 전체 <code>lake build</code> PASS · <code>sorry 0건</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px; color:var(--subtle); margin:0;">
+        ※ 기존 '심화 법리 검증(Phase 4 v1 · 33건)' 탭은 반사실적 가정 모델 및 조문 단위 정규식 오탐이 확인되어 사이트에서 철거했으며,
+        항·호 단위 정밀 파서와 실존 법령 대조 기반으로 전면 재설계 중입니다.
+      </p>
     </section>
 
-    <!-- NEW: Interactive Lean 4 Proof Visualizer Studio -->
-    <section id="lean-studio">
-      <div class="sec-label">02 · Interactive Lean 4 Proof Visualizer &amp; Infoview</div>
-      <h2>Lean 4 기계 증명 시각화 워크벤치</h2>
+    <!-- Dedicated Static Table for ALL 5 June 31 Impossible Dates -->
+    <section id="june31">
+      <div class="sec-label">01 · Confirmed Typographical Errors — 5 Impossible 'June 31' Dates</div>
+      <h2>직접 검증 가능한 확정 오기: 달력에 없는 '6월 31일' 5건 전문</h2>
       <p class="sec-desc">
-        대한민국 전 법령에서 검출된 <strong>실제 오류·문언 모순·세액 역전 8개 대표 사례</strong>를 왼쪽에서 선택해 보세요.
-        각 사례의 <strong>시각적 반례 다이어그램(SVG)</strong>, <strong>구문 강조된 실제 Lean 4 소스 코드</strong>,
-        그리고 <strong>단계별 Lean Infoview(<code>⊢ Goal</code> → 택틱 → <code>Goals accomplished</code>)</strong>를 한 화면에서 추적할 수 있습니다.
+        5,633개 현행 법령 전체에서 검출된 불가능한 날짜 <strong>5건 전부</strong>의 법령명, 조문·부칙 위치, 원문 발췌, 국가법령정보센터 링크입니다.
+        (6월은 30일까지이므로 5건 모두 명백한 입법 오기이며, 본문 1건·부칙 4건입니다.)
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lean 정리</th>
+              <th>법령명 · 위치</th>
+              <th>오기 날짜</th>
+              <th>원문 그대로 발췌</th>
+              <th>검증</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">thm_DATE_0011<br/><span class="badge crimson" style="margin-top:4px;">본문 오기</span></td>
+              <td><a href="https://www.law.go.kr/법령/주택건설기준등에관한규칙" target="_blank" rel="noopener"><strong>주택건설기준 등에 관한 규칙</strong></a><br/><span class="mono">본문 제6조의2제1항제4호가목 (L270)</span></td>
+              <td class="mono" style="color:var(--crimson); font-weight:700;">2023년 6월 31일</td>
+              <td class="snippet">「가. 2023년 6월 31일까지: 4퍼센트」</td>
+              <td><button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0011')">Lean 4 보기</button></td>
+            </tr>
+            <tr>
+              <td class="mono">thm_DATE_0008<br/><span class="badge amber" style="margin-top:4px;">부칙 오기</span></td>
+              <td><a href="https://www.law.go.kr/법령/고압가스안전관리법시행규칙" target="_blank" rel="noopener"><strong>고압가스안전관리법 시행규칙</strong></a><br/><span class="mono">부칙 &lt;제101호, 2009.11.20&gt; 제4조 (L2047)</span></td>
+              <td class="mono" style="color:var(--crimson); font-weight:700;">2010년 6월 31일</td>
+              <td class="snippet">「…고압가스사용자동차 정비원은 2010년 6월 31일까지 해당 교육을 받아야 한다.」</td>
+              <td><button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0008')">Lean 4 보기</button></td>
+            </tr>
+            <tr>
+              <td class="mono">thm_DATE_0010<br/><span class="badge amber" style="margin-top:4px;">부칙 오기</span></td>
+              <td><a href="https://www.law.go.kr/법령/물류시설의개발및운영에관한법률" target="_blank" rel="noopener"><strong>물류시설의 개발 및 운영에 관한 법률</strong></a><br/><span class="mono">부칙 &lt;제8616호, 2007.8.3&gt; 제5조 (L1191)</span></td>
+              <td class="mono" style="color:var(--crimson); font-weight:700;">2008년 6월 31일</td>
+              <td class="snippet">「이 법 시행 후 최초의 물류시설개발종합계획은 제4조에도 불구하고 2008년 6월 31일까지 수립하여야 한다.」</td>
+              <td><button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0010')">Lean 4 보기</button></td>
+            </tr>
+            <tr>
+              <td class="mono">thm_DATE_0009<br/><span class="badge amber" style="margin-top:4px;">부칙 오기</span></td>
+              <td><a href="https://www.law.go.kr/법령/대기환경보전법시행령" target="_blank" rel="noopener"><strong>대기환경보전법 시행령</strong></a><br/><span class="mono">부칙 &lt;제20383호, 2007.11.15&gt; 제7조제1항 단서 (L1332)</span></td>
+              <td class="mono" style="color:var(--crimson); font-weight:700;">2007년 6월 31일</td>
+              <td class="snippet">「…개정규정에 따른 배출시설은 2007년 6월 31일까지… 굴뚝 자동측정기기를 부착하고…」</td>
+              <td><button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0009')">Lean 4 보기</button></td>
+            </tr>
+            <tr>
+              <td class="mono">thm_DATE_0012<br/><span class="badge amber" style="margin-top:4px;">부칙 오기</span></td>
+              <td><a href="https://www.law.go.kr/법령/해양생태계의보전및관리에관한법률시행규칙" target="_blank" rel="noopener"><strong>해양생태계의 보전 및 관리에 관한 법률 시행규칙</strong></a><br/><span class="mono">부칙 &lt;제364호, 2007.4.4&gt; ② (L727)</span></td>
+              <td class="mono" style="color:var(--crimson); font-weight:700;">2007년 6월 31일</td>
+              <td class="snippet">「…종전의 규정에 따라 사용하여 온 서식에 대하여는 2007년 6월 31일까지 이 규칙에 따른 서식과 함께 사용할 수 있다.」</td>
+              <td><button type="button" class="proof-btn" onclick="openTheoremByUid('Phase1Korea01:thm_DATE_0012')">Lean 4 보기</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Summary KPIs (Pre-rendered static fallback + JS sync) -->
+    <section id="summary">
+      <div class="sec-label">02 · Summary Metrics — Confirmed Errors vs Audit Candidates</div>
+      <h2>대한민국 전 법령 핵심 감사 지표</h2>
+      <p class="sec-desc">
+        확정 결함(오기·산식 역전)과 자동 스캔 검토 후보, 무결성 확인 정리를 구분해 집계했습니다.
+      </p>
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card">
+          <div class="label">확정 오기 · 산식 역전</div>
+          <div class="num crimson">7건</div>
+          <div class="sub">달력 불가 '6월 31일' 5건 + 상증세법 제10조의3 역전 2건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">문언 경계 생략 (참고)</div>
+          <div class="num indigo">2건</div>
+          <div class="sub">형소법 제249조제1항 리터럴 중복 (판례·실무 해석 확립)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">현행 본문 삭제 인용 후보</div>
+          <div class="num crimson">1,023건</div>
+          <div class="sub">부칙·'종전의' 제외 · 형사벌칙/과태료 육안 확인 포함</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">만료 일몰 · 부칙 시점 후보</div>
+          <div class="num amber">176 / 11건</div>
+          <div class="sub">사후관리용 의도적 존치 포함 · 현행→만료 인용 556건</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">전체 기계 검증 정리</div>
+          <div class="num emerald">7,969건</div>
+          <div class="sub">원본 5,786개 중 현행 5,633개 스캔 · 무결성 확인 341건 포함</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lean 4 Proof Visualizer Studio -->
+    <section id="lean-studio">
+      <div class="sec-label">03 · Interactive Lean 4 Proof Visualizer &amp; Infoview</div>
+      <h2>Lean 4 기계 검증 시각화 워크벤치</h2>
+      <p class="sec-desc">
+        확정 오기·세액 역전·육안 확인된 대표 삭제 인용·문언 경계 생략 등 <strong>8개 대표 사례</strong>를 왼쪽에서 선택해 보세요.
+        각 사례의 <strong>시각 다이어그램(SVG)</strong>, <strong>실제 Lean 4 코드</strong>,
+        <strong>단계별 Lean Infoview(<code>⊢ Goal</code> → 택틱 → <code>Goals accomplished</code>)</strong>를 확인할 수 있습니다.
       </p>
 
       <div class="lean-workbench">
@@ -883,15 +1054,15 @@
         <div class="wb-panel">
           <div class="wb-head">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span class="badge crimson" id="wb-badge">LOADING</span>
-              <a id="wb-lawgo" href="#" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:600;">국가법령정보센터 원문 ↗</a>
+              <span class="badge crimson" id="wb-badge">Phase 1 · 확정 날짜 오기</span>
+              <a id="wb-lawgo" href="https://www.law.go.kr/법령/주택건설기준등에관한규칙" target="_blank" rel="noopener" style="font-size:12.5px; font-weight:600;">국가법령정보센터 원문 ↗</a>
             </div>
-            <h3 id="wb-title">사례를 불러오는 중...</h3>
-            <p class="wb-excerpt" id="wb-excerpt"></p>
+            <h3 id="wb-title">주택건설기준규칙 '2023년 6월 31일'</h3>
+            <p class="wb-excerpt" id="wb-excerpt">주택건설기준 등에 관한 규칙 본문 제6조의2제1항제4호가목 (L270): 「가. 2023년 6월 31일까지: 4퍼센트」</p>
           </div>
 
           <div class="wb-diagram">
-            <div class="wb-diagram-label" id="wb-diag-label">VISUAL COUNTEREXAMPLE DIAGRAM</div>
+            <div class="wb-diagram-label" id="wb-diag-label">VISUAL PROOF — 2023년 6월 달력 격자 vs Date.daysInMonth 2023 6 = 30</div>
             <div id="wb-svg-wrap"></div>
           </div>
 
@@ -899,7 +1070,7 @@
             <div class="lean-ide-bar">
               <span class="file-pill">
                 <span class="dot-ok"></span>
-                <span id="wb-file">KrLaw/Generated/Phase1Korea01.lean</span>
+                <span id="wb-file">lean/KrLaw/Generated/Phase1Korea01.lean :: thm_DATE_0011</span>
               </span>
               <div style="display:flex; align-items:center; gap:10px;">
                 <span style="color:#4ade80; font-size:11.5px;">✓ lake build PASS · 0 sorry</span>
@@ -920,24 +1091,25 @@
       </div>
     </section>
 
-    <!-- Real Contradiction & Tax Reversal Interactive Testers (NO policy cliffs!) -->
+    <!-- Tax Reversal & Art. 249 Literal-Reading Interactive Testers -->
     <section id="reversals">
-      <div class="sec-label">03 · Interactive Verification — Real Reversal &amp; Textual Contradiction</div>
-      <h2>실제 세액 역전 · 법전 문언 중복 인터랙티브 검증기</h2>
+      <div class="sec-label">04 · Interactive Verification — Tax Reversal &amp; Literal-Parsing Reference</div>
+      <h2>세액 역전 산식 · 형소법 제249조 리터럴 해석 인터랙티브 검증기</h2>
       <p class="sec-desc">
-        단순 정책 문턱(절벽)이 아니라, <strong>(1) 배당이 1원 늘었는데 세금이 오히려 줄어드는 산식 역전</strong>과
-        <strong>(2) 같은 법정형이 두 조항에 동시 해당해 서로 다른 공소시효를 내놓는 문언 모순</strong>을 직접 조작해 확인해 보세요.
+        왼쪽은 <strong>실제 세액 역전이 발생하는 확정 산식 오류(상증세법 시행규칙 제10조의3)</strong>이며,
+        오른쪽은 실무 해석은 확립되어 있으나 <strong>문언상 하한·상한이 생략되어 기계 파서가 문자 그대로 읽을 때 중복되는 참고 사례(형사소송법 제249조제1항)</strong>입니다.
       </p>
 
       <div class="split-grid">
         <!-- Card 1: 상증세법 시행규칙 제10조의3 세액 역전 + Live SVG Graph -->
         <div class="card">
-          <span class="badge crimson">실제 산식 역전 · Phase 3A · thm_LCLF_0071</span>
-          <h3>상속세 및 증여세법 시행규칙 제10조의3<br/>(초과배당 +1원에 세액 -3,999.76원 역전)</h3>
+          <span class="badge crimson">확정 산식 오류 · Phase 3A · thm_LCLF_0071</span>
+          <h3>상속세 및 증여세법 시행규칙 제10조의3<br/>(경계 -4,000원 불연속 · +1원 증가 시 순세액 -3,999.76원 역전)</h3>
           <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">
             1구간(<code>5,760만원 이하</code>)은 <code>14%</code>로 경계값이 <strong>8,064,000원</strong>이지만,
-            2구간 기초세액을 만원 단위 절사해 <strong>806만원</strong>으로 기재한 탓에
-            <strong>5,760만 1원 ~ 5,761만 6,666원</strong> 구간에서 세액이 역전됩니다.
+            2구간 기초세액을 만원 단위 절사해 <strong>806만원</strong>으로 기재해 경계 좌·우극한이 정확히 <strong>-4,000원</strong> 하락합니다.
+            실제 <code>+1원</code> 증가(<code>57,600,000원 → 57,600,001원</code>) 시에는 초과분 <code>1원×24%(0.24원)</code>가 더해져 순세액이 <strong>-3,999.76원</strong> 감소하며,
+            <strong>5,760만 1원 ~ 5,761만 6,666원</strong> 구간에서 역전이 지속됩니다.
           </p>
           <div id="rev-svg-wrap" style="margin-bottom:8px;"></div>
           <div class="sim-box" style="margin-top:6px;">
@@ -948,13 +1120,13 @@
             <input type="range" id="s1-slider" min="57580000" max="57625000" step="1" value="57600001" />
             <div class="sim-row" style="margin-top:8px;">
               <span>적용 구간</span>
-              <span class="sim-val" id="s1-bracket"></span>
+              <span class="sim-val" id="s1-bracket">2구간 (806만원 + 초과분 × 24%)</span>
             </div>
             <div class="sim-row">
               <span>산출 소득세 상당액</span>
-              <span class="sim-val" id="s1-tax" style="font-size:16px; color:var(--crimson);"></span>
+              <span class="sim-val" id="s1-tax" style="font-size:16px; color:var(--crimson);">8,060,000.24원</span>
             </div>
-            <div class="sim-alert warn" id="s1-alert"></div>
+            <div class="sim-alert warn" id="s1-alert">⚠ 실제 세액 역전! 57,600,000원일 때보다 배당을 1원 더 받았는데 세액은 3,999.76원 적습니다.</div>
             <div class="sim-presets">
               <button type="button" onclick="setS1(57600000)">57,600,000원</button>
               <button type="button" onclick="setS1(57600001)">57,600,001원 (역전!)</button>
@@ -967,114 +1139,121 @@
           </div>
         </div>
 
-        <!-- Card 2: 형사소송법 제249조제1항 문언 중복 모순 테스터 -->
+        <!-- Card 2: 형사소송법 제249조제1항 문언 경계 생략 참고 테스터 -->
         <div class="card">
-          <span class="badge indigo">실제 문언 모순 · 육법 Phase 3B · DIS_OVERLAP</span>
-          <h3>형사소송법 제249조 제1항 (공소시효)<br/>(징역 제4↔5호 · 자격정지 제5↔6호 이중 중복)</h3>
-          <p style="font-size:13.5px; color:var(--muted); margin:0 0 10px;">
-            제4호(<em>"장기 10년 미만"</em>)에 <code>5년 이상</code> 하한이, 제6호(<em>"장기 5년 이상"</em>)에 <code>10년 미만</code> 상한이 누락되어
-            문언 그대로 실행하면 두 호가 <strong>동시에 성립</strong>하며 서로 다른 공소시효를 지시합니다.
+          <span class="badge indigo">문언 경계 생략 (참고) · Phase 3B · 실무 해석 확립</span>
+          <h3>형사소송법 제249조 제1항 (공소시효)<br/>(리터럴 파싱 시 징역 제4↔5호 · 자격정지 제5↔6호 중복)</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:0 0 8px;">
+            <strong>원문 발췌</strong>: 제4호 「장기 10년 미만의 <strong>징역 또는 금고</strong>에는 7년」 /
+            제5호 「장기 5년 미만의 <strong>징역 또는 금고</strong>, 장기 10년 이상의 <strong>자격정지</strong> 또는 벌금에는 5년」 /
+            제6호 「장기 5년 이상의 <strong>자격정지</strong>에는 3년」.
+          </p>
+          <p style="font-size:12.5px; color:var(--subtle); margin:0 0 10px;">
+            ※ 법원·실무는 계단식 배타 구간으로 확립 해석(예: 폭행죄 장기 2년 → 제5호 5년)하므로 <strong>실무상 법령 모순은 아닙니다</strong>.
+            다만 제5호가 징역과 자격정지를 함께 규정하면서 제4호(징역 5년 이상 하한)와 제6호(자격정지 10년 미만 상한)를 생략해,
+            문언을 그대로 형식화하면 두 호가 동시에 참이 되는 <em>형식화 간극(Formalization Gap)</em>의 대표 사례입니다.
           </p>
           <div class="sim-box">
             <div class="sim-row">
               <span>① 법정형 징역·금고 장기 (<code>maxYears</code>)</span>
-              <span class="sim-val" id="cp1-yr">3년</span>
+              <span class="sim-val" id="cp1-yr">장기 3년 징역</span>
             </div>
             <input type="range" id="cp1-slider" min="1" max="15" step="1" value="3" />
             <div class="clause-box">
-              <div class="clause-pill" id="cp1-c4">제4호: 10년 미만 → <strong>7년</strong></div>
-              <div class="clause-pill" id="cp1-c5">제5호: 5년 미만 → <strong>5년</strong></div>
+              <div class="clause-pill hit" id="cp1-c4">제4호(징역): 10년 미만 → <strong>7년</strong></div>
+              <div class="clause-pill hit" id="cp1-c5">제5호(징역): 5년 미만 → <strong>5년</strong></div>
             </div>
-            <div class="sim-alert warn" id="cp1-alert"></div>
+            <div class="sim-alert warn" id="cp1-alert">ℹ 리터럴 문언 중복 구간: 문자 그대로 읽으면 제4호(7년)·제5호(5년) 모두 참 (확립된 실무 해석은 제5호 5년).</div>
           </div>
 
           <div class="sim-box" style="margin-top:12px;">
             <div class="sim-row">
               <span>② 법정형 자격정지 장기 (<code>suspYears</code>)</span>
-              <span class="sim-val" id="cp2-yr">10년</span>
+              <span class="sim-val" id="cp2-yr">장기 10년 자격정지</span>
             </div>
             <input type="range" id="cp2-slider" min="1" max="15" step="1" value="10" />
             <div class="clause-box">
-              <div class="clause-pill" id="cp2-c5">제5호: 10년 이상 → <strong>5년</strong></div>
-              <div class="clause-pill" id="cp2-c6">제6호: 5년 이상 → <strong>3년</strong></div>
+              <div class="clause-pill hit" id="cp2-c5">제5호(자격정지): 10년 이상 → <strong>5년</strong></div>
+              <div class="clause-pill hit" id="cp2-c6">제6호(자격정지): 5년 이상 → <strong>3년</strong></div>
             </div>
-            <div class="sim-alert warn" id="cp2-alert"></div>
+            <div class="sim-alert warn" id="cp2-alert">ℹ 리터럴 문언 중복 구간: 문자 그대로 읽으면 제5호(5년)·제6호(3년) 모두 참 (확립된 실무 해석은 제5호 5년).</div>
           </div>
 
           <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <a href="https://www.law.go.kr/법령/형사소송법" target="_blank" rel="noopener" style="font-size:12.5px;">국가법령정보센터 원문 ↗</a>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_IMPRISON_DIS_LITERAL_OVERLAP')">징역 중복 증명</button>
-              <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_SUSP_DIS_SUSP_OVERLAP')">자격정지 중복 증명</button>
+              <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_IMPRISON_DIS_LITERAL_OVERLAP')">징역 리터럴 증명</button>
+              <button type="button" class="proof-btn" onclick="openTheoremByUid('Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_SUSP_DIS_SUSP_OVERLAP')">자격정지 리터럴 증명</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Visual Defect Matrix (Errors, Contradictions & Reversals ONLY) -->
+    <!-- Visual Audit Matrix -->
     <section id="matrix">
-      <div class="sec-label">04 · Visual Defect Matrix (Errors, Contradictions &amp; Reversals Only)</div>
-      <h2>대한민국 전 법령 오류·모순 매트릭스 (타일 1개 = Lean 4 증명 1건)</h2>
+      <div class="sec-label">05 · Visual Audit Matrix (Confirmed Errors &amp; High-Priority Review Candidates)</div>
+      <h2>고우선순위 감사 항목 · 정비 검토 후보 매트릭스 (타일 1개 = Lean 4 정리 1건)</h2>
       <p class="sec-desc">
-        정책적 절벽을 완전히 제외하고, 5,633개 전 법령에서 기계 증명된 고심각도 <strong>불가능 날짜(6/31) · 공포 전 소급시행 · 삭제 조항 인용 ·
-        만료 일몰 잔존 · 부칙 공백/중복 · 산식 역전 · 문언 중복 모순</strong>만 배치했습니다.
-        타일을 클릭하면 구문 강조된 실제 Lean 4 증명 코드를 바로 열람할 수 있습니다.
+        확정 오기·산식 역전(<strong>7건</strong>), 문언 경계 생략 참고(<strong>2건</strong>),
+        그리고 자동 스캔 고우선순위 정비 검토 후보(현행 본문 삭제 인용 <strong>1,023건</strong> · 만료 일몰 <strong>176건</strong> · 부칙 기준일 불일치 <strong>11건</strong> · 공포 전 시행일 <strong>7건</strong>)
+        총 <strong>1,226건</strong>을 타일로 시각화했습니다. (미존재·미매칭 후보 5,846건과 무결성 확인 341건은 하단 탐색기에서 조회 가능합니다.)
       </p>
       <div class="matrix-card">
         <div class="matrix-header">
-          <strong style="font-size:14px;">총 <span id="matrix-count">0</span>건의 확정 오류·모순·역전 타일</strong>
+          <strong style="font-size:14px;">총 <span id="matrix-count">1,226</span>건의 고우선순위 감사 타일 (확정 오류 7 + 문언 참고 2 + 정비 검토 후보 1,217)</strong>
           <div class="legend" id="matrix-legend"></div>
         </div>
         <div class="matrix-grid" id="matrix-grid"></div>
-        <div class="matrix-hint" id="matrix-hint">타일 위에 마우스를 올리거나 클릭해 상세 내용과 Lean 4 증명을 확인하세요.</div>
+        <div class="matrix-hint" id="matrix-hint">타일 위에 마우스를 올리거나 클릭해 상세 내용과 Lean 4 검증 코드를 확인하세요.</div>
       </div>
     </section>
 
     <!-- Root Cause Analysis -->
     <section id="causes">
-      <div class="sec-label">05 · Structural Root Cause Analysis</div>
-      <h2>왜 이런 오류가 생기는가? (전 법령 데이터 분석)</h2>
+      <div class="sec-label">06 · Structural Root Cause Analysis</div>
+      <h2>왜 참조 불일치·오기·일몰 잔존이 발생하는가?</h2>
       <p class="sec-desc">
-        5,633개 법령 중 <strong>92.9%는 삭제 인용이 0건</strong>이며, 상위 50개 법령(0.89%)이 전체 삭제 인용의 54%를 차지합니다.
-        결함의 본질은 법리 충돌이 아니라 <strong>자동 컴파일러·역인용 린터 없이 수동 텍스트 패치가 누적된 입법 파이프라인</strong>입니다.
+        5,633개 현행 법령 중 <strong>92.9%는 현행 본문 삭제 인용이 0건</strong>이며, 상위 50개 법령(0.89%)이 전체 삭제 인용 후보의 54%를 차지합니다.
+        (Phase 1 인용 감사는 <strong>부칙 및 '종전의/개정 전' 경과 문구를 제외</strong>하고 현행 본문만 대상으로 합니다.)
       </p>
       <div class="split-grid">
         <div class="card">
           <span class="badge crimson">원인 1 · 비동기 하위법령 동기화</span>
-          <h3 id="cause-tier-title">삭제 조항 인용의 다수가 시행령·시행규칙에 집중</h3>
+          <h3 id="cause-tier-title">삭제 조항 인용 후보의 다수가 시행령·시행규칙에 집중</h3>
           <p style="font-size:13.5px; color:var(--muted);">
             국회가 모법을 개정한 뒤 행정부가 시행령·시행규칙을 뒤따라 고치는 비동기 과정에서
-            서식·위임·과태료 조항의 삭제 모법 링크가 누락됩니다.
+            서식·위임·과태료 조항의 삭제 모법 링크가 누락되는 경향이 두드러집니다.
           </p>
           <div class="bar-list" id="chart-tier"></div>
         </div>
 
         <div class="card">
           <span class="badge orange">원인 2 · 부처 간 타법 개정 단절</span>
-          <h3 id="cause-cross-title">삭제 조항 인용의 상당수가 타 부처 소관 법률</h3>
+          <h3 id="cause-cross-title">삭제 조항 인용 후보의 상당수가 타 부처 소관 법률</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            제주특별법(102건)·세법·금융법이 타 부처 법령을 교차 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
-            연쇄 참조가 일괄 정비되지 않습니다.
+            제주특별법·세법·금융법 등이 타 부처 법령을 교차 인용하지만, 타 부처가 조문을 삭제·전부개정할 때
+            연쇄 참조가 일괄 정비되지 않는 구조입니다.
           </p>
           <div class="bar-list" id="chart-cross"></div>
         </div>
 
         <div class="card">
-          <span class="badge amber">원인 3 · 일몰 특례의 GC 부재</span>
+          <span class="badge amber">원인 3 · 사후관리용 일몰 조항의 잔존 (의도적 존치 포함)</span>
           <h3 id="cause-sunset-title">만료 일몰 조항의 80.7%가 세법에 집중</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            부과제척기간(5~10년) 사후관리 때문에 남겨 둔 특례 조항이 기한 종료 후에도 일괄 삭제되지 않아,
-            현행 조문이 10년 이상 전 만료 조항을 계속 인용합니다.
+            조세특례제한법 등은 부과제척기간(5~10년) 동안의 사후관리·경정청구를 위해 적용기한이 지난 특례를
+            <strong>의도적으로 남겨 두는 경우</strong>가 많습니다. 따라서 일몰 잔존 176건은 단순 '오류'가 아니라
+            <em>제척기간 경과 후 정비 여부를 점검할 후보 목록</em>으로 해석해야 합니다.
           </p>
           <div class="bar-list" id="chart-sunset"></div>
         </div>
 
         <div class="card">
-          <span class="badge indigo">영역별 분포 · 전 법령 5,633개</span>
-          <h3>영역별 Lean 4 기계 검증 분포</h3>
+          <span class="badge indigo">영역별 분포 · 현행 5,633개 법령</span>
+          <h3>영역별 Lean 4 기계 검증 정리 분포</h3>
           <p style="font-size:13.5px; color:var(--muted);">
-            대한민국 전 법령(Phase 1~3A)과 육법·핵심 영역 무결성·모순 검증(Phase 3B, 절벽 제외)의 분포입니다.
+            대한민국 전 법령(Phase 1~3A)과 핵심 영역·육법 문장 요건 검증(Phase 3B, 정책 절벽 제외)의 전체 7,969건 분포입니다.
           </p>
           <div class="bar-list" id="chart-domain"></div>
         </div>
@@ -1083,18 +1262,18 @@
 
     <!-- Full Interactive Explorer -->
     <section id="explorer">
-      <div class="sec-label">06 · Tutti i risultati</div>
+      <div class="sec-label">07 · Tutti i risultati</div>
       <h2>전체 검증 데이터 탐색기</h2>
       <p class="sec-desc">
-        전 법령 Phase 1~3B의 전체 <strong id="exp-total-label">7,969건</strong> 결과를 검색·필터링하고,
-        각 행의 <code>Lean 4 증명</code> 버튼을 눌러 구문 강조된 실제 증명 코드를 바로 확인할 수 있습니다.
+        전 법령 Phase 1~3B의 전체 <strong id="exp-total-label">7,969건</strong>(확정 오류 7건 · 문언 참고 2건 · 정비 검토 후보 7,619건 · 무결성 확인 341건)을
+        검색·필터링하고, 각 행의 <code>Lean 4 증명</code> 버튼을 눌러 실제 코드를 확인할 수 있습니다.
       </p>
 
       <div class="tabs" id="explorer-tabs">
-        <button class="tab-btn active" data-tab="phase1">Phase 1 · 날짜·참조 오류 (<span id="cnt-p1">6,881</span>)</button>
+        <button class="tab-btn active" data-tab="phase1">Phase 1 · 날짜·참조 감사 (<span id="cnt-p1">6,881</span>)</button>
         <button class="tab-btn" data-tab="phase2">Phase 2 · 시점·일몰·부칙 (<span id="cnt-p2">748</span>)</button>
         <button class="tab-btn" data-tab="phase3a">Phase 3A · 전 법령 55표 (<span id="cnt-p3a">253</span>)</button>
-        <button class="tab-btn" data-tab="phase3b">Phase 3B · 문언 모순·무결성 (<span id="cnt-p3b">87</span>)</button>
+        <button class="tab-btn" data-tab="phase3b">Phase 3B · 요건 무결성·리터럴 (<span id="cnt-p3b">87</span>)</button>
       </div>
 
       <div class="filters">
@@ -1125,7 +1304,7 @@
       </div>
 
       <div class="pagination">
-        <div id="page-info">로딩 중...</div>
+        <div id="page-info">총 7,969건 탐색기 (JavaScript 활성화 시 실시간 검색·필터 동작)</div>
         <div class="page-btns">
           <button id="prev-page">← 이전</button>
           <button id="next-page">다음 →</button>
@@ -1135,19 +1314,20 @@
 
     <!-- Methodology & Reproducibility -->
     <section id="method">
-      <div class="sec-label">07 · Metodo &amp; Riproducibilità</div>
-      <h2>검증 방법론 및 로컬 재현 가이드</h2>
+      <div class="sec-label">08 · Metodo &amp; Riproducibilità</div>
+      <h2>검증 방법론 · 데이터 기준 및 로컬 재현 가이드</h2>
       <p class="sec-desc">
-        이 보고서의 모든 숫자와 <span id="method-total-label">7,969</span>개 정리는 오픈소스 저장소에서 누구나 약 4분 만에 로컬로 전수 재현할 수 있습니다.
+        이 보고서의 모든 숫자와 <span id="method-total-label">7,969</span>개 Lean 4 정리는 오픈소스 저장소에서 누구나 로컬로 전수 재현할 수 있습니다.
       </p>
       <div class="split-grid">
         <div class="card">
-          <h3>파이프라인 아키텍처</h3>
-          <ul style="font-size:14px; color:var(--muted); padding-left:18px; margin:10px 0 0;">
-            <li><strong>원천 데이터</strong>: <code>legalize-kr</code> 전 현행 법령 5,786개 (1,133,114개 조·항·호) SQLite 인덱싱</li>
-            <li><strong>Phase 1</strong>: 가지번호·약칭·연쇄인용·상대인용(<code>전조/전N조</code>)·달력 유효성 → <code>by decide</code> 병렬 샤드 빌드</li>
-            <li><strong>Phase 2</strong>: 그레고리력 정수 일수(<code>Date.toEpochDay</code>) + <code>TimeInterval</code> → <code>omega</code> 증명</li>
-            <li><strong>Phase 3A/3B</strong>: <code>z3-solver</code> 반례 탐색 + Lean 4 <code>omega</code> 독립 검증 (정책 절벽 배제, 순수 모순·역전·무결성)</li>
+          <h3>파이프라인 아키텍처 및 필터 기준</h3>
+          <ul style="font-size:14px; color:var(--muted); padding-left:18px; margin:10px 0 0; line-height:1.7;">
+            <li><strong>원천 데이터</strong>: <code>legalize-kr</code> 원본 <strong>5,786개 파일</strong>(1,133,114개 조·항·호) 인덱싱 후, 중복 스텁·1948년 이전 군정법령 등 <strong>153개를 제외한 5,633개 현행 법령</strong> 스캔</li>
+            <li><strong>Phase 1</strong>: <strong>부칙 본문 및 '종전의/개정 전' 경과 인용을 제외</strong>한 현행 본문 인용 496,681건 + 달력 유효성 → <code>by decide</code> 계산 감사</li>
+            <li><strong>Phase 2</strong>: 그레고리력 정수 일수(<code>Date.toEpochDay</code>) + <code>TimeInterval</code> → <code>omega</code> 시점 비교</li>
+            <li><strong>Phase 3A/3B</strong>: <code>z3-solver</code> 반례 탐색 + Lean 4 <code>omega</code> 독립 검증 (정책 절벽 37건 제외)</li>
+            <li><strong>Phase 4 재설계 안내</strong>: 초기 프로토타입(v1 · 33건)은 반사실적 가정과 조문 단위 파서 오탐이 확인되어 철거했습니다. 항·호 단위 정밀 파서 및 실존 법령 대조 기반의 v2 연구를 별도 진행 중입니다.</li>
           </ul>
         </div>
         <div class="card">
@@ -1164,51 +1344,6 @@ uv run krlaw build-site</pre>
       </div>
     </section>
     </div><!-- /#view-basic -->
-
-    <!-- ================================================================
-         ADVANCED WORKSPACE (Phase 4: Deontic / StateMachine / Defeasible)
-         ================================================================ -->
-    <div id="view-advanced" style="display:none;">
-      <div class="hero">
-        <div class="kicker" id="adv-hero-badge">✓ PHASE 4 ADVANCED · 33 / 33 LEAN 4 THEOREMS VERIFIED · 0 SORRY</div>
-        <h1>심화 법리 검증 (Phase 4):<br/>의무 논리 · 상태 전이 · 번복 가능 &amp; 준용 타입 안전성</h1>
-        <p class="hero-lead">
-          단순 참조·날짜·수치를 넘어, 한국 법령의 <strong>① 의무·금지·허용 양상논리(Deontic Logic)</strong>,
-          <strong>② 법적 행위 무한 Trace 귀납 불변식 및 절차적 교착(Deadlock)</strong>,
-          <strong>③ 전 법령 5,633개 '에도 불구하고'·'준용한다' 순환 그래프 및 준용(Mutatis Mutandis) 타입 안전성</strong>을
-          전용 Lean 4 커널(<code>KrLaw.Deontic</code> · <code>KrLaw.StateMachine</code> · <code>KrLaw.Defeasible</code>)로 기계 증명했습니다.
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" onclick="selectAdvTrack('track4a')">4A · 의무 논리 보기</button>
-          <button type="button" class="btn" onclick="selectAdvTrack('track4b')">4B · 상태 전이 &amp; Deadlock</button>
-          <button type="button" class="btn" onclick="selectAdvTrack('track4c')">4C · 번복 순환 &amp; 준용 타입</button>
-          <button type="button" class="btn" onclick="switchWorkspace('basic')">← 기본 검증(Phase 1~3)으로 돌아가기</button>
-        </div>
-      </div>
-
-      <section style="padding:36px 0;">
-        <div class="kpi-grid" id="adv-kpi-grid"></div>
-      </section>
-
-      <section id="adv-tracks" style="padding-top:36px;">
-        <div class="sec-label">PHASE 4 · ADVANCED FORMAL LEGAL METHODS</div>
-        <h2>심화 트랙별 기계 증명 및 시각 다이어그램</h2>
-        <div class="tabs" id="adv-subtabs">
-          <button type="button" class="tab-btn active" data-track="track4a" onclick="selectAdvTrack('track4a')">4A · 의무 논리 (Deontic · <span id="adv-cnt-4a">7</span>)</button>
-          <button type="button" class="tab-btn" data-track="track4b" onclick="selectAdvTrack('track4b')">4B · 상태 전이 &amp; Deadlock (<span id="adv-cnt-4b">7</span>)</button>
-          <button type="button" class="tab-btn" data-track="track4c" onclick="selectAdvTrack('track4c')">4C · 번복 순환 &amp; 준용 타입 (<span id="adv-cnt-4c">19</span>)</button>
-        </div>
-
-        <!-- Track-Specific Visual SVG Diagram -->
-        <div class="card" style="margin-bottom:20px;">
-          <div class="wb-diagram-label" id="adv-svg-label">ADVANCED TRACK DIAGRAM</div>
-          <div id="adv-svg-wrap"></div>
-        </div>
-
-        <!-- Theorem Cards with Inline Syntax-Highlighted Lean 4 Code -->
-        <div class="adv-card-grid" id="adv-card-grid"></div>
-      </section>
-    </div><!-- /#view-advanced -->
   </main>
 
   <footer>
@@ -1247,10 +1382,8 @@ uv run krlaw build-site</pre>
 
   <script>
     let DATA = null;
-    let ADV_DATA = null;
     let ALL_BY_UID = {};
     let currentTab = "phase1";
-    let currentAdvTrack = "track4a";
     let currentPage = 1;
     let currentWbIdx = 0;
     let currentWbRawCode = "";
@@ -1259,15 +1392,15 @@ uv run krlaw build-site</pre>
 
     const KIND_LABELS = {
       invalid_date: "불가능한 날짜(6/31)",
-      enforcement_before_promulgation: "공포 전 소급시행",
-      deleted_target_ref: "삭제 조항 인용",
-      dangling_provision_ref: "미존재 조항 인용",
-      unknown_statute_ref: "폐지·제명변경 법령",
-      expired_sunset_provision: "만료 일몰 잔존",
-      active_cites_expired_sunset: "현행→만료 인용",
-      addenda_temporal_gap: "부칙 시행 공백",
-      addenda_temporal_overlap: "부칙 시행 중복",
-      addenda_boundary_verified: "부칙 무결 증명",
+      enforcement_before_promulgation: "공포 전 시행일(검토)",
+      deleted_target_ref: "본문 삭제 조항 인용",
+      dangling_provision_ref: "미존재 조항 후보",
+      unknown_statute_ref: "폐지·제명변경 타법 후보",
+      expired_sunset_provision: "만료 일몰(사후관리 포함)",
+      active_cites_expired_sunset: "현행→만료 일몰 인용",
+      addenda_temporal_gap: "부칙 기준일 괴리",
+      addenda_temporal_overlap: "부칙 기준일 중복",
+      addenda_boundary_verified: "부칙 무결 확인",
       bracket_gap: "구간 사각지대",
       bracket_overlap: "구간 중복",
       formula_cliff: "누진산식 역전·불연속",
@@ -1275,7 +1408,7 @@ uv run krlaw build-site</pre>
       disjoint_verified: "상호배타 무결",
       continuous_verified: "산식 연속 무결",
       exhaustiveness: "완전성",
-      disjointness: "상호배타성(중복)",
+      disjointness: "상호배타성(리터럴 중복)",
       boundary_continuity: "경계 연속성",
     };
 
@@ -1371,12 +1504,12 @@ uv run krlaw build-site</pre>
       },
       {
         uid: "Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_IMPRISON_DIS_LITERAL_OVERLAP",
-        tag: "문언 모순 · ∃ 반례 증명",
-        shortTitle: "형소법 제249조 징역 공소시효 중복",
-        shortSub: "제4호(10년 미만→7년) ↔ 제5호(5년 미만→5년)",
-        badge: "육법 Phase 3B · 실제 법전 문언 중복 모순 (상호배타성 위배)",
-        excerpt: "형사소송법 제249조제1항: 「4. 장기 10년 미만의 징역·금고에는 7년 / 5. 장기 5년 미만의 징역·금고에는 5년」 — 제4호에 '5년 이상' 하한이 누락되어 장기 1~4년 범죄가 두 호에 동시 해당!",
-        diagLabel: "VISUAL PROOF — 수직선 구간 충돌: 제4호 [1, 10) ∩ 제5호 [1, 5) = [1, 5) ≠ ∅",
+        tag: "문언 참고 · ∃ 리터럴 중복",
+        shortTitle: "형소법 제249조 징역 문언 경계 생략 (참고)",
+        shortSub: "제4호(10년 미만) ↔ 제5호(5년 미만) · 실무 해석 확립",
+        badge: "Phase 3B · 문언 경계 생략 참고 (판례·실무는 계단식 배타 해석 확립)",
+        excerpt: "형사소송법 제249조제1항 원문: 「4. 장기 10년 미만의 징역 또는 금고에 해당하는 범죄에는 7년 / 5. 장기 5년 미만의 징역 또는 금고, 장기 10년 이상의 자격정지 또는 벌금에 해당하는 범죄에는 5년」 — 실무는 계단식(제5호 5년)으로 확립 해석하나, 문자 그대로 형식화하면 제4호에 '5년 이상' 하한이 없어 중복됩니다.",
+        diagLabel: "VISUAL PROOF — 리터럴 문언 수직선: 제4호 [1, 10) ∩ 제5호 [1, 5) = [1, 5) (실무 해석은 [5,10) / [1,5))",
         renderSvg: () => `
           <svg viewBox="0 0 640 138" width="100%" style="max-height:142px; display:block;">
             <rect x="0" y="0" width="640" height="138" rx="8" fill="#faf9f6" stroke="#e7e5e0"/>
@@ -1389,29 +1522,29 @@ uv run krlaw build-site</pre>
             }).join("")}
             <!-- 제4호: [1, 10) -->
             <rect x="40" y="22" width="334" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="207" y="37" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">제4호 문언: 장기 10년 미만 → 공소시효 7년</text>
+            <text x="207" y="37" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">제4호 문언: 장기 10년 미만 징역 → 7년</text>
             <!-- 제5호: [1, 5) -->
             <rect x="40" y="52" width="149" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-            <text x="114" y="67" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#991b1b">제5호: 5년 미만 → 5년</text>
+            <text x="114" y="67" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="#991b1b">제5호(징역): 5년 미만 → 5년</text>
             <!-- Overlap Highlight -->
             <rect x="40" y="18" width="149" height="62" rx="4" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-dasharray="4 3"/>
             <circle cx="40" cy="96" r="6" fill="#dc2626"/>
-            <text x="210" y="84" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">◀ Z3/Lean 반례 witness: maxYears = 1 (7년 ∧ 5년 동시 참!)</text>
+            <text x="206" y="84" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">◀ 리터럴 witness: maxYears = 1 (실무 해석은 제5호 5년)</text>
           </svg>`,
         steps: [
-          { label: "1. 초기 목표 (⊢ ∃ 반례)", text: "⊢ ∃ maxYears : Int,\n    (cond_item3 maxYears ∧ cond_item4 maxYears) ∨\n    (cond_item3 maxYears ∧ cond_item5 maxYears) ∨\n    (cond_item4 maxYears ∧ cond_item5 maxYears)" },
-          { label: "2. 반례 대입 (refine ⟨1, ?_⟩)", text: "Z3 SMT 솔버가 탐색한 반례 maxYears := 1 대입\n⇒ simp [cond_item3, cond_item4, cond_item5]\n⇒ (1 ≥ 10 ∧ 1 < 10) ∨ (1 ≥ 10 ∧ 1 < 5) ∨ (1 < 10 ∧ 1 < 5)" },
-          { label: "3. omega 증명 완료 ✓", text: "1 < 10 ∧ 1 < 5  ⇒  True!\nGoals accomplished! 🎉 (형사소송법 제249조제1항 문언 중복 기계 증명 완료)", done: true },
+          { label: "1. 초기 목표 (⊢ ∃ 리터럴 중복)", text: "⊢ ∃ maxYears : Int,\n    (cond_item3 maxYears ∧ cond_item4 maxYears) ∨\n    (cond_item3 maxYears ∧ cond_item5 maxYears) ∨\n    (cond_item4 maxYears ∧ cond_item5 maxYears)" },
+          { label: "2. 반례 대입 (refine ⟨1, ?_⟩)", text: "Z3 반례 maxYears := 1 대입 (리터럴 형식화 기준)\n⇒ simp [cond_item3, cond_item4, cond_item5]\n⇒ (1 ≥ 10 ∧ 1 < 10) ∨ (1 ≥ 10 ∧ 1 < 5) ∨ (1 < 10 ∧ 1 < 5)" },
+          { label: "3. omega 검증 완료 ✓", text: "1 < 10 ∧ 1 < 5  ⇒  True!\nGoals accomplished! (리터럴 문언 식의 중복 검증 완료 — 단, 법원 실무는 계단식 배타 해석 적용)", done: true },
         ],
       },
       {
         uid: "Phase3bSixCodes:thm_PROSE_CRIMPROC_LIMIT_249_SUSP_DIS_SUSP_OVERLAP",
-        tag: "문언 모순 · ∃ 반례 증명",
-        shortTitle: "형소법 제249조 자격정지 공소시효 중복",
-        shortSub: "제5호(10년 이상→5년) ↔ 제6호(5년 이상→3년)",
-        badge: "육법 Phase 3B · 실제 법전 문언 중복 모순 (상호배타성 위배)",
-        excerpt: "형사소송법 제249조제1항: 「5. 장기 10년 이상의 자격정지에는 5년 / 6. 장기 5년 이상의 자격정지에는 3년」 — 제6호에 '10년 미만' 상한이 누락되어 장기 10년 이상 자격정지가 두 호에 동시 해당!",
-        diagLabel: "VISUAL PROOF — 수직선 구간 충돌: 제5호 [10, ∞) ∩ 제6호 [5, ∞) = [10, ∞) ≠ ∅",
+        tag: "문언 참고 · ∃ 리터럴 중복",
+        shortTitle: "형소법 제249조 자격정지 문언 경계 생략 (참고)",
+        shortSub: "제5호(10년 이상) ↔ 제6호(5년 이상) · 실무 해석 확립",
+        badge: "Phase 3B · 문언 경계 생략 참고 (판례·실무는 계단식 배타 해석 확립)",
+        excerpt: "형사소송법 제249조제1항 원문: 「5. 장기 5년 미만의 징역 또는 금고, 장기 10년 이상의 자격정지 또는 벌금에 해당하는 범죄에는 5년 / 6. 장기 5년 이상의 자격정지에 해당하는 범죄에는 3년」 — 실무 해석은 확립되어 있으나 제6호에 '10년 미만' 상한이 생략되어 리터럴 파싱 시 중복됩니다.",
+        diagLabel: "VISUAL PROOF — 리터럴 문언 수직선: 제5호 [10, ∞) ∩ 제6호 [5, ∞) = [10, ∞) (실무 해석은 제5호 5년)",
         renderSvg: () => `
           <svg viewBox="0 0 640 138" width="100%" style="max-height:142px; display:block;">
             <rect x="0" y="0" width="640" height="138" rx="8" fill="#faf9f6" stroke="#e7e5e0"/>
@@ -1423,29 +1556,29 @@ uv run krlaw build-site</pre>
             }).join("")}
             <!-- 제6호: [5, 30] -->
             <rect x="114" y="22" width="466" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="347" y="37" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">제6호 문언: 장기 5년 이상 자격정지 → 공소시효 3년</text>
+            <text x="347" y="37" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">제6호 문언: 장기 5년 이상 자격정지 → 3년</text>
             <!-- 제5호: [10, 30] -->
             <rect x="208" y="52" width="372" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-            <text x="394" y="67" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">제5호 문언: 장기 10년 이상 자격정지 → 공소시효 5년</text>
+            <text x="394" y="67" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">제5호(자격정지): 장기 10년 이상 → 5년</text>
             <!-- Overlap -->
             <rect x="208" y="18" width="372" height="62" rx="4" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-dasharray="4 3"/>
             <circle cx="580" cy="96" r="6" fill="#dc2626"/>
-            <text x="214" y="88" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">Z3/Lean 반례 witness: suspYears = 30 (5년 ∧ 3년 동시 참!) ▶</text>
+            <text x="210" y="88" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#b91c1c">리터럴 witness: suspYears = 30 (실무 해석은 제5호 5년) ▶</text>
           </svg>`,
         steps: [
-          { label: "1. 초기 목표 (⊢ ∃ 반례)", text: "⊢ ∃ suspYears : Int,\n    (cond_item5 suspYears ∧ cond_item6 suspYears) ∨ ..." },
-          { label: "2. 반례 대입 (refine ⟨30, ?_⟩)", text: "Z3 반례 suspYears := 30 대입\n⇒ simp [cond_item5, cond_item6, cond_item7]\n⇒ (30 ≥ 10 ∧ 30 ≥ 5) ∨ ..." },
-          { label: "3. omega 증명 완료 ✓", text: "30 ≥ 10 ∧ 30 ≥ 5  ⇒  True!\nGoals accomplished! 🎉 (자격정지 공소시효 문언 중복 기계 증명 완료)", done: true },
+          { label: "1. 초기 목표 (⊢ ∃ 리터럴 중복)", text: "⊢ ∃ suspYears : Int,\n    (cond_item5 suspYears ∧ cond_item6 suspYears) ∨ ..." },
+          { label: "2. 반례 대입 (refine ⟨30, ?_⟩)", text: "Z3 반례 suspYears := 30 대입 (리터럴 형식화 기준)\n⇒ simp [cond_item5, cond_item6, cond_item7]\n⇒ (30 ≥ 10 ∧ 30 ≥ 5) ∨ ..." },
+          { label: "3. omega 검증 완료 ✓", text: "30 ≥ 10 ∧ 30 ≥ 5  ⇒  True!\nGoals accomplished! (리터럴 문언 식의 중복 검증 완료 — 실무 해석은 계단식 배타 적용)", done: true },
         ],
       },
       {
         uid: "Phase3Korea01:thm_LCLF_0071",
-        tag: "세액 역전 · omega 증명",
-        shortTitle: "상증세법 시행규칙 제10조의3 -4,000원 역전",
-        shortSub: "배당 +1원에 세금이 3,999.76원 감소하는 산식 오류",
-        badge: "Phase 3A · 전국 55개 구간표 중 유일한 누진산식 불연속·역전",
-        excerpt: "상속세 및 증여세법 시행규칙 제10조의3: 1구간(5,760만원 이하 × 14% = 8,064,000원) ↔ 2구간(806만원 + 초과분 × 24%). 기초세액 만원 단위 절사로 4,000원 수직 하락 역전 발생!",
-        diagLabel: "VISUAL PROOF — 5,760만원 경계 좌극한(8,064,000원) ≠ 우극한(8,060,000원)",
+        tag: "확정 산식 오류 · omega",
+        shortTitle: "상증세법 시행규칙 제10조의3 세액 역전",
+        shortSub: "경계 -4,000원 불연속 · +1원 증가 시 순세액 -3,999.76원",
+        badge: "Phase 3A · 전국 55개 구간표 중 유일한 확정 산식 불연속·역전",
+        excerpt: "상속세 및 증여세법 시행규칙 제10조의3: 1구간(5,760만원 이하 × 14% = 8,064,000원) ↔ 2구간(806만원 + 초과분 × 24%). 기초세액 만원 단위 절사로 경계 좌·우극한이 -4,000원 하락하며, +1원 증가 시 0.24원 반영 순세액이 -3,999.76원 역전됩니다.",
+        diagLabel: "VISUAL PROOF — 5,760만원 경계 좌극한(8,064,000원) ≠ 우극한(8,060,000원), +1원 시 -3,999.76원",
         renderSvg: () => `
           <svg viewBox="0 0 640 138" width="100%" style="max-height:142px; display:block;">
             <rect x="0" y="0" width="640" height="138" rx="8" fill="#faf9f6" stroke="#e7e5e0"/>
@@ -1555,28 +1688,28 @@ uv run krlaw build-site</pre>
       },
       {
         uid: "Phase2Korea02:thm_GAP_0735",
-        tag: "부칙 공백 · omega 증명",
-        shortTitle: "군인사법 시행규칙 부칙 56일 법적 공백",
-        shortSub: "구 규정 종료 2017-12-31 ↔ 신 규정 시행 2018-02-26",
-        badge: "Phase 2 · 시점 구간 불일치 · Date.toEpochDay + omega",
-        excerpt: "군인사법 시행규칙 부칙 제955호(2018-02-26 시행): 「2017년 12월 31일 이전에 임용된 부사관에 대해서는 종전 규정 적용」 — 2018-01-01 ~ 2018-02-25 사이 56일 구간에 경과조치 공백 발생!",
-        diagLabel: "VISUAL PROOF — 시간 구간 공백: 2017-12-31 ── [56일 법적 공백] ── 2018-02-26",
+        tag: "부칙 기준일 괴리 · omega",
+        shortTitle: "군인사법 시행규칙 부칙 기준일 56일 괴리",
+        shortSub: "경과기준일 2017-12-31 ↔ 시행일 2018-02-26",
+        badge: "Phase 2 · 부칙 경과기준일·시행일 불일치 · Date.toEpochDay + omega",
+        excerpt: "군인사법 시행규칙 부칙 <제955호, 2018.2.26> 제2조 원문: 「제3조의2 및 제31조의2의 개정규정에도 불구하고 2017년 12월 31일 이전에 임용된 부사관의 장기복무 지원 및 진급 대상자 선발에 관하여는 종전의 규정에 따른다.」 — 시행일(2018-02-26)과 경과기준일(2017-12-31) 사이에 56일 괴리가 있습니다(2018-01-01~02-25 임용자는 신규정 소급 적용 대상).",
+        diagLabel: "VISUAL PROOF — 기준일 괴리: 경과종료 2017-12-31 ── [56일 차이] ── 시행일 2018-02-26",
         renderSvg: () => `
           <svg viewBox="0 0 640 116" width="100%" style="max-height:122px; display:block;">
             <rect x="0" y="0" width="640" height="116" rx="8" fill="#faf9f6" stroke="#e7e5e0"/>
             <rect x="24" y="34" width="190" height="36" rx="6" fill="#dbeafe" stroke="#2563eb"/>
             <text x="119" y="57" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">종전 규정 (~2017-12-31)</text>
             <rect x="218" y="30" width="204" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
-            <text x="320" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#b91c1c">56일 공백 (GAP)</text>
+            <text x="320" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#b91c1c">56일 기준일 괴리</text>
             <text x="320" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#991b1b">witness: 2018-01-01</text>
             <rect x="426" y="34" width="190" height="36" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
-            <text x="521" y="57" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#166534">개정 규정 (2018-02-26~)</text>
+            <text x="521" y="57" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#166534">개정 시행일 (2018-02-26~)</text>
             <text x="320" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#15803d">epochDay(2017-12-31) + 1 &lt; epochDay(2018-02-26)  [차이 56일]</text>
           </svg>`,
         steps: [
           { label: "1. 초기 목표 (⊢ hasTemporalGap)", text: "⊢ hasTemporalGap { year := 2017, month := 12, day := 31 }\n                 { year := 2018, month := 2, day := 26 }" },
-          { label: "2. 그레고리력 정수 변환 (toEpochDay)", text: "unfold hasTemporalGap Date.toEpochDay\n⇒ 17531 + 1 < 17588  (2018-01-01 = 17532 가 양쪽 구간 모두 미소속!)" },
-          { label: "3. omega 증명 완료 ✓", text: "17532 < 17588  ⇒  True!\nGoals accomplished! 🎉 (56일 경과조치 공백 omega 기계 증명 완료)", done: true },
+          { label: "2. 그레고리력 정수 변환 (toEpochDay)", text: "unfold hasTemporalGap Date.toEpochDay\n⇒ 17531 + 1 < 17588  (2018-01-01 = 17532 가 기준일과 시행일 사이에 위치)" },
+          { label: "3. omega 검증 완료 ✓", text: "17532 < 17588  ⇒  True!\nGoals accomplished! (56일 부칙 기준일·시행일 괴리 omega 산술 검증 완료)", done: true },
         ],
       },
     ];
@@ -1633,27 +1766,32 @@ uv run krlaw build-site</pre>
       });
     };
 
-    /* KPIs */
+    /* KPIs (Synced with static fallback, clearly separating confirmed defects vs candidates vs clean proofs) */
     function renderKPIs(meta, analytics) {
-      const p1Total = DATA.phase1.length;
       const p1Date = analytics.phase1_by_kind.invalid_date || 0;
       const p1Del = analytics.phase1_by_kind.deleted_target_ref || 0;
       const p2Sun = analytics.phase2_by_kind.expired_sunset_provision || 0;
       const p2GapOvl = (analytics.phase2_by_kind.addenda_temporal_gap || 0) + (analytics.phase2_by_kind.addenda_temporal_overlap || 0);
-      const realContradictions = (analytics.phase3_by_kind.formula_cliff || 0) + DATA.phase3b.filter(x => x.status === "counterexample_found").length;
+      const confirmedReversals = analytics.phase3_by_kind.formula_cliff || 0;
+      const confirmedTotal = p1Date + confirmedReversals;
+      const literalRef = DATA.phase3b.filter(x => x.status === "counterexample_found").length;
+      const cleanCount =
+        (analytics.phase2_by_kind.addenda_boundary_verified || 0) +
+        DATA.phase3a.filter(x => x.kind !== "formula_cliff").length +
+        DATA.phase3b.filter(x => x.status !== "counterexample_found").length;
 
       document.getElementById("hero-badge").textContent =
-        `✓ LEAN ${meta.lean_version} · ${fmtNum(meta.total_theorems)} / ${fmtNum(meta.total_theorems)} THEOREMS VERIFIED · ${meta.sorry_count} SORRY`;
+        `✓ LEAN ${meta.lean_version} · ${fmtNum(meta.total_theorems)} / ${fmtNum(meta.total_theorems)} CHECKED THEOREMS · ${meta.sorry_count} SORRY (MACHINE-CHECKED AUDIT)`;
       document.getElementById("hero-cta").textContent = `전체 ${fmtNum(meta.total_theorems)}건 데이터 탐색`;
       document.getElementById("exp-total-label").textContent = `${fmtNum(meta.total_theorems)}건`;
       document.getElementById("method-total-label").textContent = fmtNum(meta.total_theorems);
 
       const cards = [
-        { label: "기계 검증 Lean 4 정리", num: fmtNum(meta.total_theorems), cls: "emerald", sub: `lake build 100% PASS · sorry 0건 (전수 ${meta.elapsed_sec}초)` },
-        { label: "전수 검증 현행 법령", num: `${fmtNum(meta.scanned_statutes)}개`, cls: "indigo", sub: `레지스트리 ${fmtNum(meta.registry_statutes)}개 · 인용 ${fmtNum(meta.citations_checked)}건` },
-        { label: "불가능 날짜 · 삭제 조항 인용", num: `${p1Date} / ${fmtNum(p1Del)}건`, cls: "crimson", sub: `6월 31일 ${p1Date}건 · 소급시행 ${analytics.phase1_by_kind.enforcement_before_promulgation||0}건 · 형사벌칙 삭제인용 28건` },
-        { label: "만료 일몰 · 부칙 공백/중복", num: `${fmtNum(p2Sun)} / ${p2GapOvl}건`, cls: "amber", sub: `현행→만료 인용 ${fmtNum(analytics.phase2_by_kind.active_cites_expired_sunset||0)}건` },
-        { label: "실제 논리 모순 · 산식 역전", num: `${realContradictions}건`, cls: "crimson", sub: "형소법 제249조 중복 2건 + 상증세법 제10조의3 역전 2건 (정책 절벽 제외)" },
+        { label: "확정 오기 · 산식 역전", num: `${confirmedTotal}건`, cls: "crimson", sub: `달력 불가 '6월 31일' ${p1Date}건 + 상증세법 제10조의3 역전 ${confirmedReversals}건` },
+        { label: "문언 경계 생략 (참고)", num: `${literalRef}건`, cls: "indigo", sub: "형소법 제249조제1항 리터럴 중복 (판례·실무 해석 확립)" },
+        { label: "현행 본문 삭제 인용 후보", num: `${fmtNum(p1Del)}건`, cls: "crimson", sub: `부칙·'종전의' 제외 · 형사벌칙/과태료 육안 확인 포함` },
+        { label: "만료 일몰 · 부칙 시점 후보", num: `${fmtNum(p2Sun)} / ${p2GapOvl}건`, cls: "amber", sub: `사후관리용 의도적 존치 포함 · 현행→만료 인용 ${fmtNum(analytics.phase2_by_kind.active_cites_expired_sunset||0)}건` },
+        { label: "전체 기계 검증 정리", num: `${fmtNum(meta.total_theorems)}건`, cls: "emerald", sub: `원본 ${fmtNum(meta.registry_statutes)}개 중 현행 ${fmtNum(meta.scanned_statutes)}개 스캔 · 무결성 확인 ${cleanCount}건 포함` },
       ];
       document.getElementById("kpi-grid").innerHTML = cards.map(c => `
         <div class="kpi-card">
@@ -1664,7 +1802,7 @@ uv run krlaw build-site</pre>
       `).join("");
     }
 
-    /* Matrix (Errors, Contradictions & Reversals ONLY) */
+    /* Matrix (Confirmed Errors + Reference + High-Priority Audit Candidates) */
     function renderMatrix() {
       const p1Date = DATA.phase1.filter(x => x.kind === "invalid_date");
       const p1Meta = DATA.phase1.filter(x => x.kind === "enforcement_before_promulgation");
@@ -1675,23 +1813,23 @@ uv run krlaw build-site</pre>
       const p3bOvl = DATA.phase3b.filter(x => x.status === "counterexample_found");
 
       document.getElementById("matrix-legend").innerHTML = `
-        <span class="legend-item"><span class="swatch" style="background:#e11d48"></span>불가능 날짜 6/31 (${p1Date.length})</span>
-        <span class="legend-item"><span class="swatch" style="background:#0284c7"></span>문언 중복 모순 (${p3bOvl.length})</span>
-        <span class="legend-item"><span class="swatch" style="background:#0f172a"></span>세액 역전·불연속 (${p3aRev.length})</span>
-        <span class="legend-item"><span class="swatch" style="background:#db2777"></span>공포 전 시행 (${p1Meta.length})</span>
-        <span class="legend-item"><span class="swatch" style="background:#4f46e5"></span>부칙 공백·중복 (${p2Gap.length})</span>
-        <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>삭제 조항 인용 (${fmtNum(p1Del.length)})</span>
-        <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>만료 일몰 잔존 (${p2Sun.length})</span>
+        <span class="legend-item"><span class="swatch" style="background:#e11d48"></span>확정 오기 6/31 (${p1Date.length})</span>
+        <span class="legend-item"><span class="swatch" style="background:#0f172a"></span>확정 세액 역전 (${p3aRev.length})</span>
+        <span class="legend-item"><span class="swatch" style="background:#0284c7"></span>문언 경계 생략 참고 (${p3bOvl.length})</span>
+        <span class="legend-item"><span class="swatch" style="background:#db2777"></span>공포 전 시행 검토 (${p1Meta.length})</span>
+        <span class="legend-item"><span class="swatch" style="background:#4f46e5"></span>부칙 기준일 후보 (${p2Gap.length})</span>
+        <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>본문 삭제 인용 후보 (${fmtNum(p1Del.length)})</span>
+        <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>만료 일몰 후보 (${p2Sun.length})</span>
       `;
 
       const items = [
-        ...p1Date.map(x => ({ kind: x.kind, uid: x.uid, title: `[6/31 오류] ${x.source_statute} (L${x.line_no})`, desc: `${x.raw_text} — ${x.snippet}`, theorem: x.theorem })),
-        ...p3bOvl.map(x => ({ kind: "textual_overlap", uid: x.uid, title: `[문언 모순] ${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
-        ...p3aRev.map(x => ({ kind: x.kind, uid: x.uid, title: `[세액 역전] ${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
-        ...p1Meta.map(x => ({ kind: x.kind, uid: x.uid, title: `[소급시행] ${x.source_statute}`, desc: x.raw_text, theorem: x.theorem })),
-        ...p2Gap.map(x => ({ kind: x.kind, uid: x.uid, title: `[부칙 시점] ${x.statute} ${x.addenda_no}`, desc: `${KIND_LABELS[x.kind]} (${x.days_delta}일)`, theorem: x.theorem })),
-        ...p1Del.map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.source_statute} ${x.source_ref}`, desc: `삭제 조항 인용 → ${x.target_statute} ${x.target_ref} (${x.target_deleted_date})`, theorem: x.theorem })),
-        ...p2Sun.map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.statute} ${x.article_ref}`, desc: `만료 일몰 (${x.end_date}) — ${x.article_title}`, theorem: x.theorem })),
+        ...p1Date.map(x => ({ kind: x.kind, uid: x.uid, title: `[확정 6/31 오기] ${x.source_statute} (L${x.line_no})`, desc: `${x.raw_text} — ${x.snippet}`, theorem: x.theorem })),
+        ...p3aRev.map(x => ({ kind: x.kind, uid: x.uid, title: `[확정 세액 역전] ${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
+        ...p3bOvl.map(x => ({ kind: "textual_overlap", uid: x.uid, title: `[문언 경계 생략 참고] ${x.statute} ${x.article}`, desc: x.detail, theorem: x.theorem })),
+        ...p1Meta.map(x => ({ kind: x.kind, uid: x.uid, title: `[공포 전 시행 검토] ${x.source_statute}`, desc: x.raw_text, theorem: x.theorem })),
+        ...p2Gap.map(x => ({ kind: x.kind, uid: x.uid, title: `[부칙 기준일 후보] ${x.statute} ${x.addenda_no}`, desc: `${KIND_LABELS[x.kind]} (${x.days_delta}일)`, theorem: x.theorem })),
+        ...p1Del.map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.source_statute} ${x.source_ref}`, desc: `본문 삭제 인용 후보 → ${x.target_statute} ${x.target_ref} (${x.target_deleted_date})`, theorem: x.theorem })),
+        ...p2Sun.map(x => ({ kind: x.kind, uid: x.uid, title: `[${x.domain}] ${x.statute} ${x.article_ref}`, desc: `만료 일몰 후보 (${x.end_date}) — ${x.article_title}`, theorem: x.theorem })),
       ];
       document.getElementById("matrix-count").textContent = fmtNum(items.length);
       const grid = document.getElementById("matrix-grid");
@@ -1834,7 +1972,7 @@ uv run krlaw build-site</pre>
     }
     window.setS1 = function(v) { document.getElementById("s1-slider").value = v; updateS1(); };
 
-    /* Interactive Simulator 2: Criminal Procedure Act Art. 249 Real Textual Overlap Tester */
+    /* Interactive Simulator 2: Criminal Procedure Act Art. 249 Literal-Parsing Reference Tester */
     function updateCrimProc() {
       const m = Number(document.getElementById("cp1-slider").value);
       document.getElementById("cp1-yr").textContent = `장기 ${m}년 징역`;
@@ -1847,13 +1985,13 @@ uv run krlaw build-site</pre>
       const a1 = document.getElementById("cp1-alert");
       if (hit4 && hit5) {
         a1.className = "sim-alert warn";
-        a1.textContent = `⚠ 문언 모순 충돌! 장기 ${m}년은 제4호(공소시효 7년)와 제5호(공소시효 5년)가 동시에 참입니다.`;
+        a1.textContent = `ℹ 리터럴 문언 중복 구간: 장기 ${m}년 징역은 문자 그대로 읽으면 제4호(7년)·제5호(5년) 모두 참 (확립된 실무 해석은 제5호 5년).`;
       } else if (hit4) {
         a1.className = "sim-alert ok";
-        a1.textContent = `✓ 단독 적용 구간: 제4호(7년)만 성립 (5년 미만으로 내리면 즉시 중복 충돌 발생)`;
+        a1.textContent = `✓ 단독 적용 구간: 제4호(징역 10년 미만 → 7년)만 성립`;
       } else {
         a1.className = "sim-alert ok";
-        a1.textContent = `✓ 단독 적용 구간: 제3호(장기 10년 이상 → 10년) 성립`;
+        a1.textContent = `✓ 단독 적용 구간: 제3호(징역 10년 이상 → 10년) 성립`;
       }
 
       const s = Number(document.getElementById("cp2-slider").value);
@@ -1865,13 +2003,13 @@ uv run krlaw build-site</pre>
       const a2 = document.getElementById("cp2-alert");
       if (s5 && s6) {
         a2.className = "sim-alert warn";
-        a2.textContent = `⚠ 문언 모순 충돌! 장기 ${s}년 자격정지는 제5호(5년)와 제6호(3년)가 동시에 참입니다.`;
+        a2.textContent = `ℹ 리터럴 문언 중복 구간: 장기 ${s}년 자격정지는 문자 그대로 읽으면 제5호(5년)·제6호(3년) 모두 참 (확립된 실무 해석은 제5호 5년).`;
       } else if (s6) {
         a2.className = "sim-alert ok";
-        a2.textContent = `✓ 단독 적용 구간: 제6호(3년)만 성립 (10년 이상으로 올리면 즉시 중복 충돌 발생)`;
+        a2.textContent = `✓ 단독 적용 구간: 제6호(자격정지 5년 이상 → 3년)만 성립`;
       } else {
         a2.className = "sim-alert ok";
-        a2.textContent = `✓ 단독 적용 구간: 제7호(5년 미만 → 1년) 성립`;
+        a2.textContent = `✓ 단독 적용 구간: 제7호(자격정지 5년 미만 → 1년) 성립`;
       }
     }
 
@@ -1989,7 +2127,7 @@ uv run krlaw build-site</pre>
           <tr>
             <td>
               <div class="mono">${esc(r.check_id)}</div>
-              <span class="badge ${KIND_BADGE[r.status]||'emerald'}" style="margin-top:4px;">${r.status === "counterexample_found" ? "문언 모순" : "무결 증명"}</span>
+              <span class="badge ${KIND_BADGE[r.status]||'emerald'}" style="margin-top:4px;">${r.status === "counterexample_found" ? "리터럴 중복(참고)" : "무결 확인"}</span>
             </td>
             <td>
               <a href="${esc(r.lawgo_url)}" target="_blank" rel="noopener"><strong>${esc(r.statute)}</strong></a>${domainBadge(r)}<br/>
@@ -2012,13 +2150,13 @@ uv run krlaw build-site</pre>
       const item = ALL_BY_UID[uid];
       if (!item) return;
       document.getElementById("modal-title").textContent =
-        item.track ? item.title : ((item.source_statute || item.statute) + " " + (item.source_ref || item.article_ref || item.article || ""));
+        (item.source_statute || item.statute) + " " + (item.source_ref || item.article_ref || item.article || "");
       document.getElementById("modal-sub").textContent =
-        `모듈: ${item.module || "KrLaw.Generated"} · 정리명: ${item.theorem} · 유형: ${ADV_KIND_LABELS[item.kind] || KIND_LABELS[item.kind] || item.kind}`;
+        `모듈: ${item.module || "KrLaw.Generated"} · 정리명: ${item.theorem} · 유형: ${KIND_LABELS[item.kind] || item.kind}`;
       document.getElementById("modal-snippet").textContent =
         item.detail || item.snippet || item.description || item.raw_text || "";
       document.getElementById("modal-file").textContent =
-        item.track ? `lean/KrLaw/Generated/Advanced/${item.module}.lean :: ${item.theorem}` : `lean/KrLaw/Generated/${item.module}.lean :: ${item.theorem}`;
+        `lean/KrLaw/Generated/${item.module}.lean :: ${item.theorem}`;
       currentModalRawCode = item.lean_code || `-- ${item.theorem}: verified in KrLaw.Generated`;
       renderLeanCode(document.getElementById("modal-code"), currentModalRawCode);
       document.getElementById("modal-link").href = item.lawgo_url || "https://www.law.go.kr";
@@ -2037,194 +2175,6 @@ uv run krlaw build-site</pre>
       document.getElementById("modal-backdrop").classList.remove("open");
     };
 
-    /* Top-level Workspace Switcher & Phase 4 Advanced Renderer */
-    window.switchWorkspace = function(mode) {
-      const isAdv = mode === "advanced";
-      document.getElementById("view-basic").style.display = isAdv ? "none" : "";
-      document.getElementById("view-advanced").style.display = isAdv ? "" : "none";
-      document.getElementById("basic-nav-links").style.display = isAdv ? "none" : "";
-      document.getElementById("mode-basic-btn").classList.toggle("active", !isAdv);
-      document.getElementById("mode-adv-btn").classList.toggle("active", isAdv);
-      window.scrollTo({ top: 0, behavior: "instant" });
-      if (isAdv && ADV_DATA) {
-        renderAdvancedTrack(currentAdvTrack);
-      }
-    };
-
-    function renderAdvancedKPIs() {
-      if (!ADV_DATA) return;
-      const m = ADV_DATA.meta;
-      const s4a = m.summary_4a || {};
-      const s4b = m.summary_4b || {};
-      const s4c = m.summary_4c || {};
-      document.getElementById("adv-hero-badge").textContent =
-        `✓ PHASE 4 ADVANCED · ${m.total_theorems} / ${m.total_theorems} LEAN 4 THEOREMS VERIFIED · 0 SORRY`;
-      document.getElementById("adv-cnt-4a").textContent = ADV_DATA.track4a.length;
-      document.getElementById("adv-cnt-4b").textContent = ADV_DATA.track4b.length;
-      document.getElementById("adv-cnt-4c").textContent = ADV_DATA.track4c.length;
-
-      const cards = [
-        { label: "심화 Lean 4 정리 (Phase 4)", num: `${m.total_theorems}건`, cls: "emerald", sub: "KrLaw.Deontic · StateMachine · Defeasible (0 sorry)" },
-        { label: "4A · 의무 논리 충돌/권한", num: `${s4a.conflicts_or_blocks||0} / ${s4a.total_theorems||0}`, cls: "crimson", sub: `직접충돌·권한차단 ${s4a.conflicts_or_blocks||0}건 + 무충돌 정합 ${s4a.verified_clean||0}건` },
-        { label: "4B · 상태 전이·Deadlock", num: `${s4b.deadlocks_found||0} / ${s4b.total_theorems||0}`, cls: "indigo", sub: `귀납 불변식 4건 + 단서 Deadlock 1건 + 구제도달 2건` },
-        { label: "4C · 전 법령 순환·준용 타입", num: `${(s4c.override_cycles||0)+(s4c.junyong_cycles||0)}순환 / ${s4c.type_mismatches||0}불일치`, cls: "amber", sub: `5,633개 법령 · 특례 ${fmtNum(s4c.override_edges||0)} · 준용 ${fmtNum(s4c.junyong_edges||0)} 엣지 스캔` },
-      ];
-      document.getElementById("adv-kpi-grid").innerHTML = cards.map(c => `
-        <div class="kpi-card">
-          <div class="label">${c.label}</div>
-          <div class="num ${c.cls}">${c.num}</div>
-          <div class="sub">${c.sub}</div>
-        </div>
-      `).join("");
-    }
-
-    function advTrackSvg(track) {
-      if (track === "track4a") {
-        document.getElementById("adv-svg-label").textContent = "TRACK 4A — DEONTIC LOGIC CONFLICT (O p ∧ F p ⊢ ⊥) & OUGHT-IMPLIES-CAN";
-        return `
-          <svg viewBox="0 0 760 148" width="100%" style="max-height:160px; display:block;">
-            <rect x="0" y="0" width="760" height="148" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
-            <rect x="18" y="20" width="215" height="52" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.8"/>
-            <text x="125" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#3730a3">O p (의무): 임의 수사협조</text>
-            <text x="125" y="60" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#4338ca">민간기업 제3자 개인정보 제공</text>
-            <rect x="18" y="84" width="215" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
-            <text x="125" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">F p ≡ O ¬p (금지): 개보법 §18</text>
-            <text x="125" y="121" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#991b1b">제7호 수사는 공공기관만 허용</text>
-            <line x1="233" y1="46" x2="294" y2="74" stroke="#dc2626" stroke-width="2"/>
-            <line x1="233" y1="108" x2="294" y2="74" stroke="#dc2626" stroke-width="2"/>
-            <rect x="294" y="46" width="112" height="56" rx="8" fill="#dc2626"/>
-            <text x="350" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#fff">⊥ 모순</text>
-            <text x="350" y="90" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#fecaca">O p ∧ F p</text>
-            <line x1="430" y1="16" x2="430" y2="132" stroke="#d6d3cb" stroke-dasharray="4 3"/>
-            <rect x="454" y="24" width="286" height="44" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
-            <text x="597" y="44" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#9a3412">Ought-Implies-Can (의무–권한 정합성)</text>
-            <text x="597" y="60" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c2410c">단서 부재: O(제소) ∧ ¬Can(통지미수령) ❌</text>
-            <rect x="454" y="82" width="286" height="44" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
-            <text x="597" y="102" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#166534">현행 국세기본법 §56③ 단서</text>
-            <text x="597" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#15803d">결정기간 도과 → 제소 권한 부여 ✓ Sound</text>
-          </svg>`;
-      }
-      if (track === "track4b") {
-        document.getElementById("adv-svg-label").textContent = "TRACK 4B — LEGAL STATE-TRANSITION FSM (국세기본법 §56 DEADLOCK vs 단서 탈출 & 민법 Trace 불변식)";
-        return `
-          <svg viewBox="0 0 760 156" width="100%" style="max-height:165px; display:block;">
-            <rect x="0" y="0" width="760" height="156" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
-            <rect x="18" y="54" width="108" height="44" rx="8" fill="#fff" stroke="#161614" stroke-width="1.8"/>
-            <text x="72" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700">과세처분</text>
-            <line x1="126" y1="76" x2="176" y2="76" stroke="#161614" stroke-width="2"/>
-            <rect x="178" y="54" width="122" height="44" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.8"/>
-            <text x="239" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#3730a3">심사·심판청구</text>
-            <!-- Upper normal path -->
-            <line x1="300" y1="64" x2="356" y2="38" stroke="#15803d" stroke-width="2"/>
-            <rect x="358" y="16" width="136" height="40" rx="8" fill="#f0fdf4" stroke="#15803d"/>
-            <text x="426" y="40" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#166534">결정통지 수령</text>
-            <!-- Lower stalled path -->
-            <line x1="300" y1="88" x2="356" y2="114" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
-            <rect x="358" y="96" width="136" height="44" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
-            <text x="426" y="116" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">90일 무응답</text>
-            <text x="426" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#991b1b">단서없으면 Deadlock!</text>
-            <!-- Escape transition -->
-            <line x1="494" y1="36" x2="556" y2="66" stroke="#15803d" stroke-width="2"/>
-            <line x1="494" y1="118" x2="556" y2="86" stroke="#2563eb" stroke-width="2.5"/>
-            <text x="524" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1d4ed8">§56③ 단서 탈출 ✓</text>
-            <rect x="558" y="54" width="84" height="44" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
-            <text x="600" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">행정소송</text>
-            <line x1="642" y1="76" x2="672" y2="76" stroke="#15803d" stroke-width="2"/>
-            <rect x="674" y="54" width="68" height="44" rx="8" fill="#15803d"/>
-            <text x="708" y="80" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="#fff">구제확정</text>
-          </svg>`;
-      }
-      document.getElementById("adv-svg-label").textContent = "TRACK 4C — FULL-KOREA OVERRIDE/JUNYONG CYCLES (24,277 EDGES) & MUTATIS-MUTANDIS TYPE SAFETY";
-      return `
-        <svg viewBox="0 0 760 148" width="100%" style="max-height:160px; display:block;">
-          <rect x="0" y="0" width="760" height="148" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
-          <!-- Left: Cycle -->
-          <text x="190" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#b91c1c">전 법령 상호 특례(9건) · 상호 준용(4건) 순환</text>
-          <rect x="26" y="48" width="134" height="52" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
-          <text x="93" y="70" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">담배사업법규칙 제7조</text>
-          <text x="93" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">"제7조의2에도 불구하고"</text>
-          <rect x="220" y="48" width="134" height="52" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2"/>
-          <text x="287" y="70" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700">담배사업법규칙 제7조의2</text>
-          <text x="287" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">"제7조제9항에도 불구하고"</text>
-          <path d="M160 62 Q190 36 220 62" fill="none" stroke="#dc2626" stroke-width="2"/>
-          <path d="M220 88 Q190 114 160 88" fill="none" stroke="#dc2626" stroke-width="2"/>
-          <text x="190" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#15803d">항 수준 분해 시 유일 승자(Determinism) 증명 ✓</text>
-          <line x1="382" y1="16" x2="382" y2="132" stroke="#d6d3cb" stroke-dasharray="4 3"/>
-          <!-- Right: Type Safety -->
-          <text x="570" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#3730a3">준용(Mutatis Mutandis) 타입 호환성 검사</text>
-          <rect x="406" y="42" width="332" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
-          <text x="572" y="59" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">민법 §355 권리질권 → 동산질권 준용 ❌</text>
-          <text x="572" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">IntangibleRight ⊅ [isTangibleAsset] (유체물 점유 불가)</text>
-          <rect x="406" y="92" width="332" height="40" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
-          <text x="572" y="109" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#166534">민법 §1118 유류분 → 상속 준용 ✓ Type-Safe</text>
-          <text x="572" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#15803d">NaturalPersonHeir ⊇ [isNaturalPerson, hasKinship]</text>
-        </svg>`;
-    }
-
-    const ADV_KIND_LABELS = {
-      deontic_direct_conflict: "의무–금지 직접 충돌 (O∧F)",
-      deontic_conflict_free: "의무–금지 무충돌 증명",
-      deontic_authority_block: "의무–권한 차단 (O∧¬Can)",
-      deontic_authority_sound: "의무–권한 정합 증명",
-      trace_invariant_verified: "무한 Trace 귀납 불변식",
-      procedural_deadlock: "절차적 교착 (Deadlock)",
-      remedy_reachable: "최종 구제 도달가능성",
-      override_cycle: "상호 특례('불구하고') 순환",
-      junyong_cycle: "상호 준용('준용한다') 순환",
-      defeasible_determinism: "우선순위 유일 결정성",
-      mutatis_type_mismatch: "준용 타입 불일치",
-      mutatis_type_safe: "준용 타입 안전 증명",
-    };
-
-    window.selectAdvTrack = function(track) {
-      currentAdvTrack = track;
-      document.querySelectorAll("#adv-subtabs .tab-btn").forEach(b =>
-        b.classList.toggle("active", b.dataset.track === track)
-      );
-      renderAdvancedTrack(track);
-    };
-
-    function renderAdvancedTrack(track) {
-      if (!ADV_DATA) return;
-      document.getElementById("adv-svg-wrap").innerHTML = advTrackSvg(track);
-      const items = ADV_DATA[track] || [];
-      const grid = document.getElementById("adv-card-grid");
-      grid.innerHTML = items.map((it, idx) => {
-        const isWarn = it.status === "defect_or_warning";
-        const bCls = isWarn ? "crimson" : "emerald";
-        const label = ADV_KIND_LABELS[it.kind] || it.kind;
-        const codeHtml = (it.lean_code || "").split("\n").map((ln, i) =>
-          `<div class="lean-line"><span class="lean-ln">${i + 1}</span><span class="lean-src">${highlightLeanLine(ln) || " "}</span></div>`
-        ).join("");
-        return `
-          <div class="adv-item-card">
-            <div class="adv-item-head">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <div>
-                  <span class="badge ${bCls}">${esc(label)}</span>
-                  <span class="badge indigo" style="margin-left:4px;">${esc(it.statute)}</span>
-                </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                  <a href="${esc(it.lawgo_url)}" target="_blank" rel="noopener" style="font-size:12px;">법령 원문 ↗</a>
-                  <button type="button" class="proof-btn" onclick="openTheoremByUid('${esc(it.uid)}')">확대 보기</button>
-                </div>
-              </div>
-              <h4>${esc(it.title)}</h4>
-              <p style="font-size:13.5px; color:var(--muted); margin:0 0 8px;">${esc(it.detail)}</p>
-              <div style="font-size:12.5px; color:var(--subtle); background:#fff; padding:8px 12px; border-left:3px solid ${isWarn ? '#dc2626' : '#15803d'}; border-radius:4px;">${esc(it.excerpt)}</div>
-            </div>
-            <div class="lean-ide">
-              <div class="lean-ide-bar">
-                <span class="file-pill"><span class="dot-ok"></span>lean/KrLaw/Generated/Advanced/${esc(it.module)}.lean :: ${esc(it.theorem)}</span>
-                <span style="color:#4ade80; font-size:11px;">✓ lake build PASS · 0 sorry</span>
-              </div>
-              <div class="lean-code-wrap" style="max-height:260px; overflow-y:auto;">${codeHtml}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
     async function init() {
@@ -2235,26 +2185,6 @@ uv run krlaw build-site</pre>
         for (const it of list) {
           if (it.uid) ALL_BY_UID[it.uid] = it;
         }
-      }
-
-      try {
-        const advRes = await fetch("data_advanced.json");
-        if (advRes.ok) {
-          ADV_DATA = await advRes.json();
-          for (const list of [ADV_DATA.track4a, ADV_DATA.track4b, ADV_DATA.track4c]) {
-            for (const it of list) {
-              if (it.uid) ALL_BY_UID[it.uid] = it;
-            }
-          }
-          renderAdvancedKPIs();
-          selectAdvTrack("track4a");
-        }
-      } catch (e) {
-        console.warn("Advanced data load skipped:", e);
-      }
-
-      if (window.location.hash === "#advanced") {
-        switchWorkspace("advanced");
       }
 
       document.getElementById("cnt-p1").textContent = fmtNum(DATA.phase1.length);
