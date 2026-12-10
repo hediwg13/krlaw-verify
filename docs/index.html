@@ -816,7 +816,7 @@
         </div>
         <div class="mode-switch" role="tablist">
           <button type="button" class="mode-btn active" id="mode-basic-btn" onclick="switchWorkspace('basic')">기본 전 법령 감사 (Phase 1~3)</button>
-          <button type="button" class="mode-btn adv-tab" id="mode-adv-btn" onclick="switchWorkspace('advanced')">심화 연구 v2 (법률우위 · 항 단위 비순환)</button>
+          <button type="button" class="mode-btn adv-tab" id="mode-adv-btn" onclick="switchWorkspace('advanced')">심화 연구 v2 (형벌체계 균형 · 위임 · 비순환)</button>
         </div>
       </div>
       <nav class="nav-links" id="basic-nav-links">
@@ -1351,83 +1351,86 @@ uv run krlaw build-site</pre>
     </div><!-- /#view-basic -->
 
     <!-- ================================================================
-         PHASE 4 v2 RESEARCH WORKSPACE (Real Act-vs-Decree + Paragraph-Level Tarjan SCC)
+         PHASE 4 v2 RESEARCH WORKSPACE (4S Sentencing Balance + 4A Real Act-vs-Decree + 4C Paragraph-Level Tarjan SCC)
          ================================================================ -->
     <div id="view-advanced" style="display:none;">
       <div class="hero">
-        <div class="kicker" id="adv-hero-badge">✓ PHASE 4 v2 RESEARCH · ZERO HYPOTHETICALS · 8 / 8 LEAN 4 THEOREMS PASS · 0 SORRY</div>
-        <h1>심화 연구 v2 (실존 법령 대조 · 항 단위 비순환 감사):<br/>법률우위 위임 검토 &amp; 44,679개 특례·준용 간선 전수 Tarjan SCC</h1>
+        <div class="kicker" id="adv-hero-badge">✓ PHASE 4 v2 RESEARCH · ∀ interp INVARIANCE + Z3 UNSAT CORE · 24 / 24 LEAN 4 THEOREMS PASS · 0 SORRY</div>
+        <h1>심화 연구 v2: 형벌체계 균형(∀ interp · Z3 Unsat Core),<br/>실존 법률↔대통령령 위임 대조 &amp; 44,679 간선 항 단위 비순환</h1>
         <p class="hero-lead">
-          기존 Phase 4 v1(33건)에서 확인된 <strong>가정 규정·축소 FSM·조문 단위 정규식 오탐 13건·준용 원문 왜곡</strong>을 전부 폐기하고 처음부터 재설계했습니다.
-          v2는 <strong>100% 실존하는 대한민국 현행 법령 5,633개 원문</strong>만 대상으로 하며,
-          ① <strong>항·호 단위 문법 파서 + Tarjan SCC</strong>로 44,679개 특례·준용 간선을 분석한 결과 <strong>항 단위 순환이 0건</strong>임을 확인했고,
-          ② <strong>대통령령·부령이 상위 법률을 직접 배제하는 실존 조항 54건</strong> 중 모법 조항에 위임 근거가 보이지 않는 <strong>3건의 법률우위·위임입법 검토 후보</strong>를 원문 그대로 대조합니다.
+          '모순 판정' 대신 <strong>① 미해석 술어(<code>∀ interp</code>) 기반 해석 무관 증명</strong>,
+          <strong>② Z3 Unsat Core 기반 해석 조건부 지도(<code>I₁ / I₂ / I₃</code>)</strong>,
+          <strong>③ 특별법 우선·형법 제40조 해소 법리 내장</strong> 원칙으로 전면 재설계했습니다.
+          헌재 <strong>2015헌가3</strong> 전원일치 위헌 결정을 기준점으로 검증한 뒤, 현행 2026년 형법·아청법·폭처법에서
+          <strong>동일 구성요건 법정형 격차 2건</strong>과 <strong>가중 구성요건 법정형 역전 3건</strong>을 기계 증명했습니다.
         </p>
         <div class="hero-actions">
-          <button type="button" class="btn btn-primary" onclick="selectAdvTrack('track4a')">4A v2 · 법률↔시행령 위임 대조 (5건)</button>
+          <button type="button" class="btn btn-primary" onclick="selectAdvTrack('track4s')">4S · 형벌체계 균형 (8사례 · 16정리)</button>
+          <button type="button" class="btn" onclick="selectAdvTrack('track4a')">4A v2 · 법률↔시행령 위임 대조 (5건)</button>
           <button type="button" class="btn" onclick="selectAdvTrack('track4c')">4C v2 · 44,679 간선 항 단위 비순환 (3건)</button>
           <button type="button" class="btn" onclick="switchWorkspace('basic')">← 기본 감사(Phase 1~3)로 돌아가기</button>
         </div>
       </div>
 
       <section style="padding:36px 0;">
-        <div class="sec-label">PHASE 4 v2 · HONEST SCOPE &amp; v1 RETIREMENT LOG</div>
-        <h2>v1 → v2 폐기·재설계 내역 및 핵심 수치</h2>
+        <div class="sec-label">PHASE 4 v2 · THREE PRINCIPLES OF HONEST FORMAL LEGAL RESEARCH</div>
+        <h2>Lean 4가 실제로 기여할 수 있는 3가지 방식 + v1 폐기 내역</h2>
         <div class="split-grid" style="margin-bottom:24px;">
           <div class="card">
-            <span class="badge crimson">v1 (33건) 폐기 사유</span>
-            <h3>왜 기존 33건을 전부 버렸는가</h3>
+            <span class="badge indigo">4S · 형벌체계 균형 3대 설계 원칙</span>
+            <h3>'모순 단정'이 아니라 '모순 성립 조건 지도'</h3>
             <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:8px 0 0; line-height:1.7;">
-              <li><strong>4A v1</strong>: 실존하지 않는 가정 규정(임의 수사협조·임산부 긴급근로 지시)과 비교하고, 현행 단서를 일부러 빼고 교착을 증명한 문제</li>
-              <li><strong>4B v1</strong>: 민법 제139조(추인)·제249조(선의취득)·재심을 제외한 5개 상태 축소 모델 내부의 동어반복 문제</li>
-              <li><strong>4C v1</strong>: <code>"에도 불구하고" in snippet</code> 단순 매칭으로 교육공무원법·하천법·제주특별법 등 13건 대다수가 오탐이었고, 민법 준용 원문 따옴표 내 해설 혼입 및 제370조 오기 발생</li>
+              <li><strong>① 해석 무관 증명 (<code>∀ interp</code>)</strong>: "위험한 물건", "위계·위력" 등을 미해석 술어로 두고 <em>어떤 사법 해석 하에서도</em> 적용 범위가 일치/포함됨을 Lean 4로 전칭 증명합니다.</li>
+              <li><strong>② 해석 조건부 지도 (Z3 Unsat Core)</strong>: <code>I₁</code>(체계 균형), <code>I₂</code>(특별법·형법 §40), <code>I₃</code>(헌재 2015헌가3) 조합별 <code>SAT/UNSAT</code>와 최소 충돌 조문 집합(Unsat Core)을 추출합니다.</li>
+              <li><strong>③ 해소 법리 내장</strong>: 재판 실무상 적용 해소(<code>I₂</code>)와 입법 체계 불균형 잔존(<code>I₃</code>)을 구분해 보고합니다.</li>
             </ul>
           </div>
           <div class="card">
-            <span class="badge emerald">v2 (8건) 검증 원칙</span>
-            <h3>무엇을 고쳤고 무엇을 정직하게 보고하는가</h3>
+            <span class="badge emerald">v1(33건) 폐기 → v2(24정리) 투명화</span>
+            <h3>모든 가설·정규식 오탐 제거 완료</h3>
             <ul style="font-size:13px; color:var(--muted); padding-left:18px; margin:8px 0 0; line-height:1.7;">
-              <li><strong>가정·반사실 0건</strong>: 4A v2는 실존 <code>법률</code>과 <code>대통령령</code>의 원문만 1:1 대조합니다(최종 위헌·위법 판단은 사법부 영역이며 여기서는 <em>위임 검토 후보</em>로 표기).</li>
-              <li><strong>문법·항 단위 파서 + Tarjan SCC</strong>: <code>「타법」</code>·<code>같은 법 시행령</code>·<code>①~⑳/&lt;16&gt;</code> 항 경계를 엄격히 구분해 v1 오탐을 전량 제거했고, <strong>항 단위 순환 0건</strong>을 정직하게 보고합니다.</li>
-              <li><strong>100% 원문 무결성</strong>: 모든 <code>「...」</code> 인용은 <code>legalize-kr</code> 원문 그대로이며 해설을 따옴표 안에 넣지 않습니다.</li>
+              <li><strong>가정·축소 모델 0건</strong>: v1의 가정 규정(4A)·5상태 축소 FSM(4B)·준용 원문 왜곡(4C)을 전량 폐기했습니다.</li>
+              <li><strong>항 단위 Tarjan SCC (순환 0건)</strong>: v1의 13건 순환 오탐을 문법·항 단위 파서로 제거해 44,679 간선에서 <strong>순환 0건</strong>임을 정직하게 보고합니다.</li>
+              <li><strong>100% 원문 무결성</strong>: 모든 <code>「...」</code> 인용은 <code>legalize-kr</code> 2026 현행 원문 그대로입니다.</li>
             </ul>
           </div>
         </div>
 
         <div class="kpi-grid" id="adv-kpi-grid">
           <div class="kpi-card">
+            <div class="label">4S · 현행 형벌체계 평가 모순</div>
+            <div class="num crimson">5건 (+기준점 1)</div>
+            <div class="sub">동일표지 격차 2(형법§302↔아청법§7⑤) + 가중역전 3(존속폭행·협박·상해)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">4S · 해석 무관 Lean 4 정리</div>
+            <div class="num indigo">16건 (∀ interp)</div>
+            <div class="sub">헌재 2015헌가3 기준점 + 현행 5건 + 정상 대조군 2건 (Z3 Unsat Core 완비)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">4A v2 · 법률↔대통령령 위임 대조</div>
+            <div class="num amber">3 / 2건 (54 스캔)</div>
+            <div class="sub">보호소년법·국고금관리법·범죄피해자보호법 검토 후보 + 위임 확인 대조군 2</div>
+          </div>
+          <div class="kpi-card">
             <div class="label">4C v2 · 항 단위 순환 (Tarjan SCC)</div>
-            <div class="num emerald">0건</div>
-            <div class="sub">특례 13,125 + 준용 31,554 = 44,679 간선 전수 스캔 (v1 13건 → 전부 해소)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="label">4C v2 · 조문 단위 2-SCC → DAG 증명</div>
-            <div class="num indigo">2건 (전량 비순환)</div>
-            <div class="sub">담배사업법 시행규칙 · 공직선거관리규칙 항 단위 위상정렬 증명</div>
-          </div>
-          <div class="kpi-card">
-            <div class="label">4A v2 · 하위법령의 모법 직접 배제</div>
-            <div class="num amber">54건 (모법 17건)</div>
-            <div class="sub">5,633개 현행 법령 중 대통령령·부령이 '법 제X조에도 불구하고'로 배제</div>
-          </div>
-          <div class="kpi-card">
-            <div class="label">4A v2 · 위임 한계 검토 후보 / 대조군</div>
-            <div class="num crimson">3 / 2건</div>
-            <div class="sub">보호소년법·국고금관리법·범죄피해자보호법 (모법 조항 위임 미비 검토)</div>
+            <div class="num emerald">0건 / 44,679 간선</div>
+            <div class="sub">조문 2-SCC 2건(담배사업법·공직선거규칙) 항 단위 DAG 위상정렬 증명</div>
           </div>
         </div>
       </section>
 
       <section id="adv-tracks" style="padding-top:24px;">
-        <div class="sec-label">PHASE 4 v2 · VERBATIM STATUTORY PAIRS &amp; LEAN 4 CERTIFICATES</div>
-        <h2>트랙별 실존 법령 대조 및 Lean 4 검증 코드</h2>
+        <div class="sec-label">PHASE 4 v2 · VERBATIM STATUTORY PAIRS, Z3 UNSAT CORES &amp; LEAN 4 PROOFS</div>
+        <h2>트랙별 검증 결과 · 해석 조건부 지도 및 Lean 4 증명 코드</h2>
         <div class="tabs" id="adv-subtabs">
-          <button type="button" class="tab-btn active" data-track="track4a" onclick="selectAdvTrack('track4a')">4A v2 · 실존 법률↔대통령령 위임 대조 (<span id="adv-cnt-4a">5</span>)</button>
+          <button type="button" class="tab-btn active" data-track="track4s" onclick="selectAdvTrack('track4s')">4S · 형벌체계 균형 &amp; Z3 Unsat Core (<span id="adv-cnt-4s">8</span>)</button>
+          <button type="button" class="tab-btn" data-track="track4a" onclick="selectAdvTrack('track4a')">4A v2 · 실존 법률↔대통령령 위임 대조 (<span id="adv-cnt-4a">5</span>)</button>
           <button type="button" class="tab-btn" data-track="track4c" onclick="selectAdvTrack('track4c')">4C v2 · 44,679 간선 항 단위 DAG 증명 (<span id="adv-cnt-4c">3</span>)</button>
         </div>
 
         <div class="card" style="margin-bottom:20px;">
-          <div class="wb-diagram-label" id="adv-svg-label">TRACK 4A v2 — LEX SUPERIOR &amp; DELEGATION CHECK (REAL ACT vs PRESIDENTIAL DECREE)</div>
+          <div class="wb-diagram-label" id="adv-svg-label">TRACK 4S — SENTENCING PROPORTIONALITY (∀ interp INVARIANCE + Z3 UNSAT CORE)</div>
           <div id="adv-svg-wrap"></div>
         </div>
 
@@ -2237,12 +2240,36 @@ uv run krlaw build-site</pre>
     }
 
     let ADV_DATA = null;
-    let currentAdvTrack = "track4a";
+    let currentAdvTrack = "track4s";
     const ADV_KIND_LABELS = {
+      benchmark_2015: "헌재 2015헌가3 기준점 (위헌)",
+      same_elements_disparity: "동일 구성요건 · 법정형 격차",
+      aggravated_inversion: "가중 구성요건 · 법정형 역전",
+      monotonic_clean: "정상 비례성 대조군 (단조성 ✓)",
       hierarchy_override_review: "위임입법 한계 검토 후보 (O vs P¬p)",
       hierarchy_delegated_clean: "모법 위임 근거 확인 (대조군)",
       dag_acyclicity_verified: "항 단위 비순환(DAG) 위상정렬 증명",
       defeasible_determinism: "우선순위 유일 결정성 증명",
+    };
+
+    const FEATURE_KO = {
+      assault: "폭행",
+      intimidation: "협박",
+      bodilyInjury: "상해",
+      arrestOrConfinement: "체포·감금",
+      propertyDamage: "재물손괴",
+      theft: "절취",
+      linealAscendant: "직계존속",
+      jointTwoOrMore: "2명 이상 공동",
+      mobOrGroupPower: "단체·다중의 위력",
+      dangerousWeapon: "위험한 물건 휴대",
+      victimUnder19: "19세 미만(미성년자=아동·청소년)",
+      victimUnder13: "13세 미만",
+      deceptionOrForce: "위계·위력",
+      sexualIntercourse: "간음",
+      indecentAct: "추행",
+      habitual: "상습성",
+      fiveOrMoreJoint: "5명 이상 공동",
     };
 
     window.openTheoremByUid = function(uid) {
@@ -2282,6 +2309,39 @@ uv run krlaw build-site</pre>
     };
 
     function advTrackSvg(track) {
+      if (track === "track4s") {
+        document.getElementById("adv-svg-label").textContent = "TRACK 4S — INTERPRETATION-INVARIANT (∀ interp) SENTENCING PROPORTIONALITY & Z3 UNSAT CORE MAP";
+        return `
+          <svg viewBox="0 0 760 156" width="100%" style="max-height:165px; display:block;">
+            <rect x="0" y="0" width="760" height="156" rx="10" fill="#faf9f6" stroke="#e7e5e0"/>
+            <!-- Left: Same elements disparity -->
+            <text x="190" y="23" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">① 동일 표지 · 법정형 격차 (2015헌가3 패턴)</text>
+            <rect x="20" y="34" width="340" height="22" rx="4" fill="#eef2ff" stroke="#3730a3"/>
+            <text x="190" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#3730a3">∀ interp, Satisfies(형법§302) ↔ Satisfies(아청법§7⑤)</text>
+            <text x="24" y="76" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" fill="#57534e">형법 §302 (간음)</text>
+            <rect x="130" y="64" width="54" height="16" rx="3" fill="#2563eb"/>
+            <text x="190" y="76" font-family="JetBrains Mono, monospace" font-size="10" fill="#1e40af">1월 ~ 5년 (상한 5년)</text>
+            <text x="24" y="102" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">아청법 §7⑤ (간음)</text>
+            <rect x="184" y="90" width="174" height="16" rx="3" fill="#dc2626"/>
+            <text x="270" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fff">5년 ~ 무기징역 (하한 5년)</text>
+            <text x="190" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">I₂(특별법)=SAT(사문화) · I₃(2015헌가3)=UNSAT</text>
+
+            <line x1="380" y1="16" x2="380" y2="140" stroke="#d6d3cb" stroke-dasharray="4 3"/>
+
+            <!-- Right: Aggravated inversion -->
+            <text x="570" y="23" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">② 가중 표지 · 법정형 전면 역전 (현행 2026)</text>
+            <rect x="400" y="34" width="340" height="22" rx="4" fill="#fef2f2" stroke="#dc2626"/>
+            <text x="570" y="49" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#991b1b">∀ interp, {공동존속폭행} ⊂ {+다중+위험한물건}</text>
+            <text x="404" y="76" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" fill="#57534e">공동존속폭행 (§2②)</text>
+            <rect x="526" y="64" width="198" height="16" rx="3" fill="#dc2626"/>
+            <text x="625" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fff">7년 6개월 / 1,050만원</text>
+            <text x="404" y="102" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" fill="#1e40af">특수존속폭행 (§261)</text>
+            <rect x="526" y="90" width="132" height="16" rx="3" fill="#2563eb"/>
+            <text x="592" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fff">5년 / 1,000만원</text>
+            <text x="665" y="102" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#b91c1c">◀ -2.5년 역전!</text>
+            <text x="570" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b91c1c">존속폭행(-2.5년) · 존속협박(-6월) · 존속상해(-5년)</text>
+          </svg>`;
+      }
       if (track === "track4a") {
         document.getElementById("adv-svg-label").textContent = "TRACK 4A v2 — REAL ACT (O p) vs PRESIDENTIAL DECREE (P ¬p) HIERARCHY AUDIT (ZERO HYPOTHETICALS)";
         return `
@@ -2337,24 +2397,73 @@ uv run krlaw build-site</pre>
         </svg>`;
     }
 
+    function renderSentencingExtras(it) {
+      if (!it.off_a || !it.off_b) return "";
+      const fmtElems = arr => arr.map(f => `<span style="display:inline-block; padding:2px 7px; margin:2px; border-radius:4px; font-size:11px; background:#eef2ff; color:#3730a3; font-weight:600;">${esc(FEATURE_KO[f] || f)}</span>`).join("");
+      const maxScale = Math.max(it.off_a.imprison_max_months, it.off_b.imprison_max_months, 120);
+      const pctA = it.off_a.has_life ? 100 : Math.max(8, Math.round((it.off_a.imprison_max_months / maxScale) * 100));
+      const pctB = it.off_b.has_life ? 100 : Math.max(8, Math.round((it.off_b.imprison_max_months / maxScale) * 100));
+
+      const mapRows = (it.interpretation_map || []).map(row => {
+        const isUnsat = row.verdict === "UNSAT";
+        const corePills = (row.unsat_core || []).map(c =>
+          `<code style="display:inline-block; margin:2px; padding:1px 6px; font-size:10.5px; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; border-radius:4px;">${esc(c)}</code>`
+        ).join("");
+        return `
+          <tr>
+            <td style="font-size:12px; font-weight:600; padding:7px 10px;">${esc(row.label)}<div style="font-size:11px; color:var(--subtle); font-weight:400;">${esc(row.note)}</div></td>
+            <td style="padding:7px 10px; white-space:nowrap;"><span class="badge ${isUnsat ? 'crimson' : 'emerald'}">${esc(row.verdict_ko)}</span></td>
+            <td style="padding:7px 10px;">${isUnsat ? corePills : '<span style="font-size:11.5px; color:var(--emerald);">충돌 없음 (SAT)</span>'}</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;">
+          <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px 12px;">
+            <div style="font-size:11.5px; color:var(--subtle); font-weight:600;">조문 A · ${esc(it.off_a.statute)}</div>
+            <div style="font-size:13px; font-weight:700; margin:2px 0 6px;">${esc(it.off_a.article)}</div>
+            <div style="margin-bottom:6px;">${fmtElems(it.off_a.elements)}</div>
+            <div style="font-size:12px; font-family:'JetBrains Mono',monospace; font-weight:700; color:#1e40af;">${esc(it.off_a.penalty_ko)}</div>
+            <div style="height:8px; background:#e7e5e0; border-radius:4px; margin-top:4px; overflow:hidden;"><div style="height:100%; width:${pctA}%; background:#2563eb;"></div></div>
+          </div>
+          <div style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px 12px;">
+            <div style="font-size:11.5px; color:var(--subtle); font-weight:600;">조문 B · ${esc(it.off_b.statute)}</div>
+            <div style="font-size:13px; font-weight:700; margin:2px 0 6px;">${esc(it.off_b.article)}</div>
+            <div style="margin-bottom:6px;">${fmtElems(it.off_b.elements)}</div>
+            <div style="font-size:12px; font-family:'JetBrains Mono',monospace; font-weight:700; color:${it.status === 'verified_clean' ? '#15803d' : '#b91c1c'};">${esc(it.off_b.penalty_ko)}</div>
+            <div style="height:8px; background:#e7e5e0; border-radius:4px; margin-top:4px; overflow:hidden;"><div style="height:100%; width:${pctB}%; background:${it.status === 'verified_clean' ? '#16a34a' : '#dc2626'};"></div></div>
+          </div>
+        </div>
+        <div style="background:#fff; border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:10px 0 12px;">
+          <div style="background:#f5f3ee; padding:6px 10px; font-size:11px; font-weight:700; color:var(--muted); font-family:'JetBrains Mono',monospace;">▸ Z3 INTERPRETATION MAP &amp; MINIMAL UNSAT CORE (해석 조건부 지도)</div>
+          <table style="width:100%; border-collapse:collapse;">
+            <thead><tr style="background:#faf9f6; border-bottom:1px solid var(--border);"><th style="text-align:left; font-size:11px; padding:6px 10px;">채택 해석 조합</th><th style="text-align:left; font-size:11px; padding:6px 10px;">Z3 판정</th><th style="text-align:left; font-size:11px; padding:6px 10px;">최소 충돌 집합 (Unsat Core)</th></tr></thead>
+            <tbody>${mapRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderAdvancedTrack(track) {
       if (!ADV_DATA) return;
       document.getElementById("adv-svg-wrap").innerHTML = advTrackSvg(track);
       const items = ADV_DATA[track] || [];
       document.getElementById("adv-card-grid").innerHTML = items.map(it => {
-        const isReview = it.status === "review_candidate";
-        const bCls = isReview ? "crimson" : "emerald";
+        const isWarn = it.status === "review_candidate" || it.status === "evaluative_anomaly" || it.status === "benchmark_unconstitutional";
+        const bCls = it.status === "benchmark_unconstitutional" ? "indigo" : isWarn ? "crimson" : "emerald";
         const label = ADV_KIND_LABELS[it.kind] || it.kind;
         const codeHtml = (it.lean_code || "").split("\n").map((ln, i) =>
           `<div class="lean-line"><span class="lean-ln">${i + 1}</span><span class="lean-src">${highlightLeanLine(ln) || " "}</span></div>`
         ).join("");
+        const extraHtml = track === "track4s" ? renderSentencingExtras(it) : "";
         return `
           <div class="adv-item-card">
             <div class="adv-item-head">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <div>
                   <span class="badge ${bCls}">${esc(label)}</span>
-                  <span class="badge indigo" style="margin-left:4px;">${esc(it.statute)}</span>
+                  <span class="badge amber" style="margin-left:4px;">${esc(it.statute)}</span>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
                   <a href="${esc(it.lawgo_url)}" target="_blank" rel="noopener" style="font-size:12px;">법령 원문 ↗</a>
@@ -2363,7 +2472,8 @@ uv run krlaw build-site</pre>
               </div>
               <h4>${esc(it.title)}</h4>
               <p style="font-size:13.5px; color:var(--muted); margin:0 0 8px;">${esc(it.detail)}</p>
-              <div style="font-size:12.5px; color:var(--subtle); background:#fff; padding:8px 12px; border-left:3px solid ${isReview ? '#dc2626' : '#15803d'}; border-radius:4px;">${esc(it.excerpt)}</div>
+              ${extraHtml}
+              <div style="font-size:12.5px; color:var(--subtle); background:#fff; padding:8px 12px; border-left:3px solid ${isWarn ? '#dc2626' : '#15803d'}; border-radius:4px;">${esc(it.excerpt)}</div>
             </div>
             <div class="lean-ide">
               <div class="lean-ide-bar">
@@ -2405,14 +2515,15 @@ uv run krlaw build-site</pre>
         const advRes = await fetch("data_advanced.json");
         if (advRes.ok) {
           ADV_DATA = await advRes.json();
-          for (const list of [ADV_DATA.track4a || [], ADV_DATA.track4c || []]) {
+          for (const list of [ADV_DATA.track4s || [], ADV_DATA.track4a || [], ADV_DATA.track4c || []]) {
             for (const it of list) {
               if (it.uid) ALL_BY_UID[it.uid] = it;
             }
           }
+          document.getElementById("adv-cnt-4s").textContent = (ADV_DATA.track4s || []).length;
           document.getElementById("adv-cnt-4a").textContent = (ADV_DATA.track4a || []).length;
           document.getElementById("adv-cnt-4c").textContent = (ADV_DATA.track4c || []).length;
-          selectAdvTrack("track4a");
+          selectAdvTrack("track4s");
         }
       } catch (e) {
         console.warn("Advanced v2 data skipped:", e);

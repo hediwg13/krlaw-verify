@@ -349,7 +349,7 @@ def build_advanced_site_data(
     lean_adv_dir: Path,
     out_dir: Path,
 ) -> Path:
-    """Compile Phase 4 v2 (Track 4A Real Act-vs-Decree Hierarchy & Track 4C Paragraph-Level Tarjan SCC DAG) into docs/data_advanced.json."""
+    """Compile Phase 4 v2 (Track 4S Sentencing Balance, 4A Real Act-vs-Decree Hierarchy, 4C Paragraph-Level Tarjan SCC DAG) into docs/data_advanced.json."""
     out_dir.mkdir(parents=True, exist_ok=True)
 
     def _load_obj(path: Path) -> dict[str, Any]:
@@ -357,9 +357,11 @@ def build_advanced_site_data(
             return {"summary": {}, "items": []}
         return json.loads(path.read_text(encoding="utf-8"))
 
+    r4s = _load_obj(reports_dir / "phase4s_sentencing.json")
     r4a = _load_obj(reports_dir / "phase4a_deontic.json")
     r4c = _load_obj(reports_dir / "phase4c_defeasible.json")
 
+    lean_4s = _extract_lean_theorems(lean_adv_dir / "Phase4dSentencing.lean", max_len=2400)
     lean_4a = _extract_lean_theorems(lean_adv_dir / "Phase4aDeontic.lean", max_len=2400)
     lean_4c = _extract_lean_theorems(lean_adv_dir / "Phase4cDefeasible.lean", max_len=2400)
 
@@ -369,23 +371,32 @@ def build_advanced_site_data(
             cp = dict(it)
             if not cp.get("lawgo_url"):
                 cp["lawgo_url"] = _lawgo_url(it.get("statute", ""))
-            cp["lean_code"] = lmap.get(it.get("theorem", ""), "")
+            primary = lmap.get(it.get("theorem", ""), "")
+            comp = lmap.get(it.get("companion_theorem", ""), "") if it.get("companion_theorem") else ""
+            cp["lean_code"] = (primary + "\n\n" + comp).strip() if comp else primary
             out.append(cp)
         return out
 
+    items_4s = _attach(r4s.get("items", []), lean_4s)
     items_4a = _attach(r4a.get("items", r4a.get("findings", [])), lean_4a)
     items_4c = _attach(r4c.get("items", r4c.get("findings", [])), lean_4c)
+
+    s4s = r4s.get("summary", {})
+    total_thms = s4s.get("total_theorems", len(items_4s)) + len(items_4a) + len(items_4c)
 
     payload = {
         "meta": {
             "version": "v2",
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "lean_version": "4.36.0",
-            "total_theorems": len(items_4a) + len(items_4c),
+            "total_cases": len(items_4s) + len(items_4a) + len(items_4c),
+            "total_theorems": total_thms,
             "sorry_count": 0,
+            "summary_4s": s4s,
             "summary_4a": r4a.get("summary", {}),
             "summary_4c": r4c.get("summary", {}),
         },
+        "track4s": items_4s,
         "track4a": items_4a,
         "track4c": items_4c,
     }

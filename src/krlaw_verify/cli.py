@@ -48,7 +48,7 @@ from krlaw_verify.report.phase2_reporter import write_phase2_report
 from krlaw_verify.report.phase3_reporter import write_phase3_report
 from krlaw_verify.advanced.defeasible import run_phase4c_defeasible
 from krlaw_verify.advanced.deontic import run_phase4a_deontic
-from krlaw_verify.advanced.state_machine import run_phase4b_state_machine
+from krlaw_verify.advanced.sentencing import run_phase4s_sentencing
 from krlaw_verify.report.site_builder import build_advanced_site_data, build_site_data
 
 app = typer.Typer(help="KR-Law Formal Verification CLI (Python AST + Lean 4)")
@@ -494,7 +494,11 @@ def phase4(
     db_path: Path = typer.Option(Path("data/db/krlaw.sqlite"), help="SQLite DB path"),
     lean_root: Path = typer.Option(Path("lean"), help="Lean 4 project directory"),
 ) -> None:
-    """Run Phase 4 v2 Research-Grade Verification: Track 4A v2 (Real Act-vs-Decree Hierarchy) & Track 4C v2 (Paragraph-Level Tarjan SCC Acyclicity)."""
+    """Run Phase 4 v2 Research-Grade Verification: 4S (Sentencing Balance ∀ interp + Z3 Unsat Core), 4A v2 (Real Act-vs-Decree Hierarchy), 4C v2 (Paragraph-Level Tarjan SCC)."""
+    console.print("[bold cyan][4S] Running Sentencing Proportionality (∀ interp + Z3 Unsat Core) verification (KrLaw.Generated.Advanced.Phase4dSentencing)...[/]")
+    r4s = run_phase4s_sentencing(lean_root, Path("reports/phase4s_sentencing.json"))
+    console.print("[bold green]Track 4S PASSED (zero sorry):[/]", r4s["summary"])
+
     console.print("[bold cyan][4A v2] Running Real-Statute Hierarchy & Deontic Override Audit (KrLaw.Generated.Advanced.Phase4aDeontic)...[/]")
     r4a = run_phase4a_deontic(lean_root, Path("reports/phase4a_deontic.json"), db_path=db_path)
     console.print("[bold green]Track 4A v2 PASSED (zero sorry):[/]", r4a["summary"])
@@ -503,7 +507,7 @@ def phase4(
     r4c = run_phase4c_defeasible(db_path, lean_root, Path("reports/phase4c_defeasible.json"))
     console.print("[bold green]Track 4C v2 PASSED (zero sorry):[/]", r4c["summary"])
 
-    tot = r4a["summary"]["total_theorems"] + r4c["summary"]["total_theorems"]
+    tot = r4s["summary"]["total_theorems"] + r4a["summary"]["total_theorems"] + r4c["summary"]["total_theorems"]
     console.print(f"[bold green]=== PHASE 4 v2 COMPLETE: {tot} / {tot} Lean 4 theorems PASSED (0 sorry) ===[/]")
 
 
