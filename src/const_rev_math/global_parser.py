@@ -77,6 +77,83 @@ FORMALIZED_CONSTITUTIVE_CHAIN_UNITS: dict[str, list[str]] = {
 }
 
 
+# =========================================================================
+# 2b. Full-Constitution (130 Articles / 314 Units) X -> Y Norm Mapping
+# =========================================================================
+
+X_TARGET_SETS: list[dict[str, str]] = [
+    {"id": "X_Sovereign",     "label": "⟨국민·국가, 헌정 기본질서⟩",      "range": "제1~9조 (총강)"},
+    {"id": "X_Liberty",       "label": "⟨국가, 자유권·신체·표현 제한⟩",   "range": "제10~23조 (자유권)"},
+    {"id": "X_Political",     "label": "⟨국민·국가, 참정·재판·국가배상⟩", "range": "제24~30조 (청구권)"},
+    {"id": "X_Social",        "label": "⟨국가·국민, 사회권·가족·제한한계⟩","range": "제31~39조 (사회·의무)"},
+    {"id": "X_Assembly",      "label": "⟨국회, 입법·예산·국정통제·탄핵⟩", "range": "제40~65조 (국회)"},
+    {"id": "X_Executive",     "label": "⟨대통령·행정부, 행정·명령·외교⟩", "range": "제66~100조 (정부)"},
+    {"id": "X_Judiciary",     "label": "⟨법원·대법원, 사법·재판·규범심사⟩","range": "제101~110조 (법원)"},
+    {"id": "X_ConstCourt",    "label": "⟨헌법재판소, 위헌·탄핵·정당해산⟩", "range": "제111~113조 (헌재)"},
+    {"id": "X_ElectionLocal", "label": "⟨선관위·지자체, 선거·지방자치⟩",   "range": "제114~118조 (선거·자치)"},
+    {"id": "X_EconAmend",     "label": "⟨국가·국회·국민, 경제·헌법개정⟩", "range": "제119~130조 (경제·개헌)"},
+]
+
+Y_RESULT_SETS: list[dict[str, str]] = [
+    {"id": "Y_Forbidden",    "label": "금지 / 위헌 (Forbidden)",      "color": "#dc2626", "bg": "#fef2f2"},
+    {"id": "Y_Permitted",    "label": "허용 / 권리보장 (Permitted)",  "color": "#16a34a", "bg": "#f0fdf4"},
+    {"id": "Y_Obligatory",   "label": "의무 / 책무 (Obligatory)",     "color": "#4f46e5", "bg": "#eef2ff"},
+    {"id": "Y_Constitutive", "label": "권한·기관 구성 (Constitutive)","color": "#0d9488", "bg": "#f0fdfa"},
+    {"id": "Y_Valid",        "label": "절차·효력 성립 (Valid)",       "color": "#d97706", "bg": "#fffbeb"},
+    {"id": "Y_Delegated",    "label": "법률 위임 · 빈칸 (Delegated)", "color": "#57534e", "bg": "#f5f3ee"},
+    {"id": "Y_Declarative",  "label": "헌정 선언 · 목표 (Declarative)","color": "#15803d", "bg": "#dcfce7"},
+]
+
+_X_LABEL_MAP = {x["id"]: x["label"] for x in X_TARGET_SETS}
+_Y_LABEL_MAP = {y["id"]: y["label"] for y in Y_RESULT_SETS}
+
+
+def _map_article_to_x(art_num: int) -> str:
+    if art_num <= 9:
+        return "X_Sovereign"
+    if art_num <= 23:
+        return "X_Liberty"
+    if art_num <= 30:
+        return "X_Political"
+    if art_num <= 39:
+        return "X_Social"
+    if art_num <= 65:
+        return "X_Assembly"
+    if art_num <= 100:
+        return "X_Executive"
+    if art_num <= 110:
+        return "X_Judiciary"
+    if art_num <= 113:
+        return "X_ConstCourt"
+    if art_num <= 118:
+        return "X_ElectionLocal"
+    return "X_EconAmend"
+
+
+def _map_unit_to_y(kind: str, text: str) -> str:
+    if kind == "declarative":
+        return "Y_Declarative"
+    if kind == "constitutive":
+        return "Y_Constitutive"
+    if kind == "procedural":
+        return "Y_Valid"
+    if kind == "delegation":
+        return "Y_Delegated"
+    # Regulative fine-grained deontic split: Forbidden vs Obligatory vs Permitted
+    if re.search(r"(아니한다|아니된다|금지|침해할 수 없다|받지 아니|처벌받지|불리한 처우를 받지|인정되지 아니)", text):
+        return "Y_Forbidden"
+    if re.search(r"(의무를 진다|하여야 한다|준수하여야|성실히 수행)", text):
+        return "Y_Obligatory"
+    return "Y_Permitted"
+
+
+def _extract_cond_hint(text: str) -> str:
+    m = re.search(r"(.{4,36}?(?:때에는|경우에는|한하여|의하여|아니하고는|범위 안에서|얻어))", text)
+    if m:
+        return m.group(1).strip()
+    return "일반 적용 (조건 충족 시)"
+
+
 def _clean_md(text: str) -> str:
     """Unescape markdown backslash escapes (e.g. `1\\.` -> `1.`) and normalize whitespace."""
     return re.sub(r"\\([.\-*_()])", r"\1", text).strip()
@@ -197,10 +274,13 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
 
     for a in raw_articles:
         art_no = a["article"]
+        art_num = int(re.search(r"\d+", art_no).group(0))
+        x_id = _map_article_to_x(art_num)
         chap = a["chapter"]
         for u in a["units"]:
             uid = f"{art_no}{u['para']}" if u["para"] != "본문" else art_no
             k = classify_unit_kind(art_no, u["para"], u["text"])
+            y_id = _map_unit_to_y(k, u["text"])
             kind_counts[k] += 1
             chap_counts[chap][k] += 1
 
@@ -222,6 +302,11 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
                     "chapter": chap,
                     "line_no": u["line_no"],
                     "kind": k,
+                    "x_id": x_id,
+                    "x_label": _X_LABEL_MAP[x_id],
+                    "y_id": y_id,
+                    "y_label": _Y_LABEL_MAP[y_id],
+                    "cond_hint": _extract_cond_hint(u["text"]),
                     "formalized_global": bool(all_syms),
                     "formalization_status": form_status,
                     "lean_symbols": all_syms,
@@ -266,6 +351,34 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
             }
         )
 
+    # Full 130-Article / 314-Unit X -> Y edge matrix (100% coverage!)
+    xy_units: dict[tuple[str, str], list[str]] = defaultdict(list)
+    x_counts: Counter[str] = Counter()
+    y_counts: Counter[str] = Counter()
+    for u in units_flat:
+        xy_units[(u["x_id"], u["y_id"])].append(u["id"])
+        x_counts[u["x_id"]] += 1
+        y_counts[u["y_id"]] += 1
+
+    full_map_edges = [
+        {
+            "x_id": xid,
+            "y_id": yid,
+            "count": len(uids),
+            "sample_units": uids[:6],
+            "articles": sorted({re.match(r"제\d+조", s).group(0) for s in uids}, key=lambda a: int(re.search(r"\d+", a).group(0))),
+        }
+        for (xid, yid), uids in sorted(xy_units.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    ]
+
+    full_constitution_map = {
+        "x_sets": [{**x, "unit_count": x_counts[x["id"]]} for x in X_TARGET_SETS],
+        "y_sets": [{**y, "unit_count": y_counts[y["id"]]} for y in Y_RESULT_SETS],
+        "edges": full_map_edges,
+        "total_mapped_units": len(units_flat),
+        "total_mapped_articles": len(raw_articles),
+    }
+
     return {
         "total_articles": len(raw_articles),
         "total_paragraphs": len(units_flat),
@@ -278,6 +391,7 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
         "rubric": CLASSIFICATION_RUBRIC,
         "by_chapter": {ch: dict(cnt) for ch, cnt in chap_counts.items()},
         "articles_map": articles_map,
+        "full_norm_map": full_constitution_map,
         "paragraphs": units_flat,
     }
 
@@ -790,4 +904,261 @@ SYMBOLIC_THEOREMS_CATALOG: list[dict[str, str]] = [
         "meaning_kr": "임의의 유한 조항 공간과 단조 귀결에 대해 필요조항=모든 커널의 교집합, 최소 적중 집합=나머지 집합의 여집합 쌍대성을 한 번에 일반 증명.",
     },
 ]
+
+
+# =========================================================================
+# 5. 12 Iconic Korean Constitutional Court Landmark Decisions
+#    Mirrors `lean/ConstRevMath/CaseProofs.lean` 1:1 (Pure First-Order Fitch Proofs)
+# =========================================================================
+
+ICONIC_12_CASES: list[dict[str, Any]] = [
+    {
+        "caseNo": "2016헌나1",
+        "date": "2017-03-10",
+        "name": "박근혜 대통령 탄핵심판",
+        "article_ref": "헌법 제65조① · 제111조①(2)",
+        "verdict_type": "unconst",
+        "holding_kr": "인용 (파면 · 전원일치)",
+        "lean_thm": "thm_case_2016heonna1",
+        "final_prop": "ImpeachRemove(c)",
+        "axioms": [
+            {"tag": "C1 [제65조① · 판례]", "formula": "∀x,  ImpeachRemove(x)  ↔  (LawViolation(x) ∧ GraveViolation(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "LawViolation(c)", "rule": "인정 사실 — 비선실세 국정개입 허용·권한남용 등 헌법·법률 위배"},
+            {"n": 2, "formula": "GraveViolation(c)", "rule": "인정 사실 — 대의민주제·법치주의 훼손 및 국민 신임 배반의 중대성"},
+            {"n": 3, "formula": "LawViolation(c) ∧ GraveViolation(c)", "rule": "∧-Intro (1, 2)"},
+            {"n": 4, "formula": "(LawViolation(c) ∧ GraveViolation(c)) → ImpeachRemove(c)", "rule": "∀-Elim, ↔-Elim (C1, x := c)"},
+            {"n": 5, "formula": "∴  ImpeachRemove(c)   [파면 인용]", "rule": "Modus Ponens (3, 4) · Lean 4: thm_case_2016heonna1", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2004헌나1",
+        "date": "2004-05-14",
+        "name": "노무현 대통령 탄핵심판",
+        "article_ref": "헌법 제65조① · 제111조①(2)",
+        "verdict_type": "const",
+        "holding_kr": "기각 (파면 불인정)",
+        "lean_thm": "thm_case_2004heonna1",
+        "final_prop": "¬ImpeachRemove(c)",
+        "axioms": [
+            {"tag": "C1 [제65조① · 판례]", "formula": "∀x,  ImpeachRemove(x)  ↔  (LawViolation(x) ∧ GraveViolation(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "¬GraveViolation(c)", "rule": "인정 사실 — 선거중립의무 등 일부 법 위배는 있으나 파면을 정당화할 중대성 결여"},
+            {"n": 2, "formula": "ImpeachRemove(c) → (LawViolation(c) ∧ GraveViolation(c))", "rule": "∀-Elim, ↔-Elim (C1, x := c)"},
+            {"n": 3, "formula": "ImpeachRemove(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+            {"n": 4, "formula": "GraveViolation(c)", "rule": "Modus Ponens (2, 3) + ∧-Elim"},
+            {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+            {"n": 6, "formula": "∴  ¬ImpeachRemove(c)   [탄핵 기각]", "rule": "Modus Tollens (3–5) · Lean 4: thm_case_2004heonna1", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2013헌다1",
+        "date": "2014-12-19",
+        "name": "통합진보당 정당해산심판",
+        "article_ref": "헌법 제8조④ · 제111조①(3)",
+        "verdict_type": "unconst",
+        "holding_kr": "인용 (정당해산 · 8:1)",
+        "lean_thm": "thm_case_2013heonda1",
+        "final_prop": "DissolveParty(c)",
+        "axioms": [
+            {"tag": "C2 [제8조④ · 판례]", "formula": "∀x,  (AgainstBasicOrder(x) ∧ ConcreteDanger(x) ∧ LastResort(x))  →  DissolveParty(x)"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "AgainstBasicOrder(c)", "rule": "인정 사실 — 목적·활동이 민주적 기본질서에 위배"},
+            {"n": 2, "formula": "ConcreteDanger(c)", "rule": "인정 사실 — 실질적 해악을 끼칠 구체적 위험성 인정"},
+            {"n": 3, "formula": "LastResort(c)", "rule": "인정 사실 — 정당해산 외 덜 침해적인 대안 부재 (비례성 충족)"},
+            {"n": 4, "formula": "AgainstBasicOrder(c) ∧ ConcreteDanger(c) ∧ LastResort(c)", "rule": "∧-Intro (1, 2, 3)"},
+            {"n": 5, "formula": "(AgainstBasicOrder(c) ∧ ConcreteDanger(c) ∧ LastResort(c)) → DissolveParty(c)", "rule": "∀-Elim (C2, x := c)"},
+            {"n": 6, "formula": "∴  DissolveParty(c)   [정당해산 인용]", "rule": "Modus Ponens (4, 5) · Lean 4: thm_case_2013heonda1", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2004헌마554",
+        "date": "2004-10-21",
+        "name": "신행정수도건설특별법 위헌확인",
+        "article_ref": "헌법 제130조① · ②",
+        "verdict_type": "unconst",
+        "holding_kr": "위헌 (8:1 · 관습헌법)",
+        "lean_thm": "thm_case_2004heonma554",
+        "final_prop": "Unconstitutional(c)",
+        "axioms": [
+            {"tag": "C3 [제130조①·②]", "formula": "∀x,  (ConstMatter(x) ∧ ¬AmendProcedure(x))  →  Unconstitutional(x)"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "ConstMatter(c)", "rule": "인정 사실 — 대한민국 수도가 서울이라는 점은 관습헌법 사항"},
+            {"n": 2, "formula": "¬AmendProcedure(c)", "rule": "인정 사실 — 제130조 헌법개정 절차(국회 2/3·국민투표) 없이 일반 법률로 변경"},
+            {"n": 3, "formula": "ConstMatter(c) ∧ ¬AmendProcedure(c)", "rule": "∧-Intro (1, 2)"},
+            {"n": 4, "formula": "(ConstMatter(c) ∧ ¬AmendProcedure(c)) → Unconstitutional(c)", "rule": "∀-Elim (C3, x := c)"},
+            {"n": 5, "formula": "∴  Unconstitutional(c)   [위헌]", "rule": "Modus Ponens (3, 4) · Lean 4: thm_case_2004heonma554", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2001헌가9",
+        "date": "2005-02-03",
+        "name": "호주제 헌법불합치 사건",
+        "article_ref": "헌법 제36조①",
+        "verdict_type": "unconst",
+        "holding_kr": "헌법불합치 (6:3)",
+        "lean_thm": "thm_case_2001heonga9",
+        "final_prop": "Unconstitutional(c)",
+        "axioms": [
+            {"tag": "C4 [제36조①]", "formula": "∀x,  (FamilyLaw(x) ∧ (¬IndivDignity(x) ∨ ¬GenderEquality(x)))  →  Unconstitutional(x)"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "FamilyLaw(c)", "rule": "인정 사실 — 민법 호주제(제778조·제781조① 등)는 가족생활 규율 법률"},
+            {"n": 2, "formula": "¬GenderEquality(c)", "rule": "인정 사실 — 남성 우위 호주 승계·부계 혈통 강제는 양성평등 위배"},
+            {"n": 3, "formula": "¬IndivDignity(c) ∨ ¬GenderEquality(c)", "rule": "∨-Intro (2)"},
+            {"n": 4, "formula": "FamilyLaw(c) ∧ (¬IndivDignity(c) ∨ ¬GenderEquality(c))", "rule": "∧-Intro (1, 3)"},
+            {"n": 5, "formula": "∴  Unconstitutional(c)   [헌법불합치]", "rule": "∀-Elim + Modus Ponens (C4, 4) · Lean 4: thm_case_2001heonga9", "final": True},
+        ],
+    },
+    {
+        "caseNo": "93헌가13",
+        "date": "1996-10-04",
+        "name": "영화 사전검열 사건",
+        "article_ref": "헌법 제21조②",
+        "verdict_type": "unconst",
+        "holding_kr": "위헌 (전원일치)",
+        "lean_thm": "thm_case_93heonga13",
+        "final_prop": "Unconstitutional(c)",
+        "axioms": [
+            {"tag": "C5a [제21조②]", "formula": "∀x,  Censorship(x)  →  Unconstitutional(x)"},
+            {"tag": "C5b [93헌가13]", "formula": "∀x,  (Prot(x) ∧ Sub(x) ∧ Admin(x) ∧ Ban(x) ∧ Enf(x))  ↔  Censorship(x)"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "Prot(c) ∧ Sub(c) ∧ Admin(c) ∧ Ban(c) ∧ Enf(c)", "rule": "인정 사실 — 영화 표현 보호·사전 제출·공연윤리위(행정권)·미심의 금지·강제수단 모두 충족"},
+            {"n": 2, "formula": "Censorship(c)", "rule": "∀-Elim, ↔-Elim + Modus Ponens (C5b, 1)"},
+            {"n": 3, "formula": "Censorship(c) → Unconstitutional(c)", "rule": "∀-Elim (C5a, x := c)"},
+            {"n": 4, "formula": "∴  Unconstitutional(c)   [위헌]", "rule": "Modus Ponens (2, 3) · Lean 4: thm_case_93heonga13", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2008헌바157",
+        "date": "2010-12-28",
+        "name": "미네르바 사건 ('공익을 해할 목적')",
+        "article_ref": "헌법 제12조① · 제13조①",
+        "verdict_type": "unconst",
+        "holding_kr": "위헌 (7:2 · 명확성)",
+        "lean_thm": "thm_case_2008heonba157",
+        "final_prop": "Unconstitutional(c)",
+        "axioms": [
+            {"tag": "C6 [제12①·13①]", "formula": "∀x,  (Statute(x) ∧ ¬(Foresee(x) ∧ Judge(x) ∧ NoArb(x)))  →  Unconstitutional(x)"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "Statute(c)", "rule": "인정 사실 — 구 전기통신기본법 제47조① 형사처벌 조항"},
+            {"n": 2, "formula": "¬Foresee(c)", "rule": "인정 사실 — '공익을 해할 목적'이 지나치게 추상·불명확해 일반인 예견 불가"},
+            {"n": 3, "formula": "¬(Foresee(c) ∧ Judge(c) ∧ NoArb(c))", "rule": "∧-Elim + ¬-Intro (2)"},
+            {"n": 4, "formula": "Statute(c) ∧ ¬(Foresee(c) ∧ Judge(c) ∧ NoArb(c))", "rule": "∧-Intro (1, 3)"},
+            {"n": 5, "formula": "∴  Unconstitutional(c)   [위헌]", "rule": "∀-Elim + Modus Ponens (C6, 4) · Lean 4: thm_case_2008heonba157", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2010헌마47",
+        "date": "2012-08-23",
+        "name": "인터넷 실명제 (본인확인제) 사건",
+        "article_ref": "헌법 제37조②",
+        "verdict_type": "unconst",
+        "holding_kr": "위헌 (전원일치 · 과잉금지)",
+        "lean_thm": "thm_case_2010heonma47",
+        "final_prop": "¬Constitutional(c)",
+        "axioms": [
+            {"tag": "C7a [제37조② 필요조건]", "formula": "∀x,  Constitutional(x)  →  (Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "¬Min(c)", "rule": "인정 사실 — 게시물 삭제·차단 등 덜 제한적 대안이 존재함에도 일률적 본인확인 강제"},
+            {"n": 2, "formula": "Constitutional(c) → (Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim (C7a, x := c)"},
+            {"n": 3, "formula": "Constitutional(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+            {"n": 4, "formula": "Min(c)", "rule": "Modus Ponens (2, 3) + ∧-Elim"},
+            {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+            {"n": 6, "formula": "∴  ¬Constitutional(c)   [위헌]", "rule": "Modus Tollens (3–5) · Lean 4: thm_case_2010heonma47", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2009헌바17",
+        "date": "2015-02-26",
+        "name": "형법 제241조 간통죄 폐지 사건",
+        "article_ref": "헌법 제37조②",
+        "verdict_type": "unconst",
+        "holding_kr": "위헌 (7:2 · 과잉금지)",
+        "lean_thm": "thm_case_2009heonba17",
+        "final_prop": "¬Constitutional(c)",
+        "axioms": [
+            {"tag": "C7a [제37조② 필요조건]", "formula": "∀x,  Constitutional(x)  →  (Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "¬Suit(c)", "rule": "인정 사실 — 형사처벌이 혼인·가정 보호에 실효적 수단으로 기능하지 못함 (수단 적합성 결여)"},
+            {"n": 2, "formula": "Constitutional(c) → (Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim (C7a, x := c)"},
+            {"n": 3, "formula": "Constitutional(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+            {"n": 4, "formula": "Suit(c)", "rule": "Modus Ponens (2, 3) + ∧-Elim"},
+            {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+            {"n": 6, "formula": "∴  ¬Constitutional(c)   [위헌]", "rule": "Modus Tollens (3–5) · Lean 4: thm_case_2009heonba17", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2015헌마236",
+        "date": "2016-07-28",
+        "name": "김영란법 (부정청탁금지법) 합헌 사건",
+        "article_ref": "헌법 제37조②",
+        "verdict_type": "const",
+        "holding_kr": "합헌 (7:2 / 5:4)",
+        "lean_thm": "thm_case_2015heonma236",
+        "final_prop": "¬Art37_2_Breach(c)",
+        "axioms": [
+            {"tag": "C7b [제37조② 위반 정의]", "formula": "∀x,  Art37_2_Breach(x)  ↔  ¬(Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c)", "rule": "인정 사실 — 부패 근절·공정성 확보 목적, 적합성·최소성·균형성 및 법률유보 모두 충족"},
+            {"n": 2, "formula": "Art37_2_Breach(c) → ¬(Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim, ↔-Elim (C7b, x := c)"},
+            {"n": 3, "formula": "Art37_2_Breach(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+            {"n": 4, "formula": "¬(Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "Modus Ponens (2, 3)"},
+            {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+            {"n": 6, "formula": "∴  ¬Art37_2_Breach(c)   [합헌]", "rule": "Modus Tollens (3–5) · Lean 4: thm_case_2015heonma236", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2011헌바379",
+        "date": "2018-06-28",
+        "name": "양심적 병역거부 대체복무제 미규정 사건",
+        "article_ref": "헌법 제19조 · 제37조②",
+        "verdict_type": "unconst",
+        "holding_kr": "헌법불합치 (6:3)",
+        "lean_thm": "thm_case_2011heonba379",
+        "final_prop": "¬Constitutional(c)",
+        "axioms": [
+            {"tag": "C7a [제37조② 필요조건]", "formula": "∀x,  Constitutional(x)  →  (Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "¬Min(c)", "rule": "인정 사실 — 대체복무제를 전혀 규정하지 않은 채 형사처벌 일변도는 침해 최소성 위배"},
+            {"n": 2, "formula": "Constitutional(c) → (Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim (C7a, x := c)"},
+            {"n": 3, "formula": "Constitutional(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+            {"n": 4, "formula": "Min(c)", "rule": "Modus Ponens (2, 3) + ∧-Elim"},
+            {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+            {"n": 6, "formula": "∴  ¬Constitutional(c)   [헌법불합치]", "rule": "Modus Tollens (3–5) · Lean 4: thm_case_2011heonba379", "final": True},
+        ],
+    },
+    {
+        "caseNo": "2017헌바127",
+        "date": "2019-04-11",
+        "name": "형법 낙태죄 사건",
+        "article_ref": "헌법 제10조 · 제37조②",
+        "verdict_type": "unconst",
+        "holding_kr": "헌법불합치 (7:2)",
+        "lean_thm": "thm_case_2017heonba127",
+        "final_prop": "¬Constitutional(c)",
+        "axioms": [
+            {"tag": "C7a [제37조② 필요조건]", "formula": "∀x,  Constitutional(x)  →  (Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+        ],
+        "steps": [
+            {"n": 1, "formula": "¬Min(c)", "rule": "인정 사실 — 임신 기간·사회경제적 사유 구분 없는 전면적·일률적 형사처벌은 침해 최소성 위배"},
+            {"n": 2, "formula": "Constitutional(c) → (Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim (C7a, x := c)"},
+            {"n": 3, "formula": "Constitutional(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+            {"n": 4, "formula": "Min(c)", "rule": "Modus Ponens (2, 3) + ∧-Elim"},
+            {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+            {"n": 6, "formula": "∴  ¬Constitutional(c)   [헌법불합치]", "rule": "Modus Tollens (3–5) · Lean 4: thm_case_2017heonba127", "final": True},
+        ],
+    },
+]
+
 

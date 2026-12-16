@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONST-REV-MATH — 헌법 규범 대응 지도 (X × C ⇀ Y) &amp; 24건 판례 1차 논리 형식 증명 (Lean 4)</title>
-  <meta name="description" content="대한민국 헌법 130조(314항·호)의 집합(X·C·Y)과 규범 대응 지도를 인터랙티브 SVG 그래픽으로 시각화하고, 형식화된 헌법 명제로부터 24건 개별 헌재 판례의 위헌·합헌 결정을 1차 술어논리 자연연역(Modus Ponens / Modus Tollens)과 Lean 4(0 sorry, 0 axiom)로 증명한 대시보드" />
+  <title>CONST-REV-MATH — 헌법 130조 규범 대응 지도 (X × C ⇀ Y) &amp; 12대 핵심 판례 형식 증명</title>
+  <meta name="description" content="대한민국 헌법 전문 130조(314항·호)의 대상 집합 X, 결과 집합 Y, 그리고 대응으로서의 규범 지도와 12대 핵심 헌재 판례의 1차 논리 자연연역(Lean 4) 형식 증명" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8f7f3;
@@ -18,14 +18,14 @@
       --border: #e7e5e0;
       --crimson: #b91c1c;
       --crimson-soft: #fef2f2;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
       --emerald: #15803d;
       --emerald-soft: #f0fdf4;
       --indigo: #3730a3;
       --indigo-soft: #eef2ff;
       --teal: #0f766e;
       --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
       --code-bg: #111318;
       --radius: 12px;
       --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.04);
@@ -37,183 +37,116 @@
       background: var(--bg);
       color: var(--ink);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--indigo); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85em;
-      background: #f1efe9;
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    code { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; background: #f1efe9; padding: 1px 5px; border-radius: 4px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(248, 247, 243, 0.94);
-      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 247, 243, 0.94); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-    .brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      font-size: 13.5px;
-      letter-spacing: 0.04em;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      white-space: nowrap;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+    .brand { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; gap: 9px; }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
-    .nav-links { display: flex; gap: 15px; font-size: 12.5px; font-weight: 500; color: var(--muted); overflow-x: auto; white-space: nowrap; }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; font-weight: 600; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-    .hero { padding: 44px 0 32px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 38px 0 28px; border-bottom: 1px solid var(--border); }
     .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.2px;
-      font-weight: 600;
-      color: var(--teal);
-      background: var(--teal-soft);
-      border: 1px solid #99f6e4;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.2px; font-weight: 600;
+      color: var(--teal); background: var(--teal-soft); border: 1px solid #99f6e4;
+      padding: 3px 11px; border-radius: 999px; margin-bottom: 12px;
     }
-    h1 {
-      font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: clamp(24px, 3.5vw, 37px);
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
-    }
-    .hero-lead { font-size: 14.8px; color: var(--muted); max-width: 920px; margin: 0 0 16px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.7px; color: var(--subtle); margin-bottom: 18px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px;
-      font-size: 13.3px; font-weight: 600; border: 1px solid var(--border); background: var(--paper); color: var(--ink); cursor: pointer;
-    }
-    .btn:hover { text-decoration: none; border-color: #a8a29e; }
-    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn-primary:hover { background: #292524; }
+    h1 { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(24px, 3.4vw, 35px); font-weight: 900; line-height: 1.24; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .hero-lead { font-size: 14.6px; color: var(--muted); margin: 0; max-width: 820px; }
 
     #load-error {
-      display: none; margin: 18px 0; padding: 14px 18px; border-radius: 10px;
+      display: none; margin: 16px 0; padding: 14px 18px; border-radius: 10px;
       background: var(--crimson-soft); border: 1px solid #fca5a5; color: var(--crimson); font-weight: 600; font-size: 13.5px;
     }
 
-    section { padding: 46px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: none; }
-    .sec-label { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); margin-bottom: 6px; }
-    h2 { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(20px, 2.5vw, 27px); font-weight: 700; margin: 0 0 10px; letter-spacing: -0.015em; }
-    .sec-desc { color: var(--muted); max-width: 920px; margin: 0 0 20px; font-size: 14px; }
+    .sec-label { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+    h2 { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(20px, 2.5vw, 26px); font-weight: 700; margin: 0 0 18px; letter-spacing: -0.015em; }
 
-    .card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
-    .card h3 { font-family: 'Noto Serif KR', Georgia, serif; font-size: 16.5px; margin: 6px 0 8px; line-height: 1.38; }
-    .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 820px) { .split-2 { grid-template-columns: 1fr; } }
 
     .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.8px; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
     .badge.crimson { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
-    .badge.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
     .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #bbf7d0; }
     .badge.indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #c7d2fe; }
     .badge.teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
     .badge.muted { background: #f5f3ee; color: var(--muted); border: 1px solid var(--border); }
 
-    /* Interactive SVG Correspondence Map & Organ Graph */
+    .set-pill-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .set-chip {
+      font-size: 11.8px; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: #faf9f6; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .set-chip:hover { border-color: var(--indigo); }
+    .set-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .set-chip .cnt { font-family: 'JetBrains Mono', monospace; font-size: 10.6px; opacity: 0.75; }
+
+    /* Full 130-Article SVG Bipartite Ribbon Map */
     .svg-stage {
-      background: #fcfbf9;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      overflow-x: auto;
-      box-shadow: var(--shadow);
+      background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; overflow-x: auto; box-shadow: var(--shadow); margin-bottom: 16px;
     }
-    .svg-stage svg { display: block; width: 100%; min-width: 920px; height: auto; }
-    .map-node { cursor: pointer; transition: opacity 0.18s ease; }
+    .svg-stage svg { display: block; width: 100%; min-width: 860px; height: auto; }
+    .map-node { cursor: pointer; transition: opacity 0.16s ease; }
     .map-node.dimmed { opacity: 0.22; }
-    .map-edge { fill: none; transition: opacity 0.18s ease, stroke-width 0.18s ease; }
-    .map-edge.dimmed { opacity: 0.08; }
-    .map-edge.active { stroke-width: 3.2; opacity: 1; }
-    .map-inspector {
-      margin-top: 14px;
-      padding: 14px 18px;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--indigo);
-      border-radius: 10px;
-      font-size: 13px;
-    }
+    .map-ribbon { fill: none; cursor: pointer; transition: opacity 0.16s ease; }
+    .map-ribbon.dimmed { opacity: 0.06; }
 
-    /* 130-Article Constitutional Visual Tile Map */
-    .const-map-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 14px; font-size: 12px; align-items: center; }
-    .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
-    .chap-block { margin-bottom: 14px; }
-    .chap-title { font-size: 12px; font-weight: 700; color: var(--subtle); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-    .tile-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+    /* 130-Article Full Tile Grid */
+    .tile-grid { display: flex; flex-wrap: wrap; gap: 4px; }
     .art-tile {
-      position: relative;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      width: 52px;
-      height: 36px;
-      border-radius: 6px;
-      border: 1.5px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      line-height: 1.1;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.8px; font-weight: 600;
+      width: 46px; height: 30px; border-radius: 5px; border: 1.4px solid transparent;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.1s ease, opacity 0.15s ease;
     }
-    .art-tile:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .art-tile:hover { transform: translateY(-1px); }
+    .art-tile.dimmed { opacity: 0.2; }
     .art-tile.selected { outline: 2.5px solid var(--ink); outline-offset: 1px; z-index: 2; }
-    .art-tile.k-regulative   { background: #e0e7ff; color: #312e81; border-color: #c7d2fe; }
-    .art-tile.k-delegation   { background: #f1efe9; color: #57534e; border-color: #d6d3d1; }
-    .art-tile.k-procedural   { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-    .art-tile.k-constitutive { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
-    .art-tile.k-declarative  { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-    .art-tile.form-corr { box-shadow: inset 0 0 0 2px #3730a3; }
-    .art-tile.form-corr::after {
-      content: "★"; position: absolute; top: 1px; right: 3px; font-size: 8px; color: #3730a3;
-    }
-    .art-tile.form-chain { box-shadow: inset 0 0 0 2px #0f766e; }
-    .art-tile.form-chain::after {
-      content: "●"; position: absolute; top: 1px; right: 3px; font-size: 8px; color: #0f766e;
+    .art-tile.y-Y_Forbidden    { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .art-tile.y-Y_Permitted    { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .art-tile.y-Y_Obligatory   { background: #e0e7ff; color: #312e81; border-color: #a5b4fc; }
+    .art-tile.y-Y_Constitutive { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .art-tile.y-Y_Valid        { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .art-tile.y-Y_Delegated    { background: #f1efe9; color: #57534e; border-color: #d6d3d1; }
+    .art-tile.y-Y_Declarative  { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+
+    .inspector-box {
+      margin-top: 14px; padding: 14px 18px; background: var(--paper);
+      border: 1px solid var(--border); border-left: 4px solid var(--indigo);
+      border-radius: 10px; box-shadow: var(--shadow);
     }
 
-    /* Fitch-Style Formal Natural Deduction Proof Workbench */
-    .proof-layout { display: grid; grid-template-columns: 330px 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 960px) { .proof-layout { grid-template-columns: 1fr; } }
-    .case-list-box {
+    /* Sector 2: Iconic 12 Cases & Fitch Natural-Deduction Proof Workbench */
+    .proof-layout { display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 920px) { .proof-layout { grid-template-columns: 1fr; } }
+    .case-list {
       background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
       box-shadow: var(--shadow); overflow: hidden;
     }
-    .case-list-head { padding: 12px 14px; background: #faf9f6; border-bottom: 1px solid var(--border); }
-    .case-list-head input {
-      width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 12.5px; font-family: inherit;
-    }
-    .case-list-scroll { max-height: 620px; overflow-y: auto; }
     .case-btn {
       width: 100%; text-align: left; border: none; border-bottom: 1px solid #f1efe9; background: #fff;
-      padding: 10px 13px; cursor: pointer; font-family: inherit; display: block;
+      padding: 11px 14px; cursor: pointer; font-family: inherit; display: block;
     }
+    .case-btn:last-child { border-bottom: none; }
     .case-btn:hover { background: #faf9f6; }
-    .case-btn.active { background: #eef2ff; border-left: 4px solid var(--indigo); padding-left: 9px; }
+    .case-btn.active { background: #eef2ff; border-left: 4px solid var(--indigo); padding-left: 10px; }
 
     .fitch-paper {
       background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius);
@@ -221,22 +154,16 @@
     }
     .axiom-box {
       background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--teal);
-      border-radius: 8px; padding: 12px 16px; margin: 12px 0 16px;
+      border-radius: 8px; padding: 12px 16px; margin: 14px 0 16px;
     }
     .axiom-row { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; flex-wrap: wrap; }
     .axiom-row:last-child { margin-bottom: 0; }
-    .axiom-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--teal); min-width: 165px; }
-    .axiom-formula { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); font-weight: 500; }
+    .axiom-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--teal); min-width: 155px; }
+    .axiom-formula { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink); font-weight: 600; }
 
     .fitch-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.6px;
-      background: #12151e;
-      color: #e2e8f0;
-      border-radius: 10px;
-      overflow: hidden;
+      width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace;
+      font-size: 12.6px; background: #12151e; color: #e2e8f0; border-radius: 10px; overflow: hidden;
     }
     .fitch-table th {
       background: #1a1f2e; color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
@@ -244,11 +171,10 @@
     }
     .fitch-table td { padding: 9px 12px; border-bottom: 1px solid #1e2433; vertical-align: top; }
     .fitch-table tr:last-child td { border-bottom: none; }
-    .fitch-step-num { width: 38px; color: #64748b; text-align: right; border-right: 2px solid #475569; }
-    .fitch-formula { color: #f8fafc; line-height: 1.55; }
-    .fitch-subproof { padding-left: 22px !important; border-left: 2px solid #38bdf8; background: rgba(56, 189, 248, 0.05); }
-    .fitch-final td { background: rgba(34, 197, 94, 0.12); border-top: 2px solid #475569; font-weight: 700; }
-    .fitch-final.is-unconst td { background: rgba(239, 68, 68, 0.14); }
+    .fitch-num { width: 38px; color: #64748b; text-align: right; border-right: 2px solid #475569; }
+    .fitch-sub { padding-left: 22px !important; border-left: 2px solid #38bdf8; background: rgba(56, 189, 248, 0.05); }
+    .fitch-final td { background: rgba(34, 197, 94, 0.13); border-top: 2px solid #475569; font-weight: 700; }
+    .fitch-final.is-unconst td { background: rgba(239, 68, 68, 0.15); }
     .fitch-rule { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; color: #94a3b8; }
 
     .ls-quant { color: #c084fc; font-weight: 700; }
@@ -258,70 +184,33 @@
     .ls-res-f { color: #fca5a5; font-weight: 700; }
     .ls-res-p { color: #86efac; font-weight: 700; }
 
-    .logic-formula {
-      font-family: 'JetBrains Mono', monospace; font-size: 12.2px; line-height: 1.6;
-      background: #141720; color: #e2e8f0; padding: 10px 13px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap;
+    .lean-snippet {
+      margin-top: 14px; background: var(--code-bg); color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.7px; line-height: 1.6;
+      padding: 12px 15px; border-radius: 9px; overflow-x: auto; white-space: pre;
     }
-
-    .table-wrap { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow); }
-    table.std { width: 100%; border-collapse: collapse; font-size: 12.4px; }
-    table.std th { text-align: left; padding: 9px 12px; background: #faf9f6; border-bottom: 1px solid var(--border); font-size: 11.4px; font-weight: 700; color: var(--subtle); white-space: nowrap; }
-    table.std td { padding: 9px 12px; border-bottom: 1px solid #f1efe9; vertical-align: top; }
-    table.std tr:last-child td { border-bottom: none; }
-    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--paper); color: var(--muted); cursor: pointer; }
-    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .preset-btn { font-family: 'JetBrains Mono', monospace; font-size: 11.2px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--paper); color: var(--ink); cursor: pointer; }
-    .preset-btn:hover { background: var(--teal-soft); border-color: #99f6e4; color: var(--teal); }
-    .lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
-    @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } }
-    .prov-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .p-chip { font-family: 'JetBrains Mono', monospace; font-size: 11.3px; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: #fff; color: var(--ink); cursor: pointer; }
-    .p-chip.removed { background: var(--crimson-soft); color: var(--crimson); border-color: #fca5a5; text-decoration: line-through; font-weight: 600; }
-    .chap-label { font-size: 11px; font-weight: 700; color: var(--subtle); margin: 10px 0 4px; }
-    .chap-label:first-child { margin-top: 0; }
-    .target-status-card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; margin-bottom: 10px; box-shadow: var(--shadow); border-left: 4px solid var(--emerald); }
-    .target-status-card.broken { border-left-color: var(--crimson); background: #fffafa; }
-
-    .lean-ide { background: var(--code-bg); color: #e2e8f0; border-radius: 0 0 var(--radius) var(--radius); }
-    .lean-ide-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #1a1d26; border-bottom: 1px solid #2a2f3d; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #94a3b8; gap: 10px; flex-wrap: wrap; }
-    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 6px; }
-    .copy-btn { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #272c3a; color: #cbd5e1; border: 1px solid #383f52; border-radius: 5px; padding: 3px 9px; cursor: pointer; }
-    .copy-btn:hover { background: #333a4c; color: #fff; }
-    .lean-code-wrap { padding: 14px 0; font-family: 'JetBrains Mono', monospace; font-size: 11.8px; line-height: 1.6; overflow-x: auto; max-height: 390px; overflow-y: auto; }
-    .lean-line { display: flex; padding: 0 16px; }
-    .lean-line:hover { background: rgba(255,255,255,0.04); }
-    .lean-ln { user-select: none; width: 34px; flex-shrink: 0; color: #475569; text-align: right; padding-right: 12px; }
-    .lean-src { white-space: pre; }
     .lk-kw { color: #c084fc; font-weight: 600; }
-    .lk-tac { color: #38bdf8; font-weight: 600; }
     .lk-type { color: #fbbf24; }
-    .lk-num { color: #fb923c; }
-    .lk-str { color: #86efac; }
-    .lk-cmt { color: #64748b; font-style: italic; }
     .lk-sym { color: #f472b6; }
+    .lk-cmt { color: #64748b; font-style: italic; }
 
-    .code-box { background: var(--code-bg); color: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 16px 18px; border-radius: 10px; overflow-x: auto; line-height: 1.65; margin: 0; }
-    footer { padding: 34px 0 46px; font-size: 12.5px; color: var(--subtle); border-top: 1px solid var(--border); }
+    .reset-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 11.2px; padding: 4px 10px;
+      border-radius: 6px; border: 1px solid var(--border); background: var(--paper); cursor: pointer;
+    }
+    .reset-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    footer { padding: 28px 0 40px; font-size: 12.4px; color: var(--subtle); }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>CONST-REV-MATH · 헌법 규범 지도 (X × C ⇀ Y) &amp; 24판례 자연연역 증명</span>
-      </div>
+      <div class="brand"><span class="brand-dot"></span><span>CONST-REV-MATH</span></div>
       <nav class="nav-links">
-        <a href="#norm-map">규범 대응 지도 (SVG)</a>
-        <a href="#const-map">헌법 130조 지도</a>
-        <a href="#case-proofs">24판례 형식 증명</a>
-        <a href="#agm-lab">AGM 역수학</a>
-        <a href="#lean">Lean 4 원문</a>
+        <a href="#sector-1">① 집합 &amp; 130조 규범 대응 지도</a>
+        <a href="#sector-2">② 12대 판례 형식 증명</a>
+        <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">Lean 4 소스 ↗</a>
       </nav>
     </div>
   </header>
@@ -329,603 +218,283 @@
   <main class="container">
     <div id="load-error"></div>
 
-    <!-- Hero -->
     <div class="hero">
-      <div class="kicker">✓ NO DOMAIN SILOS · INTERACTIVE SVG NORM MAP (X × C ⇀ Y) · 130-ARTICLE TILE MAP · 24 FIRST-ORDER FITCH PROOFS · LEAN 4 (0 SORRY)</div>
-      <h1>헌법의 집합·규범 대응 지도와<br/>개별 판례 24건의 1차 논리 형식 증명 (Lean 4)</h1>
+      <div class="kicker">대한민국헌법 전문 130조 (314항·호) · Lean 4.36.0 · 0 sorry · 0 axiom</div>
+      <h1>헌법 규범 대응 지도 (X × C ⇀ Y) &amp;<br/>12대 핵심 판례 형식 기호 증명</h1>
       <p class="hero-lead">
-        도메인 구분 없이 <strong>① <code>대상 X × 사안 C ⇀ 결과 Y</code> 규범 대응 그래프(SVG)</strong>,
-        <strong>② 헌법 130조 전체 타일 지도(314개 유일 항·호)</strong>, 그리고
-        <strong>③ 형식화된 헌법 명제(<code>∀x, ...</code>)로부터 개별 판례 24건의 위헌·합헌 결정을 <code>Modus Ponens</code> / <code>Modus Tollens</code>로 도출하는 단계별 자연연역(Fitch) 형식 증명</strong>을 제공합니다.
+        ① <strong>대상 집합 X · 결과 집합 Y · 전문 130조 규범 대응 지도</strong>와
+        ② <strong>형식화된 헌법 명제로부터 12대 핵심 헌재 판례의 위헌·합헌을 도출하는 1차 논리 자연연역 증명</strong>만 간결하게 담았습니다.
       </p>
-      <div class="hero-meta">
-        <span>헌법 전문: 130조 · 314개 유일 항·호 (대응 형식화 12항·호 / 3.8%, 귀납·연쇄 포함 18 / 5.7%)</span>
-        <span>·</span>
-        <span>Lean 4.36.0: 핵심 92정리 (총 118정리) · 0 sorry · 0 axiom</span>
-        <span>·</span>
-        <span>차등 오라클: 42/42 일치</span>
-      </div>
-      <div class="hero-actions">
-        <a href="#norm-map" class="btn btn-primary">① 규범 대응 지도 (X × C ⇀ Y) 보기 ↓</a>
-        <a href="#const-map" class="btn">② 헌법 130조 전체 지도</a>
-        <a href="#case-proofs" class="btn">③ 24판례 형식 기호 증명 (Fitch)</a>
-        <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub · Lean 4 ↗</a>
-      </div>
     </div>
 
-    <!-- 01 · Interactive SVG Tripartite Norm Correspondence Map + Organ/Chaining Graph -->
-    <section id="norm-map">
-      <div class="sec-label">01 · Interactive SVG Graphic — Sets (X, C, Y) &amp; Norms as Partial Maps (ρ : X × C ⇀ Y)</div>
-      <h2>집합(X · C · Y)과 대응으로서의 헌법 규범 지도</h2>
-      <p class="sec-desc">
-        헌법의 각 규범을 <strong>왼쪽 대상 집합 <code>X = (주체, 행위)</code></strong> → <strong>가운데 헌법 조항 &amp; 사안 조건식 <code>φ ∈ Cond(C)</code></strong> → <strong>오른쪽 결과 집합 <code>Y</code></strong>로의
-        대응 화살표로 한눈에 시각화했습니다. 아무 노드나 클릭하면 해당 조항의 대응 경로·원문·원칙-예외 관계가 강조됩니다.
-      </p>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px;">
-          <span class="badge crimson">━ Forbidden (금지·위헌)</span>
-          <span class="badge emerald">━ Permitted (허용·합헌)</span>
-          <span class="badge teal">━ Valid (효력·유효)</span>
-          <span class="badge amber">━ Delegated (법률 위임)</span>
-        </div>
-        <button type="button" class="preset-btn" id="map-reset-btn">전체 경로 보기 (선택 해제)</button>
+    <!-- ================================================================= -->
+    <!-- SECTOR 1: 대상 집합 X · 결과 집합 Y · 헌법 130조 전체 규범 대응 지도 -->
+    <!-- ================================================================= -->
+    <section id="sector-1">
+      <div class="sec-label">Sector 01 · Sets (X, Y) &amp; Full 130-Article Constitutional Norm Map (314 / 314 Units = 100%)</div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0;">① 대상 집합(X) · 결과 집합(Y)과 대응으로서의 헌법 130조 규범 지도</h2>
+        <button type="button" class="reset-btn" id="map-reset-btn">전체 130조 보기 (필터 해제)</button>
       </div>
 
+      <!-- 1. 대상 집합 X & 2. 결과 집합 Y -->
+      <div class="split-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:14.2px;">1. 대상 집합 <code>X</code> (누가 무엇을 · 130조 전체)</strong>
+            <span class="badge indigo">10개 영역 · 314항·호</span>
+          </div>
+          <div class="set-pill-grid" id="x-set-chips"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:14.2px;">2. 결과 집합 <code>Y</code> (어떤 규범·효력 결론 · 314항·호)</strong>
+            <span class="badge teal">7개 결과 · 100% 매핑</span>
+          </div>
+          <div class="set-pill-grid" id="y-set-chips"></div>
+        </div>
+      </div>
+
+      <!-- 3. 대응으로서의 규범 지도 (Full 130-Article / 314-Unit SVG Flow Graph) -->
       <div class="svg-stage">
-        <svg id="norm-map-svg" viewBox="0 0 1140 690" xmlns="http://www.w3.org/2000/svg"></svg>
-      </div>
-      <div class="map-inspector" id="norm-map-inspector">
-        <strong>노드를 클릭해 보세요:</strong> 왼쪽 <code>대상 X</code>, 가운데 <code>헌법 조항(조건식 φ)</code>, 또는 오른쪽 <code>결과 Y</code> 노드를 클릭하면 연결된 규범 대응과 원문 근거가 여기에 표시됩니다.
+        <svg id="full-norm-svg" viewBox="0 0 1120 560" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
 
-      <!-- Organ Constitution & lfp Chaining Directed Graph (SVG) -->
-      <div style="margin-top:26px;">
-        <div class="sec-label">Inductive Organ Constitution (Constituted) &amp; Least Fixed-Point Chaining (lfp)</div>
-        <h3 style="font-family:'Noto Serif KR',serif; font-size:19px; margin:0 0 8px;">권한·구성 귀납 생성 그래프 &amp; 효력→조건 연쇄(lfp) 흐름도</h3>
-        <p style="font-size:13.2px; color:var(--muted); margin:0 0 12px;">
-          헌법기관은 사전에 주어진 것이 아니라 <strong>제1조② 주권자 국민</strong>에서 귀납적으로 생성(<code>Constituted</code>)되며,
-          한 조항의 효력 결과(법률 유효·대법원장 임명)가 다른 조항의 조건으로 연쇄(<code>lfp</code>)됩니다.
-        </p>
-        <div class="svg-stage">
-          <svg id="organ-chain-svg" viewBox="0 0 1140 310" xmlns="http://www.w3.org/2000/svg"></svg>
+      <!-- 4. 헌법 제1조~제130조 전체 타일 지도 -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="font-size:13.8px;">헌법 제1조 ~ 제130조 전수 규범 타일 (클릭 시 <code>X × 조건 ⇀ Y</code> 대응 &amp; 원문 표시)</strong>
+          <span class="badge muted" id="tile-filter-status">130 / 130조 활성</span>
         </div>
+        <div class="tile-grid" id="const-130-tiles"></div>
       </div>
+
+      <div class="inspector-box" id="article-inspector"></div>
     </section>
 
-    <!-- 02 · 130-Article Constitutional Tile Map (Periodic Table of the Korean Constitution) -->
-    <section id="const-map">
-      <div class="sec-label">02 · Visual Map of All 130 Articles (314 Unique Paragraph/Item Units · 5-Way Classification)</div>
-      <h2>대한민국 헌법 130조 전체 지도 (10장 × 5분류 · 형식화 현황)</h2>
-      <p class="sec-desc">
-        헌법 제1조부터 제130조까지 <strong>모든 조항의 성격(5분류)과 형식화 상태</strong>를 한 화면의 지도로 배치했습니다.
-        진한 파란 테두리(<code>★</code>)는 <code>Global.lean</code>에 대응(<code>Provision</code>)이 형식화된 조항(12항·호, 3.8%),
-        청록 테두리(<code>●</code>)는 귀납·연쇄 규칙이 형식화된 조항(총 18항·호, 5.7%)입니다. <strong>아무 조항 타일이나 클릭하면 해당 조의 모든 항·호 원문과 분류 근거를 바로 볼 수 있습니다.</strong>
-      </p>
-
-      <div class="const-map-legend">
-        <span><span class="swatch" style="background:#e0e7ff; border:1px solid #818cf8;"></span>규제 (169)</span>
-        <span><span class="swatch" style="background:#f1efe9; border:1px solid #a8a29e;"></span>위임 (61)</span>
-        <span><span class="swatch" style="background:#fef3c7; border:1px solid #f59e0b;"></span>절차 (48)</span>
-        <span><span class="swatch" style="background:#ccfbf1; border:1px solid #14b8a6;"></span>권한·구성 (22)</span>
-        <span><span class="swatch" style="background:#dcfce7; border:1px solid #22c55e;"></span>선언 (14)</span>
-        <span style="margin-left:8px;"><span class="badge indigo">★ 대응 형식화 (12항·호)</span> <span class="badge teal">● 귀납·연쇄 (6항·호)</span></span>
-      </div>
-
-      <div class="card" id="const-tile-map"></div>
-      <div class="map-inspector" id="const-tile-inspector" style="margin-top:14px;"></div>
-
-      <details style="margin-top:14px;">
-        <summary style="cursor:pointer; font-weight:600; font-size:13px; color:var(--indigo);">▸ 5분류 우선순위 기준표 (CLASSIFICATION_RUBRIC) 펼치기</summary>
-        <div class="table-wrap" style="margin-top:10px;">
-          <table class="std">
-            <thead><tr><th>우선순위</th><th>분류 (Kind)</th><th>판정 기준 및 경계 규칙</th></tr></thead>
-            <tbody id="rubric-tbody"></tbody>
-          </table>
-        </div>
-      </details>
-    </section>
-
-    <!-- 03 · 24 Individual Landmark Decisions — Real First-Order Fitch Natural-Deduction Proofs -->
-    <section id="case-proofs">
-      <div class="sec-label">03 · Formal First-Order Natural-Deduction Proofs of 24 Individual Precedents (CaseProofs.lean — Modus Ponens / Modus Tollens)</div>
-      <h2>형식화된 헌법 명제 → 개별 판례 24건의 위헌·합헌 형식 증명</h2>
-      <p class="sec-desc">
-        <code>globalEval(...) = Forbidden</code> 같은 프로그램 함수 호출이 아니라,
-        <strong>형식화된 헌법 명제(<code>∀x, ...</code>)</strong>와 <strong>판례 인정 사실</strong>로부터
-        <code>∧-Intro</code> · <code>∀-Elim</code> · <code>Modus Ponens (→-Elim)</code> · <code>Modus Tollens (¬-Intro)</code> 단계를 거쳐
-        개별 사건 <code>c</code>의 <strong>위헌(<code>Unconstitutional(c)</code> / <code>¬Constitutional(c)</code>) 또는 합헌(<code>¬Censorship(c)</code> / <code>NotVague(c)</code> / <code>¬Art37_2_Breach(c)</code>)</strong> 결론을 도출하는
-        <strong>단계별 자연연역(Fitch) 형식 증명</strong>과 대응 Lean 4 <code>Prop</code> 증명을 24건 전부 제공합니다.
-      </p>
+    <!-- ================================================================= -->
+    <!-- SECTOR 2: 형식화된 헌법 명제를 통한 12대 핵심 판례 위헌·합헌 형식 증명 -->
+    <!-- ================================================================= -->
+    <section id="sector-2">
+      <div class="sec-label">Sector 02 · First-Order Natural-Deduction Proofs of 12 Iconic Landmarks (CaseProofs.lean)</div>
+      <h2>② 형식화된 헌법 명제 → 대한민국 12대 핵심 판례 위헌·합헌 형식 증명</h2>
 
       <div class="proof-layout">
-        <!-- Left: 24-Case Flat Selector (ZERO Domain Tabs!) -->
-        <div class="case-list-box">
-          <div class="case-list-head">
-            <input type="text" id="case-filter-input" placeholder="24건 판례 검색 (예: 2016헌가8, 미네르바, 간통죄, 2006헌바75)..." />
-          </div>
-          <div class="case-list-scroll" id="case-list-scroll"></div>
-        </div>
-
-        <!-- Right: Selected Case Fitch Proof Paper -->
+        <div class="case-list" id="iconic-case-list"></div>
         <div class="fitch-paper" id="fitch-proof-panel"></div>
       </div>
+    </section>
 
-      <!-- Premise-Drop & Overruling / Dissent Formal Comparisons -->
-      <div class="split-grid" style="margin-top:22px;">
-        <div class="card">
-          <span class="badge crimson">전제 제거 반례 증명 (thm_CENSOR_2 · thm_global_drop_leastRestrictive)</span>
-          <h3>헌법·판례 전제 하나를 제거하면 깨지는 실제 판례</h3>
-          <div class="table-wrap" style="box-shadow:none; margin-top:10px;">
-            <table class="std">
-              <thead><tr><th>제거 대상 전제</th><th>형식 반례 명제 (Lean 4 인증)</th></tr></thead>
-              <tbody id="censor-drop-tbody"></tbody>
-            </table>
-          </div>
-          <div class="logic-formula" style="margin-top:10px; font-size:11.6px;" id="min-drop-box"></div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:14px;">
-          <div class="card">
-            <span class="badge amber">2010 → 2018 판례 변경 논리 차분 (thm_CENSOR_4)</span>
-            <h3>2006헌바75 (합헌) → 2016헌가8 (위헌)</h3>
-            <div class="logic-formula" style="margin:8px 0;" id="overrule-logic-box"></div>
-            <p style="font-size:12.3px; color:var(--muted); margin:0;" id="censor-overrule-desc"></p>
-          </div>
-          <div class="card">
-            <span class="badge indigo">다수의견 vs 조용호 반대의견 최소 차분 (thm_CENSOR_5)</span>
-            <h3>2015헌바75 · 2016헌가8 반대의견 갈림길</h3>
-            <div class="logic-formula" style="margin:8px 0;" id="dissent-logic-box"></div>
-            <p style="font-size:12.3px; color:var(--muted); margin:0;" id="censor-dissent-desc"></p>
-          </div>
-        </div>
+    <footer>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span><strong>CONST-REV-MATH</strong> · 대한민국헌법 130조(314항·호) · Lean 4.36.0 (핵심 80정리 · 총 97정리 · <code>0 sorry</code> · <code>0 axiom</code>)</span>
+        <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">GitHub · Lean 4 증명 원문 보기 ↗</a>
       </div>
-    </section>
-
-    <!-- 04 · AGM 38-Paragraph Reverse Mathematics -->
-    <section id="agm-lab">
-      <div class="sec-label">04 · Global AGM Belief Revision (AGM.lean · Certificates.lean — 30 Kernels · 45 Remainders)</div>
-      <h2>AGM 역수학: 헌법 38개 항 기저 축소 실험실</h2>
-      <p class="sec-desc">
-        <code>p ∈ ⋂(B ⫫ T) ↔ B∖{p} ⊬ T</code> 및 <code>H ∈ MinHit(B ⫫ T) ↔ (B∖H) ∈ (B ⊥ T)</code> 쌍대성 위에서 38개 항을 제거하며 4대 판례 목표(<code>T1~T4</code>)의 붕괴를 검증합니다.
-      </p>
-
-      <div class="preset-row">
-        <button type="button" class="preset-btn" data-lab-preset="reset">전체 복원 (38/38)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art1_one">B∖{제1조①} (이중보장 생존)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art1_both">B∖{제1조①,②} (T1 붕괴)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art29_1">B∖{제29조①} (T2 Core 붕괴)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art29_2">B∖{제29조②} (예외 분할 · T2 생존)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art37_2">B∖{제37조②} (T1 생존 · T4 붕괴)</button>
-        <button type="button" class="preset-btn" data-lab-preset="dual_review">B∖{제111조①(5), 제107조②}</button>
-        <button type="button" class="preset-btn" data-lab-preset="art70">B∖{제70조} (형식적 Core ≠ 개정불가)</button>
-      </div>
-
-      <div class="lab-grid">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <strong style="font-size:14px;">헌법 38개 항 기저 B (클릭하여 제거 / 복원)</strong>
-            <span class="badge muted" id="lab-removed-count">제거됨: 0개</span>
-          </div>
-          <div id="lab-provisions" style="margin-top:10px;"></div>
-        </div>
-        <div id="lab-status-cards"></div>
-      </div>
-    </section>
-
-    <!-- 05 · Lean 4 Certified Proof Suite -->
-    <section id="lean">
-      <div class="sec-label">05 · Lean 4 Certified Proof Suite (6 Modules · 92 Main / 118 Total Theorems · 0 Sorry · 0 Axiom)</div>
-      <h2>Lean 4 증명 원문 (<code>CaseProofs.lean</code> · <code>Global.lean</code> · <code>AGM.lean</code> 등)</h2>
-      <div class="tabs" id="lean-tabs"></div>
-      <div id="lean-viewer"></div>
-    </section>
-
-    <!-- 06 · Reproducibility -->
-    <section id="reproduce">
-      <div class="sec-label">06 · Reproducibility &amp; 42-Vector Differential Oracle</div>
-      <h2>로컬 재현 가이드</h2>
-      <pre class="code-box">git clone https://github.com/hediwg13/krlaw-verify.git
-cd krlaw-verify
-uv sync
-
-# 1) 130조(314항·호) 파싱 + CaseProofs.lean(24건 1차논리 자연연역) + Global.lean + AGM 빌드
-uv run constrev build
-
-# 2) Lean 4 42벡터 오라클 직접 실행
-cd lean &amp;&amp; lake env lean --run ConstRevMath/Oracle.lean &amp;&amp; cd ..
-
-# 3) 치팅 가드 · 도메인 무분할 · 유일 ID/분류기준 · 24건 Fitch 증명 · Lean 4 ≡ sim.js 42벡터 테스트
-uv run pytest -v</pre>
-    </section>
+    </footer>
   </main>
 
-  <footer>
-    <div class="container">
-      <strong>CONST-REV-MATH · 헌법 규범 대응 지도 (X × C ⇀ Y) &amp; 24판례 1차 논리 자연연역 증명</strong> ·
-      Lean 4.36.0 · <code>0 sorry</code> · <code>0 axiom</code> ·
-      <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
-    </div>
-  </footer>
-
-  <script src="./sim.js?v=20261217v9"></script>
+  <script src="./sim.js?v=20261217v10"></script>
   <script>
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
     const Engine = window.ConstRevEngine;
 
     let DATA = null;
-    let selectedMapKey = null;
-    let selectedArticleNo = "제21조";
-    let selectedCaseNo = "2016헌가8";
-    let removedSet = new Set();
-    let activeLeanId = "CaseProofs";
+    let selectedX = null;
+    let selectedY = null;
+    let selectedArt = "제21조";
+    let selectedCaseNo = "2016헌나1";
 
     function showError(msg) {
       const el = document.getElementById("load-error");
       el.style.display = "block";
-      el.textContent = "데이터/스크립트 로딩 오류: " + msg;
+      el.textContent = "데이터 로딩 오류: " + msg;
     }
 
     function highlightLogic(raw) {
       let h = esc(raw);
-      h = h.replace(/(∀|∃|⋂|⋃|Δ|∴)/g, '<span class="ls-quant">$1</span>');
-      h = h.replace(/(⊢|⊬|⊨|⫫|⊥|⊤)/g, '<span class="ls-turn">$1</span>');
-      h = h.replace(/(∧|∨|→|↔|⟹|≠|∈|∉|∖|⊑|≡)/g, '<span class="ls-conn">$1</span>');
+      h = h.replace(/(∀|∃|∴|Δ)/g, '<span class="ls-quant">$1</span>');
+      h = h.replace(/(⊢|⊬|⊨|⊥|⊤)/g, '<span class="ls-turn">$1</span>');
+      h = h.replace(/(∧|∨|→|↔|⟹|≠|∈|∉|⇀)/g, '<span class="ls-conn">$1</span>');
       h = h.replace(/(¬)/g, '<span class="ls-neg">$1</span>');
-      h = h.replace(/\b(Unconstitutional|Art37_2_Breach|Forbidden|Conflict)\b/g, '<span class="ls-res-f">$1</span>');
-      h = h.replace(/\b(Constitutional|NotVague|Censorship|Permitted|Valid)\b/g, '<span class="ls-res-p">$1</span>');
+      h = h.replace(/\b(Unconstitutional|ImpeachRemove|DissolveParty|Art37_2_Breach|Forbidden)\b/g, '<span class="ls-res-f">$1</span>');
+      h = h.replace(/\b(Constitutional|Censorship|Permitted)\b/g, '<span class="ls-res-p">$1</span>');
       return h;
     }
 
-    function kindBadge(k) {
-      const m = {
-        regulative:   ['indigo',  '규제'],
-        constitutive: ['teal',    '권한·구성'],
-        procedural:   ['amber',   '절차'],
-        delegation:   ['muted',   '위임'],
-        declarative:  ['emerald', '선언'],
-      };
-      const [cls, txt] = m[k] || ['muted', k];
-      return `<span class="badge ${cls}">${esc(txt)}</span>`;
-    }
-
-    function gradeBadge(g) {
-      if (g.includes("명문")) return `<span class="badge emerald">${esc(g)}</span>`;
-      if (g.includes("판례")) return `<span class="badge indigo">${esc(g)}</span>`;
-      return `<span class="badge amber">${esc(g)}</span>`;
-    }
-
-    function highlightLeanLine(raw) {
-      const idx = raw.indexOf("--");
-      let codePart = raw, cmtPart = "";
-      if (idx !== -1) { codePart = raw.slice(0, idx); cmtPart = raw.slice(idx); }
-      let h = esc(codePart);
-      h = h.replace(/(&quot;[^&]*?&quot;)/g, '<span class="lk-str">$1</span>');
-      h = h.replace(/\b(theorem|def|abbrev|structure|inductive|namespace|end|open|import|where|deriving|match|with|if|then|else|let|fun|in|by|have|exact|intro|induction|cases|unfold|dsimp|subst|refine|apply|contradiction|exfalso|constructor|congr|funext)\b/g, '<span class="lk-kw">$1</span>');
-      h = h.replace(/\b(decide|omega|simp|simp_all|simpa|rfl|split|by_cases|rcases|rintro|rw)\b/g, '<span class="lk-tac">$1</span>');
-      h = h.replace(/\b(Nat|Int|Bool|String|Fin|List|Option|Prop|Type|True|False|Or|And|ConstFrame|Art21_2_Laws|Art12_13_Laws|Art37_2_Laws|Agent|ActType|Obj|Atom|Cond|Result|Kind|Provision|Overlap|Conflict|Constituted|ChainRule|Sub|SourceGrade|true|false|some|none)\b/g, '<span class="lk-type">$1</span>');
-      h = h.replace(/\b(\d+)\b/g, '<span class="lk-num">$1</span>');
-      h = h.replace(/(∀|∃|∧|∨|¬|≤|≥|≠|→|←|↔|:=|∈)/g, '<span class="lk-sym">$1</span>');
-      if (cmtPart) h += `<span class="lk-cmt">${esc(cmtPart)}</span>`;
-      return h;
+    function highlightLean(raw) {
+      return raw.split("\n").map((line) => {
+        const idx = line.indexOf("--");
+        const code = idx === -1 ? line : line.slice(0, idx);
+        const cmt = idx === -1 ? "" : line.slice(idx);
+        let h = esc(code);
+        h = h.replace(/\b(theorem|def|structure|by|have|exact|intro|fun)\b/g, '<span class="lk-kw">$1</span>');
+        h = h.replace(/\b(Prop|Type|ConstFrame|Art65_Laws|Art8_4_Laws|Art130_Laws|Art21_2_Laws|Art36_1_Laws|Art12_13_Laws|Art37_2_Laws|Or)\b/g, '<span class="lk-type">$1</span>');
+        h = h.replace(/(∀|∧|∨|¬|→|↔|:=)/g, '<span class="lk-sym">$1</span>');
+        if (cmt) h += `<span class="lk-cmt">${esc(cmt)}</span>`;
+        return h;
+      }).join("\n");
     }
 
     // =========================================================================
-    // 1. Interactive SVG Tripartite Norm Correspondence Map (X -> ρ(φ) -> Y)
+    // SECTOR 1: X Sets, Y Sets, Full 130-Article SVG Norm Map & Tile Inspector
     // =========================================================================
-    const RESULT_COLORS = {
-      forbidden: { stroke: "#dc2626", fill: "#fef2f2", text: "#991b1b", label: "Forbidden (금지 · 위헌)" },
-      permitted: { stroke: "#16a34a", fill: "#f0fdf4", text: "#166534", label: "Permitted (허용 · 합헌)" },
-      valid:     { stroke: "#0d9488", fill: "#f0fdfa", text: "#115e59", label: "Valid (효력 · 유효)" },
-      delegated: { stroke: "#d97706", fill: "#fffbeb", text: "#92400e", label: "Delegated (법률 위임)" },
-    };
+    function renderSector1() {
+      const c130 = DATA.global_space.constitution_130;
+      const fmap = c130.full_norm_map;
+      const yById = {};
+      for (const y of fmap.y_sets) yById[y.id] = y;
 
-    const OBJ_LABELS = {
-      "(citizen, claimComp)":               "⟨국민, 국가배상 청구⟩",
-      "(government, censor)":               "⟨행정부, 사전검열⟩",
-      "(government, restrictRight)":        "⟨행정부, 기본권 제한⟩",
-      "(government, punish)":               "⟨행정부, 형벌·제재⟩",
-      "(government, arrest)":               "⟨행정부, 체포·구속⟩",
-      "(assembly, legislate)":              "⟨국회, 법률 의결⟩",
-      "(president, issueDecree)":           "⟨대통령, 대통령령⟩",
-      "(supremeCourt, designateConstJustice)": "⟨대법원장, 재판관 지명⟩",
-      "(assembly, ratifyAmendment)":        "⟨국회, 헌법개정 확정⟩",
-    };
-
-    function renderNormMapSVG() {
-      const svg = document.getElementById("norm-map-svg");
-      const provs = DATA.global_space.provisions;
-      const objKeys = [];
-      for (const p of provs) {
-        for (const o of p.objs) if (!objKeys.includes(o)) objKeys.push(o);
-      }
-      const resKeys = ["forbidden", "permitted", "valid", "delegated"];
-
-      const xObj = 24, wObj = 225, hObj = 46;
-      const xProv = 325, wProv = 470, hProv = 40;
-      const xRes = 875, wRes = 240, hRes = 74;
-
-      const objPos = {};
-      objKeys.forEach((o, i) => {
-        objPos[o] = { x: xObj, y: 54 + i * 68, cx: xObj + wObj, cy: 54 + i * 68 + hObj / 2 };
-      });
-      const provPos = {};
-      provs.forEach((p, i) => {
-        provPos[p.id] = { x: xProv, y: 44 + i * 48, lx: xProv, rx: xProv + wProv, cy: 44 + i * 48 + hProv / 2 };
-      });
-      const resPos = {};
-      resKeys.forEach((r, i) => {
-        resPos[r] = { x: xRes, y: 80 + i * 145, lx: xRes, cy: 80 + i * 145 + hRes / 2 };
+      // 1. X Set Chips
+      const xEl = document.getElementById("x-set-chips");
+      xEl.innerHTML = fmap.x_sets.map((x) => `
+        <button type="button" class="set-chip ${selectedX === x.id ? "active" : ""}" data-xid="${esc(x.id)}">
+          <span>${esc(x.range)}</span>
+          <span class="cnt">${x.unit_count}</span>
+        </button>
+      `).join("");
+      xEl.querySelectorAll("[data-xid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-xid");
+          selectedX = selectedX === id ? null : id;
+          renderSector1();
+        });
       });
 
-      const isActiveEdge = (o, pId, r) => {
-        if (!selectedMapKey) return true;
-        return selectedMapKey === "O:" + o || selectedMapKey === "P:" + pId || selectedMapKey === "R:" + r;
-      };
+      // 2. Y Set Chips
+      const yEl = document.getElementById("y-set-chips");
+      yEl.innerHTML = fmap.y_sets.map((y) => `
+        <button type="button" class="set-chip ${selectedY === y.id ? "active" : ""}" data-yid="${esc(y.id)}" style="${selectedY === y.id ? "" : `border-left:4px solid ${y.color};`}">
+          <span>${esc(y.label.split(" (")[0])}</span>
+          <span class="cnt">${y.unit_count}</span>
+        </button>
+      `).join("");
+      yEl.querySelectorAll("[data-yid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-yid");
+          selectedY = selectedY === id ? null : id;
+          renderSector1();
+        });
+      });
+
+      // 3. Full 130-Article SVG Bipartite Flow Map (ALL 314 units = 100%)
+      const svg = document.getElementById("full-norm-svg");
+      const xLeft = 18, xW = 315, xH = 44;
+      const yLeft = 775, yW = 325, yH = 62;
+      const xPos = {};
+      fmap.x_sets.forEach((x, i) => {
+        xPos[x.id] = { x: xLeft, y: 42 + i * 50, cx: xLeft + xW, cy: 42 + i * 50 + xH / 2 };
+      });
+      const yPos = {};
+      fmap.y_sets.forEach((y, i) => {
+        yPos[y.id] = { x: yLeft, y: 46 + i * 72, lx: yLeft, cy: 46 + i * 72 + yH / 2 };
+      });
 
       let parts = [];
-      // Column headers
-      parts.push(`<text x="${xObj}" y="26" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#3730a3">대상 집합 X = (주체, 행위)</text>`);
-      parts.push(`<text x="${xProv}" y="26" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#0f766e">규범 대응 ρ : 헌법 조항 × 사안 조건식 φ ∈ Cond(C)</text>`);
-      parts.push(`<text x="${xRes}" y="26" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#b91c1c">결과 집합 Y (규범·효력·위임)</text>`);
+      parts.push(`<text x="${xLeft}" y="24" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#3730a3">대상 집합 X (헌법 제1조~제130조 전체)</text>`);
+      parts.push(`<text x="555" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#57534e">규범 대응 ρ : X × C ⇀ Y (선 굵기 = 항·호 수, 총 314/314)</text>`);
+      parts.push(`<text x="${yLeft}" y="24" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#0f766e">결과 집합 Y (7개 규범·효력 결론)</text>`);
 
-      // Edges first (behind nodes)
-      for (const p of provs) {
-        const pp = provPos[p.id];
-        const rp = resPos[p.result];
-        const col = RESULT_COLORS[p.result].stroke;
-        for (const o of p.objs) {
-          const op = objPos[o];
-          const act = isActiveEdge(o, p.id, p.result);
-          const cls = selectedMapKey ? (act ? "map-edge active" : "map-edge dimmed") : "map-edge";
-          const d1 = `M ${op.cx} ${op.cy} C ${op.cx + 42} ${op.cy}, ${pp.lx - 42} ${pp.cy}, ${pp.lx} ${pp.cy}`;
-          const d2 = `M ${pp.rx} ${pp.cy} C ${pp.rx + 42} ${pp.cy}, ${rp.lx - 42} ${rp.cy}, ${rp.lx} ${rp.cy}`;
-          parts.push(`<path class="${cls}" d="${d1}" stroke="${col}" stroke-width="1.8" opacity="0.65" />`);
-          parts.push(`<path class="${cls}" d="${d2}" stroke="${col}" stroke-width="1.8" opacity="0.65" />`);
-        }
+      for (const e of fmap.edges) {
+        const xp = xPos[e.x_id], yp = yPos[e.y_id];
+        const col = yById[e.y_id].color;
+        const match = (!selectedX || selectedX === e.x_id) && (!selectedY || selectedY === e.y_id);
+        const w = Math.max(1.6, Math.min(14, e.count * 0.55));
+        const d = `M ${xp.cx} ${xp.cy} C ${xp.cx + 150} ${xp.cy}, ${yp.lx - 150} ${yp.cy}, ${yp.lx} ${yp.cy}`;
+        parts.push(`<path class="map-ribbon ${match ? "" : "dimmed"}" d="${d}" stroke="${col}" stroke-width="${w.toFixed(1)}" opacity="${match ? (selectedX || selectedY ? 0.78 : 0.36) : 0.05}" data-edge-x="${esc(e.x_id)}" data-edge-y="${esc(e.y_id)}"><title>${esc(e.x_id)} ⇀ ${esc(e.y_id)}: ${e.count}항·호 (${esc(e.articles.slice(0, 6).join(", "))})</title></path>`);
       }
 
-      // Left column: X nodes
-      for (const o of objKeys) {
-        const pos = objPos[o];
-        const active = !selectedMapKey || selectedMapKey === "O:" + o || provs.some((p) => p.objs.includes(o) && (selectedMapKey === "P:" + p.id || selectedMapKey === "R:" + p.result));
-        const cls = active ? "map-node" : "map-node dimmed";
+      for (const x of fmap.x_sets) {
+        const p = xPos[x.id];
+        const act = !selectedX || selectedX === x.id;
         parts.push(`
-          <g class="${cls}" data-mkey="O:${esc(o)}">
-            <rect x="${pos.x}" y="${pos.y}" width="${wObj}" height="${hObj}" rx="8" fill="#eef2ff" stroke="${selectedMapKey === "O:" + o ? "#3730a3" : "#a5b4fc"}" stroke-width="${selectedMapKey === "O:" + o ? "2.5" : "1.3"}" />
-            <text x="${pos.x + 10}" y="${pos.y + 19}" font-family="Noto Sans KR" font-size="11.5" font-weight="700" fill="#1e1b4b">${esc(OBJ_LABELS[o] || o)}</text>
-            <text x="${pos.x + 10}" y="${pos.y + 35}" font-family="JetBrains Mono" font-size="9.8" fill="#4338ca">${esc(o)}</text>
+          <g class="map-node ${act ? "" : "dimmed"}" data-svg-x="${esc(x.id)}">
+            <rect x="${p.x}" y="${p.y}" width="${xW}" height="${xH}" rx="8" fill="${selectedX === x.id ? "#3730a3" : "#eef2ff"}" stroke="#818cf8" stroke-width="${selectedX === x.id ? 2.4 : 1.2}" />
+            <text x="${p.x + 11}" y="${p.y + 18}" font-family="Noto Sans KR" font-size="11.4" font-weight="700" fill="${selectedX === x.id ? "#fff" : "#1e1b4b"}">${esc(x.label)}</text>
+            <text x="${p.x + 11}" y="${p.y + 34}" font-family="JetBrains Mono" font-size="9.8" fill="${selectedX === x.id ? "#c7d2fe" : "#4338ca"}">${esc(x.range)} · ${x.unit_count}항·호</text>
           </g>
         `);
       }
 
-      // Middle column: Provision ρ(φ) nodes
-      for (const p of provs) {
-        const pos = provPos[p.id];
-        const col = RESULT_COLORS[p.result];
-        const active = !selectedMapKey || selectedMapKey === "P:" + p.id || p.objs.some((o) => selectedMapKey === "O:" + o) || selectedMapKey === "R:" + p.result;
-        const cls = active ? "map-node" : "map-node dimmed";
-        const shortFormula = p.formula.length > 56 ? p.formula.slice(0, 54) + "…" : p.formula;
+      for (const y of fmap.y_sets) {
+        const p = yPos[y.id];
+        const act = !selectedY || selectedY === y.id;
         parts.push(`
-          <g class="${cls}" data-mkey="P:${esc(p.id)}">
-            <rect x="${pos.x}" y="${pos.y}" width="${wProv}" height="${hProv}" rx="7" fill="#ffffff" stroke="${selectedMapKey === "P:" + p.id ? col.stroke : "#cbd5e1"}" stroke-width="${selectedMapKey === "P:" + p.id ? "2.4" : "1.2"}" />
-            <rect x="${pos.x}" y="${pos.y}" width="5" height="${hProv}" rx="2" fill="${col.stroke}" />
-            <text x="${pos.x + 13}" y="${pos.y + 16}" font-family="Noto Sans KR" font-size="11" font-weight="700" fill="#161614">${esc(p.src)}</text>
-            <text x="${pos.x + 13}" y="${pos.y + 32}" font-family="JetBrains Mono" font-size="10" fill="#3730a3">φ: ${esc(shortFormula)}</text>
-          </g>
-        `);
-      }
-
-      // Right column: Y result nodes
-      for (const r of resKeys) {
-        const pos = resPos[r];
-        const col = RESULT_COLORS[r];
-        const cnt = provs.filter((p) => p.result === r).length;
-        const active = !selectedMapKey || selectedMapKey === "R:" + r || provs.some((p) => p.result === r && (selectedMapKey === "P:" + p.id || p.objs.some((o) => selectedMapKey === "O:" + o)));
-        const cls = active ? "map-node" : "map-node dimmed";
-        parts.push(`
-          <g class="${cls}" data-mkey="R:${esc(r)}">
-            <rect x="${pos.x}" y="${pos.y}" width="${wRes}" height="${hRes}" rx="10" fill="${col.fill}" stroke="${col.stroke}" stroke-width="${selectedMapKey === "R:" + r ? "2.8" : "1.6"}" />
-            <text x="${pos.x + 14}" y="${pos.y + 30}" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="${col.text}">${esc(col.label)}</text>
-            <text x="${pos.x + 14}" y="${pos.y + 52}" font-family="Noto Sans KR" font-size="11.2" fill="#57534e">연결된 헌법 대응: ${cnt}개</text>
+          <g class="map-node ${act ? "" : "dimmed"}" data-svg-y="${esc(y.id)}">
+            <rect x="${p.x}" y="${p.y}" width="${yW}" height="${yH}" rx="9" fill="${selectedY === y.id ? y.color : y.bg}" stroke="${y.color}" stroke-width="${selectedY === y.id ? 2.6 : 1.5}" />
+            <text x="${p.x + 13}" y="${p.y + 26}" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="${selectedY === y.id ? "#fff" : "#161614"}">${esc(y.label)}</text>
+            <text x="${p.x + 13}" y="${p.y + 46}" font-family="JetBrains Mono" font-size="10.5" fill="${selectedY === y.id ? "#f8fafc" : "#57534e"}">대응 항·호: ${y.unit_count}개 (${(100 * y.unit_count / 314).toFixed(1)}%)</text>
           </g>
         `);
       }
 
       svg.innerHTML = parts.join("");
-      svg.querySelectorAll("[data-mkey]").forEach((g) => {
+      svg.querySelectorAll("[data-svg-x]").forEach((g) => {
         g.addEventListener("click", () => {
-          const k = g.getAttribute("data-mkey");
-          selectedMapKey = selectedMapKey === k ? null : k;
-          renderNormMapSVG();
-          renderNormMapInspector();
+          const id = g.getAttribute("data-svg-x");
+          selectedX = selectedX === id ? null : id;
+          renderSector1();
         });
       });
-    }
+      svg.querySelectorAll("[data-svg-y]").forEach((g) => {
+        g.addEventListener("click", () => {
+          const id = g.getAttribute("data-svg-y");
+          selectedY = selectedY === id ? null : id;
+          renderSector1();
+        });
+      });
+      svg.querySelectorAll("[data-edge-x]").forEach((path) => {
+        path.addEventListener("click", () => {
+          selectedX = path.getAttribute("data-edge-x");
+          selectedY = path.getAttribute("data-edge-y");
+          renderSector1();
+        });
+      });
 
-    function renderNormMapInspector() {
-      const box = document.getElementById("norm-map-inspector");
-      const provs = DATA.global_space.provisions;
-      if (!selectedMapKey) {
-        box.innerHTML = `<strong>전체 대응 개요 (13개 대응 · 미해소 충돌 0건):</strong> 제37조②는 필요조건 금지(<code>Art37_2_forbid</code>)로만 연결되어 있고, 원칙-예외 2쌍(제29조①↔②, 제12조③ 본문↔단서)을 사안 분할하면 모든 13×13 쌍에서 충돌이 0건입니다. 아무 노드를 클릭해 세부 대응을 살펴보세요.`;
-        return;
-      }
-      const [kind, val] = [selectedMapKey.slice(0, 1), selectedMapKey.slice(2)];
-      if (kind === "P") {
-        const p = provs.find((x) => x.id === val);
-        box.innerHTML = `
-          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
-            <span class="badge indigo">${esc(p.id)}</span>
-            ${kindBadge(p.kind)} ${gradeBadge(p.grade)}
-            <strong>${esc(p.src)}</strong>
-          </div>
-          <div class="mono" style="margin-bottom:4px;"><strong>대응 함수:</strong> ${esc(p.objs.join(", "))} × (<code>${esc(p.formula)}</code>) <strong>⇀ ${esc(p.result)}</strong></div>
-          <div style="font-size:12px; color:var(--muted);">사용 원자: ${p.atoms.map((a) => `<code>${esc(a)}</code>`).join(" ")}</div>
-        `;
-      } else if (kind === "O") {
-        const hit = provs.filter((p) => p.objs.includes(val));
-        box.innerHTML = `
-          <strong>대상 <code>${esc(val)}</code> (${esc(OBJ_LABELS[val] || "")})에 걸린 규범 ${hit.length}개:</strong>
-          <div style="margin-top:6px;">${hit.map((p) => `<div style="margin-bottom:4px;">• <strong>${esc(p.src)}</strong>: <code>${esc(p.formula)}</code> ⇀ <strong>${esc(p.result)}</strong></div>`).join("")}</div>
-        `;
-      } else {
-        const hit = provs.filter((p) => p.result === val);
-        box.innerHTML = `
-          <strong>결과 <code>${esc(val)}</code>로 사상되는 헌법 대응 ${hit.length}개:</strong>
-          <div style="margin-top:6px;">${hit.map((p) => `<span class="badge muted" style="margin:2px;">${esc(p.src)}</span>`).join(" ")}</div>
-        `;
-      }
-    }
-
-    function renderOrganChainSVG() {
-      const svg = document.getElementById("organ-chain-svg");
-      svg.innerHTML = `
-        <defs>
-          <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
-          </marker>
-          <marker id="arr-ind" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3730a3" />
-          </marker>
-        </defs>
-        <!-- Left panel: Constituted inductive tree -->
-        <rect x="10" y="10" width="590" height="290" rx="12" fill="#f0fdfa" stroke="#99f6e4" />
-        <text x="26" y="34" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#0f766e">① 귀납적 헌법기관 생성 (Constituted : Agent → Prop)</text>
-
-        <line x1="175" y1="155" x2="232" y2="92" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-        <line x1="175" y1="155" x2="232" y2="215" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-        <line x1="365" y1="215" x2="430" y2="245" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-        <line x1="365" y1="92"  x2="430" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-        <line x1="365" y1="215" x2="430" y2="155" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-        <line x1="365" y1="92"  x2="430" y2="75"  stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-teal)" />
-        <line x1="505" y1="125" x2="505" y2="98"  stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
-
-        <rect x="26"  y="128" width="150" height="54" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-        <text x="101" y="151" text-anchor="middle" font-family="Noto Sans KR" font-size="12.5" font-weight="700" fill="#14532d">주권자 국민</text>
-        <text x="101" y="169" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#166534">people · 제1조②</text>
-
-        <rect x="236" y="66"  width="130" height="50" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6" />
-        <text x="301" y="88"  text-anchor="middle" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="#134e4a">국회</text>
-        <text x="301" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0f766e">제41조① 직선</text>
-
-        <rect x="236" y="190" width="130" height="50" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6" />
-        <text x="301" y="212" text-anchor="middle" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="#134e4a">대통령</text>
-        <text x="301" y="229" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#0f766e">제67조① 직선</text>
-
-        <rect x="434" y="48"  width="145" height="48" rx="8" fill="#eef2ff" stroke="#3730a3" stroke-width="1.8" />
-        <text x="506" y="69"  text-anchor="middle" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="#1e1b4b">헌법재판소</text>
-        <text x="506" y="86"  text-anchor="middle" font-family="JetBrains Mono" font-size="9.8" fill="#3730a3">제111조③ 3·3·3</text>
-
-        <rect x="434" y="128" width="145" height="48" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6" />
-        <text x="506" y="149" text-anchor="middle" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="#134e4a">대법원·대법원장</text>
-        <text x="506" y="166" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8" fill="#0f766e">제104조① 임명+동의</text>
-
-        <rect x="434" y="220" width="145" height="48" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.6" />
-        <text x="506" y="241" text-anchor="middle" font-family="Noto Sans KR" font-size="12" font-weight="700" fill="#134e4a">행정부</text>
-        <text x="506" y="258" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8" fill="#0f766e">제66조④ 수반</text>
-
-        <!-- Right panel: lfp chaining -->
-        <rect x="618" y="10" width="512" height="290" rx="12" fill="#eef2ff" stroke="#c7d2fe" />
-        <text x="634" y="34" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#3730a3">② 최소 고정점(lfp) 결과→조건 연쇄 (thm_lfp_monotone)</text>
-
-        <!-- Chain 1 -->
-        <rect x="634" y="66"  width="140" height="58" rx="8" fill="#fff" stroke="#3730a3" stroke-width="1.5" />
-        <text x="704" y="90"  text-anchor="middle" font-family="Noto Sans KR" font-size="11.5" font-weight="700">국회 과반 의결</text>
-        <text x="704" y="108" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#4338ca">assemblyMajority</text>
-        <line x1="774" y1="95" x2="804" y2="95" stroke="#3730a3" stroke-width="2" marker-end="url(#arr-ind)" />
-
-        <rect x="808" y="66"  width="140" height="58" rx="8" fill="#fff" stroke="#3730a3" stroke-width="1.5" />
-        <text x="878" y="90"  text-anchor="middle" font-family="Noto Sans KR" font-size="11.5" font-weight="700">유효 법률 성립</text>
-        <text x="878" y="108" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#4338ca">validStatute (제49조)</text>
-        <line x1="948" y1="95" x2="978" y2="95" stroke="#3730a3" stroke-width="2" marker-end="url(#arr-ind)" />
-
-        <rect x="982" y="66"  width="132" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
-        <text x="1048" y="90"  text-anchor="middle" font-family="Noto Sans KR" font-size="11.5" font-weight="700" fill="#14532d">법률유보 충족</text>
-        <text x="1048" y="108" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#166534">byStatute (제37조②)</text>
-
-        <!-- Chain 2 -->
-        <rect x="634" y="182" width="140" height="58" rx="8" fill="#fff" stroke="#3730a3" stroke-width="1.5" />
-        <text x="704" y="206" text-anchor="middle" font-family="Noto Sans KR" font-size="11.5" font-weight="700">국회 임명 동의</text>
-        <text x="704" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#4338ca">assemblyConsent</text>
-        <line x1="774" y1="211" x2="804" y2="211" stroke="#3730a3" stroke-width="2" marker-end="url(#arr-ind)" />
-
-        <rect x="808" y="182" width="140" height="58" rx="8" fill="#fff" stroke="#3730a3" stroke-width="1.5" />
-        <text x="878" y="206" text-anchor="middle" font-family="Noto Sans KR" font-size="11.5" font-weight="700">대법원장 임명 유효</text>
-        <text x="878" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#4338ca">chiefJustice (제104①)</text>
-        <line x1="948" y1="211" x2="978" y2="211" stroke="#3730a3" stroke-width="2" marker-end="url(#arr-ind)" />
-
-        <rect x="982" y="182" width="132" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8" />
-        <text x="1048" y="206" text-anchor="middle" font-family="Noto Sans KR" font-size="11.5" font-weight="700" fill="#14532d">재판관 지명권</text>
-        <text x="1048" y="224" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#166534">제111조③ valid</text>
-
-        <text x="634" y="276" font-family="JetBrains Mono" font-size="10.5" fill="#3730a3">∀ e₁ ⊑ e₂,  lfp_k(e₁) ⊑ lfp_k(e₂)   [단조성 보존 → AGM 양립]</text>
-      `;
-    }
-
-    // =========================================================================
-    // 2. 130-Article Constitutional Visual Tile Map
-    // =========================================================================
-    function renderConstTileMap() {
-      const c130 = DATA.global_space.constitution_130;
-      document.getElementById("rubric-tbody").innerHTML = (c130.rubric || []).map((r) => `
-        <tr>
-          <td class="mono" style="white-space:nowrap;"><strong>#${esc(r.priority)}</strong></td>
-          <td style="white-space:nowrap;">${kindBadge(r.kind)}</td>
-          <td style="font-size:12.1px; color:var(--muted);">${esc(r.rule)}</td>
-        </tr>
-      `).join("");
-
-      const byChap = new Map();
-      for (const a of c130.articles_map) {
-        if (!byChap.has(a.chapter)) byChap.set(a.chapter, []);
-        byChap.get(a.chapter).push(a);
+      // 4. All 130 Articles Tile Grid (colored by dominant Y result)
+      const unitsByArt = new Map();
+      for (const u of c130.paragraphs) {
+        if (!unitsByArt.has(u.article)) unitsByArt.set(u.article, []);
+        unitsByArt.get(u.article).push(u);
       }
 
-      const mapEl = document.getElementById("const-tile-map");
-      mapEl.innerHTML = Array.from(byChap.entries()).map(([chap, arts]) => `
-        <div class="chap-block">
-          <div class="chap-title">${esc(chap)} <span class="badge muted">${arts.length}개 조</span></div>
-          <div class="tile-grid">
-            ${arts.map((a) => {
-              const fCls = a.formalization_status === "correspondence" ? "form-corr" : a.formalization_status === "constitutive_chain" ? "form-chain" : "";
-              const selCls = a.article === selectedArticleNo ? "selected" : "";
-              return `<button type="button" class="art-tile k-${esc(a.dominant_kind)} ${fCls} ${selCls}" data-art="${esc(a.article)}" title="${esc(a.article)} (${a.unit_count}항·호, ${a.dominant_kind})"><span>${a.num}조</span><span style="font-size:8.5px; opacity:0.75;">${a.unit_count}항</span></button>`;
-            }).join("")}
-          </div>
-        </div>
-      `).join("");
+      let activeCount = 0;
+      const tilesEl = document.getElementById("const-130-tiles");
+      tilesEl.innerHTML = c130.articles_map.map((a) => {
+        const us = unitsByArt.get(a.article) || [];
+        const domY = us[0] ? us[0].y_id : "Y_Permitted";
+        const match = us.some((u) => (!selectedX || u.x_id === selectedX) && (!selectedY || u.y_id === selectedY));
+        if (match) activeCount++;
+        return `<button type="button" class="art-tile y-${esc(domY)} ${match ? "" : "dimmed"} ${a.article === selectedArt ? "selected" : ""}" data-art="${esc(a.article)}" title="${esc(a.article)} (${us.length}항·호)">${a.num}조</button>`;
+      }).join("");
+      document.getElementById("tile-filter-status").textContent = `${activeCount} / 130조 활성`;
 
-      mapEl.querySelectorAll("[data-art]").forEach((btn) => {
+      tilesEl.querySelectorAll("[data-art]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          selectedArticleNo = btn.getAttribute("data-art");
-          renderConstTileMap();
-          renderConstTileInspector();
+          selectedArt = btn.getAttribute("data-art");
+          renderSector1();
         });
       });
-      renderConstTileInspector();
+
+      renderArticleInspector(unitsByArt.get(selectedArt) || []);
     }
 
-    function renderConstTileInspector() {
-      const c130 = DATA.global_space.constitution_130;
-      const units = c130.paragraphs.filter((p) => p.article === selectedArticleNo);
-      const box = document.getElementById("const-tile-inspector");
+    function renderArticleInspector(units) {
+      const box = document.getElementById("article-inspector");
       if (!units.length) return;
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <div><strong style="font-size:15px;">${esc(selectedArticleNo)}</strong> <span class="badge muted">${esc(units[0].chapter)}</span> <span class="badge indigo">${units.length}개 항·호</span></div>
-          <span style="font-size:11.6px; color:var(--subtle);">data/constitution_1987.md 원문 (호 단위 유일 ID)</span>
+          <div><strong style="font-size:15.5px;">${esc(selectedArt)}</strong> <span class="badge muted">${esc(units[0].chapter)}</span> <span class="badge indigo">${esc(units[0].x_label)}</span></div>
+          <span style="font-size:11.6px; color:var(--subtle);">항·호별 <code>X × 조건 ⇀ Y</code> 대응</span>
         </div>
         ${units.map((u) => `
-          <div style="padding:8px 10px; background:#faf9f6; border:1px solid var(--border); border-radius:7px; margin-bottom:6px;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:3px;">
-              <strong class="mono">${esc(u.id)}</strong>
-              ${kindBadge(u.kind)}
-              ${u.formalization_status === "correspondence"
-                ? `<span class="badge indigo">★ 대응 형식화</span> ${u.lean_symbols.map((s) => `<code>${esc(s)}</code>`).join(" ")}`
-                : u.formalization_status === "constitutive_chain"
-                  ? `<span class="badge teal">● 귀납·연쇄</span> ${u.lean_symbols.map((s) => `<code>${esc(s)}</code>`).join(" ")}`
-                  : `<span style="font-size:11px; color:#a8a29e;">분류만 완료</span>`
-              }
+          <div style="padding:8px 11px; background:#faf9f6; border:1px solid var(--border); border-radius:8px; margin-bottom:6px;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:4px; font-size:12px;">
+              <strong style="font-family:'JetBrains Mono',monospace;">${esc(u.id)}</strong>
+              <span class="badge muted">조건: ${esc(u.cond_hint)}</span>
+              <span>⇀</span>
+              <span class="badge teal">${esc(u.y_label)}</span>
+              ${u.lean_symbols.length ? u.lean_symbols.map((s) => `<code>${esc(s)}</code>`).join(" ") : ""}
             </div>
             <div style="font-size:12.4px; color:var(--muted);">${esc(u.text)}</div>
           </div>
@@ -934,55 +503,49 @@ uv run pytest -v</pre>
     }
 
     // =========================================================================
-    // 3. 24 Individual Cases — Formal First-Order Fitch Natural-Deduction Proofs
+    // SECTOR 2: 12 Iconic Landmark Cases — Formal First-Order Fitch Proofs
     // =========================================================================
-    function renderCaseSelector() {
-      const q = document.getElementById("case-filter-input").value.trim().toLowerCase();
-      const decs = DATA.global_space.decisions_24.filter((d) => {
-        if (!q) return true;
-        return `${d.caseNo} ${d.name} ${d.article_ref} ${d.final_prop} ${d.holding_kr}`.toLowerCase().includes(q);
-      });
-      const listEl = document.getElementById("case-list-scroll");
-      listEl.innerHTML = decs.map((d) => {
-        const isUnconst = d.expected === "forbidden";
-        return `
-          <button type="button" class="case-btn ${d.caseNo === selectedCaseNo ? "active" : ""}" data-case="${esc(d.caseNo)}">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <strong class="mono" style="font-size:12px;">${esc(d.caseNo)}</strong>
-              <span class="badge ${isUnconst ? "crimson" : "emerald"}">⊢ ${esc(d.final_prop)}</span>
-            </div>
-            <div style="font-size:12.2px; font-weight:600; color:var(--ink); margin-top:2px;">${esc(d.name)}</div>
-            <div style="font-size:11px; color:var(--subtle);">${esc(d.date)} · ${esc(d.article_ref)} · ${esc(d.holding_kr)}</div>
-          </button>
-        `;
-      }).join("");
-      listEl.querySelectorAll("[data-case]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedCaseNo = btn.getAttribute("data-case");
-          renderCaseSelector();
-          renderFitchProof();
-        });
-      });
-    }
-
-    function extractLeanTheoremSnippet(thmName) {
+    function extractLeanSnippet(thmName) {
       const mod = DATA.lean_modules.find((m) => m.id === "CaseProofs");
       if (!mod) return "";
       const lines = mod.lean_code.split(/\r?\n/);
       const idx = lines.findIndex((ln) => ln.includes("theorem " + thmName));
       if (idx === -1) return "";
       const out = [];
-      for (let i = idx; i < Math.min(idx + 6, lines.length); i++) {
+      for (let i = idx; i < Math.min(idx + 7, lines.length); i++) {
         if (i > idx && lines[i].trim() === "") break;
         out.push(lines[i]);
       }
       return out.join("\n");
     }
 
-    function renderFitchProof() {
-      const d = DATA.global_space.decisions_24.find((x) => x.caseNo === selectedCaseNo) || DATA.global_space.decisions_24[0];
-      const isUnconst = d.expected === "forbidden";
-      const snippet = extractLeanTheoremSnippet(d.lean_thm);
+    function renderSector2() {
+      const cases = DATA.global_space.iconic_12_cases;
+      const listEl = document.getElementById("iconic-case-list");
+      listEl.innerHTML = cases.map((c) => {
+        const isUnconst = c.verdict_type === "unconst";
+        return `
+          <button type="button" class="case-btn ${c.caseNo === selectedCaseNo ? "active" : ""}" data-case="${esc(c.caseNo)}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-family:'JetBrains Mono',monospace; font-size:12px;">${esc(c.caseNo)}</strong>
+              <span class="badge ${isUnconst ? "crimson" : "emerald"}">⊢ ${esc(c.final_prop)}</span>
+            </div>
+            <div style="font-size:12.8px; font-weight:700; margin-top:2px;">${esc(c.name)}</div>
+            <div style="font-size:11.2px; color:var(--subtle);">${esc(c.date)} · ${esc(c.article_ref)} · ${esc(c.holding_kr)}</div>
+          </button>
+        `;
+      }).join("");
+      listEl.querySelectorAll("[data-case]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedCaseNo = btn.getAttribute("data-case");
+          renderSector2();
+        });
+      });
+
+      const d = cases.find((x) => x.caseNo === selectedCaseNo) || cases[0];
+      const isUnconst = d.verdict_type === "unconst";
+      const hasSub = d.steps.some((s) => s.rule.includes("Assumption"));
+      const snippet = extractLeanSnippet(d.lean_thm);
 
       document.getElementById("fitch-proof-panel").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
@@ -992,15 +555,13 @@ uv run pytest -v</pre>
               <span class="badge teal">${esc(d.article_ref)}</span>
               <span class="badge ${isUnconst ? "crimson" : "emerald"}">${esc(d.holding_kr)}</span>
             </div>
-            <h3 style="margin:0; font-size:18px;">${esc(d.name)} — 1차 논리 자연연역 증명</h3>
+            <h3 style="margin:0; font-family:'Noto Serif KR',serif; font-size:19px;">${esc(d.name)}</h3>
           </div>
           <span class="badge emerald">✓ CaseProofs.${esc(d.lean_thm)} · 0 sorry</span>
         </div>
 
         <div class="axiom-box">
-          <div style="font-size:11.2px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">
-            형식화된 헌법 명제 (Axioms / ConstFrame)
-          </div>
+          <div style="font-size:11px; font-weight:700; color:var(--teal); margin-bottom:6px;">형식화된 헌법 명제 (Axioms)</div>
           ${d.axioms.map((ax) => `
             <div class="axiom-row">
               <span class="axiom-tag">${esc(ax.tag)}</span>
@@ -1009,25 +570,18 @@ uv run pytest -v</pre>
           `).join("")}
         </div>
 
-        <div style="font-size:12px; font-weight:700; color:var(--subtle); margin-bottom:6px;">
-          개별 사안 <code>c := ${esc(d.caseNo)}</code> 에 대한 단계별 형식 증명 (Fitch Natural Deduction):
-        </div>
         <table class="fitch-table">
           <thead>
-            <tr>
-              <th style="width:42px; text-align:right;">#</th>
-              <th>형식 논리식 (First-Order Formula)</th>
-              <th>추론 규칙 및 근거 (Justification)</th>
-            </tr>
+            <tr><th style="width:40px; text-align:right;">#</th><th>형식 논리식 (c := ${esc(d.caseNo)})</th><th>추론 규칙 및 근거</th></tr>
           </thead>
           <tbody>
-            ${d.proof_steps.map((st) => {
-              const isSub = st.rule.includes("Assumption") || (st.formula.includes("⊥")) || (st.n >= 3 && !st.final && d.proof_steps.some((x) => x.rule.includes("Assumption")));
+            ${d.steps.map((st) => {
+              const isSub = hasSub && !st.final && st.n >= 3;
               const trCls = st.final ? (isUnconst ? "fitch-final is-unconst" : "fitch-final") : "";
               return `
                 <tr class="${trCls}">
-                  <td class="fitch-step-num">${st.n}</td>
-                  <td class="fitch-formula ${isSub && !st.final ? "fitch-subproof" : ""}">${highlightLogic(st.formula)}</td>
+                  <td class="fitch-num">${st.n}</td>
+                  <td class="${isSub ? "fitch-sub" : ""}">${highlightLogic(st.formula)}</td>
                   <td class="fitch-rule">${esc(st.rule)}</td>
                 </tr>
               `;
@@ -1035,177 +589,25 @@ uv run pytest -v</pre>
           </tbody>
         </table>
 
-        <div style="margin-top:14px;">
-          <div style="font-size:11.5px; font-weight:700; color:var(--subtle); margin-bottom:5px;">
-            대응 Lean 4 형식 증명 (<code>lean/ConstRevMath/CaseProofs.lean</code> — <code>by decide</code> 없이 순수 <code>Prop</code> 증명):
-          </div>
-          <div class="logic-formula" style="font-size:11.6px;">${snippet.split("\n").map(highlightLeanLine).join("\n")}</div>
-        </div>
+        <div class="lean-snippet">${highlightLean(snippet)}</div>
       `;
-    }
-
-    function renderPremiseAudit() {
-      const c = DATA.censorship;
-      document.getElementById("censor-overrule-desc").textContent = c.overruling_pair.explanation;
-      document.getElementById("censor-dissent-desc").textContent = c.dissent_analysis.explanation;
-      document.getElementById("overrule-logic-box").innerHTML = highlightLogic(
-        "Δ(σ_{2006헌바75}, σ_{2016헌가8}) = { Prot }\n2006헌바75: ¬Prot(c) ⊢ ¬Censorship(c)   [합헌]\n2016헌가8 :  Prot(c) ∧ Sub(c) ∧ Admin(c) ∧ Ban(c) ∧ Enf(c) ⊢ Unconstitutional(c)   [위헌]"
-      );
-      document.getElementById("dissent-logic-box").innerHTML = highlightLogic(
-        "Δ(σ_{다수}, σ_{조용호}) = { Prot, Admin }\n일치 전제: Sub(c) ∧ Ban(c) ∧ Enf(c)\n(¬Prot(c) → ¬Censorship(c))  ∧  (¬Admin(c) → ¬Censorship(c))"
-      );
-      document.getElementById("min-drop-box").innerHTML = highlightLogic(
-        "제37조② 침해 최소성(Min) 단독 제거 반례 [2014헌마340(보존)]:\nStatute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ ¬Min(c) ∧ Bal(c) ⊢ ¬Constitutional(c)\n반면 Min을 전제에서 삭제(Min ↦ ⊤)하면 ¬Art37_2_Breach(c) [합헌]로 결론 반전!"
-      );
-      document.getElementById("censor-drop-tbody").innerHTML = c.premise_drop_table.map((row) => `
-        <tr>
-          <td><strong class="mono">${esc(row.code)}</strong> ${esc(row.label)} <div style="margin-top:3px;">${gradeBadge(row.source_grade)}</div></td>
-          <td class="mono" style="font-size:11.2px; color:${row.empirically_necessary ? "var(--crimson)" : "var(--muted)"};">${esc(row.symbolic_formula)}</td>
-        </tr>
-      `).join("");
-    }
-
-    // =========================================================================
-    // 4. AGM 38-Paragraph Lab
-    // =========================================================================
-    function renderLab() {
-      const N = DATA.meta.provision_count;
-      const activeSet = new Set();
-      for (let i = 0; i < N; i++) { if (!removedSet.has(i)) activeSet.add(i); }
-      document.getElementById("lab-removed-count").textContent = `제거됨: ${removedSet.size}개 / 활성: ${activeSet.size}개`;
-
-      const byChap = new Map();
-      for (const p of DATA.provisions) {
-        if (!byChap.has(p.chapter)) byChap.set(p.chapter, []);
-        byChap.get(p.chapter).push(p);
-      }
-      const provEl = document.getElementById("lab-provisions");
-      provEl.innerHTML = Array.from(byChap.entries()).map(([chap, list]) => `
-        <div class="chap-label">${esc(chap)}</div>
-        <div class="prov-chips">
-          ${list.map((p) => `<button type="button" class="p-chip ${removedSet.has(p.idx) ? "removed" : ""}" data-pidx="${p.idx}" title="${esc(p.summary)}">${esc(p.label)}</button>`).join("")}
-        </div>
-      `).join("");
-      provEl.querySelectorAll("[data-pidx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-pidx"));
-          if (removedSet.has(idx)) removedSet.delete(idx); else removedSet.add(idx);
-          renderLab();
-        });
-      });
-
-      document.getElementById("lab-status-cards").innerHTML = DATA.targets.map((t) => {
-        const holds = Engine.entailsTarget(t, activeSet);
-        const broken = Engine.brokenCases(t, activeSet);
-        const isK = Engine.isKernel(t, activeSet);
-        const isR = Engine.isRemainder(t, activeSet, N);
-        return `
-          <div class="target-status-card ${holds ? "" : "broken"}">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-              <strong style="font-size:13.5px;">${esc(t.title)}</strong>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <span class="badge ${holds ? "emerald" : "crimson"}">${holds ? "B' ⊢ " + t.id : "B' ⊬ " + t.id}</span>
-                ${isK ? '<span class="badge indigo">★ 커널</span>' : ""}
-                ${(!holds && isR) ? '<span class="badge amber">★ 극대 나머지</span>' : ""}
-              </div>
-            </div>
-            ${holds
-              ? `<div style="font-size:12.2px; color:var(--muted);">이 명세의 ${t.cases.length}개 사안 전부 유지됩니다.</div>`
-              : `<div style="font-size:12.2px; color:var(--crimson);"><strong>붕괴 사안 (${broken.length}개):</strong> ${broken.map((b) => esc(b.name)).join(" · ")}</div>`
-            }
-          </div>
-        `;
-      }).join("");
-    }
-
-    function applyLabPreset(name) {
-      const byId = {};
-      for (const p of DATA.provisions) byId[p.id] = p.idx;
-      removedSet = new Set();
-      if (name === "art1_one") removedSet.add(byId.Art1_1);
-      else if (name === "art1_both") { removedSet.add(byId.Art1_1); removedSet.add(byId.Art1_2); }
-      else if (name === "art29_1") removedSet.add(byId.Art29_1);
-      else if (name === "art29_2") removedSet.add(byId.Art29_2);
-      else if (name === "art37_2") removedSet.add(byId.Art37_2);
-      else if (name === "dual_review") { removedSet.add(byId.Art111_1_5); removedSet.add(byId.Art107_2); }
-      else if (name === "art70") removedSet.add(byId.Art70);
-      renderLab();
-    }
-
-    // =========================================================================
-    // 5. Lean 4 Viewer
-    // =========================================================================
-    function renderLeanViewer() {
-      const tabsEl = document.getElementById("lean-tabs");
-      tabsEl.innerHTML = DATA.lean_modules.map((m) => `
-        <button type="button" class="tab-btn ${m.id === activeLeanId ? "active" : ""}" data-lid="${esc(m.id)}">
-          ${esc(m.id)}.lean (${m.main_theorem_count}정리)
-        </button>
-      `).join("");
-      tabsEl.querySelectorAll("[data-lid]").forEach((btn) => {
-        btn.addEventListener("click", () => { activeLeanId = btn.getAttribute("data-lid"); renderLeanViewer(); });
-      });
-
-      const m = DATA.lean_modules.find((x) => x.id === activeLeanId);
-      const lines = (m.lean_code || "").split(/\r?\n/);
-      const rows = lines.map((ln, i) => `<div class="lean-line"><span class="lean-ln">${i + 1}</span><span class="lean-src">${highlightLeanLine(ln)}</span></div>`).join("");
-
-      document.getElementById("lean-viewer").innerHTML = `
-        <div class="card" style="padding:0; overflow:hidden;">
-          <div style="padding:18px 22px; background:#fcfbf9; border-bottom:1px solid var(--border);">
-            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge indigo">${esc(m.lean_path)}</span>
-              <span class="badge emerald">✓ 핵심 ${m.main_theorem_count}정리 (총 ${m.total_theorem_count}정리) · 0 sorry · 0 axiom</span>
-            </div>
-            <h3 style="margin:8px 0 6px;">${esc(m.title)}</h3>
-            <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">${esc(m.desc)}</p>
-          </div>
-          <div class="lean-ide">
-            <div class="lean-ide-bar">
-              <span><span class="dot-ok"></span>${esc(m.lean_path)} · lake build PASS</span>
-              <button type="button" class="copy-btn" id="copy-lean-btn">코드 복사</button>
-            </div>
-            <div class="lean-code-wrap">${rows}</div>
-          </div>
-        </div>
-      `;
-      document.getElementById("copy-lean-btn").addEventListener("click", () => {
-        navigator.clipboard.writeText(m.lean_code || "");
-        const b = document.getElementById("copy-lean-btn");
-        b.textContent = "✓ 복사됨";
-        setTimeout(() => (b.textContent = "코드 복사"), 1400);
-      });
     }
 
     document.getElementById("map-reset-btn").addEventListener("click", () => {
-      selectedMapKey = null;
-      renderNormMapSVG();
-      renderNormMapInspector();
-    });
-    document.getElementById("case-filter-input").addEventListener("input", renderCaseSelector);
-    document.querySelectorAll("[data-lab-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => applyLabPreset(btn.getAttribute("data-lab-preset")));
+      selectedX = null;
+      selectedY = null;
+      renderSector1();
     });
 
     if (!Engine) {
-      showError("sim.js 엔진이 로드되지 않았습니다. Ctrl+Shift+R로 새로고침해 주세요.");
+      showError("sim.js 엔진이 로드되지 않았습니다.");
     } else {
-      fetch("./data.json?v=20261217v9")
-        .then((r) => {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
+      fetch("./data.json?v=20261217v10")
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then((d) => {
           DATA = d;
-          renderNormMapSVG();
-          renderNormMapInspector();
-          renderOrganChainSVG();
-          renderConstTileMap();
-          renderCaseSelector();
-          renderFitchProof();
-          renderPremiseAudit();
-          renderLab();
-          renderLeanViewer();
+          renderSector1();
+          renderSector2();
         })
         .catch((err) => showError(String(err)));
     }

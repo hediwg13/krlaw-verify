@@ -65,14 +65,18 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     assert meta["total_remainders"] == 45
     assert meta["oracle_vectors"] == 42
 
-    # Symbolic Fitch proofs & 24 unified decisions check
-    assert len(data["global_space"]["decisions_24"]) == 24
-    assert len(data["global_space"]["constitution_130"]["articles_map"]) == 130
-    for d in data["global_space"]["decisions_24"]:
-        assert d["lean_thm"].startswith("thm_case_")
-        assert len(d["axioms"]) >= 2
-        assert len(d["proof_steps"]) >= 6
-        assert d["proof_steps"][-1].get("final") is True
+    # Full 130-article (314-unit) X -> Y norm map & 12 iconic Fitch proofs check
+    c130 = data["global_space"]["constitution_130"]
+    fmap = c130["full_norm_map"]
+    assert fmap["total_mapped_articles"] == 130
+    assert fmap["total_mapped_units"] == 314
+    assert sum(e["count"] for e in fmap["edges"]) == 314
+    assert len(data["global_space"]["iconic_12_cases"]) == 12
+    for c in data["global_space"]["iconic_12_cases"]:
+        assert c["lean_thm"].startswith("thm_case_")
+        assert len(c["axioms"]) >= 1
+        assert len(c["steps"]) >= 4
+        assert c["steps"][-1].get("final") is True
 
     # Art. 29(1) tort condition & Art37_2_permit absent
     provs_by_id = {p["id"]: p for p in data["global_space"]["provisions"]}
@@ -109,8 +113,8 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=20261217v9" in html and "./data.json?v=20261217v9" in html
-    assert "norm-map-svg" in html and "const-tile-map" in html and "fitch-proof-panel" in html
+    assert "./sim.js?v=20261217v10" in html and "./data.json?v=20261217v10" in html
+    assert "full-norm-svg" in html and "const-130-tiles" in html and "fitch-proof-panel" in html
     assert "ab-domain-tabs" not in html and "evalDomain" not in sim
 
     # AGM duality
