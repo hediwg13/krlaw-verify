@@ -1,7 +1,7 @@
 /**
  * docs/sim.js
  * Exact JavaScript mirror of `Global.lean`, `ABSystem.lean`, `Domains.lean`, `Censorship.lean`, `AGM.lean`, `Constitution.lean`.
- * Differential equivalence (44/44 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
+ * Differential equivalence (46/46 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
  * is verified automatically in `tests/test_const_rev_math.py`.
  */
 (function (root, factory) {
@@ -122,21 +122,21 @@
   function evalGlobalProvision(provId, envSet) {
     const has = (a) => envSet.has(a);
     const censor5 = has("protectedExpr") && has("submitDuty") && has("adminPreReview") && has("banUnapproved") && has("enforcement");
-    const prop5 = has("coreIntact") && has("legitAim") && has("suitableMeans") && has("leastRestrictive") && has("balance");
+    const prop6 = has("byStatute") && has("coreIntact") && has("legitAim") && has("suitableMeans") && has("leastRestrictive") && has("balance");
     const clear3 = has("citizenForeseeable") && has("judicialSupplementable") && has("noArbitraryEnforcement");
 
     switch (provId) {
-      case "Art29_1_literal": return true;
-      case "Art29_1_part":    return !has("isMilitary");
-      case "Art29_2":         return has("isMilitary");
+      case "Art29_1_literal": return has("officialTortDamage");
+      case "Art29_1_part":    return has("officialTortDamage") && !has("isMilitary");
+      case "Art29_2":         return has("officialTortDamage") && has("isMilitary");
       case "Art21_2_ban":     return censor5;
       case "Art21_2_out":     return !censor5;
-      case "Art37_2_permit":  return has("byStatute") && prop5;
-      case "Art37_2_forbid":  return !prop5;
+      case "Art37_2_forbid":  return !prop6;
       case "Art12_13_vague":  return has("byStatute") && !clear3;
       case "Art12_13_clear":  return has("byStatute") && clear3;
-      case "Art12_3_main":    return !has("withWarrant");
-      case "Art12_3_proviso": return !has("withWarrant") && has("inFlagrante");
+      case "Art12_3_main":      return !has("withWarrant");
+      case "Art12_3_main_part": return !has("withWarrant") && !has("inFlagrante");
+      case "Art12_3_proviso":   return !has("withWarrant") && has("inFlagrante");
       case "Art49_proc":      return has("assemblyMajority");
       case "Art75_deleg":     return has("byStatute") && has("specificDelegation");
       case "Art111_3_proc":   return has("chiefJusticeAppointed");
@@ -169,7 +169,7 @@
     return false;
   }
 
-  /** Exact 44-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
+  /** Exact 46-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
   function runOracleVectors(data) {
     const N = data.meta.provision_count;
     const byId = {};
@@ -192,7 +192,14 @@
     const d3Keep = domById.D3.decisions.find((d) => d.caseNo === "2014헌마340(보존)");
     const d3DropQ2Breaks = evalDomain("D3", d3Keep.facts, 2).sol !== d3Keep.holding;
 
-    const art29Part = { id: "Art29_1_part", objs: ["(citizen, claimComp)"], atoms: ["isMilitary"], result: "permitted" };
+    const art29Part = { id: "Art29_1_part", objs: ["(citizen, claimComp)"], atoms: ["officialTortDamage", "isMilitary"], result: "permitted" };
+    const art123Part = { id: "Art12_3_main_part", objs: ["(government, arrest)"], atoms: ["withWarrant", "inFlagrante"], result: "forbidden" };
+    const partitionedList = data.global_space.provisions.map((p) =>
+      p.id === "Art29_1_literal" ? art29Part : p.id === "Art12_3_main" ? art123Part : p
+    );
+    const gZeroUnresolved = partitionedList.every((r1) =>
+      partitionedList.every((r2) => !checkProjectedConflict(r1, r2))
+    );
 
     return {
       t1_kernels: T1.kernel_count,
@@ -218,9 +225,9 @@
       t2_drop_111_5_and_107_2: entailsTarget(T2, makeFullMinus(N, [byId.Art111_1_5, byId.Art107_2])),
       t3_drop_Art70: entailsTarget(T3, makeFullMinus(N, [byId.Art70])),
       c_all_repro: cDecs.every((d) => censorVerdict(d.facts, -1) === d.holding),
+      c_drop_p0_breaks: censorVerdict(dByNo["2006헌바75"].facts, 0) !== dByNo["2006헌바75"].holding,
       c_drop_p1_breaks: censorVerdict(dByNo["99헌바117"].facts, 1) !== dByNo["99헌바117"].holding,
       c_drop_p2_breaks: censorVerdict(dByNo["2000헌바36"].facts, 2) !== dByNo["2000헌바36"].holding,
-      c_drop_p0_ok: cDecs.every((d) => censorVerdict(d.facts, 0) === d.holding),
       c_drop_p3_ok: cDecs.every((d) => censorVerdict(d.facts, 3) === d.holding),
       c_drop_p4_ok: cDecs.every((d) => censorVerdict(d.facts, 4) === d.holding),
       c_overrule_dist: censorDiffIdxs(dByNo["2006헌바75"].facts, dByNo["2016헌가8"].facts).length,
@@ -231,11 +238,13 @@
       d3_drop_q2_breaks: d3DropQ2Breaks,
       total_cases_universe: domById.D1.case_universe_size + domById.D2.case_universe_size + domById.D3.case_universe_size,
       total_decisions: domById.D1.decisions.length + domById.D2.decisions.length + domById.D3.decisions.length,
-      g_conf_29: checkProjectedConflict(gpById.Art29_1_literal, gpById.Art29_2),
-      g_conf_29_part: checkProjectedConflict(art29Part, gpById.Art29_2),
-      g_conf_21_37: checkProjectedConflict(gpById.Art21_2_ban, gpById.Art37_2_permit),
-      g_conf_12_3: checkProjectedConflict(gpById.Art12_3_main, gpById.Art12_3_proviso),
-      g_conf_12_37: checkProjectedConflict(gpById.Art12_13_vague, gpById.Art37_2_permit),
+      g_pe_29: checkProjectedConflict(gpById.Art29_1_literal, gpById.Art29_2),
+      g_pe_29_part: checkProjectedConflict(art29Part, gpById.Art29_2),
+      g_pe_12_3: checkProjectedConflict(gpById.Art12_3_main, gpById.Art12_3_proviso),
+      g_pe_12_3_part: checkProjectedConflict(art123Part, gpById.Art12_3_proviso),
+      g_conf_21_37_forbid: checkProjectedConflict(gpById.Art21_2_ban, gpById.Art37_2_forbid),
+      g_conf_12_37_forbid: checkProjectedConflict(gpById.Art12_13_vague, gpById.Art37_2_forbid),
+      g_zero_unresolved: gZeroUnresolved,
       g_chain_statute: lfpChain(["assemblyMajority"]).has("byStatute"),
       g_chain_cj: lfpChain(["assemblyConsent"]).has("chiefJusticeAppointed"),
       g_all_24_ok: d1Ok && d2Ok && d3Ok,

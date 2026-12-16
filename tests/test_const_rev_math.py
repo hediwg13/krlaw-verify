@@ -22,7 +22,7 @@ def test_cheat_guard_catches_sorry_and_axiom(tmp_path: Path) -> None:
     assert check_no_cheats(good) == []
 
 
-def test_all_lean_files_zero_cheats_and_global_ab_agm_invariants() -> None:
+def test_all_lean_files_zero_cheats_and_peer_review_invariants() -> None:
     pkg_dir = Path("c:/law/lean/ConstRevMath")
     for fname in [
         "Global.lean",
@@ -38,33 +38,66 @@ def test_all_lean_files_zero_cheats_and_global_ab_agm_invariants() -> None:
         assert f.exists(), f"Missing {f}"
         assert not check_no_cheats(f), f"Forbidden cheat token in {f}"
 
+    # 1. Art. 37(2) direction fix: Art37_2_permit must be completely absent
+    global_lean_txt = (pkg_dir / "Global.lean").read_text(encoding="utf-8")
+    assert "Art37_2_permit" not in global_lean_txt
+
     data = json.loads(Path("c:/law/docs/data.json").read_text(encoding="utf-8"))
     meta = data["meta"]
     assert meta["sorry_count"] == 0
     assert meta["axiom_count"] == 0
     assert meta["constitution_articles"] == 130
-    assert meta["constitution_paragraphs"] >= 280
-    assert meta["global_conflicts_count"] == 4
+    assert meta["constitution_paragraphs"] == 314
+    assert meta["formalized_correspondence_units"] == 12
+    assert meta["formalized_total_units"] == 18
+    assert meta["global_provisions_count"] == 13
+    assert meta["global_pe_pairs_count"] == 2
+    assert meta["global_unresolved_conflicts_count"] == 0
     assert meta["ab_total_cases"] == 80
     assert meta["ab_total_decisions"] == 24
     assert meta["provision_count"] == 38
     assert meta["total_kernels"] == 30
     assert meta["total_remainders"] == 45
-    assert meta["oracle_vectors"] == 44
+    assert meta["oracle_vectors"] == 46
 
-    # Verify index.html & sim.js share the exact engine global + versioned URLs
+    # 2. Art. 29(1) literal must carry `officialTortDamage`, and `Art37_2_permit` absent
+    provs_by_id = {p["id"]: p for p in data["global_space"]["provisions"]}
+    assert "Art37_2_permit" not in provs_by_id
+    assert "officialTortDamage" in provs_by_id["Art29_1_literal"]["atoms"]
+    assert "officialTortDamage" in provs_by_id["Art29_2"]["atoms"]
+
+    # 3. 130-article unique unit IDs, zero markdown escapes, zero leaked headings, consistent rubric
+    c130 = data["global_space"]["constitution_130"]
+    units = c130["paragraphs"]
+    ids = [u["id"] for u in units]
+    assert len(units) == 314
+    assert len(ids) == len(set(ids)), "Duplicate unit IDs detected"
+    assert sum(c130["kind_counts"].values()) == len(units)
+    assert not any(r"\." in u["text"] for u in units), "Markdown escaped dots remain"
+    assert not any(u["text"].startswith("#") for u in units), "Leaked markdown heading in unit text"
+
+    by_uid = {u["id"]: u for u in units}
+    for uid in ["제89조제1호", "제89조제17호", "제111조①제1호", "제111조①제5호", "제54조③제1호"]:
+        assert uid in by_uid, f"Missing item-level unique ID: {uid}"
+    for uid in ["제41조①", "제66조④", "제67조①", "제101조①", "제101조②", "제111조②", "제114조①", "제114조②", "제118조①"]:
+        assert by_uid[uid]["kind"] == "constitutive", f"{uid} expected constitutive, got {by_uid[uid]['kind']}"
+
+    # 4. Precedent data corrections (2000헌가9, 2004헌가18 2008-10-30 비디오물, 2006헌바75 p0=False)
+    c_by_no = {d["caseNo"]: d for d in data["censorship"]["decisions"]}
+    assert "99헌가8" not in c_by_no
+    assert "2000헌가9" in c_by_no
+    assert c_by_no["2004헌가18"]["date"] == "2008-10-30"
+    assert "비디오물" in c_by_no["2004헌가18"]["subject"]
+    assert c_by_no["2006헌바75"]["facts"][0] is False
+
+    # 5. HTML & sim.js share the exact engine global + versioned URLs
     html = Path("c:/law/docs/index.html").read_text(encoding="utf-8")
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=" in html and "./data.json?v=" in html
+    assert "./sim.js?v=20261217v7" in html and "./data.json?v=20261217v7" in html
 
-    # Verify 130-article 5-way classification accounts for 100% of paragraphs
-    c130 = data["global_space"]["constitution_130"]
-    assert c130["total_articles"] == 130
-    assert sum(c130["kind_counts"].values()) == c130["total_paragraphs"]
-
-    # Verify AGM duality
+    # 6. AGM duality
     full_set = set(range(meta["provision_count"]))
     for t in data["targets"]:
         kernels = [set(k) for k in t["kernels_idx"]]
@@ -78,7 +111,7 @@ def test_all_lean_files_zero_cheats_and_global_ab_agm_invariants() -> None:
 
 
 def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
-    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 44/44 byte-identical values."""
+    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 46/46 byte-identical values."""
     env = os.environ.copy()
     elan_bin = str(Path.home() / ".elan" / "bin")
     env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
@@ -108,5 +141,5 @@ def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
     )
     js_out = json.loads(js_proc.stdout.strip())
 
-    assert len(lean_out) == 44
+    assert len(lean_out) == 46
     assert js_out == lean_out, f"Mismatch:\nLean: {lean_out}\nJS:   {js_out}"

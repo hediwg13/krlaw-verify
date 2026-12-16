@@ -310,24 +310,26 @@ CENSORSHIP_SPEC: dict[str, Any] = {
     "decisions": [
         {"caseNo": "93헌가13",   "date": "1996-10-04", "split": "train", "subject": "영화법 영화 사전심의 (공연윤리위)",       "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "사전검열 4요건 최초 확립 원조 결정"},
         {"caseNo": "94헌가6",    "date": "1996-10-31", "split": "train", "subject": "음반 및 비디오물 사전심의",               "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "공연윤리위 음반·비디오 사전심의 위헌"},
-        {"caseNo": "99헌가8",    "date": "2001-08-30", "split": "train", "subject": "영화진흥법 등급보류제",                   "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "등급분류 보류 방식의 우회 사전검열 위헌"},
+        {"caseNo": "2000헌가9",  "date": "2001-08-30", "split": "train", "subject": "구 영화진흥법 영화 등급보류제",           "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "등급분류 보류 방식의 우회 사전검열 위헌 (7:2)"},
         {"caseNo": "2000헌바36", "date": "2001-08-30", "split": "train", "subject": "민사소송법 방영금지가처분 (법원)",        "facts": [True,  True,  False, True,  True],  "holding": "notCensorship",    "note": "사법부(법원)의 개별 분쟁 판단 → p2(행정권) 불충족"},
         {"caseNo": "99헌바117",  "date": "2002-02-28", "split": "train", "subject": "게임물판매업 행정관청 등록제",            "facts": [True,  False, True,  True,  True],  "holding": "notCensorship",    "note": "외형 등록제, 표현물 내용 제출 없음 → p1(제출의무) 불충족"},
         {"caseNo": "2005헌마506","date": "2008-06-26", "split": "train", "subject": "방송법 방송광고 사전심의",                "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "한국광고자율심의기구의 실질적 행정기관성 인정"},
-        {"caseNo": "2004헌가18", "date": "2008-07-31", "split": "train", "subject": "영화 등급분류보류(거부)제",               "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "제37조② 형량 없는 절대 금지 재확인"},
+        {"caseNo": "2004헌가18", "date": "2008-10-30", "split": "train", "subject": "구 음비게법 비디오물 등급분류보류제",     "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "비디오물 등급분류보류제 — 제37조② 형량 없는 절대 금지 재확인"},
         {"caseNo": "2005헌마1139","date": "2008-07-31","split": "train", "subject": "선거운동 인터넷게시판 실명확인 조치",      "facts": [True,  False, True,  False, True],  "holding": "notCensorship",    "note": "내용 제출·미허가 표현 금지 없음 (p1=F, p3=F)"},
-        {"caseNo": "2006헌바75", "date": "2010-07-29", "split": "train", "subject": "건강기능식품 기능성 광고 사전심의 (구 판례)", "facts": [True,  True,  False, True,  True],  "holding": "notCensorship",    "note": "2010년 구 판례: 민간협회 심의로 보아 p2=F (합헌)"},
+        {"caseNo": "2006헌바75", "date": "2010-07-29", "split": "train", "subject": "건강기능식품 기능성 광고 사전심의 (구 판례)", "facts": [False, True,  True,  True,  True],  "holding": "notCensorship",    "note": "2010년 법정의견(7:2 합헌): 상업적 성격의 건기식 광고를 제21조② 절대 사전검열 금지 대상에서 제외 (p0=F)"},
         {"caseNo": "2015헌바75", "date": "2015-12-23", "split": "test",  "subject": "의료법 의료광고 사전심의 (의사협회)",      "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "시간순 검증 · 의사협회의 실질 행정기관성 + 조용호 반대의견"},
-        {"caseNo": "2016헌가8",  "date": "2018-06-28", "split": "test",  "subject": "건강기능식품 기능성 광고 사전심의 (판례변경)", "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "2006헌바75 판례 변경! 규칙 불변, 오직 p2(F→T) 변경"},
+        {"caseNo": "2016헌가8",  "date": "2018-06-28", "split": "test",  "subject": "건강기능식품 기능성 광고 사전심의 (판례변경)", "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "2006헌바75 판례 변경! 상업광고도 제21조② 적용 대상임을 명시(p0: F→T)하고 p2 실질 행정권 개입까지 확인"},
         {"caseNo": "2017헌가35", "date": "2020-08-28", "split": "test",  "subject": "의료기기법 의료기기 광고 사전심의",        "facts": [True,  True,  True,  True,  True],  "holding": "unconstitutional", "note": "시간순 검증 · 식약처 개입 실질 행정기관성 (8:1 위헌)"},
     ],
     "overruling_pair": {
-        "old_case": "2006헌바75 (2010-07-29 · 합헌)",
+        "old_case": "2006헌바75 (2010-07-29 · 7:2 합헌)",
         "new_case": "2016헌가8 (2018-06-28 · 위헌)",
-        "changed_attrs": ["p2 (행정권 주체성: false → true)"],
+        "changed_attrs": ["p0 (제21조② 보호 대상 — 상업광고 포함 여부: false → true)"],
         "explanation": (
-            "5속성 연언 규칙 자체는 바뀌지 않았습니다. 한국건강기능식품협회의 심의에 대한 식약처의 기준 고시·위원 승인·재심의 권고 구조를 "
-            "실질적 행정권 개입(p2=true)으로 재평가한 단 1개 속성 판정 변경이 결론을 합헌에서 위헌으로 뒤집었습니다."
+            "2010년 `2006헌바75` 법정의견은 건강기능식품 기능성 광고가 상업광고이자 국민보건(제36조③)과 직결되므로 "
+            "제21조② 절대 사전검열 금지 대상에서 제외된다고 판단했습니다(p0=false). 2018년 `2016헌가8`은 이를 정면 변경하여 "
+            "상업광고도 제21조①·② 보호 대상임을 명시하고(p0: false → true), 식약처가 개입한 민간협회의 실질 행정기관성(p2=true)까지 "
+            "확인해 위헌으로 뒤집었습니다(※ 2010년 결정은 p0 단계에서 배제해 p2를 별도로 부정하지 않았음)."
         ),
     },
     "dissent_analysis": {

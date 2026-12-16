@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONST-REV-MATH — 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y) · 130조 5분류 · 24건 판례 · AGM 역수학</title>
-  <meta name="description" content="대한민국 헌법 전문 130조(321항)를 하나의 전역 공간(대상 X × 사안 C → 결과 Y)으로 통합해, 문법적 조건식(Cond) 원자 투영 충돌 검출, 권한 귀납 생성, 최소 고정점(lfp) 연쇄, 24건 유명 판례 증명, AGM 커널·나머지 쌍대성을 Lean 4(0 sorry, 0 axiom)로 인증한 프로젝트" />
+  <title>CONST-REV-MATH — 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y) · 130조 314항·호 · 24건 판례 · AGM 역수학</title>
+  <meta name="description" content="대한민국 헌법 전문 130조(314개 유일 항·호)를 5분류하고, 전역 공간(대상 X × 사안 C → 결과 Y)에서 제37조② 필요조건 정합 인코딩, 원칙-예외 2쌍 사안 분할 후 미해소 충돌 0건, 24건 유명 판례, AGM 커널·나머지 쌍대성을 Lean 4(0 sorry, 0 axiom)로 인증한 프로젝트" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -238,8 +238,8 @@
         <span>CONST-REV-MATH · 전역 헌법 공간 (X × C → Y)</span>
       </div>
       <nav class="nav-links">
-        <a href="#global">전역 공간 &amp; 교차 충돌</a>
-        <a href="#const130">헌법 130조 5분류</a>
+        <a href="#global">전역 공간 &amp; 원칙-예외 감사</a>
+        <a href="#const130">헌법 130조 5분류 (314항·호)</a>
         <a href="#cases">24건 유명 판례</a>
         <a href="#agm-lab">AGM 38항 역수학</a>
         <a href="#lean">Lean 4 원문</a>
@@ -253,25 +253,25 @@
 
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker">✓ UNIFIED GLOBAL SPACE (X × C → Y) · 130 ARTICLES / 321 PARAGRAPHS · 4 CROSS-DOMAIN CONFLICTS · 24 FAMOUS DECISIONS · 0 SORRY · 0 AXIOM</div>
-      <h1>도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y):<br/>문법적 조건식 · 교차 충돌 검출 · 연쇄 고정점(lfp) · 24건 유명 판례 Lean 4 증명</h1>
+      <div class="kicker">✓ UNIFIED GLOBAL SPACE (X × C → Y) · 130 ARTICLES / 314 UNIQUE UNITS · 2 P-E PAIRS / 0 UNRESOLVED CONFLICTS · 24 DECISIONS · 0 SORRY</div>
+      <h1>도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y):<br/>130조 314항·호 5분류 · 원칙-예외 사안 분할 감사 · 연쇄 고정점(lfp) · 24건 판례 Lean 4 증명</h1>
       <p class="hero-lead">
-        임시로 도메인(D1~D3)을 나누지 않고, 대한민국 헌법 전문(<strong>130개 조 · 321개 항</strong>)을 하나의
-        <strong>전역 공간 <code>대상 X(주체×행위) × 사안 C(조건식 Cond) → 결과 Y(규범·효력·위임)</code></strong>에 통합했습니다.
-        <strong>① 규정과 규범의 1:1 대응</strong>, <strong>② 조건식 AST 원자 투영 <code>decide</code> 교차 충돌 자동 검출(4건)</strong>,
-        <strong>③ 권한·구성 귀납 정의 &amp; 최소 고정점(<code>lfp</code>) 연쇄</strong>, <strong>④ 공유 원자 기반 도메인 자동 창발</strong>,
-        그리고 <strong>⑤ 전역 공간에서의 24건 유명 헌재 판례 증명 + AGM 38개 항 커널·나머지 쌍대성</strong>을 Lean 4로 인증했습니다.
+        대한민국 헌법 전문(<strong>130개 조 · 314개 유일 항·호</strong>)을 문서화된 5분류 기준표로 전수 분류하고,
+        그중 <strong>13개 핵심 대응(12개 항·호, 3.8%) + 6개 귀납·연쇄 규칙(총 18개 항·호, 5.7%)</strong>을
+        하나의 전역 공간 <code>대상 X(주체×행위) × 사안 C(문법적 조건식 Cond) → 결과 Y(규범·효력·위임)</code>에 정밀 형식화했습니다.
+        제37조②를 필요조건 방향(<code>¬조건 → 금지</code>)으로 교정한 뒤, 탐지기는 <strong>사안 분할 대상 원칙-예외 쌍 2건</strong>을 식별하며
+        분할 후 <strong>미해소 충돌 0건</strong>과 <strong>유명 헌재 판례 24/24건</strong>을 Lean 4(<code>0 sorry · 0 axiom</code>)로 인증합니다.
       </p>
       <div class="hero-meta">
-        <span>헌법 전문: 130조 · 321항 100% 5분류</span>
+        <span>헌법 전문: 130조 · 314항·호 100% 유일 ID 5분류 (대응 형식화 12항·호 / 3.8%)</span>
         <span>·</span>
-        <span>Lean 4.36.0: 핵심 77정리 (총 94정리) · 0 sorry · 0 axiom</span>
+        <span>Lean 4.36.0: 핵심 78정리 (총 95정리) · 0 sorry · 0 axiom</span>
         <span>·</span>
-        <span>차등 검증: <code>Oracle.lean</code> ≡ <code>docs/sim.js</code> (44/44 일치)</span>
+        <span>차등 검증: <code>Oracle.lean</code> ≡ <code>docs/sim.js</code> (46/46 일치)</span>
       </div>
       <div class="hero-actions">
-        <a href="#global" class="btn btn-primary">전역 어휘 · 교차 충돌 · 연쇄 보기 ↓</a>
-        <a href="#const130" class="btn">헌법 130조 5분류 탐색 (321항)</a>
+        <a href="#global" class="btn btn-primary">전역 어휘 · 원칙-예외 감사 · 연쇄 보기 ↓</a>
+        <a href="#const130" class="btn">헌법 130조 5분류 &amp; 분류기준 (314항·호)</a>
         <a href="#cases" class="btn">24건 유명 판례 증명</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub · Lean 4 소스 ↗</a>
       </div>
@@ -281,32 +281,32 @@
     <section style="padding:30px 0;">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="label">대한민국 헌법 전문 5분류</div>
-          <div class="num teal">130조 · 321항</div>
-          <div class="sub">규제 198 · 위임 62 · 절차 34 · 선언 14 · 권한·구성 13</div>
+          <div class="label">헌법 130조 5분류 / 정직한 커버리지</div>
+          <div class="num teal">314항·호 / 대응 12</div>
+          <div class="sub">분류 100%(유일 ID) · 대응 형식화 12항·호(3.8%) · 귀납/연쇄 포함 18(5.7%)</div>
         </div>
         <div class="kpi-card">
-          <div class="label">교차 영역 충돌 자동 검출</div>
-          <div class="num crimson">4건 (decide 인증)</div>
-          <div class="sub">제29조①↔② · 제21조②↔제37조② · 제12조③ · 제12·13조↔제37조②</div>
+          <div class="label">원칙-예외 쌍 vs 미해소 충돌</div>
+          <div class="num emerald">2쌍 / 미해소 0건</div>
+          <div class="sub">분할 대상: 제29조①↔② · 제12조③ 본문↔단서 (분할 후 전수 0건 인증)</div>
         </div>
         <div class="kpi-card">
           <div class="label">유명 헌재 판례 전역 검증</div>
           <div class="num emerald">24 / 24건 (100%)</div>
-          <div class="sub">영화검열·미네르바·모욕죄·간통죄·낙태죄·병역거부 등</div>
+          <div class="sub">2000헌가9·2004헌가18·2006헌바75 법정의견 반영 · 전제제거 p0·p1·p2 필수</div>
         </div>
         <div class="kpi-card">
           <div class="label">Lean 4 정리 &amp; 차등 오라클</div>
-          <div class="num indigo">77정리 · 44/44</div>
-          <div class="sub">0 sorry · 0 axiom · Oracle.lean ≡ sim.js</div>
+          <div class="num indigo">78정리 · 46/46</div>
+          <div class="sub">핵심 78 (총 95) · 0 sorry · 0 axiom · Oracle.lean ≡ sim.js</div>
         </div>
       </div>
     </section>
 
-    <!-- 01 · Unified Global Space: Vocabulary (X, C, Y), Cross-Domain Conflicts, lfp Chaining & Emergent Clusters -->
+    <!-- 01 · Unified Global Space -->
     <section id="global">
       <div class="sec-label">01 · Unified Global Space (Global.lean — No Artificial Domain Silos)</div>
-      <h2>전역 어휘(X · C · Y) · 교차 충돌 자동 검출 · 최소 고정점(lfp) 연쇄 · 창발 클러스터</h2>
+      <h2>전역 어휘(X · C · Y) · 원칙-예외 쌍 감사(미해소 0건) · 최소 고정점(lfp) 연쇄</h2>
       <p class="sec-desc">
         모든 규정의 조건을 함수가 아닌 <strong>문법적 식(<code>Cond</code> AST)</strong>으로 저장해, 두 규정을 비교할 때 등장하는 원자만 투영해 <code>decide</code>로 전수 검사합니다
         (일반 정당성 정리: <code>thm_checkConflict_sound</code>).
@@ -324,7 +324,7 @@
         </div>
 
         <div class="card">
-          <span class="badge teal">사안 조건 원자 C (26개 · 출처 등급 명시)</span>
+          <span class="badge teal">사안 조건 원자 C (27개 · 출처 등급 명시)</span>
           <h3>어떤 상황에서 (문법적 식 <code>Cond</code>의 원자)</h3>
           <div class="pill-list" id="vocab-atoms" style="max-height:240px; overflow-y:auto;"></div>
         </div>
@@ -336,14 +336,18 @@
         </div>
       </div>
 
-      <!-- Cross-Domain Conflicts Caught Automatically -->
+      <!-- Principle-Exception Pairs vs Unresolved Conflicts -->
       <div class="card" style="margin-bottom:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="badge crimson">영역을 가로지르는 전역 충돌 자동 검출 (4건 · thm_checkConflict_sound)</span>
-          <span class="badge emerald">원자 투영 decide 전수 검증 완료</span>
+          <span class="badge amber">사안 분할 대상 원칙-예외 쌍 (2건)</span>
+          <span class="badge emerald">분할 후 미해소 충돌: 0건 (thm_global_partitioned_zero_unresolved_conflicts)</span>
         </div>
-        <h3>단일 전역 공간에서만 드러나는 교차 충돌 목록</h3>
-        <div class="split-grid" id="global-conflicts" style="margin-top:12px;"></div>
+        <h3>원칙-예외 쌍(사안 분할 대상)과 미해소 충돌의 정직한 분리</h3>
+        <p id="conflict-audit-note" style="font-size:12.6px; color:var(--muted); margin:0 0 12px;"></p>
+        <div class="split-grid" id="global-pe-pairs"></div>
+        <div style="margin-top:12px; padding:10px 14px; background:var(--emerald-soft); border:1px solid #bbf7d0; border-radius:8px; font-size:12.4px; color:var(--emerald);">
+          <strong>✓ 미해소 충돌 목록 (0건):</strong> 제37조②를 필요조건 금지(<code>prov_Art37_2_forbid</code>)로 정합 인코딩하고 위 2개 원칙-예외 쌍을 사안 분할한 결과, <code>globalProvisionsPartitioned</code>의 모든 13×13 규정 쌍에서 미해소 충돌이 0건임이 <code>thm_global_no_spurious_Art37_conflicts</code> 및 <code>thm_global_partitioned_zero_unresolved_conflicts</code>로 증명되었습니다.
+        </div>
       </div>
 
       <!-- lfp Chaining + Inductive Constitution + Emergent Clusters -->
@@ -355,20 +359,20 @@
         </div>
 
         <div class="card">
-          <span class="badge teal">창발 클러스터 (도메인이 미리 정한 게 아니라 계산으로 드러남!)</span>
-          <h3>공유 조건 원자(<code>Atom</code>) 기준으로 묶인 자연 무리</h3>
-          <p style="font-size:12.3px; color:var(--muted); margin:0 0 10px;">
-            도메인을 인위적으로 분할하지 않고, 전역 규정들이 공유하는 원자로 묶으면 '법률유보'·'사전검열'·'비례성'·'영장' 무리가 저절로 드러납니다.
+          <span class="badge muted">공유 원자 클러스터 (현재 13대응 시범 단계)</span>
+          <h3>공유 조건 원자(<code>Atom</code>) 기반 클러스터링 시범</h3>
+          <p style="font-size:12.2px; color:var(--muted); margin:0 0 8px;">
+            <strong>한계 명시:</strong> 현재 대응으로 형식화된 규정이 13개(전체의 3.8%)뿐이므로, 상당수 항목은 동일 조항의 보수 쌍(예: 제21조② 금지/외, 제12·13조 위반/충족)입니다. 서로 다른 조항 간에 <code>byStatute</code>(제37조②·제12·13조·제75조)가 묶이는 구조가 보이며, 대응 수가 확대되어야 실질적 창발 군집 분석이 의미를 가집니다.
           </p>
-          <div id="emergent-clusters" style="max-height:260px; overflow-y:auto;"></div>
+          <div id="emergent-clusters" style="max-height:230px; overflow-y:auto;"></div>
         </div>
       </div>
 
-      <!-- Unified Global Provision Table (1:1 Provision = Correspondence) -->
+      <!-- Unified Global Provision Table -->
       <div class="card" style="padding:0; overflow:hidden;">
         <div style="padding:14px 20px; background:#fcfbf9; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <strong style="font-size:14.2px;">전역 규정 대응표 (<code>globalProvisions</code> — 규정 1개 = 대상 × 조건식 → 결과 1:1 대응)</strong>
-          <span class="badge indigo">Global.lean 14개 핵심 대응</span>
+          <span class="badge indigo">Global.lean 13개 대응 (Art37_2_permit 삭제 · 제29조① 손해조건 반영)</span>
         </div>
         <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
           <table>
@@ -381,24 +385,40 @@
       </div>
     </section>
 
-    <!-- 02 · 130-Article 5-Way Classification Coverage Explorer -->
+    <!-- 02 · 130-Article / 314-Unit 5-Way Classification Coverage Explorer -->
     <section id="const130">
-      <div class="sec-label">02 · Exhaustive 130-Article / 321-Paragraph 5-Way Classification Coverage Table</div>
-      <h2>대한민국 헌법 전문 130개 조(321항) 5분류 전수 커버리지 표</h2>
+      <div class="sec-label">02 · Exhaustive 130-Article / 314-Unique-Unit 5-Way Classification Coverage Table</div>
+      <h2>대한민국 헌법 전문 130개 조(314개 유일 항·호) 5분류 &amp; 정직한 형식화 커버리지</h2>
       <p class="sec-desc">
-        <code>data/constitution_1987.md</code>(1987.10.29 전부개정 전문)의 <strong>모든 130개 조 · 321개 항</strong>을 누락 없이
-        <strong>규제(198) · 위임(62) · 절차(34) · 선언(14) · 권한·구성(13)</strong> 5종류로 분류했습니다.
+        <code>data/constitution_1987.md</code>에서 절·관 제목 누출과 마크다운 이스케이프(<code>\.</code>)를 모두 제거하고,
+        제54조③·제89조·제111조①의 <strong>호(號) 단위까지 100% 유일 식별자</strong>를 부여했습니다(총 <strong>314개 항·호</strong>).
+        그중 <code>Global.lean</code>에 실제 대응(<code>Provision</code>)으로 형식화된 항·호는 <strong>12개(3.8%)</strong>,
+        귀납·연쇄 규칙까지 포함해도 <strong>18개(5.7%)</strong>로 항·호 단위에서 정확히 집계합니다.
       </p>
 
+      <!-- Documented 5-Way Rubric Box -->
+      <div class="card" style="margin-bottom:16px; padding:16px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:13.8px;">5분류 우선순위 기준표 (<code>CLASSIFICATION_RUBRIC</code> — 구성 vs 절차 경계 문서화)</strong>
+          <span class="badge teal">규제 169 · 위임 61 · 절차 48 · 권한·구성 22 · 선언 14 (합계 314)</span>
+        </div>
+        <div class="table-wrap" style="box-shadow:none;">
+          <table>
+            <thead><tr><th>우선순위</th><th>분류 (Kind)</th><th>판정 기준 및 경계 규칙</th></tr></thead>
+            <tbody id="rubric-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="filters">
-        <input type="text" id="c130-search" placeholder="조문번호, 원문 내용, Lean 심볼 검색 (예: 제29조, 제21조, 법률로 정한다, 영장)..." />
+        <input type="text" id="c130-search" placeholder="조·항·호 ID, 원문, Lean 심볼 검색 (예: 제89조제1호, 제111조②, 제114조①, 영장)..." />
         <select id="c130-kind">
-          <option value="">전체 5분류 (321항)</option>
-          <option value="regulative">규제 규정 — regulative (198)</option>
-          <option value="delegation">위임 규정 — delegation (62)</option>
-          <option value="procedural">절차 규정 — procedural (34)</option>
+          <option value="">전체 5분류 (314항·호)</option>
+          <option value="regulative">규제 규정 — regulative (169)</option>
+          <option value="delegation">위임 규정 — delegation (61)</option>
+          <option value="procedural">절차 규정 — procedural (48)</option>
+          <option value="constitutive">권한·구성 규정 — constitutive (22)</option>
           <option value="declarative">선언 규정 — declarative (14)</option>
-          <option value="constitutive">권한·구성 규정 — constitutive (13)</option>
         </select>
         <select id="c130-chap">
           <option value="">전체 장 (전문 10장)</option>
@@ -407,7 +427,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>조·항 (줄번호)</th><th>장</th><th>5분류 (Kind)</th><th>Global.lean 연계</th><th>헌법 원문</th></tr>
+            <tr><th>유일 ID (줄번호)</th><th>장</th><th>5분류 (Kind)</th><th>형식화 상태 (항·호 단위)</th><th>헌법 원문</th></tr>
           </thead>
           <tbody id="c130-tbody"></tbody>
         </table>
@@ -472,10 +492,10 @@
         <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="card">
             <span class="badge amber">판례 변경 위치 특정 (thm_CENSOR_4)</span>
-            <h3>2006헌바75 (2010 합헌) → 2016헌가8 (2018 위헌)</h3>
+            <h3>2006헌바75 (2010 7:2 합헌) → 2016헌가8 (2018 위헌)</h3>
             <p style="font-size:12.6px; color:var(--muted); margin:0 0 8px;" id="censor-overrule-desc"></p>
             <div class="mono" style="background:#fffbeb; border:1px solid #fde68a; padding:7px 10px; border-radius:8px; color:var(--amber);">
-              diffAttrs(2006헌바75, 2016헌가8) = [ p2_adminPreReview ] (해밍 거리 = 1)
+              diffAttrs(2006헌바75, 2016헌가8) = [ p0_protectedExpr ] (2010 상업광고 제외 → 2018 포함 + p2 확인)
             </div>
           </div>
           <div class="card">
@@ -523,7 +543,7 @@
 
     <!-- 05 · Lean 4 Proof Viewer -->
     <section id="lean">
-      <div class="sec-label">05 · Lean 4 Certified Proof Suite (7 Modules · 77 Main / 94 Total Theorems · 0 Sorry · 0 Axiom)</div>
+      <div class="sec-label">05 · Lean 4 Certified Proof Suite (7 Modules · 78 Main / 95 Total Theorems · 0 Sorry · 0 Axiom)</div>
       <h2>Lean 4 증명 및 인증서 원문</h2>
       <div class="tabs" id="lean-tabs"></div>
       <div id="lean-viewer"></div>
@@ -531,32 +551,32 @@
 
     <!-- 06 · Reproducibility -->
     <section id="reproduce">
-      <div class="sec-label">06 · Reproducibility &amp; 44-Vector Differential Oracle</div>
+      <div class="sec-label">06 · Reproducibility &amp; 46-Vector Differential Oracle</div>
       <h2>로컬 재현 가이드</h2>
       <pre class="code-box">git clone https://github.com/hediwg13/krlaw-verify.git
 cd krlaw-verify
 uv sync
 
-# 1) 130조 파싱 + 전역 충돌/연쇄/24판례 + AGM 38항 인증 → 치팅 가드 → lake build → docs/data.json
+# 1) 130조(314항·호) 파싱 + 전역 원칙-예외/연쇄/24판례 + AGM 38항 인증 → 치팅 가드 → lake build → docs/data.json
 uv run constrev build
 
-# 2) Lean 4 44벡터 오라클 직접 실행
+# 2) Lean 4 46벡터 오라클 직접 실행
 cd lean &amp;&amp; lake env lean --run ConstRevMath/Oracle.lean &amp;&amp; cd ..
 
-# 3) 치팅 가드 · 130조 5분류 · AGM 쌍대성 · Lean 4 Oracle ≡ docs/sim.js 44벡터 차등 동치 테스트
+# 3) 치팅 가드 · 유일 ID/이스케이프/분류기준 감사 · AGM 쌍대성 · Lean 4 Oracle ≡ docs/sim.js 46벡터 차등 동치 테스트
 uv run pytest -v</pre>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <strong>CONST-REV-MATH · 도메인 없는 전역 헌법 공간 (X × C → Y) · 130조 5분류 · 24판례 · AGM 역수학</strong> ·
+      <strong>CONST-REV-MATH · 도메인 없는 전역 헌법 공간 (X × C → Y) · 130조 314항·호 · 24판례 · AGM 역수학</strong> ·
       Lean 4.36.0 · <code>0 sorry</code> · <code>0 axiom</code> ·
       <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
     </div>
   </footer>
 
-  <script src="./sim.js?v=20261217v6"></script>
+  <script src="./sim.js?v=20261217v7"></script>
   <script>
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
     const Engine = window.ConstRevEngine;
@@ -656,15 +676,16 @@ uv run pytest -v</pre>
         </div>
       `).join("");
 
-      document.getElementById("global-conflicts").innerHTML = g.conflicts.map((cf) => `
-        <div class="set-item" style="border-left:4px solid var(--crimson); background:#fffafa;">
+      document.getElementById("conflict-audit-note").textContent = g.conflict_audit_note;
+      document.getElementById("global-pe-pairs").innerHTML = g.principle_exception_pairs.map((cf) => `
+        <div class="set-item" style="border-left:4px solid var(--amber); background:#fffdf7;">
           <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
-            <span class="badge crimson">${esc(cf.id)} · 대상 ${esc(cf.obj)}</span>
+            <span class="badge amber">${esc(cf.id)} · 대상 ${esc(cf.obj)}</span>
             <code>${esc(cf.lean_thm)}</code>
           </div>
-          <div style="font-size:12.4px;"><strong>${esc(cf.r1)}</strong><br/>⚡ <strong>${esc(cf.r2)}</strong></div>
-          <div class="mono" style="margin:5px 0; color:var(--crimson);">충돌 증인(Witness): ${esc(cf.witness)}</div>
-          <div style="font-size:12px; color:var(--muted);">${esc(cf.resolution)}</div>
+          <div style="font-size:12.4px;"><strong>${esc(cf.r1)}</strong><br/>↔ <strong>${esc(cf.r2)}</strong></div>
+          <div class="mono" style="margin:5px 0; color:var(--amber);">겹침 증인(Witness): ${esc(cf.witness)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(cf.resolution)} (<code>${esc(cf.resolution_thm)}</code>)</div>
         </div>
       `).join("");
 
@@ -696,9 +717,16 @@ uv run pytest -v</pre>
       `).join("");
     }
 
-    // --- 2. 130-Article 321-Paragraph Explorer ---
+    // --- 2. 130-Article 314-Unit Explorer & Documented Rubric ---
     function initConst130() {
       const c130 = DATA.global_space.constitution_130;
+      document.getElementById("rubric-tbody").innerHTML = (c130.rubric || []).map((r) => `
+        <tr>
+          <td class="mono" style="white-space:nowrap;"><strong>#${esc(r.priority)}</strong></td>
+          <td style="white-space:nowrap;">${kindBadge(r.kind)}</td>
+          <td style="font-size:12.1px; color:var(--muted);">${esc(r.rule)}</td>
+        </tr>
+      `).join("");
       const chapSel = document.getElementById("c130-chap");
       for (const ch of Object.keys(c130.by_chapter)) {
         const opt = document.createElement("option");
@@ -738,12 +766,22 @@ uv run pytest -v</pre>
       const start = (c130Page - 1) * c130PageSize;
       const slice = c130Filtered.slice(start, start + c130PageSize);
 
+      function formStatusBadge(p) {
+        if (p.formalization_status === "correspondence") {
+          return `<span class="badge indigo">대응 형식화</span> ${p.lean_symbols.slice(0, 2).map((s) => `<code>${esc(s)}</code>`).join(" ")}`;
+        }
+        if (p.formalization_status === "constitutive_chain") {
+          return `<span class="badge teal">귀납·연쇄</span> ${p.lean_symbols.slice(0, 2).map((s) => `<code>${esc(s)}</code>`).join(" ")}`;
+        }
+        return '<span style="color:#a8a29e;">분류만 완료</span>';
+      }
+
       document.getElementById("c130-tbody").innerHTML = slice.map((p) => `
         <tr>
           <td class="mono" style="white-space:nowrap;"><strong>${esc(p.id)}</strong><div style="font-size:10.8px; color:var(--subtle);">L${p.line_no}</div></td>
           <td style="white-space:nowrap; font-size:11.8px; color:var(--subtle);">${esc(p.chapter)}</td>
           <td style="white-space:nowrap;">${kindBadge(p.kind)}</td>
-          <td style="white-space:nowrap;">${p.formalized_global ? p.lean_symbols.slice(0, 2).map((s) => `<code>${esc(s)}</code>`).join(" ") : '<span style="color:#a8a29e;">분류 완료</span>'}</td>
+          <td style="white-space:nowrap;">${formStatusBadge(p)}</td>
           <td style="font-size:12.2px; color:var(--muted);">${esc(p.text)}</td>
         </tr>
       `).join("");
@@ -963,7 +1001,7 @@ uv run pytest -v</pre>
     if (!Engine) {
       showError("sim.js 엔진이 로드되지 않았습니다. Ctrl+Shift+R로 새로고침해 주세요.");
     } else {
-      fetch("./data.json?v=20261217v6")
+      fetch("./data.json?v=20261217v7")
         .then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();

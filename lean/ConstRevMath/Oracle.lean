@@ -8,7 +8,7 @@ import ConstRevMath.Global
 
 /-!
 # ConstRevMath.Oracle
-Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 44 exact
+Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 46 exact
 Unified Global Space + A&B + AGM evaluation vectors for differential testing against `docs/sim.js`.
 -/
 
@@ -36,9 +36,9 @@ def main : IO Unit := do
 
   -- Art. 21(2) Prior Censorship precedent reproduction & premise-drop audit vectors:
   let c_all_repro := allDecisions.all (fun d => verdict d.facts == d.holding)
+  let c_drop_p0_breaks := !(verdictDropping .p0_protectedExpr d_2006heonba75.facts == d_2006heonba75.holding)
   let c_drop_p1_breaks := !(verdictDropping .p1_submitDuty d_99heonba117.facts == d_99heonba117.holding)
   let c_drop_p2_breaks := !(verdictDropping .p2_adminPreReview d_2000heonba36.facts == d_2000heonba36.holding)
-  let c_drop_p0_ok := allDecisions.all (fun d => verdictDropping .p0_protectedExpr d.facts == d.holding)
   let c_drop_p3_ok := allDecisions.all (fun d => verdictDropping .p3_banUnapproved d.facts == d.holding)
   let c_drop_p4_ok := allDecisions.all (fun d => verdictDropping .p4_enforcement d.facts == d.holding)
   let c_overrule_dist := (diffAttrs d_2006heonba75.facts d_2016heonga8.facts).length
@@ -55,12 +55,15 @@ def main : IO Unit := do
   let total_cases_universe := allCasesD1.length + allCasesD2.length + allCasesD3.length
   let total_decisions := allDecisions.length + clarityDecisions.length + propDecisions.length
 
-  -- Unified Global Space vectors (Projected pairwise conflicts + lfp chaining + 24 global cases):
-  let g_conf_29 := checkConflict prov_Art29_1_literal prov_Art29_2
-  let g_conf_29_part := checkConflict prov_Art29_1_partitioned prov_Art29_2
-  let g_conf_21_37 := checkConflict prov_Art21_2_ban prov_Art37_2_permit
-  let g_conf_12_3 := checkConflict prov_Art12_3_main prov_Art12_3_proviso
-  let g_conf_12_37 := checkConflict prov_Art12_13_vague_ban prov_Art37_2_permit
+  -- Unified Global Space vectors (2 Principle-Exception pairs + 0 unresolved conflicts + lfp + 24 global cases):
+  let g_pe_29 := checkConflict prov_Art29_1_literal prov_Art29_2
+  let g_pe_29_part := checkConflict prov_Art29_1_partitioned prov_Art29_2
+  let g_pe_12_3 := checkConflict prov_Art12_3_main prov_Art12_3_proviso
+  let g_pe_12_3_part := checkConflict prov_Art12_3_main_partitioned prov_Art12_3_proviso
+  let g_conf_21_37_forbid := checkConflict prov_Art21_2_ban prov_Art37_2_forbid
+  let g_conf_12_37_forbid := checkConflict prov_Art12_13_vague_ban prov_Art37_2_forbid
+  let g_zero_unresolved := globalProvisionsPartitioned.all (fun r1 =>
+    globalProvisionsPartitioned.all (fun r2 => !checkConflict r1 r2))
   let g_chain_statute := (lfp 4 constChainRules (fun a => a == .assemblyMajority)) .byStatute
   let g_chain_cj := (lfp 4 constChainRules (fun a => a == .assemblyConsent)) .chiefJusticeAppointed
   let g_all_24_ok := global24Decisions.all (fun d => globalEval d.obj (envOf d.trueAtoms) == some d.expected)
@@ -89,9 +92,9 @@ def main : IO Unit := do
     s!"\"t2_drop_111_5_and_107_2\":{bstr (entailsT2 s_drop_Art111_5_and_107_2)}," ++
     s!"\"t3_drop_Art70\":{bstr (entailsT3 s_drop_Art70)}," ++
     s!"\"c_all_repro\":{bstr c_all_repro}," ++
+    s!"\"c_drop_p0_breaks\":{bstr c_drop_p0_breaks}," ++
     s!"\"c_drop_p1_breaks\":{bstr c_drop_p1_breaks}," ++
     s!"\"c_drop_p2_breaks\":{bstr c_drop_p2_breaks}," ++
-    s!"\"c_drop_p0_ok\":{bstr c_drop_p0_ok}," ++
     s!"\"c_drop_p3_ok\":{bstr c_drop_p3_ok}," ++
     s!"\"c_drop_p4_ok\":{bstr c_drop_p4_ok}," ++
     s!"\"c_overrule_dist\":{c_overrule_dist}," ++
@@ -102,11 +105,13 @@ def main : IO Unit := do
     s!"\"d3_drop_q2_breaks\":{bstr d3_drop_q2_breaks}," ++
     s!"\"total_cases_universe\":{total_cases_universe}," ++
     s!"\"total_decisions\":{total_decisions}," ++
-    s!"\"g_conf_29\":{bstr g_conf_29}," ++
-    s!"\"g_conf_29_part\":{bstr g_conf_29_part}," ++
-    s!"\"g_conf_21_37\":{bstr g_conf_21_37}," ++
-    s!"\"g_conf_12_3\":{bstr g_conf_12_3}," ++
-    s!"\"g_conf_12_37\":{bstr g_conf_12_37}," ++
+    s!"\"g_pe_29\":{bstr g_pe_29}," ++
+    s!"\"g_pe_29_part\":{bstr g_pe_29_part}," ++
+    s!"\"g_pe_12_3\":{bstr g_pe_12_3}," ++
+    s!"\"g_pe_12_3_part\":{bstr g_pe_12_3_part}," ++
+    s!"\"g_conf_21_37_forbid\":{bstr g_conf_21_37_forbid}," ++
+    s!"\"g_conf_12_37_forbid\":{bstr g_conf_12_37_forbid}," ++
+    s!"\"g_zero_unresolved\":{bstr g_zero_unresolved}," ++
     s!"\"g_chain_statute\":{bstr g_chain_statute}," ++
     s!"\"g_chain_cj\":{bstr g_chain_cj}," ++
     s!"\"g_all_24_ok\":{bstr g_all_24_ok}" ++

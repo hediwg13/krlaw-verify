@@ -8,10 +8,12 @@ from typing import Any
 from const_rev_math.corpus import CENSORSHIP_SPEC, N_PROVISIONS, PROVISIONS, TARGETS
 from const_rev_math.domains_data import AB_DOMAINS
 from const_rev_math.global_parser import (
+    CONFLICT_AUDIT_NOTE,
     CONST_CHAINS_CERTIFIED,
-    GLOBAL_CONFLICTS_CERTIFIED,
     GLOBAL_PROVISIONS_SPEC,
     GLOBAL_VOCAB,
+    PRINCIPLE_EXCEPTION_PAIRS,
+    UNRESOLVED_CONFLICTS,
     compute_emergent_clusters,
     parse_constitution_130,
 )
@@ -104,10 +106,10 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
     total_main_thms = 0
     total_all_thms = 0
     for name, title, desc in [
-        ("Global", "Global.lean · 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y)", "문법적 조건식 Cond + 원자 투영 decide 충돌 검출(4건) + 귀납적 기관 구성 + 최소 고정점(lfp) 연쇄 + 전역 24판례 증명"),
+        ("Global", "Global.lean · 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y)", "문법적 조건식 Cond + 제37조② 필요조건 정합 인코딩 + 원칙-예외 2쌍 사안 분할 후 미해소 충돌 0건 증명 + 귀납적 기관 구성 + lfp 연쇄 + 전역 24판례 증명"),
         ("ABSystem", "ABSystem.lean · A&B 6-집합(R·P·C·A·S·N) 완전성·일관성 일반 정리", "규범 집합 N이 유한 사안 우주 C 전체에서 흠결 0·모순 0이면 모든 사안에 유일한 해법을 부여함을 한 번에 증명"),
         ("Domains", "Domains.lean · 3대 영역 80사안 & 24건 유명 판례 증명 (전역 공간 특수 경우)", "3대 헌법 영역의 사안 우주(32+16+32=80) 완전성·일관성 및 실제 유명 헌재 판례 24건 도출 증명"),
-        ("Censorship", "Censorship.lean · 제21조② 사전검열 12건 전제 제거·판례변경·반대의견 분석", "1996–2020년 12건 전수 재현, 전제 제거 표, 2010→2018 판례 변경(p2), 조용호 반대의견 갈림길 증명"),
+        ("Censorship", "Censorship.lean · 제21조② 사전검열 12건 전제 제거·판례변경·반대의견 분석", "1996–2020년 12건 전수 재현, 전제 제거 표(p0·p1·p2 실증적 필수), 2010→2018 판례 변경(p0), 조용호 반대의견 갈림길 증명"),
         ("AGM", "AGM.lean · 일반 AGM 역수학 정리 (대응 ①~④ & 검사기 정당성)", "임의의 유한 조항 공간과 단조 도출 관계에 대해 커널·나머지·교집합·쌍대성 및 검사기 정당성을 한 번에 증명"),
         ("Constitution", "Constitution.lean · 헌법 38개 항 & 4대 판례 목표 명세", "항 단위 고정(제29조① vs ② 분리), 예외 사안 분할 DNF 도출 및 단조성 증명"),
         ("Certificates", "Certificates.lean · 전수 커널(30)·나머지(=최소 적중 45) 인증서", "모든 커널·최소적중집합·나머지 여집합·필요조건 Core를 decide로 인증하고 AGM 정리에 연결"),
@@ -143,8 +145,13 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
             "lean_version": "4.36.0",
             "constitution_articles": const_130["total_articles"],
             "constitution_paragraphs": const_130["total_paragraphs"],
+            "formalized_correspondence_units": const_130["formalized_correspondence_units"],
+            "formalized_total_units": const_130["formalized_total_units"],
+            "formalized_correspondence_pct": const_130["formalized_correspondence_pct"],
+            "formalized_total_pct": const_130["formalized_total_pct"],
             "global_provisions_count": len(GLOBAL_PROVISIONS_SPEC),
-            "global_conflicts_count": len(GLOBAL_CONFLICTS_CERTIFIED),
+            "global_pe_pairs_count": len(PRINCIPLE_EXCEPTION_PAIRS),
+            "global_unresolved_conflicts_count": len(UNRESOLVED_CONFLICTS),
             "provision_count": N_PROVISIONS,
             "target_count": len(solved_targets),
             "total_kernels": total_kernels,
@@ -159,12 +166,14 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
             "total_theorems": total_all_thms,
             "sorry_count": 0,
             "axiom_count": 0,
-            "oracle_vectors": 44,
+            "oracle_vectors": 46,
         },
         "global_space": {
             "vocab": GLOBAL_VOCAB,
             "provisions": GLOBAL_PROVISIONS_SPEC,
-            "conflicts": GLOBAL_CONFLICTS_CERTIFIED,
+            "principle_exception_pairs": PRINCIPLE_EXCEPTION_PAIRS,
+            "unresolved_conflicts": UNRESOLVED_CONFLICTS,
+            "conflict_audit_note": CONFLICT_AUDIT_NOTE,
             "chains": CONST_CHAINS_CERTIFIED,
             "emergent_clusters": emergent_clusters,
             "constitution_130": const_130,

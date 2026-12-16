@@ -7,64 +7,131 @@ from typing import Any
 
 ART_RE = re.compile(r"^#####\s+(제\d+조)\s*$")
 CHAP_RE = re.compile(r"^##\s+(.+)$")
+SUBHEAD_RE = re.compile(r"^#{1,4}\s+")
 PARA_RE = re.compile(r"^\*\*([①-⑳])\*\*\s*(.+)$")
+ITEM_RE = re.compile(r"^(\d+)\\?\.\s+(.*)$")
 
 # =========================================================================
-# 1. Exhaustive 130-Article Parser & 5-Way Provision Classifier
-#    Kinds: regulative | constitutive | procedural | delegation | declarative
+# 1. Documented 5-Way Provision Classification Rubric (일관성 기준 문서화)
 # =========================================================================
 
-FORMALIZED_GLOBAL_ARTICLES: dict[str, list[str]] = {
-    "제1조":   ["Constituted.people_art1"],
-    "제12조":  ["prov_Art12_13_vague_ban", "prov_Art12_13_clear_ok", "prov_Art12_3_main", "prov_Art12_3_proviso"],
-    "제13조":  ["prov_Art12_13_vague_ban", "prov_Art12_13_clear_ok"],
-    "제21조":  ["prov_Art21_2_ban", "prov_Art21_2_outside"],
-    "제29조":  ["prov_Art29_1_literal", "prov_Art29_1_partitioned", "prov_Art29_2"],
-    "제37조":  ["prov_Art37_2_permit", "prov_Art37_2_forbid"],
-    "제40조":  ["Chain_Art49_StatuteValid"],
-    "제41조":  ["Constituted.assembly_art41"],
-    "제49조":  ["prov_Art49_proc", "Chain_Art49_StatuteValid"],
-    "제66조":  ["Constituted.government_art66"],
-    "제67조":  ["Constituted.president_art67"],
-    "제75조":  ["prov_Art75_deleg"],
-    "제104조": ["Constituted.supremeCourt_art104", "Chain_Art104_CJAppointed"],
-    "제111조": ["Constituted.constCourt_art111", "prov_Art111_3_proc"],
-    "제130조": ["prov_Art130_proc"],
+CLASSIFICATION_RUBRIC: list[dict[str, str]] = [
+    {
+        "priority": "1",
+        "kind": "declarative",
+        "label": "선언 규정 (목표 T)",
+        "rule": "헌법의 기본원리·국가이념·지향 목표 선언(제1·3·4·5·9조 및 '지향하며·노력하여야 한다·민주공화국·주권은 국민'). 참고: 제1조②는 선언 규정이자 동시에 귀납적 기관 구성(Constituted)의 출발점(root) 역할을 겸함.",
+    },
+    {
+        "priority": "2",
+        "kind": "constitutive",
+        "label": "권한·구성 규정 (X 생성)",
+        "rule": "헌법기관·기구의 설치·구성·지위·권한 귀속('구성한다·구성하며·둔다·설치한다·속한다·최고법원·수반으로 한다·선출한다·관장한다'). 절차 규정보다 우선 판정하여 제111조②·제114조①②·제118조①·제101조①② 등을 일관되게 구성 규정으로 분류.",
+    },
+    {
+        "priority": "3",
+        "kind": "procedural",
+        "label": "절차 규정 (valid/invalid)",
+        "rule": "기관 구성 외의 의결 정족수·공포·거부·재의·발의·제청·임명 동의·국민투표·확정·탄핵소추/결정 등 행위 효력 요건 절차.",
+    },
+    {
+        "priority": "4",
+        "kind": "delegation",
+        "label": "위임 규정 (delegated 빈칸)",
+        "rule": "'법률로 정한다·대통령령으로 정한다·규칙으로 정한다' 등 입법자·행정부에 구체적 규율을 위임하는 빈칸 규정.",
+    },
+    {
+        "priority": "5",
+        "kind": "regulative",
+        "label": "규제 규정 (금지·허용·의무)",
+        "rule": "국민의 기본권 보장 및 국가권력에 대한 금지·허용·의무 대응을 직접 부여하는 규정.",
+    },
+]
+
+# =========================================================================
+# 2. Exact Unit-Level Formalization Map (항·호 단위 정확 매핑 — 조 단위 부풀림 제거!)
+# =========================================================================
+
+FORMALIZED_CORRESPONDENCE_UNITS: dict[str, list[str]] = {
+    "제12조①":  ["prov_Art12_13_vague_ban", "prov_Art12_13_clear_ok"],
+    "제12조③":  ["prov_Art12_3_main", "prov_Art12_3_main_partitioned", "prov_Art12_3_proviso"],
+    "제13조①":  ["prov_Art12_13_vague_ban", "prov_Art12_13_clear_ok"],
+    "제21조②":  ["prov_Art21_2_ban", "prov_Art21_2_outside"],
+    "제29조①":  ["prov_Art29_1_literal", "prov_Art29_1_partitioned"],
+    "제29조②":  ["prov_Art29_2"],
+    "제37조②":  ["prov_Art37_2_forbid"],
+    "제49조":   ["prov_Art49_proc", "Chain_Art49_StatuteValid"],
+    "제75조":   ["prov_Art75_deleg"],
+    "제111조③": ["prov_Art111_3_proc", "Constituted.constCourt_art111"],
+    "제130조①": ["prov_Art130_proc"],
+    "제130조②": ["prov_Art130_proc"],
+}
+
+FORMALIZED_CONSTITUTIVE_CHAIN_UNITS: dict[str, list[str]] = {
+    "제1조②":   ["Constituted.people_art1"],
+    "제40조":   ["Chain_Art49_StatuteValid"],
+    "제41조①":  ["Constituted.assembly_art41"],
+    "제66조④":  ["Constituted.government_art66"],
+    "제67조①":  ["Constituted.president_art67"],
+    "제104조①": ["Constituted.supremeCourt_art104", "Chain_Art104_CJAppointed"],
 }
 
 
-def classify_paragraph_kind(chapter: str, art_no: str, text: str) -> str:
-    """Classify each constitutional paragraph into one of the 5 structural kinds."""
-    # Declarative (선언 규정 -> 목표 T)
+def _clean_md(text: str) -> str:
+    """Unescape markdown backslash escapes (e.g. `1\\.` -> `1.`) and normalize whitespace."""
+    return re.sub(r"\\([.\-*_()])", r"\1", text).strip()
+
+
+def classify_unit_kind(art_no: str, para: str, text: str) -> str:
+    """Classify each constitutional paragraph/item deterministically using CLASSIFICATION_RUBRIC."""
+    # 1. Declarative (선언 규정 -> 목표 T)
     if art_no in ("제1조", "제3조", "제4조", "제5조", "제9조") and "법률로 정한다" not in text:
         return "declarative"
     if re.search(r"(지향하며|노력하여야 한다|사명으로 하며|봉사자이며|민주공화국|주권은 국민)", text):
         return "declarative"
 
-    # Delegation (위임 규정 -> 결과 delegated 빈칸)
-    if re.search(r"(법률로 정한다|법률이 정하는 바에 의하여|대통령령으로 정|법률로써 정)", text):
-        # If the main thrust is purely delegating details/organization/requirements
-        if len(text) < 110 or re.search(r"(요건은 법률로 정한다|조직과 직무범위|필요한 사항은 법률로|범위는 법률로|절차는 법률로)", text):
+    # 2. Constitutive (권한·구성 규정 -> 대상 집합 X 생성) — BEFORE procedural!
+    if re.search(
+        r"(국회에 속한다|정부에 속한다|법원에 속한다|구성한다|구성하며|구성된다|설치한다|둔다|선출한다|조직한다|수반으로|최고법원|관장한다)",
+        text,
+    ):
+        # Pure delegation sentences that only defer organization to statute belong to delegation
+        if re.search(r"^(각급|기타).*(법률로 정한다)$", text) and not re.search(r"(둔다|구성한다|구성하며|속한다)", text):
             return "delegation"
-
-    # Procedural (절차 규정 -> 결과 valid/invalid)
-    if re.search(r"(재적의원|출석의원|찬성으로 의결|국민투표|공포하여야|거부|재의에 붙|발의|제청|임명한다|동의를 얻어|확정된다)", text):
-        return "procedural"
-
-    # Constitutive (권한·구성 규정 -> 대상 집합 X 생성)
-    if re.search(r"(국회에 속한다|정부에 속한다|법원에 속한다|구성한다|설치한다|둔다|선출한다|조직한다|수반으로|최고법원)", text):
         return "constitutive"
 
-    # Delegation fallback when "법률로 정한다" appears in longer text without prohibition/duty
+    # 2b. Uniform item-level rules for Art. 111(1) jurisdiction (constitutive) & Art. 89 cabinet deliberation (procedural)
+    if art_no == "제111조" and "제" in para and "호" in para:
+        return "constitutive"
+    if art_no == "제89조" and "제" in para and "호" in para:
+        return "procedural"
+
+    # 3. Delegation (위임 규정 -> 결과 delegated 빈칸)
+    if re.search(r"(법률로 정한다|법률이 정하는 바에 의하여|대통령령으로 정|법률로써 정)", text):
+        if len(text) < 120 or re.search(r"(요건은 법률로 정한다|조직과 직무범위|필요한 사항은 법률로|범위는 법률로|절차는 법률로|신분과 예우)", text):
+            return "delegation"
+
+    # 4. Procedural (절차 규정 -> 결과 valid/invalid)
+    if re.search(r"(재적의원|출석의원|찬성으로 의결|국민투표|공포하여야|거부|재의에 붙|발의|제청|임명한다|동의를 얻어|확정된다|심의를 거쳐야)", text):
+        return "procedural"
+
+    # 5. Delegation fallback when "법률로 정한다" appears without direct prohibition/right/duty
     if "법률로 정한다" in text and not re.search(r"(아니한다|금지|침해할 수 없다|가진다|의무를 진다)", text):
         return "delegation"
 
-    # Regulative (규제 규정 -> 금지/허용/의무)
+    # 6. Regulative (규제 규정 -> 금지/허용/의무)
     return "regulative"
 
 
 def parse_constitution_130(md_path: Path) -> dict[str, Any]:
-    """Parse all 130 articles and every paragraph of the 1987 Constitution verbatim."""
+    """Parse all 130 articles and every paragraph/item unit of the 1987 Constitution verbatim.
+
+    Guarantees:
+    - Zero leaked section/sub-section markdown headings (`#`, `###`, `####`).
+    - 100% unique unit IDs down to the item (`호`) level (e.g. `제89조제1호`, `제111조①제1호`).
+    - Zero remaining markdown backslash escapes (`\\.`).
+    - Exact unit-level formalization tagging (no article-level inflation).
+    """
     txt = md_path.read_text(encoding="utf-8")
     addenda_idx = txt.find("\n## 부칙")
     body = txt[:addenda_idx] if addenda_idx != -1 else txt
@@ -72,8 +139,9 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
     cur_chap = ""
     cur_art = ""
     cur_line = 0
+    cur_base_para = "본문"
     raw_articles: list[dict[str, Any]] = []
-    cur_paras: list[dict[str, Any]] = []
+    cur_units: list[dict[str, Any]] = []
 
     for lno, line in enumerate(body.splitlines(), 1):
         s = line.strip()
@@ -86,63 +154,108 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
         am = ART_RE.match(s)
         if am:
             if cur_art:
-                raw_articles.append({"article": cur_art, "chapter": cur_chap, "line_no": cur_line, "paras": cur_paras})
+                raw_articles.append({"article": cur_art, "chapter": cur_chap, "line_no": cur_line, "units": cur_units})
             cur_art = am.group(1)
             cur_line = lno
-            cur_paras = []
+            cur_base_para = "본문"
+            cur_units = []
             continue
-        if cur_art:
-            pm = PARA_RE.match(s)
-            if pm:
-                cur_paras.append({"para": pm.group(1), "text": pm.group(2).strip(), "line_no": lno})
-            elif re.match(r"^\d+\.\s+", s) and cur_paras:
-                cur_paras[-1]["text"] += " " + s
-            else:
-                cur_paras.append({"para": "본문", "text": s, "line_no": lno})
+        # Skip section/subsection headings like `# 대한민국헌법`, `### 제1절 대통령`, `#### 제1관 ...`
+        if SUBHEAD_RE.match(s):
+            continue
+        if not cur_art:
+            continue
+
+        pm = PARA_RE.match(s)
+        if pm:
+            cur_base_para = pm.group(1)
+            cur_units.append({"para": cur_base_para, "text": _clean_md(pm.group(2)), "line_no": lno})
+            continue
+
+        im = ITEM_RE.match(s)
+        if im:
+            item_no = im.group(1)
+            item_text = _clean_md(im.group(2))
+            item_para = f"{cur_base_para}제{item_no}호" if cur_base_para != "본문" else f"제{item_no}호"
+            cur_units.append({"para": item_para, "text": f"{item_no}. {item_text}", "line_no": lno})
+            continue
+
+        # Quoted oath / continuation lines (e.g., Art. 69 Presidential Oath) attach to preceding unit
+        if cur_units and (s.startswith('"') or s.startswith("“")):
+            cur_units[-1]["text"] += " " + _clean_md(s)
+            continue
+
+        cur_base_para = "본문"
+        cur_units.append({"para": "본문", "text": _clean_md(s), "line_no": lno})
 
     if cur_art:
-        raw_articles.append({"article": cur_art, "chapter": cur_chap, "line_no": cur_line, "paras": cur_paras})
+        raw_articles.append({"article": cur_art, "chapter": cur_chap, "line_no": cur_line, "units": cur_units})
 
     kind_counts: Counter[str] = Counter()
     chap_counts: dict[str, Counter[str]] = defaultdict(Counter)
-    paragraphs_flat: list[dict[str, Any]] = []
+    units_flat: list[dict[str, Any]] = []
 
     for a in raw_articles:
         art_no = a["article"]
         chap = a["chapter"]
-        syms = FORMALIZED_GLOBAL_ARTICLES.get(art_no, [])
-        for p in a["paras"]:
-            k = classify_paragraph_kind(chap, art_no, p["text"])
+        for u in a["units"]:
+            uid = f"{art_no}{u['para']}" if u["para"] != "본문" else art_no
+            k = classify_unit_kind(art_no, u["para"], u["text"])
             kind_counts[k] += 1
             chap_counts[chap][k] += 1
-            paragraphs_flat.append(
+
+            corr_syms = FORMALIZED_CORRESPONDENCE_UNITS.get(uid, [])
+            const_syms = FORMALIZED_CONSTITUTIVE_CHAIN_UNITS.get(uid, [])
+            all_syms = corr_syms + const_syms
+            if corr_syms:
+                form_status = "correspondence"
+            elif const_syms:
+                form_status = "constitutive_chain"
+            else:
+                form_status = "classified_only"
+
+            units_flat.append(
                 {
-                    "id": f"{art_no}{p['para']}" if p["para"] != "본문" else art_no,
+                    "id": uid,
                     "article": art_no,
-                    "para": p["para"],
+                    "para": u["para"],
                     "chapter": chap,
-                    "line_no": p["line_no"],
+                    "line_no": u["line_no"],
                     "kind": k,
-                    "formalized_global": bool(syms),
-                    "lean_symbols": syms,
-                    "text": p["text"],
+                    "formalized_global": bool(all_syms),
+                    "formalization_status": form_status,
+                    "lean_symbols": all_syms,
+                    "text": u["text"],
                 }
             )
 
+    ids = [u["id"] for u in units_flat]
     assert len(raw_articles) == 130, f"Expected 130 articles, got {len(raw_articles)}"
+    assert len(ids) == len(set(ids)), f"Duplicate unit IDs found: {[k for k, v in Counter(ids).items() if v > 1]}"
+    assert not any(r"\." in u["text"] for u in units_flat), "Markdown escaped dots remained in parsed text"
+
+    corr_unit_count = sum(1 for u in units_flat if u["formalization_status"] == "correspondence")
+    const_unit_count = sum(1 for u in units_flat if u["formalization_status"] == "constitutive_chain")
+    total_form_units = corr_unit_count + const_unit_count
+
     return {
         "total_articles": len(raw_articles),
-        "total_paragraphs": len(paragraphs_flat),
+        "total_paragraphs": len(units_flat),
         "kind_counts": dict(kind_counts),
-        "formalized_articles_count": len(FORMALIZED_GLOBAL_ARTICLES),
+        "formalized_correspondence_units": corr_unit_count,
+        "formalized_constitutive_chain_units": const_unit_count,
+        "formalized_total_units": total_form_units,
+        "formalized_correspondence_pct": round(100.0 * corr_unit_count / len(units_flat), 1),
+        "formalized_total_pct": round(100.0 * total_form_units / len(units_flat), 1),
+        "rubric": CLASSIFICATION_RUBRIC,
         "by_chapter": {ch: dict(cnt) for ch, cnt in chap_counts.items()},
-        "paragraphs": paragraphs_flat,
+        "paragraphs": units_flat,
     }
 
 
 # =========================================================================
-# 2. Global Vocabulary, Provisions, Projected Pairwise Conflict Scanner &
-#    Emergent Atom-Sharing Clusters (Mirroring `Global.lean` 1:1)
+# 3. Global Vocabulary, Provisions, Principle-Exception Pairs & Zero-Conflict Audit
+#    (Mirrors `Global.lean` 1:1 — `Art37_2_permit` REMOVED, Art. 29(1) condition ADDED)
 # =========================================================================
 
 GLOBAL_VOCAB: dict[str, Any] = {
@@ -169,32 +282,33 @@ GLOBAL_VOCAB: dict[str, Any] = {
         "proposeAmendment (개헌 발의)", "ratifyAmendment (개헌 확정)", "declareMartialLaw (비상계엄)",
     ],
     "atoms": [
-        {"id": "byStatute",              "label": "법률 근거 있음",          "grade": "명문"},
-        {"id": "validStatute",           "label": "유효 법률 (연쇄 도출)",   "grade": "명문"},
-        {"id": "withWarrant",            "label": "법관 영장 있음",          "grade": "명문"},
-        {"id": "inFlagrante",            "label": "현행범·도피/증거인멸",    "grade": "명문"},
-        {"id": "martialLaw",             "label": "비상계엄 선포 중",        "grade": "명문"},
-        {"id": "assemblyMajority",       "label": "국회 과반 의결",          "grade": "명문"},
-        {"id": "assemblyTwoThirds",      "label": "국회 2/3 찬성",           "grade": "명문"},
-        {"id": "referendumPass",         "label": "국민투표 가결",           "grade": "명문"},
-        {"id": "assemblyConsent",        "label": "국회 동의",               "grade": "명문"},
-        {"id": "chiefJusticeAppointed",  "label": "대법원장 임명 유효(연쇄)","grade": "명문"},
-        {"id": "necessary",              "label": "필요한 경우",             "grade": "명문"},
-        {"id": "coreIntact",             "label": "본질적 내용 보존",        "grade": "명문"},
-        {"id": "isMilitary",             "label": "군인·군무원 직무",        "grade": "명문"},
-        {"id": "specificDelegation",     "label": "구체적 범위 위임",        "grade": "명문"},
-        {"id": "protectedExpr",          "label": "표현의 자유 보호대상",    "grade": "명문+판례"},
-        {"id": "submitDuty",             "label": "사전 제출의무",           "grade": "판례"},
-        {"id": "adminPreReview",         "label": "행정권 주체 사전심사",    "grade": "판례"},
-        {"id": "banUnapproved",          "label": "미허가 표현 금지",        "grade": "판례"},
-        {"id": "enforcement",            "label": "강제수단 존재",           "grade": "판례"},
-        {"id": "citizenForeseeable",     "label": "일반인 예견 가능",        "grade": "판례"},
-        {"id": "judicialSupplementable", "label": "법관 보충해석 확정",      "grade": "판례"},
-        {"id": "noArbitraryEnforcement", "label": "자의적 집행 차단",        "grade": "판례"},
-        {"id": "legitAim",               "label": "목적 정당성",             "grade": "판례"},
-        {"id": "suitableMeans",          "label": "수단 적합성",             "grade": "판례"},
-        {"id": "leastRestrictive",       "label": "침해 최소성",             "grade": "판례"},
-        {"id": "balance",                "label": "법익 균형성",             "grade": "판례"},
+        {"id": "byStatute",              "label": "법률 근거 있음",            "grade": "명문"},
+        {"id": "validStatute",           "label": "유효 법률 (연쇄 도출)",     "grade": "명문"},
+        {"id": "withWarrant",            "label": "법관 영장 있음",            "grade": "명문"},
+        {"id": "inFlagrante",            "label": "현행범·도피/증거인멸",      "grade": "명문"},
+        {"id": "martialLaw",             "label": "비상계엄 선포 중",          "grade": "명문"},
+        {"id": "assemblyMajority",       "label": "국회 과반 의결",            "grade": "명문"},
+        {"id": "assemblyTwoThirds",      "label": "국회 2/3 찬성",             "grade": "명문"},
+        {"id": "referendumPass",         "label": "국민투표 가결",             "grade": "명문"},
+        {"id": "assemblyConsent",        "label": "국회 동의",                 "grade": "명문"},
+        {"id": "chiefJusticeAppointed",  "label": "대법원장 임명 유효(연쇄)",  "grade": "명문"},
+        {"id": "necessary",              "label": "필요한 경우",               "grade": "명문"},
+        {"id": "coreIntact",             "label": "본질적 내용 보존",          "grade": "명문"},
+        {"id": "officialTortDamage",     "label": "공무원 직무 불법행위 손해", "grade": "명문"},
+        {"id": "isMilitary",             "label": "군인·군무원 직무",          "grade": "명문"},
+        {"id": "specificDelegation",     "label": "구체적 범위 위임",          "grade": "명문"},
+        {"id": "protectedExpr",          "label": "표현의 자유 보호대상",      "grade": "명문+판례"},
+        {"id": "submitDuty",             "label": "사전 제출의무",             "grade": "판례"},
+        {"id": "adminPreReview",         "label": "행정권 주체 사전심사",      "grade": "판례"},
+        {"id": "banUnapproved",          "label": "미허가 표현 금지",          "grade": "판례"},
+        {"id": "enforcement",            "label": "강제수단 존재",             "grade": "판례"},
+        {"id": "citizenForeseeable",     "label": "일반인 예견 가능",          "grade": "판례"},
+        {"id": "judicialSupplementable", "label": "법관 보충해석 확정",        "grade": "판례"},
+        {"id": "noArbitraryEnforcement", "label": "자의적 집행 차단",          "grade": "판례"},
+        {"id": "legitAim",               "label": "목적 정당성",               "grade": "판례"},
+        {"id": "suitableMeans",          "label": "수단 적합성",               "grade": "판례"},
+        {"id": "leastRestrictive",       "label": "침해 최소성",               "grade": "판례"},
+        {"id": "balance",                "label": "법익 균형성",               "grade": "판례"},
     ],
     "results": [
         {"id": "forbidden",  "cat": "규범적", "label": "금지 / 위헌"},
@@ -207,12 +321,11 @@ GLOBAL_VOCAB: dict[str, Any] = {
 }
 
 GLOBAL_PROVISIONS_SPEC: list[dict[str, Any]] = [
-    {"id": "Art29_1_literal", "src": "헌법 제29조① (예외 미분할 원문)", "kind": "regulative", "grade": "명문", "objs": ["(citizen, claimComp)"], "atoms": [], "formula": "⊤", "result": "permitted"},
-    {"id": "Art29_2",         "src": "헌법 제29조② (이중배상금지)",     "kind": "regulative", "grade": "명문", "objs": ["(citizen, claimComp)"], "atoms": ["isMilitary"], "formula": "isMilitary", "result": "forbidden"},
+    {"id": "Art29_1_literal", "src": "헌법 제29조① (예외 미분할 원문)", "kind": "regulative", "grade": "명문", "objs": ["(citizen, claimComp)"], "atoms": ["officialTortDamage"], "formula": "officialTortDamage", "result": "permitted"},
+    {"id": "Art29_2",         "src": "헌법 제29조② (이중배상금지)",     "kind": "regulative", "grade": "명문", "objs": ["(citizen, claimComp)"], "atoms": ["officialTortDamage", "isMilitary"], "formula": "officialTortDamage ∧ isMilitary", "result": "forbidden"},
     {"id": "Art21_2_ban",     "src": "헌법 제21조② (사전검열 금지)",    "kind": "regulative", "grade": "판례", "objs": ["(government, censor)"], "atoms": ["protectedExpr", "submitDuty", "adminPreReview", "banUnapproved", "enforcement"], "formula": "protectedExpr ∧ submitDuty ∧ adminPreReview ∧ banUnapproved ∧ enforcement", "result": "forbidden"},
     {"id": "Art21_2_out",     "src": "헌법 제21조② (사전검열 외)",      "kind": "regulative", "grade": "판례", "objs": ["(government, censor)"], "atoms": ["protectedExpr", "submitDuty", "adminPreReview", "banUnapproved", "enforcement"], "formula": "¬(protectedExpr ∧ submitDuty ∧ adminPreReview ∧ banUnapproved ∧ enforcement)", "result": "permitted"},
-    {"id": "Art37_2_permit",  "src": "헌법 제37조② (과잉금지 충족 허용)","kind": "regulative", "grade": "판례", "objs": ["(government, restrictRight)", "(government, censor)", "(government, punish)"], "atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans", "leastRestrictive", "balance"], "formula": "byStatute ∧ coreIntact ∧ legitAim ∧ suitableMeans ∧ leastRestrictive ∧ balance", "result": "permitted"},
-    {"id": "Art37_2_forbid",  "src": "헌법 제37조② (본질·과잉 위반 금지)","kind": "regulative", "grade": "판례", "objs": ["(government, restrictRight)"], "atoms": ["coreIntact", "legitAim", "suitableMeans", "leastRestrictive", "balance"], "formula": "¬(coreIntact ∧ legitAim ∧ suitableMeans ∧ leastRestrictive ∧ balance)", "result": "forbidden"},
+    {"id": "Art37_2_forbid",  "src": "헌법 제37조② (필요조건 미충족 금지)", "kind": "regulative", "grade": "판례", "objs": ["(government, restrictRight)"], "atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans", "leastRestrictive", "balance"], "formula": "¬(byStatute ∧ coreIntact ∧ legitAim ∧ suitableMeans ∧ leastRestrictive ∧ balance)", "result": "forbidden"},
     {"id": "Art12_13_vague",  "src": "헌법 제12조①·제13조① (명확성 위반)","kind": "regulative", "grade": "판례", "objs": ["(government, punish)"], "atoms": ["byStatute", "citizenForeseeable", "judicialSupplementable", "noArbitraryEnforcement"], "formula": "byStatute ∧ ¬(citizenForeseeable ∧ judicialSupplementable ∧ noArbitraryEnforcement)", "result": "forbidden"},
     {"id": "Art12_13_clear",  "src": "헌법 제12조①·제13조① (명확성 충족)","kind": "regulative", "grade": "판례", "objs": ["(government, punish)"], "atoms": ["byStatute", "citizenForeseeable", "judicialSupplementable", "noArbitraryEnforcement"], "formula": "byStatute ∧ citizenForeseeable ∧ judicialSupplementable ∧ noArbitraryEnforcement", "result": "permitted"},
     {"id": "Art12_3_main",    "src": "헌법 제12조③ 본문 (사전영장 의무)", "kind": "regulative", "grade": "명문", "objs": ["(government, arrest)"], "atoms": ["withWarrant"], "formula": "¬withWarrant", "result": "forbidden"},
@@ -223,44 +336,37 @@ GLOBAL_PROVISIONS_SPEC: list[dict[str, Any]] = [
     {"id": "Art130_proc",     "src": "헌법 제130조①·② (헌법개정 확정)",   "kind": "procedural", "grade": "명문", "objs": ["(assembly, ratifyAmendment)"], "atoms": ["assemblyTwoThirds", "referendumPass"], "formula": "assemblyTwoThirds ∧ referendumPass", "result": "valid"},
 ]
 
-GLOBAL_CONFLICTS_CERTIFIED: list[dict[str, Any]] = [
+PRINCIPLE_EXCEPTION_PAIRS: list[dict[str, Any]] = [
     {
-        "id": "CONF_1",
-        "r1": "헌법 제29조① (예외 미분할 원문) → permitted",
-        "r2": "헌법 제29조② (이중배상금지) → forbidden",
+        "id": "PE_1",
+        "r1": "헌법 제29조① (예외 미분할 원문: officialTortDamage) → permitted",
+        "r2": "헌법 제29조② (이중배상금지: officialTortDamage ∧ isMilitary) → forbidden",
         "obj": "(citizen, claimComp)",
-        "witness": "isMilitary = true",
-        "lean_thm": "thm_global_conflict_Art29_1_vs_Art29_2",
-        "resolution": "제29조①에 `¬isMilitary` 사안 분할을 흡수하면 충돌 소멸 (`thm_global_Art29_partitioned_conflict_free`) → AGM 단조성 확보!",
+        "witness": "officialTortDamage = true ∧ isMilitary = true",
+        "lean_thm": "thm_global_pe_pair_Art29_1_vs_Art29_2",
+        "resolution_thm": "thm_global_Art29_partitioned_conflict_free",
+        "resolution": "원칙-예외 쌍 확인: 제29조①에 `¬isMilitary` 사안 분할을 흡수하면 중복 소멸 → AGM 단조성 확보.",
     },
     {
-        "id": "CONF_2",
-        "r1": "헌법 제21조② (사전검열 절대 금지) → forbidden",
-        "r2": "헌법 제37조② (일반 법률 제한 허용) → permitted",
-        "obj": "(government, censor)",
-        "witness": "byStatute ∧ coreIntact ∧ legitAim..balance ∧ protectedExpr..enforcement = true",
-        "lean_thm": "thm_global_conflict_Art21_2_vs_Art37_2",
-        "resolution": "영역을 가로지르는 충돌 자동 검출! 제21조②가 제37조② 비례심사를 배제하는 특별 절대 금지 규범임을 형식적으로 드러냄.",
-    },
-    {
-        "id": "CONF_3",
-        "r1": "헌법 제12조③ 본문 (무영장 체포 금지) → forbidden",
-        "r2": "헌법 제12조③ 단서 (현행범 사후영장 허용) → permitted",
+        "id": "PE_2",
+        "r1": "헌법 제12조③ 본문 (무영장 체포 금지: ¬withWarrant) → forbidden",
+        "r2": "헌법 제12조③ 단서 (현행범 예외: ¬withWarrant ∧ inFlagrante) → permitted",
         "obj": "(government, arrest)",
         "witness": "withWarrant = false ∧ inFlagrante = true",
-        "lean_thm": "thm_global_conflict_Art12_3_main_vs_proviso",
-        "resolution": "본문과 단서 간의 전형적 원칙-예외 충돌. 본문에 `¬inFlagrante` 사안 분할을 적용해 단조성 확보 가능.",
-    },
-    {
-        "id": "CONF_4",
-        "r1": "헌법 제12조①·제13조① (명확성 위반 처벌 금지) → forbidden",
-        "r2": "헌법 제37조② (일반 법률 제한 허용) → permitted",
-        "obj": "(government, punish)",
-        "witness": "byStatute ∧ coreIntact..balance = true ∧ citizenForeseeable = false",
-        "lean_thm": "thm_global_conflict_Art12_13_vague_vs_Art37_2",
-        "resolution": "영역 간 교차 충돌! 과잉금지 4요소를 통과하더라도 명확성 원칙 위반 법률은 제12·13조에 의해 별도 위헌이 됨을 증명.",
+        "lean_thm": "thm_global_pe_pair_Art12_3_main_vs_proviso",
+        "resolution_thm": "thm_global_Art12_3_partitioned_conflict_free",
+        "resolution": "원칙-예외 쌍 확인: 제12조③ 본문에 `¬inFlagrante` 사안 분할을 흡수하면 중복 소멸 → AGM 단조성 확보.",
     },
 ]
+
+UNRESOLVED_CONFLICTS: list[dict[str, Any]] = []
+
+CONFLICT_AUDIT_NOTE: str = (
+    "제37조②('필요한 경우에 한하여 법률로써 제한할 수 있으며')는 필요조건(허용 → 조건, 즉 ¬조건 → 금지)만 규정하며 "
+    "적극적 허용(조건 → 허용)을 부여하지 않으므로, 기존 인코딩 오류였던 `Art37_2_permit`을 삭제했습니다. "
+    "그 결과 현재 형식화된 13개 대응 전체에서 탐지기는 사안 분할 대상 원칙-예외 쌍 2건(제29조①↔②, 제12조③ 본문↔단서)을 "
+    "정확히 식별하며, 이 2건을 사안 분할한 뒤 남은 미해소 충돌은 0건임을 Lean 4 정리 `thm_global_partitioned_zero_unresolved_conflicts`로 전수 검증했습니다."
+)
 
 CONST_CHAINS_CERTIFIED: list[dict[str, Any]] = [
     {
@@ -285,13 +391,12 @@ CONST_CHAINS_CERTIFIED: list[dict[str, Any]] = [
 
 
 def compute_emergent_clusters() -> list[dict[str, Any]]:
-    """Compute emergent constitutional clusters purely by shared condition atoms (NO pre-assigned domains!)."""
+    """Compute cross-provision shared-atom clusters on the currently formalized 13 correspondences."""
     atom_to_provs: dict[str, list[str]] = defaultdict(list)
     for p in GLOBAL_PROVISIONS_SPEC:
         for a in p["atoms"]:
             atom_to_provs[a].append(p["src"])
 
-    # Connected components of provisions sharing at least one atom, plus key shared-atom hubs
     hubs = [
         {"atom": a, "provisions": sorted(set(ps)), "count": len(set(ps))}
         for a, ps in atom_to_provs.items()

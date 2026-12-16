@@ -18,10 +18,11 @@ Implements all three architectural pillars required to formalize the whole Const
    Chief Justice appointment → Art. 111(3) Constitutional Court designation), with `thm_lfp_monotone`.
 
 Over this single unified space, Lean 4 proves (`0 sorry`, `0 axiom`):
-- Cross-domain `Conflict` detection (Art. 29(1) vs Art. 29(2) on `isMilitary`, Art. 21(2) vs Art. 37(2),
-  Art. 12(3) main vs proviso, Art. 12(1)/13(1) vagueness vs Art. 37(2)) AND resolution by case partitioning.
-- Unified verification of all 24 famous Korean Constitutional Court landmark decisions in ONE space!
--/
+- Principle-exception pair detection (`Art. 29(1) ↔ Art. 29(2)`, `Art. 12(3) main ↔ proviso`) AND
+  exhaustive proof of **0 unresolved conflicts** once those 2 exception pairs are absorbed by case partitioning.
+- Art. 37(2) is faithfully encoded strictly as a **necessary condition** (`¬conditions → forbidden`),
+  never as a sufficient permission (`conditions → permitted`), eliminating spurious Art. 37(2) conflicts.
+- Unified verification of all 24 famous Korean Constitutional Court landmark decisions in ONE space! -/
 
 namespace ConstRevMath.Global
 
@@ -94,6 +95,7 @@ inductive Atom where
   | chiefJusticeAppointed  -- 대법원장 임명 유효 (연쇄 도출 결과: 제104조①)
   | necessary              -- 안전보장·질서유지·공공복리를 위해 필요 (제37② 전단)
   | coreIntact             -- 자유와 권리의 본질적 내용 보존 (제37② 후단)
+  | officialTortDamage     -- 공무원의 직무상 불법행위로 손해를 받은 국민 (제29조①)
   | isMilitary             -- 군인·군무원·경찰공무원 등 직무집행 관련 (제29②)
   | specificDelegation     -- 법률에서 구체적으로 범위를 정해 위임 (제75조)
   | protectedExpr          -- 표현의 자유 보호 대상 (제21조① + 판례)
@@ -363,20 +365,21 @@ def oAsmLegislate : Obj := ⟨.assembly, .legislate⟩
 def oAsmAmend     : Obj := ⟨.assembly, .ratifyAmendment⟩
 def oSCDesignate  : Obj := ⟨.supremeCourt, .designateConstJustice⟩
 
-/-- Literal Art. 29(1) BEFORE exception partitioning: permits state compensation for any citizen (no `¬isMilitary`). -/
+/-- Literal Art. 29(1) BEFORE exception partitioning: permits state compensation for a citizen
+    injured by an official's unlawful act (`officialTortDamage`), without excluding `isMilitary`. -/
 def prov_Art29_1_literal : Provision :=
   { id := "Art29_1_literal", src := "헌법 제29조① (예외 미분할 원문)", kind := .regulative, grade := .text,
-    objs := [oCitComp], cond := .top, result := .permitted }
+    objs := [oCitComp], cond := .atom .officialTortDamage, result := .permitted }
 
-/-- Partitioned Art. 29(1) AFTER exception absorption (`¬isMilitary`): preserves monotonicity for AGM! -/
+/-- Partitioned Art. 29(1) AFTER exception absorption (`officialTortDamage ∧ ¬isMilitary`): preserves AGM monotonicity! -/
 def prov_Art29_1_partitioned : Provision :=
   { id := "Art29_1_part", src := "헌법 제29조① (일반 국민 사안 분할)", kind := .regulative, grade := .text,
-    objs := [oCitComp], cond := .neg (.atom .isMilitary), result := .permitted }
+    objs := [oCitComp], cond := .and (.atom .officialTortDamage) (.neg (.atom .isMilitary)), result := .permitted }
 
-/-- Art. 29(2): forbids double state compensation for military/police in line of duty (`isMilitary`). -/
+/-- Art. 29(2): forbids double state compensation for military/police injured in line of duty. -/
 def prov_Art29_2 : Provision :=
   { id := "Art29_2", src := "헌법 제29조② (이중배상금지)", kind := .regulative, grade := .text,
-    objs := [oCitComp], cond := .atom .isMilitary, result := .forbidden }
+    objs := [oCitComp], cond := .and (.atom .officialTortDamage) (.atom .isMilitary), result := .forbidden }
 
 /-- Art. 21(2) Prior Censorship Ban (refined with 93헌가13 4-prong precedent atoms). -/
 def prov_Art21_2_ban : Provision :=
@@ -392,18 +395,13 @@ def prov_Art21_2_outside : Provision :=
     cond := .neg prov_Art21_2_ban.cond,
     result := .permitted }
 
-/-- Art. 37(2) general restriction permission (applies broadly to restrictRight, censor, punish). -/
-def prov_Art37_2_permit : Provision :=
-  { id := "Art37_2_permit", src := "헌법 제37조② (과잉금지·본질 충족 허용)", kind := .regulative, grade := .precedent,
-    objs := [oGovRestrict, oGovCensor, oGovPunish],
-    cond := .and (.atom .byStatute) (.and (.atom .coreIntact) (.and (.atom .legitAim) (.and (.atom .suitableMeans) (.and (.atom .leastRestrictive) (.atom .balance))))),
-    result := .permitted }
-
-/-- Art. 37(2) core / proportionality violation prohibition. -/
+/-- Art. 37(2) — NECESSARY CONDITION ONLY ("필요한 경우에 한하여 법률로써 제한할 수 있으며…"):
+    `permitted → (byStatute ∧ coreIntact ∧ legitAim ∧ suitableMeans ∧ leastRestrictive ∧ balance)`,
+    equivalently `¬(conditions) → forbidden`. It does NOT grant positive permission to bypass other bans! -/
 def prov_Art37_2_forbid : Provision :=
-  { id := "Art37_2_forbid", src := "헌법 제37조② (본질 침해·과잉금지 위반 금지)", kind := .regulative, grade := .precedent,
+  { id := "Art37_2_forbid", src := "헌법 제37조② (필요조건 미충족 제한 금지)", kind := .regulative, grade := .precedent,
     objs := [oGovRestrict],
-    cond := .neg (.and (.atom .coreIntact) (.and (.atom .legitAim) (.and (.atom .suitableMeans) (.and (.atom .leastRestrictive) (.atom .balance))))),
+    cond := .neg (.and (.atom .byStatute) (.and (.atom .coreIntact) (.and (.atom .legitAim) (.and (.atom .suitableMeans) (.and (.atom .leastRestrictive) (.atom .balance)))))),
     result := .forbidden }
 
 /-- Art. 12(1) & 13(1) Principle of Clarity prohibition against vague sanction rules. -/
@@ -423,6 +421,10 @@ def prov_Art12_13_clear_ok : Provision :=
 def prov_Art12_3_main : Provision :=
   { id := "Art12_3_main", src := "헌법 제12조③ 본문 (사전영장 의무)", kind := .regulative, grade := .text,
     objs := [oGovArrest], cond := .neg (.atom .withWarrant), result := .forbidden }
+
+def prov_Art12_3_main_partitioned : Provision :=
+  { id := "Art12_3_main_part", src := "헌법 제12조③ 본문 (비현행범 사안 분할)", kind := .regulative, grade := .text,
+    objs := [oGovArrest], cond := .and (.neg (.atom .withWarrant)) (.neg (.atom .inFlagrante)), result := .forbidden }
 
 def prov_Art12_3_proviso : Provision :=
   { id := "Art12_3_proviso", src := "헌법 제12조③ 단서 (현행범 사후영장 허용)", kind := .regulative, grade := .text,
@@ -445,13 +447,12 @@ def prov_Art130_proc : Provision :=
   { id := "Art130_proc", src := "헌법 제130조①·② (헌법개정 확정 유효)", kind := .procedural, grade := .text,
     objs := [oAsmAmend], cond := .and (.atom .assemblyTwoThirds) (.atom .referendumPass), result := .valid }
 
-/-- The Unified Global Provision List (single space — NO D1/D2/D3 silos!). -/
+/-- Literal Global Provision List (before exception partitioning of Art. 29(1) & Art. 12(3) main). -/
 def globalProvisions : List Provision := [
   prov_Art29_1_literal,
   prov_Art29_2,
   prov_Art21_2_ban,
   prov_Art21_2_outside,
-  prov_Art37_2_permit,
   prov_Art37_2_forbid,
   prov_Art12_13_vague_ban,
   prov_Art12_13_clear_ok,
@@ -463,45 +464,75 @@ def globalProvisions : List Provision := [
   prov_Art130_proc
 ]
 
+/-- Partitioned Global Provision List (after absorbing the 2 principle-exception pairs into case partitions). -/
+def globalProvisionsPartitioned : List Provision := [
+  prov_Art29_1_partitioned,
+  prov_Art29_2,
+  prov_Art21_2_ban,
+  prov_Art21_2_outside,
+  prov_Art37_2_forbid,
+  prov_Art12_13_vague_ban,
+  prov_Art12_13_clear_ok,
+  prov_Art12_3_main_partitioned,
+  prov_Art12_3_proviso,
+  prov_Art49_proc,
+  prov_Art75_deleg,
+  prov_Art111_3_proc,
+  prov_Art130_proc
+]
+
 -- =========================================================================
--- 7. Automatic Cross-Domain Conflict Proofs (Certified by Projected `decide`!)
+-- 7. Principle-Exception Pair Detection & Exhaustive Zero-Unresolved-Conflict Proof
 -- =========================================================================
 
-/-- Cross-Domain Conflict 1: Literal Art. 29(1) vs Art. 29(2) collide on `isMilitary = true`! -/
-theorem thm_global_conflict_Art29_1_vs_Art29_2 :
+/-- Principle-Exception Pair 1: Literal Art. 29(1) vs Art. 29(2) overlap on `officialTortDamage ∧ isMilitary`. -/
+theorem thm_global_pe_pair_Art29_1_vs_Art29_2 :
     Conflict prov_Art29_1_literal prov_Art29_2 :=
   thm_checkConflict_sound prov_Art29_1_literal prov_Art29_2 (by decide)
 
-/-- Resolution by Case Partitioning: absorbing `¬isMilitary` into Art. 29(1) eliminates the conflict! -/
+/-- Resolution 1: Absorbing `¬isMilitary` into Art. 29(1) eliminates the principle-exception overlap. -/
 theorem thm_global_Art29_partitioned_conflict_free :
     checkConflict prov_Art29_1_partitioned prov_Art29_2 = false := by
   decide
 
-/-- Cross-Domain Conflict 2: Art. 21(2) absolute censorship ban collides with Art. 37(2) general restriction!
-    Formally demonstrates why Art. 21(2) overrides Art. 37(2) as lex specialis without balancing. -/
-theorem thm_global_conflict_Art21_2_vs_Art37_2 :
-    Conflict prov_Art21_2_ban prov_Art37_2_permit :=
-  thm_checkConflict_sound prov_Art21_2_ban prov_Art37_2_permit (by decide)
-
-/-- Cross-Domain Conflict 3: Art. 12(3) main warrant rule collides with Art. 12(3) in-flagrante proviso! -/
-theorem thm_global_conflict_Art12_3_main_vs_proviso :
+/-- Principle-Exception Pair 2: Art. 12(3) main warrant rule vs Art. 12(3) in-flagrante proviso. -/
+theorem thm_global_pe_pair_Art12_3_main_vs_proviso :
     Conflict prov_Art12_3_main prov_Art12_3_proviso :=
   thm_checkConflict_sound prov_Art12_3_main prov_Art12_3_proviso (by decide)
 
-/-- Cross-Domain Conflict 4: Art. 12(1)·13(1) vagueness ban collides with Art. 37(2) general restriction! -/
-theorem thm_global_conflict_Art12_13_vague_vs_Art37_2 :
-    Conflict prov_Art12_13_vague_ban prov_Art37_2_permit :=
-  thm_checkConflict_sound prov_Art12_13_vague_ban prov_Art37_2_permit (by decide)
+/-- Resolution 2: Absorbing `¬inFlagrante` into Art. 12(3) main eliminates the principle-exception overlap. -/
+theorem thm_global_Art12_3_partitioned_conflict_free :
+    checkConflict prov_Art12_3_main_partitioned prov_Art12_3_proviso = false := by
+  decide
+
+/-- Direction Fix Verification: Because Art. 37(2) is faithfully encoded strictly as a necessary-condition
+    prohibition (`prov_Art37_2_forbid`), it NEVER collides with Art. 21(2) or Art. 12(1)·13(1)! -/
+theorem thm_global_no_spurious_Art37_conflicts :
+    checkConflict prov_Art21_2_ban prov_Art37_2_forbid = false ∧
+    checkConflict prov_Art12_13_vague_ban prov_Art37_2_forbid = false := by
+  decide
+
+/-- Exhaustive All-Pairs Audit: After absorbing the 2 principle-exception pairs (`Art. 29(1)↔(2)` and
+    `Art. 12(3) main↔proviso`), there are ZERO unresolved conflicts across all 13×13 pairs! -/
+theorem thm_global_partitioned_zero_unresolved_conflicts :
+    globalProvisionsPartitioned.all (fun r₁ =>
+      globalProvisionsPartitioned.all (fun r₂ =>
+        !checkConflict r₁ r₂)) = true := by
+  decide
 
 -- =========================================================================
 -- 8. Unified Global Test-Case Evaluation of ALL 24 Famous Landmark Decisions
 -- =========================================================================
 
-/-- Evaluate a global test case `(obj, env)` against the unified space (specificity: special bans take precedence over general Art. 37(2) permission). -/
+/-- Evaluate a global test case `(obj, env)` against the partitioned global space.
+    For `oGovRestrict`, Art. 37(2) is a necessary-condition prohibition: if no prohibition fires,
+    the restriction is not prohibited under Art. 37(2) (`some .permitted`). -/
 def globalEval (obj : Obj) (env : Atom → Bool) : Option Result :=
-  let hits := globalProvisions.filter (fun r => r.objs.contains obj && eval env r.cond)
+  let hits := globalProvisionsPartitioned.filter (fun r => r.objs.contains obj && eval env r.cond)
   if hits.any (fun r => r.result == .forbidden) then some .forbidden
-  else (hits.map (fun r => r.result)).head?
+  else match (hits.map (fun r => r.result)).head? with
+    | some res => some res
+    | none     => if obj == oGovRestrict then some .permitted else none
 
 structure GlobalDecision where
   caseNo   : String
@@ -521,13 +552,13 @@ def global24Decisions : List GlobalDecision := [
   -- Prior Censorship (12 decisions -> oGovCensor)
   { caseNo := "93헌가13",    obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
   { caseNo := "94헌가6",     obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
-  { caseNo := "99헌가8",     obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
+  { caseNo := "2000헌가9",   obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
   { caseNo := "2000헌바36",  obj := oGovCensor, trueAtoms := [.protectedExpr, .submitDuty, .banUnapproved, .enforcement], expected := .permitted },
   { caseNo := "99헌바117",   obj := oGovCensor, trueAtoms := [.protectedExpr, .adminPreReview, .banUnapproved, .enforcement], expected := .permitted },
   { caseNo := "2005헌마506", obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
   { caseNo := "2004헌가18",  obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
   { caseNo := "2005헌마1139",obj := oGovCensor, trueAtoms := [.protectedExpr, .adminPreReview, .enforcement], expected := .permitted },
-  { caseNo := "2006헌바75",  obj := oGovCensor, trueAtoms := [.protectedExpr, .submitDuty, .banUnapproved, .enforcement], expected := .permitted },
+  { caseNo := "2006헌바75",  obj := oGovCensor, trueAtoms := [.submitDuty, .adminPreReview, .banUnapproved, .enforcement], expected := .permitted },
   { caseNo := "2015헌바75",  obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
   { caseNo := "2016헌가8",   obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },
   { caseNo := "2017헌가35",  obj := oGovCensor, trueAtoms := censorAll5, expected := .forbidden },

@@ -92,8 +92,9 @@ def d_94heonga6 : Decision :=
   { caseNo := "94헌가6", year := 1996, isTrain := true,
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
 
-def d_99heonga8 : Decision :=
-  { caseNo := "99헌가8", year := 2001, isTrain := true,
+/-- `2000헌가9` (2001.8.30): 구 영화진흥법 제21조④ 영화 등급보류제 (7:2 위헌). -/
+def d_2000heonga9 : Decision :=
+  { caseNo := "2000헌가9", year := 2001, isTrain := true,
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
 
 /-- `2000헌바36` (2001.8.30): 민사소송법 방영금지가처분 — 법원(사법부) 결정이므로 `p2_adminPreReview = false`. -/
@@ -110,6 +111,7 @@ def d_2005heonma506 : Decision :=
   { caseNo := "2005헌마506", year := 2008, isTrain := true,
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
 
+/-- `2004헌가18` (2008.10.30): 구 음반·비디오물 및 게임물에 관한 법률 제20조④ 비디오물 등급분류보류제 위헌. -/
 def d_2004heonga18 : Decision :=
   { caseNo := "2004헌가18", year := 2008, isTrain := true,
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
@@ -119,17 +121,21 @@ def d_2005heonma1139 : Decision :=
   { caseNo := "2005헌마1139", year := 2008, isTrain := true,
     facts := ⟨true, false, true, false, true⟩, holding := .notCensorship }
 
-/-- `2006헌바75` (2010.7.29): 건강기능식품 기능성 광고 사전심의 (구 판례 — 합헌, 당시 민간협회로 `p2 = false`). -/
+/-- `2006헌바75` (2010.7.29): 건강기능식품 기능성 광고 사전심의 (구 판례 — 7:2 합헌).
+    당시 법정의견은 상업적 성격의 건강기능식품 광고가 제21조② 절대적 사전검열 금지 대상에
+    해당하지 않는다고 판단함 (`p0_protectedExpr = false`). -/
 def d_2006heonba75 : Decision :=
   { caseNo := "2006헌바75", year := 2010, isTrain := true,
-    facts := ⟨true, true, false, true, true⟩, holding := .notCensorship }
+    facts := ⟨false, true, true, true, true⟩, holding := .notCensorship }
 
 /-- `2015헌바75` (2015.12.23): 의료법 의료광고 사전심의 — Out-of-time test (위헌). -/
 def d_2015heonba75 : Decision :=
   { caseNo := "2015헌바75", year := 2015, isTrain := false,
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
 
-/-- `2016헌가8` (2018.6.28): 건강기능식품 기능성 광고 사전심의 — 2010 `2006헌바75` 판례 변경! (`p2: false → true`). -/
+/-- `2016헌가8` (2018.6.28): 건강기능식품 기능성 광고 사전심의 — 2010 `2006헌바75` 판례 변경!
+    상업광고인 건강기능식품 광고도 제21조①·② 사전검열 금지 대상임을 명시 (`p0: false → true`)하고,
+    민간협회의 실질적 행정기관성(`p2 = true`)까지 확인해 위헌 결정. -/
 def d_2016heonga8 : Decision :=
   { caseNo := "2016헌가8", year := 2018, isTrain := false,
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
@@ -140,7 +146,7 @@ def d_2017heonga35 : Decision :=
     facts := ⟨true, true, true, true, true⟩, holding := .unconstitutional }
 
 def allDecisions : List Decision :=
-  [ d_93heonga13, d_94heonga6, d_99heonga8, d_2000heonba36, d_99heonba117,
+  [ d_93heonga13, d_94heonga6, d_2000heonga9, d_2000heonba36, d_99heonba117,
     d_2005heonma506, d_2004heonga18, d_2005heonma1139, d_2006heonba75,
     d_2015heonba75, d_2016heonga8, d_2017heonga35 ]
 
@@ -165,15 +171,15 @@ theorem thm_CENSOR_1_reproduces_all_decisions :
   decide
 
 /-- ② Premise-Drop Audit (Empirical Necessity on the 12-Decision Corpus):
-    - Dropping `p1_submitDuty` FAILS to reproduce `99헌바117` (misclassifies registration as censorship!).
-    - Dropping `p2_adminPreReview` FAILS to reproduce `2000헌바36` and `2006헌바75`!
-    - Dropping `p0`, `p3`, or `p4` alone does NOT break any of these 12 decisions (honest empirical boundary:
-      additional non-censorship decisions isolating `p0`, `p3`, `p4` are needed to test their necessity). -/
+    - Dropping `p0_protectedExpr` FAILS to reproduce `2006헌바75` (2010 commercial-ad exclusion)!
+    - Dropping `p1_submitDuty` FAILS to reproduce `99헌바117` (misclassifies registration as censorship)!
+    - Dropping `p2_adminPreReview` FAILS to reproduce `2000헌바36` (misclassifies judicial injunction as censorship)!
+    - Dropping `p3` or `p4` alone does NOT break any of these 12 decisions (honest empirical boundary:
+      additional non-censorship decisions isolating `p3`, `p4` are needed to test their necessity). -/
 theorem thm_CENSOR_2_premise_drop_audit :
+    verdictDropping .p0_protectedExpr d_2006heonba75.facts ≠ d_2006heonba75.holding ∧
     verdictDropping .p1_submitDuty d_99heonba117.facts ≠ d_99heonba117.holding ∧
     verdictDropping .p2_adminPreReview d_2000heonba36.facts ≠ d_2000heonba36.holding ∧
-    verdictDropping .p2_adminPreReview d_2006heonba75.facts ≠ d_2006heonba75.holding ∧
-    allDecisions.all (fun d => verdictDropping .p0_protectedExpr d.facts == d.holding) = true ∧
     allDecisions.all (fun d => verdictDropping .p3_banUnapproved d.facts == d.holding) = true ∧
     allDecisions.all (fun d => verdictDropping .p4_enforcement d.facts == d.holding) = true := by
   decide
@@ -187,10 +193,11 @@ theorem thm_CENSOR_3_pairwise_consistency :
   decide
 
 /-- ④ Overruling Pinpoint (`2006헌바75` [2010] → `2016헌가8` [2018]):
-    The 5-attribute conjunctive rule stayed UNCHANGED; the 2018 overruling occurred at exactly ONE
-    attribute judgment (`p2_adminPreReview`: private association `false` → substantive admin agency `true`). -/
+    Under the 2010 majority's actual legal ground (excluding commercial health-food ads from Art. 21(2)
+    prior-censorship scope), the 2018 overruling reversed `p0_protectedExpr` (`false → true`, holding
+    that commercial ads ARE subject to Art. 21(2)) and confirmed `p2` substantive administrative review. -/
 theorem thm_CENSOR_4_overruling_2010_to_2018 :
-    diffAttrs d_2006heonba75.facts d_2016heonga8.facts = [.p2_adminPreReview] ∧
+    diffAttrs d_2006heonba75.facts d_2016heonga8.facts = [.p0_protectedExpr] ∧
     verdict d_2006heonba75.facts = .notCensorship ∧
     verdict d_2016heonga8.facts = .unconstitutional := by
   decide
