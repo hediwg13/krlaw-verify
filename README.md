@@ -1,11 +1,10 @@
 # CONST-REV-MATH — 도메인 분할 없는 전역 헌법 공간 (`대상 X × 사안 C → 결과 Y`) · 판례 기반 Lean 4 논리 기호 검증
 
-- **라이브 대시보드**: https://hediwg13.github.io/krlaw-verify/
-- **검증 엔진**: **Lean 4.36.0** · **6개 통합 모듈 (`CaseProofs.lean` 포함) · 핵심 92정리 (총 118정리)** · `0 sorry` · `0 axiom` · **차등 오라클 42/42 벡터 일치**
-- **시각화 & 1차 논리 증명**:
-  1. **인터랙티브 SVG 규범 대응 지도 (`대상 X ──▶ [헌법 조항 · 조건식 φ] ──▶ 결과 Y`)** 및 **헌법기관 귀납 구성(`Constituted`) / `lfp` 연쇄 흐름도**
-  2. **대한민국 헌법 130조 전체 타일 지도** (10장 × 5분류 · 314개 유일 항·호 클릭 검사기)
-  3. **24건 개별 판례 1차 술어논리 자연연역(Fitch) 증명** (`CaseProofs.lean` — `by decide` 없이 형식화된 헌법 명제로부터 `Modus Ponens` / `Modus Tollens`로 `Unconstitutional(c)` / `¬Censorship(c)` / `NotVague(c)` / `¬Constitutional(c)` / `¬Art37_2_Breach(c)` 직접 도출)
+- **라이브 대시보드**: https://hediwg13.github.io/krlaw-verify/ (`#const` 헌법 탭 · `#civil` 민법 탭)
+- **검증 엔진**: **Lean 4.36.0** · **7개 통합 모듈 (`CaseProofs.lean` · `CivilCaseProofs.lean` 포함) · 핵심 92정리 (총 109정리)** · `0 sorry` · `0 axiom` · **차등 오라클 42/42 일치**
+- **2-섹터 미니멀 대시보드 (헌법 & 민법 탭)**:
+  1. **Sector 1 — 집합(`X`, `Y`) & 전수 규범 대응 SVG 지도**: 대한민국헌법 전문 **130조(314항·호 100%)** 및 대한민국 민법 5편 현행 **1,116조(1,915항·호 100%)** 전수 `X × 조건 ⇀ Y` 리본 그래프 + 조항 타일 검사기
+  2. **Sector 2 — 1차 논리 자연연역(Fitch) 핵심 판례 형식 증명**: 헌법 **12대 핵심 헌재 판례** (`CaseProofs.lean`) & 민법 **12대 핵심 대법원 판례** (`CivilCaseProofs.lean`) — `by decide` 없이 `Modus Ponens` / `Modus Tollens` 순수 `Prop` 증명
 
 ---
 

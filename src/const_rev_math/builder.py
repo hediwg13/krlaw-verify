@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from const_rev_math.civil_parser import parse_civil_code
 from const_rev_math.corpus import CENSORSHIP_SPEC, N_PROVISIONS, PROVISIONS, TARGETS
 from const_rev_math.global_parser import (
     ATOM_SYMBOLS,
@@ -90,6 +91,7 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
 
     lean_files = [
         pkg_dir / "CaseProofs.lean",
+        pkg_dir / "CivilCaseProofs.lean",
         pkg_dir / "Global.lean",
         pkg_dir / "Censorship.lean",
         pkg_dir / "AGM.lean",
@@ -113,7 +115,8 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
     total_main_thms = 0
     total_all_thms = 0
     for name, title, desc in [
-        ("CaseProofs", "CaseProofs.lean · 24건 개별 판례 1차 술어논리 자연연역 증명 (Modus Ponens / Modus Tollens)", "by decide 블랙박스가 아닌, 형식화된 헌법 명제(Art21_2_Laws · Art12_13_Laws · Art37_2_Laws)로부터 24건 개별 판례의 위헌/합헌 결론을 Prop 자연연역으로 직접 증명"),
+        ("CaseProofs", "CaseProofs.lean · 헌법 12대 핵심 판례 1차 논리 자연연역 증명", "형식화된 헌법 명제로부터 12대 핵심 헌재 판례의 위헌·합헌·파면·기각을 순수 Prop 자연연역으로 증명"),
+        ("CivilCaseProofs", "CivilCaseProofs.lean · 민법 12대 핵심 판례 1차 논리 자연연역 증명", "형식화된 민법 명제로부터 대법원 12대 핵심 민법 판례의 무효·취소·인정·기각을 순수 Prop 자연연역으로 증명"),
         ("Global", "Global.lean · 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y)", "문법적 조건식 Cond + 제37조② 필요조건 정합 인코딩 + 원칙-예외 2쌍 분할 후 미해소 충돌 0건 + 귀납 구성/lfp 연쇄 + 24판례 전수 재현·일관성·전제제거 증명"),
         ("Censorship", "Censorship.lean · 제21조② 사전검열 12건 전제 제거·판례변경·반대의견 분석", "1996–2020년 12건 전수 재현, 전제 제거 표(p₀·p₁·p₂ 실증적 필수), 2010→2018 판례 변경(p₀), 조용호 반대의견 갈림길 증명"),
         ("AGM", "AGM.lean · 일반 AGM 역수학 정리 (대응 ①~④ & 검사기 정당성)", "임의의 유한 조항 공간과 단조 도출 관계에 대해 커널·나머지·교집합·쌍대성 및 검사기 정당성을 한 번에 증명"),
@@ -195,4 +198,10 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
 
     docs_json.parent.mkdir(parents=True, exist_ok=True)
     docs_json.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # Build separate Civil Code payload (`docs/civil_data.json`) for the 민법 tab (fast lazy-load!)
+    civil = parse_civil_code(Path("data/civil_code.md"))
+    civil["lean_code"] = (pkg_dir / "CivilCaseProofs.lean").read_text(encoding="utf-8").strip()
+    civil_json = docs_json.parent / "civil_data.json"
+    civil_json.write_text(json.dumps(civil, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return payload

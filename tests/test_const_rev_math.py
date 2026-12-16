@@ -31,6 +31,7 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
 
     for fname in [
         "CaseProofs.lean",
+        "CivilCaseProofs.lean",
         "Global.lean",
         "Censorship.lean",
         "AGM.lean",
@@ -108,13 +109,27 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     assert "비디오물" in c_by_no["2004헌가18"]["subject"]
     assert c_by_no["2006헌바75"]["facts"][0] is False
 
-    # HTML & sim.js sync + zero domain tabs
+    # Civil Code full 5-book map & 12 iconic Supreme Court Fitch proofs check
+    civil = json.loads(Path("c:/law/docs/civil_data.json").read_text(encoding="utf-8"))
+    assert civil["active_articles_count"] == 1116
+    assert civil["deleted_articles_count"] == 77
+    assert civil["total_units"] == 1915
+    assert sum(e["count"] for e in civil["full_norm_map"]["edges"]) == 1915
+    assert len(civil["iconic_12_cases"]) == 12
+    for c in civil["iconic_12_cases"]:
+        assert c["lean_thm"].startswith("thm_civil_")
+        assert len(c["axioms"]) >= 1
+        assert len(c["steps"]) >= 3
+        assert c["steps"][-1].get("final") is True
+
+    # HTML & sim.js sync + zero domain tabs + both Constitution & Civil Code tabs
     html = Path("c:/law/docs/index.html").read_text(encoding="utf-8")
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=20261217v10" in html and "./data.json?v=20261217v10" in html
-    assert "full-norm-svg" in html and "const-130-tiles" in html and "fitch-proof-panel" in html
+    assert "./sim.js?v=20261217v11" in html and "./data.json?v=20261217v11" in html and "./civil_data.json?v=20261217v11" in html
+    assert "full-norm-svg" in html and "law-tiles" in html and "fitch-proof-panel" in html
+    assert 'data-law-tab="const"' in html and 'data-law-tab="civil"' in html
     assert "ab-domain-tabs" not in html and "evalDomain" not in sim
 
     # AGM duality
