@@ -1,6 +1,6 @@
-name = "KrLaw"
-version = "0.1.0"
-defaultTargets = ["KrLaw"]
+name = "ConstRevMath"
+version = "0.2.0"
+defaultTargets = ["ConstRevMath"]
 
 [[lean_lib]]
-name = "KrLaw"
+name = "ConstRevMath"
