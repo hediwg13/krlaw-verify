@@ -139,13 +139,16 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
         assert cd["active_articles_count"] >= min_arts
         assert sum(e["count"] for e in cd["full_norm_map"]["edges"]) == cd["total_units"]
         assert len(cd["iconic_cases"]) >= 4
+        # Every Target Set X must be a real ⟨Agent, Act⟩ pair, NEVER raw chapter titles (`⟨제1장...`)
+        for xs in cd["full_norm_map"]["x_sets"]:
+            assert "," in xs["label"] and not xs["label"].startswith("⟨제"), f"Chapter-sliced X in {fn}: {xs['label']}"
 
     # HTML & sim.js sync + zero domain tabs + all 8 law tabs
     html = Path("c:/law/docs/index.html").read_text(encoding="utf-8")
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=20261217v12" in html and 'VER = "20261217v12"' in html
+    assert "./sim.js?v=20261217v13" in html and 'VER = "20261217v13"' in html
     for tab in ["all", "const", "civil", "criminal", "commercial", "civilproc", "crimproc", "admin"]:
         assert f'data-law-tab="{tab}"' in html
     assert "ab-domain-tabs" not in html and "evalDomain" not in sim

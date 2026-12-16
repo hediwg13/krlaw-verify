@@ -370,9 +370,9 @@
     </footer>
   </main>
 
-  <script src="./sim.js?v=20261217v12"></script>
+  <script src="./sim.js?v=20261217v13"></script>
   <script>
-    const VER = "20261217v12";
+    const VER = "20261217v13";
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
     const Engine = window.ConstRevEngine;
 
@@ -607,8 +607,8 @@
       // X chips
       const xEl = document.getElementById("x-set-chips");
       xEl.innerHTML = fmap.x_sets.map((x) => `
-        <button type="button" class="set-chip ${st.selX === x.id ? "active" : ""}" data-xid="${esc(x.id)}">
-          <span>${esc(x.range)}</span>
+        <button type="button" class="set-chip ${st.selX === x.id ? "active" : ""}" data-xid="${esc(x.id)}" title="${esc(x.range)}">
+          <span>${esc(x.label)}</span>
           <span class="cnt">${x.unit_count.toLocaleString()}</span>
         </button>
       `).join("");

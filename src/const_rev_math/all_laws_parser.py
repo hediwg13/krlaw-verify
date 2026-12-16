@@ -96,8 +96,78 @@ def _map_ministry_to_x(ministry: str, title: str) -> str:
 
 
 # =========================================================================
-# 2. Parse a Single Core Code (or Combined Admin Trio) into Full Tile Map
+# 2. Real (Agent, Act) Target Sets X for All 5 Additional Core Codes
+#    NO lazy chapter-title slicing — strictly ⟨행위 주체, 행위 유형⟩!
 # =========================================================================
+
+CORE_X_SPECS: dict[str, list[dict[str, Any]]] = {
+    "criminal": [
+        {"id": "KR_X1", "label": "⟨국가·법원, 형법 적용·책임·양형⟩",       "range": "제1~86조",    "max_art": 86},
+        {"id": "KR_X2", "label": "⟨행위자, 국가존립·안보·공안 침해⟩",        "range": "제87~121조",  "max_art": 121},
+        {"id": "KR_X3", "label": "⟨공무원·행위자, 직무·뇌물·공무방해·위증⟩",  "range": "제122~157조", "max_art": 157},
+        {"id": "KR_X4", "label": "⟨행위자, 방화·교통·공공안전·보건 침해⟩",    "range": "제158~206조", "max_art": 206},
+        {"id": "KR_X5", "label": "⟨행위자, 통화·유가증권·문서·인장 위조⟩",    "range": "제207~240조", "max_art": 240},
+        {"id": "KR_X6", "label": "⟨행위자, 성풍속·도박 위반⟩",               "range": "제241~249조", "max_art": 249},
+        {"id": "KR_X7", "label": "⟨행위자, 생명·신체 침해 (살인·상해·폭행)⟩", "range": "제250~275조", "max_art": 275},
+        {"id": "KR_X8", "label": "⟨행위자, 자유·성·명예·업무·주거 침해⟩",     "range": "제276~322조", "max_art": 322},
+        {"id": "KR_X9", "label": "⟨행위자, 재산 침해 (절도·사기·횡령·배임)⟩", "range": "제323~372조", "max_art": 9999},
+    ],
+    "commercial": [
+        {"id": "CM_X1", "label": "⟨상인·사용인, 상호·장부·등기·영업양도⟩",    "range": "제1~45조",    "max_art": 45},
+        {"id": "CM_X2", "label": "⟨상인·당사자, 상행위·매매·대리·중개·위탁⟩", "range": "제46~113조",  "max_art": 113},
+        {"id": "CM_X3", "label": "⟨운송·창고·가맹·리스업자, 운송·금융거래⟩",  "range": "제114~168조", "max_art": 168},
+        {"id": "CM_X4", "label": "⟨인적·유한책임회사 사원, 설립·업무·청산⟩",  "range": "제169~287조", "max_art": 287},
+        {"id": "CM_X5", "label": "⟨주식회사·주주·이사회, 설립·주식·경영⟩",    "range": "제288~468조", "max_art": 468},
+        {"id": "CM_X6", "label": "⟨주식회사, 사채·자본변경·합병·분할·해산⟩",  "range": "제469~542조", "max_art": 542},
+        {"id": "CM_X7", "label": "⟨유한·외국회사·임원, 조직운영·회사벌칙⟩",   "range": "제543~637조", "max_art": 637},
+        {"id": "CM_X8", "label": "⟨보험자·계약자, 손해보험·인보험 체결·지급⟩","range": "제638~739조", "max_art": 739},
+        {"id": "CM_X9", "label": "⟨선박소유자·항공운송인, 해상·항공 운송⟩",   "range": "제740~935조", "max_art": 9999},
+    ],
+    "civilproc": [
+        {"id": "CP_X1", "label": "⟨법원, 관할 결정·제척·기피·회피⟩",          "range": "제1~50조",    "max_art": 50},
+        {"id": "CP_X2", "label": "⟨원고·피고·대리인, 당사자·참가·소송비용⟩",  "range": "제51~133조",  "max_art": 133},
+        {"id": "CP_X3", "label": "⟨법원·당사자, 기일·송달·변론·판결·기판력⟩", "range": "제134~247조", "max_art": 247},
+        {"id": "CP_X4", "label": "⟨원고·피고, 소 제기·중복제소·변론준비⟩",    "range": "제248~287조", "max_art": 287},
+        {"id": "CP_X5", "label": "⟨법원·당사자·증인, 증거조사·신문·화해⟩",    "range": "제288~389조", "max_art": 389},
+        {"id": "CP_X6", "label": "⟨당사자·상급법원, 항소·상고·항고 심판⟩",    "range": "제390~450조", "max_art": 450},
+        {"id": "CP_X7", "label": "⟨당사자·법원, 재심 청구·심리⟩",             "range": "제451~461조", "max_art": 461},
+        {"id": "CP_X8", "label": "⟨채권자·법원, 지급명령·공시최고·집행정지⟩", "range": "제462~502조", "max_art": 9999},
+    ],
+    "crimproc": [
+        {"id": "KP_X1", "label": "⟨법원·변호인, 관할·제척·변호·송달⟩",        "range": "제1~67조",    "max_art": 67},
+        {"id": "KP_X2", "label": "⟨법원·수사기관, 피고인 소환·체포·구속⟩",    "range": "제68~105조",  "max_art": 105},
+        {"id": "KP_X3", "label": "⟨법원·수사기관, 영장·압수·수색·검증⟩",      "range": "제106~145조", "max_art": 145},
+        {"id": "KP_X4", "label": "⟨법원·증인·감정인, 신문·감정·증거보전⟩",    "range": "제146~194조", "max_art": 194},
+        {"id": "KP_X5", "label": "⟨검사·사법경찰관, 수사·임의/강제수사⟩",     "range": "제195~245조", "max_art": 245},
+        {"id": "KP_X6", "label": "⟨검사, 공소제기·공소취소·공소시효⟩",        "range": "제246~265조", "max_art": 265},
+        {"id": "KP_X7", "label": "⟨법원·검사·피고인, 공판심리·증거능력·판결⟩","range": "제266~337조", "max_art": 337},
+        {"id": "KP_X8", "label": "⟨피고인·검사·상급법원, 항소·상고·항고⟩",    "range": "제338~419조", "max_art": 419},
+        {"id": "KP_X9", "label": "⟨피고인·법원·검사, 재심·약식·형 집행⟩",     "range": "제420~494조", "max_art": 9999},
+    ],
+    "admin": [
+        {"id": "AD_X1", "label": "⟨행정청, 법치행정·비례·신뢰보호 준수⟩",     "range": "행기법 제1~13조",  "prefix": "행정기본법", "max_art": 13},
+        {"id": "AD_X2", "label": "⟨행정청, 처분·인허가·강제·제재 행사⟩",      "range": "행기법 제14~40조", "prefix": "행정기본법", "max_art": 9999},
+        {"id": "AD_X3", "label": "⟨행정청·당사자, 처분 사전통지·청문·의견⟩",  "range": "행절법 제1~39조",  "prefix": "행정절차법", "max_art": 39},
+        {"id": "AD_X4", "label": "⟨국민·행정청, 신고·확약·입법예고·행정지도⟩","range": "행절법 제40~56조", "prefix": "행정절차법", "max_art": 9999},
+        {"id": "AD_X5", "label": "⟨원고·행정법원, 항고소송 대상·원고적격⟩",   "range": "행소법 제1~20조",  "prefix": "행정소송법", "max_art": 20},
+        {"id": "AD_X6", "label": "⟨행정법원·행정청, 집행정지·취소판결·기속력⟩","range": "행소법 제21~34조", "prefix": "행정소송법", "max_art": 34},
+        {"id": "AD_X7", "label": "⟨원고·행정법원, 무효확인·부작위위법소송⟩",  "range": "행소법 제35~38조", "prefix": "행정소송법", "max_art": 38},
+        {"id": "AD_X8", "label": "⟨당사자·기관·법원, 당사자·민중·기관소송⟩",  "range": "행소법 제39~46조", "prefix": "행정소송법", "max_art": 9999},
+    ],
+}
+
+
+def _resolve_core_x(law_id: str, prefix: str, art_no: str) -> dict[str, Any]:
+    m = re.match(r"제(\d+)조", art_no)
+    num = int(m.group(1)) if m else 1
+    specs = CORE_X_SPECS[law_id]
+    for sp in specs:
+        if "prefix" in sp and sp["prefix"] != prefix:
+            continue
+        if num <= sp["max_art"]:
+            return sp
+    return specs[-1]
+
 
 def parse_core_code(
     law_id: str,
@@ -106,7 +176,7 @@ def parse_core_code(
     cases: list[dict[str, Any]],
     lean_code: str,
 ) -> dict[str, Any]:
-    """Parse 100% of active articles & units of a core code into `(X, C, Y)` + tile map."""
+    """Parse 100% of active articles & units of a core code into real ⟨Agent, Act⟩ Target Sets X -> Y."""
     raw_articles: list[dict[str, Any]] = []
     for prefix_label, md_path in md_paths:
         txt = md_path.read_text(encoding="utf-8")
@@ -167,33 +237,10 @@ def parse_core_code(
                 {"prefix": prefix_label, "article": cur_art, "title": cur_title, "book": cur_book, "chapter": cur_chap, "units": cur_units}
             )
 
-    # Group chapters/books cleanly into up to 10 X target groups
     active_raw = [a for a in raw_articles if a["units"] and not (len(a["units"]) == 1 and a["units"][0]["text"].startswith("삭제"))]
     deleted_count = len(raw_articles) - len(active_raw)
-
-    # Assign X groups by book (or chapter buckets if single book)
     distinct_books = list(dict.fromkeys(a["book"] for a in active_raw))
-    if len(distinct_books) >= 3:
-        group_keys = distinct_books[:10]
-        def _get_gk(a: dict[str, Any]) -> str:
-            return a["book"] if a["book"] in group_keys else group_keys[-1]
-    else:
-        # Bucket chapters into up to 8 balanced groups
-        distinct_chaps = list(dict.fromkeys(a["chapter"] for a in active_raw))
-        bucket_n = min(8, max(1, len(distinct_chaps)))
-        chap_to_grp: dict[str, str] = {}
-        chunk = max(1, (len(distinct_chaps) + bucket_n - 1) // bucket_n)
-        group_keys = []
-        for idx in range(0, len(distinct_chaps), chunk):
-            sub = distinct_chaps[idx : idx + chunk]
-            lbl = sub[0] if len(sub) == 1 else f"{sub[0]} ~ {sub[-1]}"
-            group_keys.append(lbl)
-            for c in sub:
-                chap_to_grp[c] = lbl
-        def _get_gk(a: dict[str, Any]) -> str:
-            return chap_to_grp[a["chapter"]]
 
-    x_id_map = {gk: f"{law_id}_X{i+1}" for i, gk in enumerate(group_keys)}
     x_counts: Counter[str] = Counter()
     y_counts: Counter[str] = Counter()
     xy_units: dict[tuple[str, str], list[str]] = defaultdict(list)
@@ -205,8 +252,8 @@ def parse_core_code(
 
     for a in active_raw:
         art_key = f"{a['prefix']} {a['article']}" if multi_file else a["article"]
-        gk = _get_gk(a)
-        xid = x_id_map[gk]
+        xsp = _resolve_core_x(law_id, a["prefix"], a["article"])
+        xid = xsp["id"]
         ayc: Counter[str] = Counter()
         for u in a["units"]:
             total_units += 1
@@ -234,15 +281,15 @@ def parse_core_code(
                 "book": a["book"],
                 "chapter": a["chapter"],
                 "x_id": xid,
-                "x_label": gk,
+                "x_label": xsp["label"],
                 "dom_y": dom_y,
                 "unit_count": len(a["units"]),
             }
         )
 
     x_sets = [
-        {"id": x_id_map[gk], "book": gk, "label": f"⟨{gk[:22]}⟩", "range": gk[:24], "unit_count": x_counts[x_id_map[gk]]}
-        for gk in group_keys
+        {"id": sp["id"], "label": sp["label"], "range": sp["range"], "unit_count": x_counts[sp["id"]]}
+        for sp in CORE_X_SPECS[law_id]
     ]
     y_sets = [{**y, "unit_count": y_counts[y["id"]]} for y in ALL_Y_SETS]
     edges = [
