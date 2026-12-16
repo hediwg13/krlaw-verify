@@ -24,7 +24,7 @@ def test_cheat_guard_catches_sorry_and_axiom(tmp_path: Path) -> None:
 
 def test_all_lean_files_zero_cheats_and_agm_duality_invariants() -> None:
     pkg_dir = Path("c:/law/lean/ConstRevMath")
-    for fname in ["AGM.lean", "Constitution.lean", "Certificates.lean", "Oracle.lean"]:
+    for fname in ["AGM.lean", "Constitution.lean", "Certificates.lean", "Censorship.lean", "Oracle.lean"]:
         f = pkg_dir / fname
         assert f.exists(), f"Missing {f}"
         assert not check_no_cheats(f), f"Forbidden cheat token in {f}"
@@ -38,6 +38,8 @@ def test_all_lean_files_zero_cheats_and_agm_duality_invariants() -> None:
     assert meta["total_kernels"] == 30
     assert meta["total_remainders"] == 45
     assert meta["total_min_hitting_sets"] == 45
+    assert meta["censorship_decisions"] == 12
+    assert meta["oracle_vectors"] == 30
 
     full_set = set(range(meta["provision_count"]))
     for t in data["targets"]:
@@ -46,24 +48,25 @@ def test_all_lean_files_zero_cheats_and_agm_duality_invariants() -> None:
         remainders = [set(r) for r in t["remainders_idx"]]
         core = set(t["core_idx"])
 
-        # Duality ④: Minimal Hitting Sets == Complements of Remainders
         assert len(hitting) == len(remainders)
         for h, r in zip(hitting, remainders):
             assert r == full_set - h
 
-        # Correspondence ③: Core == Intersection of all Kernels == Singleton Minimal Hitting Sets
         assert core == set.intersection(*kernels)
         assert core == {next(iter(h)) for h in hitting if len(h) == 1}
 
-    # Caveat ①: Art. 29(1) is Core in T2, Art. 29(2) is NOT in any kernel of T2
     p_by_id = {p["id"]: p["idx"] for p in data["provisions"]}
     t2 = next(t for t in data["targets"] if t["id"] == "T2")
     assert p_by_id["Art29_1"] in t2["core_idx"]
     assert all(p_by_id["Art29_2"] not in k for k in t2["kernels_idx"])
 
+    c = data["censorship"]
+    assert c["reproduced_count"] == 12
+    assert c["train_count"] == 9 and c["test_count"] == 3
+
 
 def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
-    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 22/22 byte-identical values."""
+    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 30/30 byte-identical values."""
     env = os.environ.copy()
     elan_bin = str(Path.home() / ".elan" / "bin")
     env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
@@ -93,5 +96,5 @@ def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
     )
     js_out = json.loads(js_proc.stdout.strip())
 
-    assert len(lean_out) == 22
+    assert len(lean_out) == 30
     assert js_out == lean_out, f"Mismatch:\nLean: {lean_out}\nJS:   {js_out}"

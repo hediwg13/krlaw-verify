@@ -1,43 +1,29 @@
-# CONST-REV-MATH — AGM 기반 헌법 역수학 (Lean 4 인증)
+# CONST-REV-MATH — AGM 헌법 논증 구조 감사 & 제21조② 사전검열 판례 형식화 (Lean 4)
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](https://lean-lang.org/)
-[![Certificates](https://img.shields.io/badge/AGM%20Certified-30%20Kernels%20%7C%2045%20Remainders-15803d)](https://hediwg13.github.io/krlaw-verify/)
+[![AGM Certified](https://img.shields.io/badge/AGM%20Certified-30%20Kernels%20%7C%2045%20Remainders-15803d)](https://hediwg13.github.io/krlaw-verify/)
+[![Case-Law Audit](https://img.shields.io/badge/Art.21(2)%20Precedents-12%2F12%20Reproduced-0f766e)](https://hediwg13.github.io/krlaw-verify/)
 [![Zero Cheats](https://img.shields.io/badge/Cheats-0%20sorry%20%7C%200%20axiom-3730a3)](https://hediwg13.github.io/krlaw-verify/)
-[![Differential Oracle](https://img.shields.io/badge/Lean%20%E2%89%A1%20JS%20Oracle-22%2F22%20PASS-0f766e)](https://hediwg13.github.io/krlaw-verify/)
+[![Differential Oracle](https://img.shields.io/badge/Lean%20%E2%89%A1%20JS%20Oracle-30%2F30%20PASS-0f766e)](https://hediwg13.github.io/krlaw-verify/)
 
 > 🌐 **인터랙티브 웹 리포트**: **[https://hediwg13.github.io/krlaw-verify/](https://hediwg13.github.io/krlaw-verify/)**
 
-**AGM 신념개정(Belief Revision)**의 **커널(Kernel) · 나머지 집합(Remainder) · 교집합(Core) · 최소 적중 집합(Minimal Hitting Set) 쌍대성**을 **Lean 4**로 구현한 헌법 역수학 프로젝트입니다.
+"이 헌법 원칙과 판례 결론은 **정확히 어떤 전제(`[명문]` · `[판례]` · `[학설]` · `[모델 가정]`)에 기대고 있으며, 그 전제를 빼면 무엇이 무너지는가**"를 **Lean 4 (`0 sorry · 0 axiom`)**로 감사하는 형식 분석 도구입니다.
 
-**핵심 패턴 (Certified Checker)**:
-- 일반 정리(대응 ①~④)와 검사기 정당성은 [`AGM.lean`](lean/ConstRevMath/AGM.lean)에서 **단 한 번** 증명합니다 (`0 sorry · 0 axiom`).
-- **대한민국 헌법 38개 핵심 항(항·호 단위 고정)**과 **외부 헌재 판례 목표 4종(`T1~T4`)**의 모든 커널(30개)·나머지 집합(=최소 적중 집합 45개)·필요조건 Core를 [`Certificates.lean`](lean/ConstRevMath/Certificates.lean)에서 `decide` 인증서로 검증합니다.
+## 두 축의 핵심 모듈 (`핵심 51정리 / 총 67정리`)
 
-## AGM 역수학 4대 대응 ([`AGM.lean`](lean/ConstRevMath/AGM.lean))
+### 1. AGM 기반 헌법 조항 역수학 ([`AGM.lean`](lean/ConstRevMath/AGM.lean) · [`Constitution.lean`](lean/ConstRevMath/Constitution.lean) · [`Certificates.lean`](lean/ConstRevMath/Certificates.lean))
+- **일반 정리 1회 증명 (`AGM.lean`)**: 임의의 유한 조항 공간과 단조 도출 관계에 대해 **① 커널(최소 뼈대) · ② 나머지 집합(극대 반례) · ③ 모든 커널의 교집합(형식적 필요 조건) · ④ 최소 적중 집합 = 나머지 여집합(쌍대성)** 및 검사기 정당성을 한 번에 증명.
+- **38개 항 단위 고정 & 4대 판례 목표 (`T1~T4`)**: 예외를 사안 분할로 흡수해 단조성을 확보하고, **30개 커널 · 45개 나머지(=최소 적중 집합) · 22개 이중보장 절단**을 `decide` 인증서로 검증 (`제29조① ∈ Core(T2)` vs `제29조② ∉ 모든 T2 커널` 항 단위 분리 증명 포함).
 
-| 구할 것 | 정의 | 역수학적 의미 | Lean 4 일반 정리 (`0 sorry`) |
-| :--- | :--- | :--- | :--- |
-| **① 커널 (Kernel)** | `T`를 도출하는 극소 조항 집합 | 최소 뼈대 · 충분 조건 | `thm_AGM_1_entails_iff_has_kernel` |
-| **② 나머지 집합 (Remainder)** | `T`를 도출하지 않는 극대 조항 집합 | 극대 반례 모델 · 독립성 | `thm_AGM_2_not_entails_iff_sub_remainder` |
-| **③ 모든 커널의 교집합 (Core)** | 빠지면 `T`가 무너지는 조항 | 형식적 필요 조건 | `thm_AGM_3_core_iff_single_removal_breaks` |
-| **④ 최소 적중 집합 (Min Hitting)** | `T`를 무너뜨리는 극소 제거 집합 | 취약 지점 · 이중 보장 구조 | `thm_AGM_4a_hits_all_kernels_iff_compl_breaks` |
-| **★ 쌍대성 (Duality)** | **최소 적중 집합 = 나머지 집합의 여집합** | 두 계산이 서로를 검증 | `thm_AGM_4b_minHittingSet_iff_compl_remainder` |
-
-## 4대 판례 목표 인증 결과 (`38개 항` 고정 · 예외 사안 분할로 단조성 확보)
-
-| 판례 목표 | 외부 판례 출처 | 커널 (최소 뼈대) | 나머지 (= 최소 적중) | Core (필요 조건) | 이중보장 절단 |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **T1 · 자유민주적 기본질서** | 헌재 `2013헌다1` · `89헌가113` | 16 | 12 | 7 | 5 |
-| **T2 · 법치국가 권리구제 (예외 분할)** | 헌재 `95헌마221` · `94헌바1` | 2 | 8 | 5 | 3 |
-| **T3 · 헌법 자기보존·평화적 교체** | 헌재 `2004헌나1` · `2016헌나1` | 4 | 15 | 7 | 8 |
-| **T4 · 기본권 제한 한계·표현의 자유** | 헌재 `88헌가13` · `92헌바47` | 8 | 10 | 4 | 6 |
-| **합계 (전수 `decide` 인증)** | — | **30** | **45** | **23** | **22** |
-
-### 설계에 반영된 4대 주의점
-1. **항 단위 고정**: `제29조①`(국가배상)과 `제29조②`(이중배상금지)를 항 단위로 분리하고 예외를 사안 분할로 흡수해, `thm_Art29_paragraph_split_in_T2`에서 `제29조① ∈ Core(T2)` vs `제29조② ∉ 모든 T2 커널`을 증명했습니다.
-2. **의존 관계 격자 (한 줄 사다리 거부)**: 예컨대 `제37조②`는 `T1`에서는 이중보장 백업이지만 `T4`에서는 단독 Core인 등 다중 목표 의존 격자를 도출합니다.
-3. **번역 명세 투명 공개**: 각 목표의 `사안 분할 → DNF 경로` 번역 명세를 [`corpus.py`](src/const_rev_math/corpus.py)와 웹 리포트에 전문 공개합니다.
-4. **형식적 필요성 ≠ 개정 불가능성**: `제70조`(5년 단임제)는 `T3`의 형식적 Core이지만 규범적 개정 불가능성과 구별합니다.
+### 2. 시범 판례 형식화: 제21조제2항 사전검열 금지 12건 ([`Censorship.lean`](lean/ConstRevMath/Censorship.lean))
+- **판례 재현 (`thm_CENSOR_1`)**: 1996–2010 훈련 9건 + 2015–2020 시간순 검증 3건 = **12 / 12건 (100%) 재현** (`93헌가13`, `94헌가6`, `99헌가8`, `2000헌바36`, `99헌바117`, `2005헌마506`, `2004헌가18`, `2005헌마1139`, `2006헌바75`, `2015헌바75`, `2016헌가8`, `2017헌가35`).
+- **전제 제거 표 (`thm_CENSOR_2`)**:
+  - `p1 (표현물 제출의무)` 제거 → `99헌바117` 재현 실패 (실증적 필수)
+  - `p2 (행정권 주체성)` 제거 → `2000헌바36`, `2006헌바75` 재현 실패 (실증적 필수)
+  - `p0, p3, p4` → 현재 12건 데이터셋 내 단독 제거 반례 미관측 (추가 판례 수집 필요 — 정직한 한계 보고)
+- **판례 변경 특정 (`thm_CENSOR_4`)**: `2006헌바75`(2010 합헌) → `2016헌가8`(2018 위헌)은 규칙 불변, 오직 **`p2` 1개 판정 변경**(`해밍 거리 = 1`).
+- **반대의견 갈림길 (`thm_CENSOR_5`)**: `2015헌바75`·`2016헌가8` 재판관 조용호 반대의견은 `p1·p3·p4`에 일치하고 **`[p0, p2]` 2개 판단**에서만 갈림.
 
 ## 로컬 재현
 
@@ -46,12 +32,12 @@ git clone https://github.com/hediwg13/krlaw-verify.git
 cd krlaw-verify
 uv sync
 
-# 1) AGM 솔버 → Constitution/Certificates/Oracle 생성 → 치팅 가드 → lake build → docs/data.json
+# 1) AGM 솔버 + 제21조② 판례 감사 → Lean 4 생성·빌드 → docs/data.json
 uv run constrev build
 
-# 2) Lean 4 오라클 직접 실행 (22벡터 JSON 출력)
+# 2) Lean 4 30벡터 오라클 직접 실행
 cd lean; lake env lean --run ConstRevMath/Oracle.lean; cd ..
 
-# 3) 치팅 가드 · AGM 쌍대성 불변식 · Lean 4 ↔ JS 22벡터 차등 동치 테스트
+# 3) 치팅 가드 · AGM 쌍대성 · Lean 4 ↔ JS 30벡터 차등 동치 테스트
 uv run pytest -v
 ```

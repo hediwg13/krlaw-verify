@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONST-REV-MATH — AGM 기반 헌법 역수학 (커널 · 나머지 집합 · 최소 적중 집합 쌍대성 · Lean 4 인증)</title>
-  <meta name="description" content="AGM 신념개정(Belief Revision)의 커널·나머지 집합·교집합·최소 적중 집합 쌍대성을 Lean 4에서 일반 정리로 한 번 증명하고, 대한민국 헌법 38개 항과 4대 판례 목표(T1~T4)의 모든 커널(30개)·나머지(=최소 적중 집합 45개)를 decide 인증서로 검증한 프로젝트" />
+  <title>CONST-REV-MATH — AGM 헌법 논증 구조 감사 &amp; 제21조② 사전검열 판례 형식화 (Lean 4)</title>
+  <meta name="description" content="AGM 신념개정(커널·나머지·최소적중집합 쌍대성)과 헌법 제21조② 사전검열 금지 12건 헌재 결정의 전제 제거 감사를 Lean 4(0 sorry, 0 axiom)로 인증하고 출처 등급(명문·판례·학설·모델 가정)을 투명하게 공개하는 헌법 논증 분석 도구" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -44,7 +44,7 @@
     a:hover { text-decoration: underline; }
     code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.86em;
+      font-size: 0.85em;
       background: #f1efe9;
       padding: 1px 5px;
       border-radius: 4px;
@@ -79,8 +79,8 @@
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
     .nav-links {
       display: flex;
-      gap: 18px;
-      font-size: 13px;
+      gap: 16px;
+      font-size: 12.8px;
       font-weight: 500;
       color: var(--muted);
       overflow-x: auto;
@@ -89,13 +89,13 @@
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-    .hero { padding: 54px 0 42px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 52px 0 40px; border-bottom: 1px solid var(--border); }
     .kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11.3px;
       font-weight: 600;
       color: var(--teal);
       background: var(--teal-soft);
@@ -106,19 +106,19 @@
     }
     h1 {
       font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: clamp(24px, 3.8vw, 40px);
+      font-size: clamp(24px, 3.7vw, 39px);
       font-weight: 900;
       line-height: 1.24;
       letter-spacing: -0.02em;
       margin: 0 0 14px;
     }
-    .hero-lead { font-size: 15.3px; color: var(--muted); max-width: 880px; margin: 0 0 20px; }
+    .hero-lead { font-size: 15.2px; color: var(--muted); max-width: 890px; margin: 0 0 20px; }
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px 14px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.8px;
       color: var(--subtle);
       margin-bottom: 22px;
     }
@@ -158,13 +158,9 @@
       margin: 0 0 10px;
       letter-spacing: -0.015em;
     }
-    .sec-desc { color: var(--muted); max-width: 880px; margin: 0 0 22px; font-size: 14.3px; }
+    .sec-desc { color: var(--muted); max-width: 890px; margin: 0 0 22px; font-size: 14.3px; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     .kpi-card {
       background: var(--paper);
       border: 1px solid var(--border);
@@ -173,7 +169,7 @@
       box-shadow: var(--shadow);
     }
     .kpi-card .label { font-size: 12px; color: var(--subtle); font-weight: 600; }
-    .kpi-card .num { font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 600; margin: 5px 0 3px; }
+    .kpi-card .num { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; margin: 5px 0 3px; }
     .kpi-card .num.emerald { color: var(--emerald); }
     .kpi-card .num.indigo { color: var(--indigo); }
     .kpi-card .num.teal { color: var(--teal); }
@@ -194,9 +190,9 @@
     .badge {
       display: inline-block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 6px;
     }
     .badge.crimson { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
@@ -206,7 +202,6 @@
     .badge.teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
     .badge.muted { background: #f5f3ee; color: var(--muted); border: 1px solid var(--border); }
 
-    /* Tables */
     .table-wrap {
       background: var(--paper);
       border: 1px solid var(--border);
@@ -214,22 +209,21 @@
       overflow-x: auto;
       box-shadow: var(--shadow);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
     th {
       text-align: left;
       padding: 10px 12px;
       background: #faf9f6;
       border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 11.4px;
       font-weight: 700;
       color: var(--subtle);
       white-space: nowrap;
     }
     td { padding: 10px 12px; border-bottom: 1px solid #f1efe9; vertical-align: top; }
     tr:last-child td { border-bottom: none; }
-    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.8px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.6px; }
 
-    /* Interactive Stress-Test Lab */
     .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
     .preset-btn {
       font-family: 'JetBrains Mono', monospace;
@@ -247,14 +241,13 @@
     .prov-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .p-chip {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11.4px;
       padding: 5px 9px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.12s ease;
     }
     .p-chip:hover { border-color: #78716c; }
     .p-chip.removed {
@@ -264,13 +257,7 @@
       text-decoration: line-through;
       font-weight: 600;
     }
-    .chap-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--subtle);
-      margin: 10px 0 4px;
-      text-transform: uppercase;
-    }
+    .chap-label { font-size: 11px; font-weight: 700; color: var(--subtle); margin: 10px 0 4px; }
     .chap-label:first-child { margin-top: 0; }
     .target-status-card {
       background: var(--paper);
@@ -283,7 +270,6 @@
     }
     .target-status-card.broken { border-left-color: var(--crimson); background: #fffafa; }
 
-    /* Target Tabs */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tab-btn {
       font-family: 'JetBrains Mono', monospace;
@@ -308,7 +294,30 @@
       font-size: 12px;
     }
 
-    /* Lean IDE */
+    /* Censorship Playground */
+    .censor-toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; margin: 12px 0; }
+    .c-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.2px;
+      cursor: pointer;
+    }
+    .c-toggle input { accent-color: var(--indigo); transform: scale(1.1); }
+    .verdict-box {
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .verdict-box.unconst { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
+    .verdict-box.ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #bbf7d0; }
+
     .lean-ide { background: var(--code-bg); color: #e2e8f0; border-radius: 0 0 var(--radius) var(--radius); }
     .lean-ide-bar {
       display: flex;
@@ -375,15 +384,15 @@
     <div class="container nav-inner">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>CONST-REV-MATH · AGM 헌법 역수학</span>
+        <span>CONST-REV-MATH · 헌법 논증 구조 감사</span>
       </div>
       <nav class="nav-links">
-        <a href="#theory">AGM 대응 ①~④</a>
-        <a href="#caveats">4대 주의점</a>
-        <a href="#lab">항 제거 스트레스 테스트</a>
-        <a href="#targets">4대 판례 목표 탐색</a>
-        <a href="#lattice">의존 관계 격자</a>
-        <a href="#lean">Lean 4 증명·인증서</a>
+        <a href="#theory">AGM 대응·출처등급</a>
+        <a href="#censorship">제21조② 사전검열 (12판례)</a>
+        <a href="#lab">38항 스트레스 테스트</a>
+        <a href="#targets">4대 판례 목표</a>
+        <a href="#lattice">의존 격자</a>
+        <a href="#lean">Lean 4 코드</a>
         <a href="#reproduce">재현</a>
       </nav>
     </div>
@@ -392,164 +401,204 @@
   <main class="container">
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker">✓ AGM BELIEF REVISION + LEAN 4 CERTIFIED CHECKER · 38개 항 · 30 KERNELS · 45 REMAINDERS (= MIN HITTING SETS) · 0 SORRY · 0 AXIOM</div>
-      <h1>AGM 기반 헌법 역수학:<br/>커널(최소 뼈대) · 나머지 집합(반례) · 최소 적중 집합(취약점) 쌍대성</h1>
+      <div class="kicker">✓ AGM CERTIFIED CHECKER + ART. 21(2) CASE-LAW AUDIT · 38개 항 · 30 KERNELS · 45 REMAINDERS · 12 DECISIONS · 0 SORRY · 0 AXIOM</div>
+      <h1>헌법 논증 구조 감사 &amp; AGM 역수학:<br/>전제를 빼면 무엇이 무너지는가 — Lean 4 인증서 검증</h1>
       <p class="hero-lead">
-        임의의 추상 모델 대신 <strong>AGM 신념개정(Belief Revision)</strong> 이론을 적용했습니다.
-        <strong>일반 정리(대응 ①~④)와 검사기 정당성은 <code>AGM.lean</code>에서 단 한 번</strong> 증명(<code>0 sorry · 0 axiom</code>)하고,
-        <strong>대한민국 헌법 38개 항(항·호 단위 고정)</strong>과 <strong>외부 헌재 판례에서 가져온 4대 목표(<code>T1~T4</code>)</strong>의
-        모든 커널(30개)·나머지 집합(=최소 적중 집합 45개)·필요조건 교집합을 <code>Certificates.lean</code>에서 <code>decide</code> 인증서로 검증했습니다.
+        이 프로젝트는 "불문 공리를 수학적으로 단정"하는 대신, <strong>"특정 헌법 원칙과 판례 결론이 정확히 어떤 조문·판례·모델 가정에 기대고 있으며,
+        그 전제를 빼면 어떤 결론이 무너지는가"</strong>를 Lean 4로 감사하는 형식 분석 도구입니다.
+        ① <strong>AGM 신념개정(<code>AGM.lean</code>)</strong>의 커널·나머지·교집합·최소적중집합 쌍대성을 한 번 증명하고 한국 헌법 38개 항·4대 판례 목표를 <code>decide</code>로 인증하며,
+        ② 형량이 없는 시범 영역인 <strong>제21조② 사전검열 금지(<code>Censorship.lean</code>)</strong>의 실제 헌재 결정 12건(1996–2020)을 전수 형식화해
+        <strong>판례 재현 · 전제 제거 표 · 2010→2018 판례 변경 · 반대의견 최소 차이</strong>를 검증합니다.
       </p>
       <div class="hero-meta">
-        <span>패턴: 일반 AGM 정리 1회 증명 + 유한 인증서 <code>decide</code> 검증</span>
+        <span>출처 등급 공개: <code>[명문]</code> · <code>[판례]</code> · <code>[학설]</code> · <code>[모델 가정]</code></span>
         <span>·</span>
-        <span>Lean 4.36.0: 핵심 46정리 (총 62정리) · 0 sorry · 0 axiom</span>
+        <span>Lean 4.36.0: 핵심 51정리 (총 67정리) · 0 sorry · 0 axiom</span>
         <span>·</span>
-        <span>차등 검증: <code>Oracle.lean</code> ≡ <code>docs/sim.js</code> (22/22 일치)</span>
+        <span>차등 검증: <code>Oracle.lean</code> ≡ <code>docs/sim.js</code> (30/30 일치)</span>
       </div>
       <div class="hero-actions">
-        <a href="#lab" class="btn btn-primary">38개 항 제거 스트레스 테스트 ↓</a>
-        <a href="#targets" class="btn">T1~T4 커널·취약점·번역명세</a>
-        <a href="#lattice" class="btn">의존 관계 격자</a>
+        <a href="#censorship" class="btn btn-primary">제21조② 사전검열 12판례 감사 ↓</a>
+        <a href="#lab" class="btn">38개 항 제거 스트레스 테스트</a>
+        <a href="#targets" class="btn">T1~T4 커널·취약점</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub · Lean 4 소스 ↗</a>
       </div>
     </div>
 
-    <!-- 01 · AGM Reverse Mathematics Correspondences ①~④ -->
+    <!-- 01 · AGM Correspondences + Source Grades + 4 Guardrails -->
     <section id="theory">
-      <div class="sec-label">01 · AGM Reverse Mathematics Correspondences (Proved Once in AGM.lean)</div>
-      <h2>AGM 개념과 역수학의 4대 대응 (일반 정리 1회 증명)</h2>
+      <div class="sec-label">01 · AGM Correspondences &amp; Source-Grade Transparency</div>
+      <h2>AGM 역수학 4대 대응 &amp; 전제 출처 등급표</h2>
       <p class="sec-desc">
-        예외 규정을 사안 분할로 흡수해 <strong>단조성(<code>Monotone ent</code>)</strong>을 확보하면, 아래 5개 개념은 유한 조항 공간 위에서 수학적으로 정확히 맞물립니다.
+        결론이 조문(명문)에서 나왔는지, 헌재 판례 법리인지, 형식화를 위한 모델 가정인지 독자가 즉시 구분할 수 있도록 모든 전제에 출처 등급을 붙이고,
+        일반 정리(대응 ①~④)는 <code>AGM.lean</code>에서 단 한 번 증명했습니다.
       </p>
 
-      <div class="table-wrap" style="margin-bottom:22px;">
-        <table>
-          <thead>
-            <tr>
-              <th>구할 것</th>
-              <th>형식 정의 (<code>AGM.lean</code>)</th>
-              <th>역수학적 의미</th>
-              <th>Lean 4 일반 정리 (<code>0 sorry</code>)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>① 커널 (Kernel)</strong></td>
-              <td><code>T</code>를 도출하는 극소(minimal) 조항 집합</td>
-              <td><strong>최소 뼈대 · 충분 조건</strong></td>
-              <td><code>thm_AGM_1_entails_iff_has_kernel</code> · <code>thm_checkKernel_iff</code></td>
-            </tr>
-            <tr>
-              <td><strong>② 나머지 집합 (Remainder)</strong></td>
-              <td><code>T</code>를 도출하지 않는 극대(maximal) 조항 집합</td>
-              <td><strong>극대 반례 모델 · 독립성</strong></td>
-              <td><code>thm_AGM_2_not_entails_iff_sub_remainder</code> · <code>thm_checkRemainder_iff</code></td>
-            </tr>
-            <tr>
-              <td><strong>③ 모든 커널의 교집합 (Core)</strong></td>
-              <td>모든 커널에 빠짐없이 포함되는 조항 (<code>InAllKernels</code>)</td>
-              <td><strong>필요 조건</strong> (단독 제거 시 <code>T</code> 붕괴)</td>
-              <td><code>thm_AGM_3_core_iff_single_removal_breaks</code> · <code>thm_checkCore_iff</code></td>
-            </tr>
-            <tr>
-              <td><strong>④ 최소 적중 집합 (Min Hitting Set)</strong></td>
-              <td>모든 커널을 최소 1개씩 건드리는 극소 제거 집합</td>
-              <td><strong>취약 지점 · 이중 보장 구조</strong></td>
-              <td><code>thm_AGM_4a_hits_all_kernels_iff_compl_breaks</code> · <code>thm_checkMinHitting_iff</code></td>
-            </tr>
-            <tr style="background:#f0fdfa;">
-              <td><strong>★ 쌍대성 (Complement Duality)</strong></td>
-              <td><strong>최소 적중 집합 = 나머지 집합의 여집합 (<code>K \ R</code>)</strong></td>
-              <td><strong>두 계산이 서로를 수학적으로 검증</strong></td>
-              <td><code>thm_AGM_4b_minHittingSet_iff_compl_remainder</code> · <code>thm_AGM_4c_...</code></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="split-grid" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="badge indigo">전제 출처 등급 (Source Grades)</span>
+          <h3>결론이 어느 등급 전제에 기대는지 투명 공개</h3>
+          <div style="font-size:12.8px; color:var(--muted); display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+            <div><span class="badge emerald">명문</span> 헌법 조문에 직접 규정 — 예: 제37조② 후단(본질적 내용 침해금지), 제75조(포괄위임금지), 제107·111조(위헌심판), 제21조②(사전검열금지)</div>
+            <div><span class="badge indigo">판례</span> 헌법재판소가 확립한 법리 — 예: 사전검열 4요건(<code>93헌가13</code>), 자유민주적 기본질서 6요소(<code>2013헌다1</code>), 과잉금지 4요소</div>
+            <div><span class="badge amber">학설</span> 헌법학계의 통설·견해 — 예: 헌법개정의 한계, 방어적 민주주의 해석</div>
+            <div><span class="badge crimson">모델 가정</span> 형식화를 위해 넣은 추상화 가정 — 예: 예외를 사안 분할로 흡수해 단조성 확보, 결정문 요건 판정의 이진 전사</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge teal">AGM 4대 대응 (AGM.lean 일반 정리 · 0 sorry)</span>
+          <h3>커널 · 나머지 · 교집합 · 최소 적중 집합 쌍대성</h3>
+          <div style="font-size:12.6px; color:var(--muted); display:flex; flex-direction:column; gap:7px; margin-top:8px;">
+            <div><strong>① 커널 (Kernel)</strong>: <code>T</code>를 도출하는 최소 조항 집합 (최소 뼈대 · 충분 조건)</div>
+            <div><strong>② 나머지 집합 (Remainder)</strong>: <code>T</code>를 도출하지 않는 최대 조항 집합 (반례 모델 · 독립성)</div>
+            <div><strong>③ 모든 커널의 교집합 (Core)</strong>: 빠지면 <code>T</code>가 무너지는 항 (형식적 필요 조건 ≠ 개정 불가능성)</div>
+            <div><strong>④ 최소 적중 집합 = 나머지 여집합 (쌍대성)</strong>: 취약 지점·이중 보장 구조 (두 계산이 서로를 검증)</div>
+          </div>
+        </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="label">헌법 조항 단위 (고정)</div>
-          <div class="num teal">38개 항</div>
-          <div class="sub">제29조①/② · 제27조①/② · 제12조①/③ 항 단위 분리</div>
+          <div class="label">시범 판례 형식화 (제21조②)</div>
+          <div class="num teal">12 / 12 (100%)</div>
+          <div class="sub">1996–2010 훈련 9건 · 2015–2020 검증 3건 재현</div>
         </div>
         <div class="kpi-card">
-          <div class="label">인증된 커널 (최소 뼈대)</div>
-          <div class="num indigo">30개</div>
-          <div class="sub">T1(16) · T2(2) · T3(4) · T4(8) — 전부 decide 인증</div>
+          <div class="label">헌법 조항 AGM 모델</div>
+          <div class="num indigo">38개 항 · 30 커널</div>
+          <div class="sub">항 단위 고정 (제29조①/② 분리) · 4대 판례 목표</div>
         </div>
         <div class="kpi-card">
           <div class="label">나머지 집합 = 최소 적중 집합</div>
-          <div class="num crimson">45개 (쌍대)</div>
+          <div class="num crimson">45개 (쌍대 인증)</div>
           <div class="sub">단일 취약점(Core) 23개 + 이중보장 절단 22개</div>
         </div>
         <div class="kpi-card">
           <div class="label">Lean 4 검증 &amp; 오라클 차등</div>
-          <div class="num emerald">46정리 · 22/22</div>
+          <div class="num emerald">51정리 · 30/30</div>
           <div class="sub">0 sorry · 0 axiom · Oracle.lean ≡ sim.js</div>
         </div>
       </div>
     </section>
 
-    <!-- 02 · Four Methodological Caveats -->
-    <section id="caveats">
-      <div class="sec-label">02 · Four Methodological Guardrails (설계에 내재화된 4대 주의점)</div>
-      <h2>이 프로젝트가 지키는 4가지 해석·모델링 원칙</h2>
-      <div class="quad-cards">
-        <div class="card">
-          <span class="badge teal">주의점 ① · 항 단위 고정</span>
-          <h3>제29조①(국가배상) vs 제29조②(이중배상금지) 분리</h3>
-          <p style="font-size:12.8px; color:var(--muted); margin:0;">
-            '조' 단위로 묶으면 원칙과 예외가 뒤섞입니다. 모든 조항을 <strong>항·호 단위</strong>로 고정하고 예외를 사안 분할로 흡수해,
-            <code>thm_Art29_paragraph_split_in_T2</code>에서 제29조①은 <code>Core(T2)</code>, 제29조②는 T2의 모든 커널에서 제외됨을 증명했습니다.
-          </p>
+    <!-- 02 · Pilot Case-Law Formalization: Art. 21(2) Prior Censorship -->
+    <section id="censorship">
+      <div class="sec-label">02 · Pilot Case-Law Audit — 헌법 제21조제2항 사전검열 금지 (Censorship.lean)</div>
+      <h2>시범 판례 형식화: 사전검열 금지 12건 결정 재현 · 전제 제거 표 · 판례 변경 · 반대의견</h2>
+      <p class="sec-desc">
+        제21조제2항 사전검열 금지는 <strong>제37조② 형량이 끼어들지 않는 절대적 금지</strong> 영역이어서,
+        헌재가 결정문에서 직접 내린 5개 속성 판정만으로 결론이 도출되는지 가장 깨끗하게 검증할 수 있습니다.
+      </p>
+
+      <!-- Interactive 5-Attribute Censorship Playground -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="badge indigo">인터랙티브 5속성 연언 판정기 (Censorship.lean 동일 산식)</span>
+          <span class="badge muted">출처: 명문 제21조①② + 판례 93헌가13 4요건</span>
         </div>
-        <div class="card">
-          <span class="badge indigo">주의점 ② · 한 줄 사다리 거부</span>
-          <h3>'빅 파이브' 위계가 아닌 의존 관계 격자</h3>
-          <p style="font-size:12.8px; color:var(--muted); margin:0;">
-            헌법 조항들은 1차원 강도 사다리가 아닙니다. 예컨대 <code>제37조②</code>는 T1(자유민주적 기본질서)에서는 <code>제10조</code>와의 이중보장 백업이지만,
-            T4(기본권 제한 한계)에서는 단독 Core입니다. 아래 <a href="#lattice">의존 관계 격자</a>로 정직하게 표현합니다.
-          </p>
+        <h3>결정문 5개 요건을 직접 조작해 위헌/합헌 분기 확인하기</h3>
+        <div class="preset-row" style="margin-top:10px;">
+          <button type="button" class="preset-btn" data-c-preset="93heonga13">93헌가13 영화검열 (위헌)</button>
+          <button type="button" class="preset-btn" data-c-preset="2000heonba36">2000헌바36 방영금지가처분 (p2=F)</button>
+          <button type="button" class="preset-btn" data-c-preset="99heonba117">99헌바117 게임업 등록제 (p1=F)</button>
+          <button type="button" class="preset-btn" data-c-preset="2006heonba75">2006헌바75 건기식 2010 구판례 (p2=F)</button>
+          <button type="button" class="preset-btn" data-c-preset="2016heonga8">2016헌가8 건기식 2018 판례변경 (p2=T)</button>
+          <button type="button" class="preset-btn" data-c-preset="dissent">2015헌바75·2016헌가8 조용호 반대의견</button>
         </div>
+        <div class="censor-toggles" id="censor-toggles"></div>
+        <div class="verdict-box unconst" id="censor-verdict-box">-</div>
+      </div>
+
+      <!-- Premise-Drop Table + Overruling & Dissent Cards -->
+      <div class="split-grid" style="margin-bottom:20px;">
         <div class="card">
-          <span class="badge amber">주의점 ③ · 번역 명세 공개</span>
-          <h3>판례 목표 T → 사안 분할·경로 번역 투명 공개</h3>
-          <p style="font-size:12.8px; color:var(--muted); margin:0;">
-            목표 <code>T1~T4</code>를 외부 헌재 판례(<code>2013헌다1</code>, <code>2004헌나1</code> 등)에서 가져오되, 사안 분할과 DNF 경로로의 번역에는 해석이 개입합니다.
-            따라서 <a href="#targets">각 목표의 번역 명세 전체</a>를 코드와 표로 그대로 공개합니다.
+          <span class="badge crimson">② 전제 제거 표 (Premise-Drop Audit · thm_CENSOR_2)</span>
+          <h3>5개 속성 중 하나씩 빼면 어떤 판례 재현이 깨지는가</h3>
+          <p style="font-size:12.4px; color:var(--muted); margin:0 0 10px;">
+            각 속성을 규칙에서 제거했을 때 12건 결정 중 결론이 뒤집히는 사건을 전수 검사한 결과입니다.
+            <strong>현재 12건 데이터셋에서 단독 제거 반례가 없는 속성(<code>p0, p3, p4</code>)도 솔직하게 구분 표시</strong>합니다.
           </p>
+          <div class="table-wrap" style="box-shadow:none;">
+            <table>
+              <thead>
+                <tr><th>속성 (출처 등급)</th><th>제거 시 결과 (12건 기준)</th></tr>
+              </thead>
+              <tbody id="censor-drop-tbody"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="card">
-          <span class="badge crimson">주의점 ④ · 형식성 ≠ 개정불가</span>
-          <h3>형식적 필요 조건 ≠ 규범적 개정 불가능성</h3>
-          <p style="font-size:12.8px; color:var(--muted); margin:0;">
-            <code>제70조</code>(5년 단임제)는 T3의 모든 커널에 들어가는 <strong>형식적 필요조건(Core)</strong>이지만,
-            그렇다고 규범적으로 개헌 불가능한 영구조항이라는 뜻은 아닙니다. 형식적 핵심성과 개정한계 논의를 비교하는 자료로 해석해야 합니다.
-          </p>
+
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <span class="badge amber">④ 판례 변경 위치 정확 특정 (thm_CENSOR_4)</span>
+            <h3>2006헌바75 (2010 합헌) → 2016헌가8 (2018 위헌)</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0 0 8px;" id="censor-overrule-desc"></p>
+            <div class="mono" style="background:#fffbeb; border:1px solid #fde68a; padding:8px 11px; border-radius:8px; color:var(--amber);">
+              diffAttrs(2006헌바75, 2016헌가8) = [ p2_adminPreReview ] (해밍 거리 = 1)
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge indigo">⑤ 다수의견 vs 반대의견 최소 차이 (thm_CENSOR_5)</span>
+            <h3>2015헌바75 · 2016헌가8 — 재판관 조용호 반대의견</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0 0 8px;" id="censor-dissent-desc"></p>
+            <div class="mono" style="background:#eef2ff; border:1px solid #c7d2fe; padding:8px 11px; border-radius:8px; color:var(--indigo);">
+              일치: [p1, p3, p4] &nbsp;|&nbsp; 갈림길: [p0_protectedExpr, p2_adminPreReview]
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Decisions Table -->
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div style="padding:16px 20px; background:#fcfbf9; border-bottom:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:14.5px;">수집 결정 12건 전수 재현 표 (시간순 분할: 1996–2010 훈련 9건 / 2015–2020 검증 3건 · 일치율 12/12)</strong>
+            <span class="badge emerald">✓ thm_CENSOR_1 · thm_CENSOR_3 정합성 PASS</span>
+          </div>
+          <p style="font-size:12.2px; color:var(--muted); margin:6px 0 0;" id="censor-selection-note"></p>
+        </div>
+        <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>사건번호 (선고일)</th>
+                <th>대상 제도</th>
+                <th>p0</th>
+                <th>p1</th>
+                <th>p2</th>
+                <th>p3</th>
+                <th>p4</th>
+                <th>헌재 결론</th>
+                <th>모델 판정 &amp; 비고</th>
+              </tr>
+            </thead>
+            <tbody id="censor-dec-tbody"></tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <!-- 03 · Interactive 38-Paragraph Removal Stress-Test Lab -->
     <section id="lab">
-      <div class="sec-label">03 · Interactive Constitution Stress-Test Lab (Verified 22/22 against Oracle.lean)</div>
-      <h2>38개 항 제거 스트레스 테스트: 어떤 항을 빼면 어느 목표가 무너지는가</h2>
+      <div class="sec-label">03 · Interactive AGM Constitution Stress-Test Lab (38 Paragraphs · Verified against Oracle.lean)</div>
+      <h2>헌법 38개 항 제거 스트레스 테스트: 어떤 항을 빼면 어느 목표가 무너지는가</h2>
       <p class="sec-desc">
-        헌법 조항(항) 칩을 클릭해 헌법에서 <strong>제거(취소선)</strong>해 보세요.
-        단일 취약점(Core)은 1개만 빼도 목표가 무너지지만, <strong>이중 보장 구조</strong>는 1개를 빼도 버티고 2개를 함께 뺄 때 비로소 붕괴(최소 적중 집합 = 나머지 집합의 여집합)합니다.
+        항(<code>항·호</code> 단위 고정) 칩을 클릭해 제거해 보세요. 단일 취약점(Core)은 1개만 빼도 목표가 무너지지만,
+        이중 보장 구조는 2개를 함께 제거할 때 비로소 붕괴(최소 적중 집합 = 나머지 집합의 여집합)합니다.
       </p>
 
       <div class="preset-row">
         <button type="button" class="preset-btn" data-lab-preset="reset">전체 복원 (38/38)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art1_one">제1조①만 제거 (이중보장 생존!)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art1_both">제1조①+② 제거 (T1 이중보장 절단!)</button>
+        <button type="button" class="preset-btn" data-lab-preset="art1_one">제1조①만 제거 (이중보장 생존)</button>
+        <button type="button" class="preset-btn" data-lab-preset="art1_both">제1조①+② 제거 (T1 이중절단)</button>
         <button type="button" class="preset-btn" data-lab-preset="art29_1">제29조① 제거 (T2 Core 붕괴)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art29_2">제29조② 제거 (예외 분할 · T2 생존!)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art37_2">제37조② 제거 (T1 생존 · T4 붕괴!)</button>
-        <button type="button" class="preset-btn" data-lab-preset="dual_review">제111조①(5)+제107조② 제거 (T2 이중절단)</button>
-        <button type="button" class="preset-btn" data-lab-preset="art70">제70조 제거 (T3 Core · 주의점 ④)</button>
+        <button type="button" class="preset-btn" data-lab-preset="art29_2">제29조② 제거 (예외 분할 · T2 생존)</button>
+        <button type="button" class="preset-btn" data-lab-preset="art37_2">제37조② 제거 (T1 생존 · T4 붕괴)</button>
+        <button type="button" class="preset-btn" data-lab-preset="dual_review">제111조①(5)+제107조② 제거</button>
+        <button type="button" class="preset-btn" data-lab-preset="art70">제70조 제거 (형식적 Core ≠ 개정불가)</button>
       </div>
 
       <div class="lab-grid">
@@ -560,41 +609,33 @@
           </div>
           <div id="lab-provisions" style="margin-top:10px;"></div>
         </div>
-
-        <div>
-          <div id="lab-status-cards"></div>
-        </div>
+        <div id="lab-status-cards"></div>
       </div>
     </section>
 
     <!-- 04 · 4 Precedent Targets Explorer -->
     <section id="targets">
-      <div class="sec-label">04 · Precedent Targets Explorer (Translation Spec · Kernels · Core · Min Hitting Sets = Remaindersᶜ)</div>
-      <h2>4대 판례 목표(<code>T1~T4</code>) 번역 명세 · 커널 · 취약 지점 전수 탐색</h2>
+      <div class="sec-label">04 · Precedent Targets Explorer (Source Grades · Translation Spec · Kernels · Min Hitting Sets)</div>
+      <h2>4대 판례 목표(<code>T1~T4</code>) 번역 명세 · 출처 등급 · 커널 · 취약 지점</h2>
       <p class="sec-desc">
-        각 목표를 클릭하면 <strong>판례 출처와 사안 분할 번역 명세</strong>, Lean 4가 <code>decide</code>로 인증한
-        <strong>필요 조건(Core)</strong>, <strong>최소 적중 집합(= 나머지 집합의 여집합)</strong>, 그리고 <strong>전체 커널(최소 뼈대)</strong>을 확인할 수 있습니다.
+        모든 목표의 <strong>사안 분할 번역 명세와 출처 등급(명문·판례·학설·모델 가정)</strong>을 공개하며,
+        Lean 4가 <code>decide</code>로 인증한 <strong>커널(30개)</strong>과 <strong>최소 적중 집합(=나머지 여집합 45개)</strong>을 확인할 수 있습니다.
       </p>
-
       <div class="tabs" id="target-tabs"></div>
       <div id="target-detail"></div>
     </section>
 
     <!-- 05 · Cross-Target Dependency Lattice -->
     <section id="lattice">
-      <div class="sec-label">05 · Cross-Target Dependency Lattice (Caveat ②: Honest Dependency Graph, Not a 1D Ladder)</div>
-      <h2>조항 간 교차 의존 관계 격자 &amp; 이중 보장 쌍(Backup Pairs)</h2>
+      <div class="sec-label">05 · Cross-Target Dependency Lattice (Not a 1D Ladder)</div>
+      <h2>조항 간 교차 의존 관계 격자 &amp; 이중 보장 쌍</h2>
       <p class="sec-desc">
-        4개 판례 목표(<code>T1~T4</code>)를 교차 비교하면 조항들이 한 줄로 서지 않고 <strong>목표별 핵심(Core) · 타목표 이중보장 백업 · 예외 분할 비커널</strong>의 격자 구조를 이룹니다.
+        헌법 조항은 한 줄 위계가 아니라 목표에 따라 Core·이중보장 백업·예외 분할 비커널로 역할이 갈리는 의존 관계 격자를 형성합니다.
       </p>
-
-      <div class="split-grid" style="margin-bottom:20px;">
+      <div class="split-grid" style="margin-bottom:18px;">
         <div class="card">
-          <span class="badge indigo">이중 보장 쌍 (Size-2 Minimal Hitting Sets)</span>
-          <h3>함께 사라져야 목표가 무너지는 2중 방어 구조</h3>
-          <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
-            아래 조항 쌍들은 둘 중 하나만 삭제돼도 목표가 유지되며, <strong>두 항이 동시에 제거될 때</strong> 비로소 극대 나머지 집합(반례)이 출현합니다.
-          </p>
+          <span class="badge amber">이중 보장 쌍 (Size-2 Minimal Hitting Sets)</span>
+          <h3>함께 제거되어야 목표가 무너지는 2중 방어 구조</h3>
           <div id="backup-pairs-list" class="pill-list"></div>
         </div>
         <div class="card">
@@ -603,19 +644,12 @@
           <div id="role-summary" style="font-size:13px; color:var(--muted); margin-top:8px;"></div>
         </div>
       </div>
-
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>항 (단위 고정)</th>
-              <th>장</th>
-              <th>핵심 내용</th>
-              <th>T1 (자유민주)</th>
-              <th>T2 (권리구제)</th>
-              <th>T3 (자기보존)</th>
-              <th>T4 (제한한계)</th>
-              <th>격자 내 역할</th>
+              <th>항 (단위 고정)</th><th>장</th><th>핵심 내용</th>
+              <th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>격자 내 역할</th>
             </tr>
           </thead>
           <tbody id="lattice-tbody"></tbody>
@@ -625,37 +659,35 @@
 
     <!-- 06 · Lean 4 Proof Suite -->
     <section id="lean">
-      <div class="sec-label">06 · Lean 4 General AGM Theorems &amp; Certified Checkers (0 Sorry · 0 Axiom)</div>
-      <h2>Lean 4 증명 원문 (일반 정리 1회 증명 + <code>decide</code> 인증서)</h2>
-      <p class="sec-desc">
-        <code>AGM.lean</code>에서 일반 정리(대응 ①~④)와 검사기 정당성을 한 번 증명하고, <code>Certificates.lean</code>에서 모든 커널·나머지·적중집합·교집합을 <code>decide</code>로 인증합니다.
-      </p>
+      <div class="sec-label">06 · Lean 4 Certified Proofs (AGM + Constitution + Certificates + Censorship · 0 Sorry · 0 Axiom)</div>
+      <h2>Lean 4 증명 및 인증서 원문</h2>
       <div class="tabs" id="lean-tabs"></div>
       <div id="lean-viewer"></div>
     </section>
 
     <!-- 07 · Reproducibility -->
     <section id="reproduce">
-      <div class="sec-label">07 · Reproducibility &amp; 22-Vector Differential Oracle</div>
+      <div class="sec-label">07 · Reproducibility &amp; 30-Vector Differential Oracle</div>
       <h2>로컬 재현 가이드</h2>
       <pre class="code-box">git clone https://github.com/hediwg13/krlaw-verify.git
 cd krlaw-verify
 uv sync
 
-# 1) Python AGM 솔버 → Constitution/Certificates/Oracle 생성 → 치팅 가드 → lake build → docs/data.json
+# 1) AGM 솔버 + 제21조② 판례 감사 → Lean 4 코드 생성 → 치팅 가드 → lake build → docs/data.json
 uv run constrev build
 
-# 2) Lean 4 오라클 직접 실행 (22개 벡터 JSON 출력)
+# 2) Lean 4 오라클 직접 실행 (30개 벡터 JSON 출력)
 cd lean &amp;&amp; lake env lean --run ConstRevMath/Oracle.lean &amp;&amp; cd ..
 
-# 3) 치팅 가드 · AGM 쌍대성 불변식 · Lean 4 Oracle ≡ docs/sim.js 22벡터 차등 동치 테스트
+# 3) 치팅 가드 · AGM 쌍대성 · Lean 4 Oracle ≡ docs/sim.js 30벡터 차등 동치 테스트
 uv run pytest -v</pre>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <strong>CONST-REV-MATH · AGM 기반 헌법 역수학 (Lean 4.36.0)</strong> · 38개 항 · 30 Kernels · 45 Remainders (= Min Hitting Sets) · <code>0 sorry</code> · <code>0 axiom</code> ·
+      <strong>CONST-REV-MATH · AGM 헌법 논증 구조 감사 &amp; 제21조② 판례 형식화 (Lean 4.36.0)</strong> ·
+      <code>0 sorry</code> · <code>0 axiom</code> · 30-Vector Oracle Verified ·
       <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
     </div>
   </footer>
@@ -669,50 +701,132 @@ uv run pytest -v</pre>
     let removedSet = new Set();
     let activeTargetId = "T1";
     let activeLeanId = "AGM";
+    let censorFacts = [true, true, true, true, true];
+
+    function gradeBadge(g) {
+      if (g.includes("명문")) return `<span class="badge emerald">${esc(g)}</span>`;
+      if (g.includes("판례")) return `<span class="badge indigo">${esc(g)}</span>`;
+      if (g.includes("학설")) return `<span class="badge amber">${esc(g)}</span>`;
+      return `<span class="badge crimson">${esc(g)}</span>`;
+    }
 
     function highlightLeanLine(raw) {
       const idx = raw.indexOf("--");
-      let codePart = raw;
-      let cmtPart = "";
+      let codePart = raw, cmtPart = "";
       if (idx !== -1) { codePart = raw.slice(0, idx); cmtPart = raw.slice(idx); }
       let h = esc(codePart);
       h = h.replace(/(&quot;[^&]*?&quot;)/g, '<span class="lk-str">$1</span>');
       h = h.replace(/\b(theorem|def|abbrev|structure|inductive|namespace|end|open|import|where|deriving|match|with|if|then|else|let|fun|in|by|have|exact|intro|induction|cases|unfold|dsimp|subst|refine|apply|contradiction|exfalso|constructor|congr|funext)\b/g, '<span class="lk-kw">$1</span>');
       h = h.replace(/\b(decide|omega|simp|simp_all|simpa|rfl|split|by_cases|rcases|rintro|rw)\b/g, '<span class="lk-tac">$1</span>');
-      h = h.replace(/\b(Nat|Int|Bool|Fin|List|Option|Prop|Type|True|False|Or|And|Sub|Monotone|IsKernel|IsRemainder|InAllKernels|IsHittingSet|IsMinHittingSet|true|false|some|none)\b/g, '<span class="lk-type">$1</span>');
+      h = h.replace(/\b(Nat|Int|Bool|String|Fin|List|Option|Prop|Type|True|False|Or|And|Sub|CensorCase|Verdict|Attr|Decision|SourceGrade|Monotone|IsKernel|IsRemainder|InAllKernels|IsHittingSet|IsMinHittingSet|true|false|some|none)\b/g, '<span class="lk-type">$1</span>');
       h = h.replace(/\b(\d+)\b/g, '<span class="lk-num">$1</span>');
       h = h.replace(/(∀|∃|∧|∨|¬|≤|≥|≠|→|←|↔|:=|∈)/g, '<span class="lk-sym">$1</span>');
       if (cmtPart) h += `<span class="lk-cmt">${esc(cmtPart)}</span>`;
       return h;
     }
 
-    // --- 1. Stress-Test Lab ---
+    // --- Censorship Section ---
+    function renderCensorPlayground() {
+      const attrs = DATA.censorship.attributes;
+      const box = document.getElementById("censor-toggles");
+      box.innerHTML = attrs.map((a, i) => `
+        <label class="c-toggle">
+          <div>
+            <div><strong>${esc(a.code)} · ${esc(a.label)}</strong></div>
+            <div style="margin-top:2px;">${gradeBadge(a.source_grade)}</div>
+          </div>
+          <input type="checkbox" data-cidx="${i}" ${censorFacts[i] ? "checked" : ""} />
+        </label>
+      `).join("");
+      box.querySelectorAll("[data-cidx]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          censorFacts[Number(inp.getAttribute("data-cidx"))] = inp.checked;
+          renderCensorVerdict();
+        });
+      });
+      renderCensorVerdict();
+    }
+
+    function renderCensorVerdict() {
+      const v = Sim.censorVerdict(censorFacts, -1);
+      const el = document.getElementById("censor-verdict-box");
+      const missing = DATA.censorship.attributes.filter((_, i) => !censorFacts[i]).map((a) => `${a.code}(${a.label})`);
+      if (v === "unconstitutional") {
+        el.className = "verdict-box unconst";
+        el.textContent = "판정: 위헌 (헌법 제21조② 사전검열 해당) — 5개 요건 모두 충족, 제37조② 과잉금지 형량 없이 절대 금지.";
+      } else {
+        el.className = "verdict-box ok";
+        el.textContent = `판정: 사전검열에 해당하지 않음 (notCensorship) — 결여 요건: ${missing.join(", ")} (필요 시 제37조② 일반 과잉금지 심사로 이행).`;
+      }
+    }
+
+    function renderCensorshipSection() {
+      const c = DATA.censorship;
+      renderCensorPlayground();
+      document.getElementById("censor-overrule-desc").textContent = c.overruling_pair.explanation;
+      document.getElementById("censor-dissent-desc").textContent = c.dissent_analysis.explanation;
+      document.getElementById("censor-selection-note").textContent = c.selection_criteria;
+
+      document.getElementById("censor-drop-tbody").innerHTML = c.premise_drop_table.map((row) => `
+        <tr>
+          <td>
+            <strong class="mono">${esc(row.code)}</strong> ${esc(row.label)}
+            <div style="margin-top:3px;">${gradeBadge(row.source_grade)} <span style="font-size:11px; color:var(--subtle);">${esc(row.origin)}</span></div>
+          </td>
+          <td>
+            <span class="badge ${row.empirically_necessary ? "crimson" : "muted"}">${row.empirically_necessary ? "실증적 필수" : "단독 반례 미관측"}</span>
+            <div style="font-size:11.8px; color:var(--muted); margin-top:3px;">${esc(row.status)}</div>
+          </td>
+        </tr>
+      `).join("");
+
+      const tf = (b) => b ? '<span class="mono" style="color:var(--emerald); font-weight:700;">T</span>' : '<span class="mono" style="color:var(--crimson); font-weight:700;">F</span>';
+      document.getElementById("censor-dec-tbody").innerHTML = c.decisions.map((d) => {
+        const pred = Sim.censorVerdict(d.facts, -1);
+        const ok = pred === d.holding;
+        return `
+          <tr>
+            <td><span class="badge ${d.split === "train" ? "muted" : "indigo"}">${d.split === "train" ? "훈련" : "검증"}</span></td>
+            <td class="mono" style="white-space:nowrap;"><strong>${esc(d.caseNo)}</strong><div style="font-size:11px; color:var(--subtle);">${esc(d.date)}</div></td>
+            <td>${esc(d.subject)}</td>
+            <td>${tf(d.facts[0])}</td><td>${tf(d.facts[1])}</td><td>${tf(d.facts[2])}</td><td>${tf(d.facts[3])}</td><td>${tf(d.facts[4])}</td>
+            <td style="white-space:nowrap;"><span class="badge ${d.holding === "unconstitutional" ? "crimson" : "emerald"}">${d.holding === "unconstitutional" ? "위헌" : "사전검열 아님"}</span></td>
+            <td style="font-size:12px; color:var(--muted);"><span class="badge emerald">${ok ? "✓ 일치" : "✗ 불일치"}</span> ${esc(d.note)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-c-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.getAttribute("data-c-preset");
+        if (p === "93heonga13" || p === "2016heonga8") censorFacts = [true, true, true, true, true];
+        else if (p === "2000heonba36" || p === "2006heonba75") censorFacts = [true, true, false, true, true];
+        else if (p === "99heonba117") censorFacts = [true, false, true, true, true];
+        else if (p === "dissent") censorFacts = [false, true, false, true, true];
+        renderCensorPlayground();
+      });
+    });
+
+    // --- AGM Stress-Test Lab ---
     function renderLab() {
       const N = DATA.meta.provision_count;
       const activeSet = new Set();
       for (let i = 0; i < N; i++) { if (!removedSet.has(i)) activeSet.add(i); }
-
       document.getElementById("lab-removed-count").textContent = `제거됨: ${removedSet.size}개 / 활성: ${activeSet.size}개`;
 
-      // Group provisions by chapter
       const byChap = new Map();
       for (const p of DATA.provisions) {
         if (!byChap.has(p.chapter)) byChap.set(p.chapter, []);
         byChap.get(p.chapter).push(p);
       }
-
       const provEl = document.getElementById("lab-provisions");
       provEl.innerHTML = Array.from(byChap.entries()).map(([chap, list]) => `
         <div class="chap-label">${esc(chap)}</div>
         <div class="prov-chips">
-          ${list.map((p) => `
-            <button type="button" class="p-chip ${removedSet.has(p.idx) ? "removed" : ""}" data-pidx="${p.idx}" title="${esc(p.summary)}">
-              ${esc(p.label)}
-            </button>
-          `).join("")}
+          ${list.map((p) => `<button type="button" class="p-chip ${removedSet.has(p.idx) ? "removed" : ""}" data-pidx="${p.idx}" title="${esc(p.summary)}">${esc(p.label)}</button>`).join("")}
         </div>
       `).join("");
-
       provEl.querySelectorAll("[data-pidx]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-pidx"));
@@ -721,27 +835,24 @@ uv run pytest -v</pre>
         });
       });
 
-      // Evaluate all 4 targets
-      const cardsEl = document.getElementById("lab-status-cards");
-      cardsEl.innerHTML = DATA.targets.map((t) => {
+      document.getElementById("lab-status-cards").innerHTML = DATA.targets.map((t) => {
         const holds = Sim.entailsTarget(t, activeSet);
         const broken = Sim.brokenCases(t, activeSet);
         const isK = Sim.isKernel(t, activeSet);
         const isR = Sim.isRemainder(t, activeSet, N);
-        const isMH = !holds && isR;
         return `
           <div class="target-status-card ${holds ? "" : "broken"}">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
               <strong style="font-size:13.5px;">${esc(t.title)}</strong>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <span class="badge ${holds ? "emerald" : "crimson"}">${holds ? "✓ 도출 유지 (Entails)" : "✗ 도출 붕괴 (¬Entails)"}</span>
-                ${isK ? '<span class="badge indigo">★ 정확히 커널(최소 뼈대)!</span>' : ""}
-                ${isMH ? '<span class="badge amber">★ 극대 나머지 (= 최소 적중 집합)!</span>' : ""}
+                <span class="badge ${holds ? "emerald" : "crimson"}">${holds ? "✓ 도출 유지" : "✗ 도출 붕괴"}</span>
+                ${isK ? '<span class="badge indigo">★ 커널(최소 뼈대)</span>' : ""}
+                ${(!holds && isR) ? '<span class="badge amber">★ 극대 나머지 (= 최소 적중 집합)</span>' : ""}
               </div>
             </div>
             ${holds
-              ? `<div style="font-size:12.2px; color:var(--muted);">제거된 항(${removedSet.size}개)이 모든 커널을 적중하지 못해 ${t.cases.length}개 사안 전부 유지됩니다.</div>`
-              : `<div style="font-size:12.2px; color:var(--crimson);"><strong>붕괴된 사안 (${broken.length}개):</strong> ${broken.map((b) => esc(b.name)).join(" · ")}</div>`
+              ? `<div style="font-size:12.2px; color:var(--muted);">이 명세의 ${t.cases.length}개 사안 전부 유지됩니다.</div>`
+              : `<div style="font-size:12.2px; color:var(--crimson);"><strong>붕괴 사안 (${broken.length}개):</strong> ${broken.map((b) => esc(b.name)).join(" · ")}</div>`
             }
           </div>
         `;
@@ -762,7 +873,7 @@ uv run pytest -v</pre>
       renderLab();
     }
 
-    // --- 2. Target Explorer ---
+    // --- Targets Explorer ---
     function renderTargets() {
       const tabsEl = document.getElementById("target-tabs");
       tabsEl.innerHTML = DATA.targets.map((t) => `
@@ -771,36 +882,32 @@ uv run pytest -v</pre>
         </button>
       `).join("");
       tabsEl.querySelectorAll("[data-tid]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeTargetId = btn.getAttribute("data-tid");
-          renderTargets();
-        });
+        btn.addEventListener("click", () => { activeTargetId = btn.getAttribute("data-tid"); renderTargets(); });
       });
 
       const t = DATA.targets.find((x) => x.id === activeTargetId);
-      const detEl = document.getElementById("target-detail");
-      detEl.innerHTML = `
+      document.getElementById("target-detail").innerHTML = `
         <div class="card" style="margin-bottom:18px;">
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
             <span class="badge indigo">${esc(t.id)}</span>
-            <span class="badge muted">판례 출처: ${esc(t.precedent)}</span>
+            <span class="badge muted">판례: ${esc(t.precedent)}</span>
+            <span class="badge teal">${esc(t.source_summary)}</span>
           </div>
           <h3>${esc(t.title)}</h3>
-          <p style="font-size:13.3px; color:var(--muted); margin:0 0 10px;">${esc(t.description)}</p>
+          <p style="font-size:13.2px; color:var(--muted); margin:0 0 10px;">${esc(t.description)}</p>
           <div style="font-size:12.3px; color:var(--teal); background:var(--teal-soft); border:1px solid #99f6e4; padding:8px 12px; border-radius:8px; margin-bottom:14px;">
-            <strong>사안 분할 &amp; 해석 노트:</strong> ${esc(t.exception_note)}
+            <strong>해석·모델링 노트:</strong> ${esc(t.exception_note)}
           </div>
-
-          <strong style="font-size:13px;">번역 명세 (사안 공간 → 항 단위 DNF 경로, 단조성 보장)</strong>
-          <div class="table-wrap" style="margin-top:8px; box-shadow:none;">
+          <div class="table-wrap" style="box-shadow:none;">
             <table>
               <thead>
-                <tr><th>사안 ID · 이름</th><th>보장 경로 (OR 중 최소 1경로의 모든 항 필요)</th><th>번역 근거</th></tr>
+                <tr><th>사안</th><th>출처 등급</th><th>보장 경로 (DNF)</th><th>번역 근거</th></tr>
               </thead>
               <tbody>
                 ${t.cases.map((c) => `
                   <tr>
-                    <td><strong class="mono">${esc(c.id)}</strong><div style="font-size:12px; color:var(--muted);">${esc(c.name)}</div></td>
+                    <td><strong class="mono">${esc(c.id)}</strong><div style="font-size:11.8px; color:var(--muted);">${esc(c.name)}</div></td>
+                    <td style="white-space:nowrap;">${(c.source_grades || []).map(gradeBadge).join(" ")}</td>
                     <td class="mono">${c.paths_labels.map((pl) => `[${pl.map(esc).join(" ∧ ")}]`).join("  ∨  ")}</td>
                     <td style="font-size:12px; color:var(--muted);">${esc(c.rationale)}</td>
                   </tr>
@@ -812,32 +919,26 @@ uv run pytest -v</pre>
 
         <div class="split-grid" style="margin-bottom:18px;">
           <div class="card">
-            <span class="badge crimson">③ 모든 커널의 교집합 (Core · 형식적 필요 조건 ${t.core_count}개)</span>
-            <h3>단독 제거 시 ${esc(t.id)}가 즉시 붕괴하는 항</h3>
-            <div class="pill-list">
-              ${t.core_labels.map((lb) => `<span class="badge crimson">${esc(lb)}</span>`).join("")}
-            </div>
+            <span class="badge crimson">③ 모든 커널의 교집합 (형식적 Core ${t.core_count}개)</span>
+            <h3>단독 제거 시 ${esc(t.id)}가 무너지는 항</h3>
+            <div class="pill-list">${t.core_labels.map((lb) => `<span class="badge crimson">${esc(lb)}</span>`).join("")}</div>
             <div style="margin-top:14px;">
-              <span class="badge teal">이중 보장 · 대체 경로 참여 항 (${t.backup_only_labels.length}개)</span>
-              <div class="pill-list">
-                ${t.backup_only_labels.map((lb) => `<span class="badge teal">${esc(lb)}</span>`).join("")}
-              </div>
+              <span class="badge teal">이중 보장 · 대체 경로 항 (${t.backup_only_labels.length}개)</span>
+              <div class="pill-list">${t.backup_only_labels.map((lb) => `<span class="badge teal">${esc(lb)}</span>`).join("")}</div>
             </div>
           </div>
 
           <div class="card">
-            <span class="badge amber">④ 최소 적중 집합 = 나머지 집합의 여집합 (총 ${t.remainder_count}개 · 쌍대성 인증)</span>
-            <h3>취약 지점 &amp; 이중 보장 절단 목록</h3>
-            <div style="max-height:280px; overflow-y:auto; margin-top:8px;">
+            <span class="badge amber">④ 최소 적중 집합 = 나머지 여집합 (${t.remainder_count}개)</span>
+            <h3>취약 지점 &amp; 이중 보장 절단</h3>
+            <div style="max-height:270px; overflow-y:auto; margin-top:8px;">
               ${t.hitting_details.map((h) => `
                 <div class="kernel-row">
                   <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
                     <strong class="mono">{ ${h.hitting_labels.map(esc).join(", ")} }</strong>
                     <span class="badge ${h.size === 1 ? "crimson" : "amber"}">${esc(h.kind)}</span>
                   </div>
-                  <div style="font-size:11.6px; color:var(--muted); margin-top:3px;">
-                    여집합 나머지(크기 ${h.remainder_size})에서 붕괴: ${h.broken_cases.map(esc).join(" · ")}
-                  </div>
+                  <div style="font-size:11.6px; color:var(--muted); margin-top:3px;">붕괴: ${h.broken_cases.map(esc).join(" · ")}</div>
                 </div>
               `).join("")}
             </div>
@@ -845,54 +946,39 @@ uv run pytest -v</pre>
         </div>
 
         <div class="card">
-          <span class="badge indigo">① Lean 4 인증 커널 전수 목록 (총 ${t.kernel_count}개 · thm_${esc(t.id)}_all_kernels_sound)</span>
-          <h3>${esc(t.id)}를 도출하는 최소 헌법 뼈대(Kernel)</h3>
-          <div style="max-height:280px; overflow-y:auto; margin-top:8px;">
-            ${t.kernels_labels.map((kl, idx) => `
-              <div class="kernel-row">
-                <span class="badge muted" style="margin-right:6px;">K${idx + 1} (${kl.length}항)</span>
-                <span class="mono">${kl.map(esc).join(" · ")}</span>
-              </div>
-            `).join("")}
+          <span class="badge indigo">① Lean 4 인증 커널 전수 목록 (${t.kernel_count}개)</span>
+          <h3>${esc(t.id)} 최소 뼈대(Kernel)</h3>
+          <div style="max-height:260px; overflow-y:auto; margin-top:8px;">
+            ${t.kernels_labels.map((kl, idx) => `<div class="kernel-row"><span class="badge muted" style="margin-right:6px;">K${idx + 1} (${kl.length}항)</span><span class="mono">${kl.map(esc).join(" · ")}</span></div>`).join("")}
           </div>
         </div>
       `;
     }
 
-    // --- 3. Cross-Target Dependency Lattice ---
+    // --- Lattice ---
     function renderLattice() {
-      const pairsEl = document.getElementById("backup-pairs-list");
-      pairsEl.innerHTML = DATA.lattice.backup_pairs.map((bp) => `
-        <span class="badge amber">{ ${esc(bp.a_label)}, ${esc(bp.b_label)} }${bp.targets_count > 1 ? ` ×${bp.targets_count}` : ""}</span>
-      `).join("");
+      document.getElementById("backup-pairs-list").innerHTML = DATA.lattice.backup_pairs.map((bp) =>
+        `<span class="badge amber">{ ${esc(bp.a_label)}, ${esc(bp.b_label)} }${bp.targets_count > 1 ? ` ×${bp.targets_count}` : ""}</span>`
+      ).join("");
 
       const roleCounts = {};
       for (const p of DATA.lattice.provisions) roleCounts[p.role] = (roleCounts[p.role] || 0) + 1;
       document.getElementById("role-summary").innerHTML = Object.entries(roleCounts)
-        .map(([k, v]) => `<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #f1efe9;"><span>${esc(k)}</span><strong class="mono">${v}개 항</strong></div>`)
-        .join("");
+        .map(([k, v]) => `<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #f1efe9;"><span>${esc(k)}</span><strong class="mono">${v}개 항</strong></div>`).join("");
 
-      const cellBadge = (p, tid) => {
-        if (p.core_in.includes(tid)) return '<span class="badge crimson">Core</span>';
-        if (p.backup_in.includes(tid)) return '<span class="badge teal">Backup</span>';
-        return '<span style="color:#a8a29e;">—</span>';
-      };
-
+      const cellBadge = (p, tid) => p.core_in.includes(tid) ? '<span class="badge crimson">Core</span>' : p.backup_in.includes(tid) ? '<span class="badge teal">Backup</span>' : '<span style="color:#a8a29e;">—</span>';
       document.getElementById("lattice-tbody").innerHTML = DATA.lattice.provisions.map((p) => `
         <tr>
           <td class="mono" style="white-space:nowrap;"><strong>${esc(p.label)}</strong></td>
           <td style="white-space:nowrap; font-size:12px; color:var(--subtle);">${esc(p.chapter)}</td>
-          <td style="font-size:12.2px; color:var(--muted);">${esc(p.summary)}</td>
-          <td>${cellBadge(p, "T1")}</td>
-          <td>${cellBadge(p, "T2")}</td>
-          <td>${cellBadge(p, "T3")}</td>
-          <td>${cellBadge(p, "T4")}</td>
+          <td style="font-size:12px; color:var(--muted);">${esc(p.summary)}</td>
+          <td>${cellBadge(p, "T1")}</td><td>${cellBadge(p, "T2")}</td><td>${cellBadge(p, "T3")}</td><td>${cellBadge(p, "T4")}</td>
           <td style="white-space:nowrap;"><span class="badge muted">${esc(p.role)}</span></td>
         </tr>
       `).join("");
     }
 
-    // --- 4. Lean 4 Code Viewer ---
+    // --- Lean Viewer ---
     function renderLeanViewer() {
       const tabsEl = document.getElementById("lean-tabs");
       tabsEl.innerHTML = DATA.lean_modules.map((m) => `
@@ -901,18 +987,14 @@ uv run pytest -v</pre>
         </button>
       `).join("");
       tabsEl.querySelectorAll("[data-lid]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeLeanId = btn.getAttribute("data-lid");
-          renderLeanViewer();
-        });
+        btn.addEventListener("click", () => { activeLeanId = btn.getAttribute("data-lid"); renderLeanViewer(); });
       });
 
       const m = DATA.lean_modules.find((x) => x.id === activeLeanId);
       const lines = (m.lean_code || "").split(/\r?\n/);
       const rows = lines.map((ln, i) => `<div class="lean-line"><span class="lean-ln">${i + 1}</span><span class="lean-src">${highlightLeanLine(ln)}</span></div>`).join("");
 
-      const viewEl = document.getElementById("lean-viewer");
-      viewEl.innerHTML = `
+      document.getElementById("lean-viewer").innerHTML = `
         <div class="card" style="padding:0; overflow:hidden;">
           <div style="padding:18px 22px; background:#fcfbf9; border-bottom:1px solid var(--border);">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
@@ -951,6 +1033,7 @@ uv run pytest -v</pre>
       .then((r) => r.json())
       .then((d) => {
         DATA = d;
+        renderCensorshipSection();
         renderLab();
         renderTargets();
         renderLattice();

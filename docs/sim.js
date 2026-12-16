@@ -1,7 +1,7 @@
 /**
  * docs/sim.js
- * Exact JavaScript mirror of `ConstRevMath/AGM.lean` & `ConstRevMath/Constitution.lean`.
- * Differential equivalence (22/22 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
+ * Exact JavaScript mirror of `AGM.lean`, `Constitution.lean`, and `Censorship.lean`.
+ * Differential equivalence (30/30 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
  * is verified automatically in `tests/test_const_rev_math.py`.
  */
 (function (root, factory) {
@@ -13,21 +13,18 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  /** Check whether `activeSet` (Set<number>) entails a target object from `data.json`. */
   function entailsTarget(target, activeSet) {
     return target.cases.every((c) =>
       c.paths_idx.some((path) => path.every((idx) => activeSet.has(idx)))
     );
   }
 
-  /** Return list of broken case objects when `activeSet` fails to entail `target`. */
   function brokenCases(target, activeSet) {
     return target.cases.filter(
       (c) => !c.paths_idx.some((path) => path.every((idx) => activeSet.has(idx)))
     );
   }
 
-  /** AGM Checker 1: Is `activeSet` a minimal Kernel of `target`? */
   function isKernel(target, activeSet) {
     if (!entailsTarget(target, activeSet)) return false;
     for (const idx of activeSet) {
@@ -38,7 +35,6 @@
     return true;
   }
 
-  /** AGM Checker 2: Is `activeSet` a maximal Remainder of `target`? */
   function isRemainder(target, activeSet, nProvisions) {
     if (entailsTarget(target, activeSet)) return false;
     for (let i = 0; i < nProvisions; i++) {
@@ -51,15 +47,6 @@
     return true;
   }
 
-  /** AGM Checker 3 (Complement Duality): Is `removedSet` a Minimal Hitting Set? */
-  function isMinHittingSet(target, removedSet, nProvisions) {
-    const activeSet = new Set();
-    for (let i = 0; i < nProvisions; i++) {
-      if (!removedSet.has(i)) activeSet.add(i);
-    }
-    return isRemainder(target, activeSet, nProvisions);
-  }
-
   function makeFullMinus(nProvisions, removedIdxs) {
     const rm = new Set(removedIdxs);
     const s = new Set();
@@ -69,7 +56,21 @@
     return s;
   }
 
-  /** Exact 22-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
+  // Art. 21(2) Prior Censorship evaluators matching `ConstRevMath/Censorship.lean`
+  function censorVerdict(facts, dropIdx) {
+    const ok = facts.every((v, i) => (i === dropIdx ? true : Boolean(v)));
+    return ok ? "unconstitutional" : "notCensorship";
+  }
+
+  function censorDiffIdxs(a, b) {
+    const diffs = [];
+    for (let i = 0; i < 5; i++) {
+      if (Boolean(a[i]) !== Boolean(b[i])) diffs.push(i);
+    }
+    return diffs;
+  }
+
+  /** Exact 30-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
   function runOracleVectors(data) {
     const N = data.meta.provision_count;
     const byId = {};
@@ -81,6 +82,10 @@
     const T2 = tById.T2;
     const T3 = tById.T3;
     const T4 = tById.T4;
+
+    const cDecs = data.censorship.decisions;
+    const dByNo = {};
+    for (const d of cDecs) dByNo[d.caseNo] = d;
 
     return {
       t1_kernels: T1.kernel_count,
@@ -105,6 +110,14 @@
       t2_drop_111_5: entailsTarget(T2, makeFullMinus(N, [byId.Art111_1_5])),
       t2_drop_111_5_and_107_2: entailsTarget(T2, makeFullMinus(N, [byId.Art111_1_5, byId.Art107_2])),
       t3_drop_Art70: entailsTarget(T3, makeFullMinus(N, [byId.Art70])),
+      c_all_repro: cDecs.every((d) => censorVerdict(d.facts, -1) === d.holding),
+      c_drop_p1_breaks: censorVerdict(dByNo["99헌바117"].facts, 1) !== dByNo["99헌바117"].holding,
+      c_drop_p2_breaks: censorVerdict(dByNo["2000헌바36"].facts, 2) !== dByNo["2000헌바36"].holding,
+      c_drop_p0_ok: cDecs.every((d) => censorVerdict(d.facts, 0) === d.holding),
+      c_drop_p3_ok: cDecs.every((d) => censorVerdict(d.facts, 3) === d.holding),
+      c_drop_p4_ok: cDecs.every((d) => censorVerdict(d.facts, 4) === d.holding),
+      c_overrule_dist: censorDiffIdxs(dByNo["2006헌바75"].facts, dByNo["2016헌가8"].facts).length,
+      c_dissent_dist: censorDiffIdxs(dByNo["2015헌바75"].facts, data.censorship.dissent_analysis.dissent_facts).length,
     };
   }
 
@@ -113,8 +126,9 @@
     brokenCases,
     isKernel,
     isRemainder,
-    isMinHittingSet,
     makeFullMinus,
+    censorVerdict,
+    censorDiffIdxs,
     runOracleVectors,
   };
 });
