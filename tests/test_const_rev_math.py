@@ -30,6 +30,7 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     assert not Path("c:/law/src/const_rev_math/domains_data.py").exists()
 
     for fname in [
+        "CaseProofs.lean",
         "Global.lean",
         "Censorship.lean",
         "AGM.lean",
@@ -64,12 +65,14 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     assert meta["total_remainders"] == 45
     assert meta["oracle_vectors"] == 42
 
-    # Symbolic catalog & 24 unified decisions check
+    # Symbolic Fitch proofs & 24 unified decisions check
     assert len(data["global_space"]["decisions_24"]) == 24
-    assert len(data["global_space"]["symbolic_theorems"]) == 9
+    assert len(data["global_space"]["constitution_130"]["articles_map"]) == 130
     for d in data["global_space"]["decisions_24"]:
-        assert "σ ⊨" in d["sigma_formula"]
-        assert "Global ⊢" in d["conclusion_formula"]
+        assert d["lean_thm"].startswith("thm_case_")
+        assert len(d["axioms"]) >= 2
+        assert len(d["proof_steps"]) >= 6
+        assert d["proof_steps"][-1].get("final") is True
 
     # Art. 29(1) tort condition & Art37_2_permit absent
     provs_by_id = {p["id"]: p for p in data["global_space"]["provisions"]}
@@ -106,7 +109,8 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=20261217v8" in html and "./data.json?v=20261217v8" in html
+    assert "./sim.js?v=20261217v9" in html and "./data.json?v=20261217v9" in html
+    assert "norm-map-svg" in html and "const-tile-map" in html and "fitch-proof-panel" in html
     assert "ab-domain-tabs" not in html and "evalDomain" not in sim
 
     # AGM duality

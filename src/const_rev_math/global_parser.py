@@ -238,6 +238,34 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
     const_unit_count = sum(1 for u in units_flat if u["formalization_status"] == "constitutive_chain")
     total_form_units = corr_unit_count + const_unit_count
 
+    # Article-level summary for the 130-Article Visual Constitutional Map Graphic
+    articles_map: list[dict[str, Any]] = []
+    for a in raw_articles:
+        art_no = a["article"]
+        chap = a["chapter"]
+        a_units = [u for u in units_flat if u["article"] == art_no]
+        kc = Counter(u["kind"] for u in a_units)
+        # Priority order when picking dominant visual color for an article tile
+        dom_kind = max(kc.items(), key=lambda kv: (kv[1], kv[0] == "constitutive", kv[0] == "declarative"))[0]
+        form_kinds = {u["formalization_status"] for u in a_units}
+        if "correspondence" in form_kinds:
+            art_form = "correspondence"
+        elif "constitutive_chain" in form_kinds:
+            art_form = "constitutive_chain"
+        else:
+            art_form = "classified_only"
+        articles_map.append(
+            {
+                "article": art_no,
+                "num": int(re.search(r"\d+", art_no).group(0)),
+                "chapter": chap,
+                "dominant_kind": dom_kind,
+                "unit_count": len(a_units),
+                "formalization_status": art_form,
+                "lean_symbols": sorted({s for u in a_units for s in u["lean_symbols"]}),
+            }
+        )
+
     return {
         "total_articles": len(raw_articles),
         "total_paragraphs": len(units_flat),
@@ -249,6 +277,7 @@ def parse_constitution_130(md_path: Path) -> dict[str, Any]:
         "formalized_total_pct": round(100.0 * total_form_units / len(units_flat), 1),
         "rubric": CLASSIFICATION_RUBRIC,
         "by_chapter": {ch: dict(cnt) for ch, cnt in chap_counts.items()},
+        "articles_map": articles_map,
         "paragraphs": units_flat,
     }
 
@@ -451,35 +480,173 @@ def _fmt_sigma(scope_atoms: list[str], true_atoms: list[str]) -> str:
     )
 
 
+_CASE_LEAN_THM: dict[str, str] = {
+    "93헌가13": "thm_case_93heonga13",
+    "94헌가6": "thm_case_94heonga6",
+    "2000헌가9": "thm_case_2000heonga9",
+    "2000헌바36": "thm_case_2000heonba36",
+    "99헌바117": "thm_case_99heonba117",
+    "2005헌마506": "thm_case_2005heonma506",
+    "2004헌가18": "thm_case_2004heonga18",
+    "2005헌마1139": "thm_case_2005heonma1139",
+    "2006헌바75": "thm_case_2006heonba75",
+    "2015헌바75": "thm_case_2015heonba75",
+    "2016헌가8": "thm_case_2016heonga8",
+    "2017헌가35": "thm_case_2017heonga35",
+    "2008헌바157": "thm_case_2008heonba157",
+    "99헌마480": "thm_case_99heonma480",
+    "96헌가2": "thm_case_96heonga2",
+    "2012헌바37": "thm_case_2012heonba37",
+    "2014헌바257": "thm_case_2014heonba257",
+    "2010헌마47": "thm_case_2010heonma47",
+    "2009헌바17": "thm_case_2009heonba17",
+    "2014헌마340(보존)": "thm_case_2014heonma340_keep",
+    "2014헌마340(등록)": "thm_case_2014heonma340_reg",
+    "2015헌바232": "thm_case_2015heonba232",
+    "2011헌바379": "thm_case_2011heonba379",
+    "2017헌바127": "thm_case_2017heonba127",
+}
+
+
+def _build_fitch_proof(d: dict[str, Any]) -> dict[str, Any]:
+    """Build genuine First-Order Natural-Deduction (Fitch-style) proof steps mirroring `CaseProofs.lean`."""
+    cno = d["caseNo"]
+    obj = d["obj"]
+    exp = d["expected"]
+    tset = set(d["true_atoms"])
+    thm = _CASE_LEAN_THM[cno]
+
+    if obj == "(government, censor)":
+        axioms = [
+            {"tag": "C1 [헌법 제21조②]", "formula": "∀x,  Censorship(x)  →  Unconstitutional(x)"},
+            {"tag": "P1 [판례 93헌가13]", "formula": "∀x,  (Prot(x) ∧ Sub(x) ∧ Admin(x) ∧ Ban(x) ∧ Enf(x))  ↔  Censorship(x)"},
+        ]
+        if exp == "forbidden":
+            steps = [
+                {"n": 1, "formula": "Prot(c)", "rule": f"판례 인정 사실 [{cno}] — 표현의 자유 보호 대상"},
+                {"n": 2, "formula": "Sub(c)", "rule": "판례 인정 사실 — 허가 목적 표현물 사전 제출의무"},
+                {"n": 3, "formula": "Admin(c)", "rule": "판례 인정 사실 — 행정권(또는 실질 행정기관) 주체 사전심사"},
+                {"n": 4, "formula": "Ban(c)", "rule": "판례 인정 사실 — 미허가 의사표현 금지"},
+                {"n": 5, "formula": "Enf(c)", "rule": "판례 인정 사실 — 형벌·행정제재 등 관철 강제수단"},
+                {"n": 6, "formula": "Prot(c) ∧ Sub(c) ∧ Admin(c) ∧ Ban(c) ∧ Enf(c)", "rule": "∧-Intro (1, 2, 3, 4, 5)"},
+                {"n": 7, "formula": "(Prot(c) ∧ Sub(c) ∧ Admin(c) ∧ Ban(c) ∧ Enf(c)) → Censorship(c)", "rule": "∀-Elim, ↔-Elim (P1, x := c)"},
+                {"n": 8, "formula": "Censorship(c)", "rule": "Modus Ponens (→-Elim, 6, 7)"},
+                {"n": 9, "formula": "Censorship(c) → Unconstitutional(c)", "rule": "∀-Elim (C1, x := c)"},
+                {"n": 10, "formula": "∴  Unconstitutional(c)   [위헌]", "rule": f"Modus Ponens (8, 9) · Lean 4: {thm}", "final": True},
+            ]
+            final_prop = "Unconstitutional(c)"
+        else:
+            if "protectedExpr" not in tset:
+                neg_atom, neg_desc, proj = "¬Prot(c)", "2010 법정의견: 상업광고 제21조② 보호 대상 제외", ".1"
+            elif "submitDuty" not in tset:
+                neg_atom, neg_desc, proj = "¬Sub(c)", "표현물 내용 사전 제출의무 부재", ".2.1"
+            else:
+                neg_atom, neg_desc, proj = "¬Admin(c)", "사법부(법원) 판단 — 행정권 주체 아님", ".2.2.1"
+            steps = [
+                {"n": 1, "formula": neg_atom, "rule": f"판례 인정 사실 [{cno}] — {neg_desc}"},
+                {"n": 2, "formula": "Censorship(c) → (Prot(c) ∧ Sub(c) ∧ Admin(c) ∧ Ban(c) ∧ Enf(c))", "rule": "∀-Elim, ↔-Elim (P1, x := c)"},
+                {"n": 3, "formula": "Censorship(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+                {"n": 4, "formula": "Prot(c) ∧ Sub(c) ∧ Admin(c) ∧ Ban(c) ∧ Enf(c)", "rule": "Modus Ponens (2, 3)"},
+                {"n": 5, "formula": neg_atom[1:], "rule": f"∧-Elim ({proj}, 4)"},
+                {"n": 6, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 5)"},
+                {"n": 7, "formula": "∴  ¬Censorship(c)   [사전검열 아님]", "rule": f"Modus Tollens / ¬-Intro (3–6) · Lean 4: {thm}", "final": True},
+            ]
+            final_prop = "¬Censorship(c)"
+
+    elif obj == "(government, punish)":
+        axioms = [
+            {"tag": "C2a [헌법 제12조①·13조①]", "formula": "∀x,  (Statute(x) ∧ ¬(Foresee(x) ∧ Judge(x) ∧ NoArb(x)))  →  Unconstitutional(x)"},
+            {"tag": "C2b [명확성 충족]", "formula": "∀x,  (Statute(x) ∧ Foresee(x) ∧ Judge(x) ∧ NoArb(x))  →  NotVague(x)"},
+        ]
+        if exp == "forbidden":
+            steps = [
+                {"n": 1, "formula": "Statute(c)", "rule": f"판례 인정 사실 [{cno}] — 형벌·제재 부과 법률 조항"},
+                {"n": 2, "formula": "¬Foresee(c)", "rule": "판례 인정 사실 — 수범자 일반인의 예견 불가능 (추상·불명확 문언)"},
+                {"n": 3, "formula": "¬(Foresee(c) ∧ Judge(c) ∧ NoArb(c))", "rule": "∧-Elim + ¬-Intro (2)"},
+                {"n": 4, "formula": "Statute(c) ∧ ¬(Foresee(c) ∧ Judge(c) ∧ NoArb(c))", "rule": "∧-Intro (1, 3)"},
+                {"n": 5, "formula": "(Statute(c) ∧ ¬(Foresee(c) ∧ Judge(c) ∧ NoArb(c))) → Unconstitutional(c)", "rule": "∀-Elim (C2a, x := c)"},
+                {"n": 6, "formula": "∴  Unconstitutional(c)   [위헌]", "rule": f"Modus Ponens (4, 5) · Lean 4: {thm}", "final": True},
+            ]
+            final_prop = "Unconstitutional(c)"
+        else:
+            steps = [
+                {"n": 1, "formula": "Statute(c)", "rule": f"판례 인정 사실 [{cno}] — 법률 조항"},
+                {"n": 2, "formula": "Foresee(c)", "rule": "판례 인정 사실 — 건전한 상식의 일반인 예견 가능"},
+                {"n": 3, "formula": "Judge(c)", "rule": "판례 인정 사실 — 법관의 보충적 해석으로 의미 확정 가능"},
+                {"n": 4, "formula": "NoArb(c)", "rule": "판례 인정 사실 — 집행기관 자의적 확대해석 우려 없음"},
+                {"n": 5, "formula": "Statute(c) ∧ Foresee(c) ∧ Judge(c) ∧ NoArb(c)", "rule": "∧-Intro (1, 2, 3, 4)"},
+                {"n": 6, "formula": "(Statute(c) ∧ Foresee(c) ∧ Judge(c) ∧ NoArb(c)) → NotVague(c)", "rule": "∀-Elim (C2b, x := c)"},
+                {"n": 7, "formula": "∴  NotVague(c)   [합헌 · 명확성 충족]", "rule": f"Modus Ponens (5, 6) · Lean 4: {thm}", "final": True},
+            ]
+            final_prop = "NotVague(c)"
+    else:
+        axioms = [
+            {"tag": "C3a [헌법 제37조② 필요조건]", "formula": "∀x,  Constitutional(x)  →  (Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+            {"tag": "C3b [제37조② 위반 정의]", "formula": "∀x,  Art37_2_Breach(x)  ↔  ¬(Statute(x) ∧ Core(x) ∧ Aim(x) ∧ Suit(x) ∧ Min(x) ∧ Bal(x))"},
+        ]
+        if exp == "forbidden":
+            if "suitableMeans" not in tset:
+                neg_atom, neg_desc, proj = "¬Suit(c)", "수단의 적합성 결여 (형벌의 실효성 상실)", ".2.2.2.1"
+            else:
+                neg_atom, neg_desc, proj = "¬Min(c)", "침해의 최소성 결여 (덜 제한적 대안 존재)", ".2.2.2.2.1"
+            steps = [
+                {"n": 1, "formula": neg_atom, "rule": f"판례 인정 사실 [{cno}] — {neg_desc}"},
+                {"n": 2, "formula": "Constitutional(c) → (Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim (C3a, x := c)"},
+                {"n": 3, "formula": "Constitutional(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+                {"n": 4, "formula": "Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c)", "rule": "Modus Ponens (2, 3)"},
+                {"n": 5, "formula": neg_atom[1:], "rule": f"∧-Elim ({proj}, 4)"},
+                {"n": 6, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 5)"},
+                {"n": 7, "formula": f"∴  ¬Constitutional(c)   [{d['holding_kr']}]", "rule": f"Modus Tollens / ¬-Intro (3–6) · Lean 4: {thm}", "final": True},
+            ]
+            final_prop = "¬Constitutional(c)"
+        else:
+            steps = [
+                {"n": 1, "formula": "Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c)", "rule": f"판례 인정 사실 [{cno}] — 법률유보·본질보존·과잉금지 4요소 전부 충족"},
+                {"n": 2, "formula": "Art37_2_Breach(c) → ¬(Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "∀-Elim, ↔-Elim (C3b, x := c)"},
+                {"n": 3, "formula": "Art37_2_Breach(c)  [귀류 가정]", "rule": "Assumption (¬-Intro)"},
+                {"n": 4, "formula": "¬(Statute(c) ∧ Core(c) ∧ Aim(c) ∧ Suit(c) ∧ Min(c) ∧ Bal(c))", "rule": "Modus Ponens (2, 3)"},
+                {"n": 5, "formula": "⊥  (모순)", "rule": "¬-Elim (1, 4)"},
+                {"n": 6, "formula": "∴  ¬Art37_2_Breach(c)   [합헌 · 제37조② 위반 아님]", "rule": f"Modus Tollens / ¬-Intro (3–5) · Lean 4: {thm}", "final": True},
+            ]
+            final_prop = "¬Art37_2_Breach(c)"
+
+    return {
+        "lean_thm": thm,
+        "axioms": axioms,
+        "steps": steps,
+        "final_prop": final_prop,
+    }
+
+
 def _build_global_24_decisions() -> list[dict[str, Any]]:
     raw: list[dict[str, Any]] = [
         # --- Art. 21(2) (government, censor) ---
         {"caseNo": "93헌가13",    "date": "1996-10-04", "name": "영화법 영화 사전심의 (공연윤리위)",          "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "사전검열 4요건 최초 확립 원조 결정"},
         {"caseNo": "94헌가6",     "date": "1996-10-31", "name": "음반·비디오물 사전심의",                     "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "공연윤리위 음반·비디오 사전심의 위헌"},
         {"caseNo": "2000헌가9",   "date": "2001-08-30", "name": "구 영화진흥법 영화 등급보류제",              "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "등급보류 방식의 우회 사전검열 위헌 (7:2)"},
-        {"caseNo": "2000헌바36",  "date": "2001-08-30", "name": "민사소송법 방영금지가처분 (법원)",           "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["protectedExpr", "submitDuty", "banUnapproved", "enforcement"],              "expected": "permitted", "holding_kr": "사전검열 아님",       "note": "사법부 판단 → ¬p₂(행정권 주체 불충족)"},
-        {"caseNo": "99헌바117",   "date": "2002-02-28", "name": "게임물판매업 행정관청 등록제",               "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["protectedExpr", "adminPreReview", "banUnapproved", "enforcement"],          "expected": "permitted", "holding_kr": "사전검열 아님",       "note": "외형 등록제 → ¬p₁(표현물 제출의무 불충족)"},
+        {"caseNo": "2000헌바36",  "date": "2001-08-30", "name": "민사소송법 방영금지가처분 (법원)",           "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["protectedExpr", "submitDuty", "banUnapproved", "enforcement"],              "expected": "permitted", "holding_kr": "사전검열 아님",       "note": "사법부 판단 → ¬Admin(c)"},
+        {"caseNo": "99헌바117",   "date": "2002-02-28", "name": "게임물판매업 행정관청 등록제",               "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["protectedExpr", "adminPreReview", "banUnapproved", "enforcement"],          "expected": "permitted", "holding_kr": "사전검열 아님",       "note": "외형 등록제 → ¬Sub(c)"},
         {"caseNo": "2005헌마506", "date": "2008-06-26", "name": "방송법 방송광고 사전심의",                   "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "민간 자율기구의 실질적 행정기관성 인정"},
         {"caseNo": "2004헌가18",  "date": "2008-10-30", "name": "구 음비게법 비디오물 등급분류보류제",        "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "비디오물 등급분류보류제 — 형량 없는 절대 금지 재확인"},
-        {"caseNo": "2005헌마1139","date": "2008-07-31", "name": "선거운동 인터넷게시판 실명확인",              "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["protectedExpr", "adminPreReview", "enforcement"],                           "expected": "permitted", "holding_kr": "사전검열 아님",       "note": "내용 제출·미허가 금지 없음 (¬p₁ ∧ ¬p₃)"},
-        {"caseNo": "2006헌바75",  "date": "2010-07-29", "name": "건강기능식품 광고 사전심의 (2010 구판례)",   "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["submitDuty", "adminPreReview", "banUnapproved", "enforcement"],             "expected": "permitted", "holding_kr": "합헌 (2010 구판례)",  "note": "2010 법정의견(7:2): 상업광고 제21조② 제외 (¬p₀)"},
+        {"caseNo": "2005헌마1139","date": "2008-07-31", "name": "선거운동 인터넷게시판 실명확인",              "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["protectedExpr", "adminPreReview", "enforcement"],                           "expected": "permitted", "holding_kr": "사전검열 아님",       "note": "내용 제출·미허가 금지 없음 (¬Sub(c) ∧ ¬Ban(c))"},
+        {"caseNo": "2006헌바75",  "date": "2010-07-29", "name": "건강기능식품 광고 사전심의 (2010 구판례)",   "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": ["submitDuty", "adminPreReview", "banUnapproved", "enforcement"],             "expected": "permitted", "holding_kr": "합헌 (2010 구판례)",  "note": "2010 법정의견(7:2): 상업광고 제21조② 제외 (¬Prot(c))"},
         {"caseNo": "2015헌바75",  "date": "2015-12-23", "name": "의료법 의료광고 사전심의 (의사협회)",        "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "의사협회 실질 행정기관성 + 조용호 반대의견"},
-        {"caseNo": "2016헌가8",   "date": "2018-06-28", "name": "건강기능식품 광고 사전심의 (2018 판례변경)", "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (판례변경)",     "note": "2006헌바75 변경: p₀(F→T) 상업광고 포함 + p₂ 확인"},
+        {"caseNo": "2016헌가8",   "date": "2018-06-28", "name": "건강기능식품 광고 사전심의 (2018 판례변경)", "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (판례변경)",     "note": "2006헌바75 변경: Prot(c) 인정 + Admin(c) 확인"},
         {"caseNo": "2017헌가35",  "date": "2020-08-28", "name": "의료기기법 의료기기 광고 사전심의",          "article_ref": "헌법 제21조②",        "obj": "(government, censor)",        "scope": _CENSOR_ATOMS,  "true_atoms": _CENSOR_ATOMS,                                                                "expected": "forbidden", "holding_kr": "위헌 (사전검열)",     "note": "식약처 개입 실질 행정기관성 (8:1 위헌)"},
         # --- Art. 12(1)·13(1) (government, punish) ---
-        {"caseNo": "2008헌바157", "date": "2010-12-28", "name": "미네르바 사건 ('공익을 해할 목적')",         "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": ["byStatute"],                                                                "expected": "forbidden", "holding_kr": "위헌 (명확성 위배)",  "note": "'공익' 추상·불명확 → ¬(c₁ ∧ c₂ ∧ c₃) (7:2 위헌)"},
-        {"caseNo": "99헌마480",   "date": "2002-06-27", "name": "불온통신 사건 ('공공의 안녕질서·미풍양속')", "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": ["byStatute"],                                                                "expected": "forbidden", "holding_kr": "위헌 (명확성 위배)",  "note": "동어반복적 추상 문언 → ¬(c₁ ∧ c₂ ∧ c₃) (6:3 위헌)"},
-        {"caseNo": "96헌가2",     "date": "1996-02-16", "name": "형사소송법 '수사의 보조' 조항",              "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": _CLARITY_ATOMS,                                                               "expected": "permitted", "holding_kr": "합헌 (명확성 충족)",  "note": "법관 보충해석으로 의미 확정 가능 (L ∧ c₁ ∧ c₂ ∧ c₃)"},
+        {"caseNo": "2008헌바157", "date": "2010-12-28", "name": "미네르바 사건 ('공익을 해할 목적')",         "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": ["byStatute"],                                                                "expected": "forbidden", "holding_kr": "위헌 (명확성 위배)",  "note": "'공익' 추상·불명확 → ¬Foresee(c) (7:2 위헌)"},
+        {"caseNo": "99헌마480",   "date": "2002-06-27", "name": "불온통신 사건 ('공공의 안녕질서·미풍양속')", "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": ["byStatute"],                                                                "expected": "forbidden", "holding_kr": "위헌 (명확성 위배)",  "note": "동어반복적 추상 문언 → ¬Foresee(c) (6:3 위헌)"},
+        {"caseNo": "96헌가2",     "date": "1996-02-16", "name": "형사소송법 '수사의 보조' 조항",              "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": _CLARITY_ATOMS,                                                               "expected": "permitted", "holding_kr": "합헌 (명확성 충족)",  "note": "법관 보충해석 확정 가능 (Statute ∧ Foresee ∧ Judge ∧ NoArb)"},
         {"caseNo": "2012헌바37",  "date": "2013-06-27", "name": "형법 제311조 모욕죄 ('모욕')",               "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": _CLARITY_ATOMS,                                                               "expected": "permitted", "holding_kr": "합헌 (명확성 충족)",  "note": "사회적 평가 저하 경멸 표현 확정 (6:3 합헌)"},
         {"caseNo": "2014헌바257", "date": "2015-07-30", "name": "성범죄자 1년마다 최신 사진 제출 의무",       "article_ref": "헌법 제12조①·제13조①","obj": "(government, punish)",       "scope": _CLARITY_ATOMS, "true_atoms": _CLARITY_ATOMS,                                                               "expected": "permitted", "holding_kr": "합헌 (명확성 충족)",  "note": "제출 주기·대상 특정 (5:4 합헌)"},
         # --- Art. 37(2) (government, restrictRight) ---
-        {"caseNo": "2010헌마47",        "date": "2012-08-23", "name": "인터넷 본인확인제 (인터넷 실명제)",        "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans"],                "expected": "forbidden", "holding_kr": "위헌 (과잉금지)",     "note": "전원일치 위헌 (¬min ∧ ¬bal → 필요조건 미충족)"},
-        {"caseNo": "2009헌바17",        "date": "2015-02-26", "name": "형법 제241조 간통죄 폐지",                "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim"],                                 "expected": "forbidden", "holding_kr": "위헌 (과잉금지)",     "note": "7:2 위헌 (¬suit ∧ ¬min ∧ ¬bal → 필요조건 미충족)"},
-        {"caseNo": "2014헌마340(보존)", "date": "2015-07-30", "name": "성범죄자 신상정보 20년 일괄보존 조항",     "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans", "balance"],     "expected": "forbidden", "holding_kr": "헌법불합치 (과잉금지)", "note": "¬min(침해 최소성) 단독 탈락 → min 제거 시 오판 증인!"},
-        {"caseNo": "2014헌마340(등록)", "date": "2015-07-30", "name": "성범죄자 신상정보 등록 조항 자체",        "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": _PROP_ATOMS,                                                             "expected": "permitted", "holding_kr": "합헌 (제37조② 충족)", "note": "6요건 모두 충족 → 금지 규범 미작동(잔여 허용)"},
-        {"caseNo": "2015헌바232",       "date": "2017-12-28", "name": "선거공보 중퇴 학력 수학기간 기재 의무",   "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": _PROP_ATOMS,                                                             "expected": "permitted", "holding_kr": "합헌 (제37조② 충족)", "note": "6요건 모두 충족 → 금지 규범 미작동(잔여 허용)"},
-        {"caseNo": "2011헌바379",       "date": "2018-06-28", "name": "양심적 병역거부 대체복무제 미규정",       "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans"],                "expected": "forbidden", "holding_kr": "헌법불합치 (과잉금지)", "note": "대체복무 대안 부재 (¬min ∧ ¬bal → 필요조건 미충족)"},
-        {"caseNo": "2017헌바127",       "date": "2019-04-11", "name": "형법 자기낙태죄·의사낙태죄",              "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans"],                "expected": "forbidden", "holding_kr": "헌법불합치 (과잉금지)", "note": "전면적 일률 금지 (¬min ∧ ¬bal → 필요조건 미충족)"},
+        {"caseNo": "2010헌마47",        "date": "2012-08-23", "name": "인터넷 본인확인제 (인터넷 실명제)",        "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans"],                "expected": "forbidden", "holding_kr": "위헌 (과잉금지)",     "note": "전원일치 위헌 (¬Min(c) ∧ ¬Bal(c))"},
+        {"caseNo": "2009헌바17",        "date": "2015-02-26", "name": "형법 제241조 간통죄 폐지",                "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim"],                                 "expected": "forbidden", "holding_kr": "위헌 (과잉금지)",     "note": "7:2 위헌 (¬Suit(c) ∧ ¬Min(c) ∧ ¬Bal(c))"},
+        {"caseNo": "2014헌마340(보존)", "date": "2015-07-30", "name": "성범죄자 신상정보 20년 일괄보존 조항",     "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans", "balance"],     "expected": "forbidden", "holding_kr": "헌법불합치 (과잉금지)", "note": "¬Min(c) 단독 탈락 → Modus Tollens로 ¬Constitutional(c)"},
+        {"caseNo": "2014헌마340(등록)", "date": "2015-07-30", "name": "성범죄자 신상정보 등록 조항 자체",        "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": _PROP_ATOMS,                                                             "expected": "permitted", "holding_kr": "합헌 (제37조② 충족)", "note": "6요건 모두 충족 → ¬Art37_2_Breach(c)"},
+        {"caseNo": "2015헌바232",       "date": "2017-12-28", "name": "선거공보 중퇴 학력 수학기간 기재 의무",   "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": _PROP_ATOMS,                                                             "expected": "permitted", "holding_kr": "합헌 (제37조② 충족)", "note": "6요건 모두 충족 → ¬Art37_2_Breach(c)"},
+        {"caseNo": "2011헌바379",       "date": "2018-06-28", "name": "양심적 병역거부 대체복무제 미규정",       "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans"],                "expected": "forbidden", "holding_kr": "헌법불합치 (과잉금지)", "note": "대체복무 대안 부재 (¬Min(c) ∧ ¬Bal(c))"},
+        {"caseNo": "2017헌바127",       "date": "2019-04-11", "name": "형법 자기낙태죄·의사낙태죄",              "article_ref": "헌법 제37조②", "obj": "(government, restrictRight)", "scope": _PROP_ATOMS, "true_atoms": ["byStatute", "coreIntact", "legitAim", "suitableMeans"],                "expected": "forbidden", "holding_kr": "헌법불합치 (과잉금지)", "note": "전면적 일률 금지 (¬Min(c) ∧ ¬Bal(c))"},
     ]
 
     out: list[dict[str, Any]] = []
@@ -487,29 +654,14 @@ def _build_global_24_decisions() -> list[dict[str, Any]]:
         obj = d["obj"]
         exp = d["expected"]
         sigma_sym = _fmt_sigma(d["scope"], d["true_atoms"])
+        fitch = _build_fitch_proof(d)
         if obj == "(government, censor)":
-            if exp == "forbidden":
-                prov_id = "Art21_2_ban"
-                rule_sym = "⟨gov, censor⟩, (p₀ ∧ p₁ ∧ p₂ ∧ p₃ ∧ p₄) ⊢ Forbidden"
-            else:
-                prov_id = "Art21_2_out"
-                rule_sym = "⟨gov, censor⟩, ¬(p₀ ∧ p₁ ∧ p₂ ∧ p₃ ∧ p₄) ⊢ Permitted"
+            prov_id = "Art21_2_ban" if exp == "forbidden" else "Art21_2_out"
         elif obj == "(government, punish)":
-            if exp == "forbidden":
-                prov_id = "Art12_13_vague"
-                rule_sym = "⟨gov, punish⟩, (L ∧ ¬(c₁ ∧ c₂ ∧ c₃)) ⊢ Forbidden"
-            else:
-                prov_id = "Art12_13_clear"
-                rule_sym = "⟨gov, punish⟩, (L ∧ c₁ ∧ c₂ ∧ c₃) ⊢ Permitted"
+            prov_id = "Art12_13_vague" if exp == "forbidden" else "Art12_13_clear"
         else:
-            if exp == "forbidden":
-                prov_id = "Art37_2_forbid"
-                rule_sym = "⟨gov, restrictRight⟩, ¬(L ∧ core ∧ aim ∧ suit ∧ min ∧ bal) ⊢ Forbidden"
-            else:
-                prov_id = "Art37_2_forbid (미작동 · 잔여 허용)"
-                rule_sym = "⟨gov, restrictRight⟩, (L ∧ core ∧ aim ∧ suit ∧ min ∧ bal) ⊬ Forbidden ⟹ Permitted"
+            prov_id = "Art37_2_forbid" if exp == "forbidden" else "Art37_2_forbid (미작동)"
 
-        res_sym = "Forbidden" if exp == "forbidden" else "Permitted"
         out.append(
             {
                 "caseNo": d["caseNo"],
@@ -522,8 +674,11 @@ def _build_global_24_decisions() -> list[dict[str, Any]]:
                 "false_atoms": [a for a in d["scope"] if a not in d["true_atoms"]],
                 "sigma_formula": f"σ ⊨ {sigma_sym}",
                 "fired_provision": prov_id,
-                "rule_formula": rule_sym,
-                "conclusion_formula": f"Global ⊢ globalEval({obj.replace('(', '⟨').replace(')', '⟩')}, σ) = {res_sym}",
+                "lean_thm": fitch["lean_thm"],
+                "axioms": fitch["axioms"],
+                "proof_steps": fitch["steps"],
+                "final_prop": fitch["final_prop"],
+                "conclusion_formula": f"⊢ {fitch['final_prop']}",
                 "expected": exp,
                 "holding_kr": d["holding_kr"],
                 "note": d["note"],

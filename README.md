@@ -1,8 +1,11 @@
 # CONST-REV-MATH — 도메인 분할 없는 전역 헌법 공간 (`대상 X × 사안 C → 결과 Y`) · 판례 기반 Lean 4 논리 기호 검증
 
 - **라이브 대시보드**: https://hediwg13.github.io/krlaw-verify/
-- **검증 엔진**: **Lean 4.36.0** · **5개 통합 모듈 · 핵심 68정리 (총 85정리)** · `0 sorry` · `0 axiom` · **차등 오라클 42/42 벡터 일치**
-- **도메인 분할 제거**: 기존 `D1/D2/D3` (`ABSystem.lean`, `Domains.lean`, `domains_data.py`)를 전부 제거하고, 24건 유명 헌재 판례와 헌법 130조(314개 유일 항·호)를 **단 하나의 전역 공간**으로 통합했습니다.
+- **검증 엔진**: **Lean 4.36.0** · **6개 통합 모듈 (`CaseProofs.lean` 포함) · 핵심 92정리 (총 118정리)** · `0 sorry` · `0 axiom` · **차등 오라클 42/42 벡터 일치**
+- **시각화 & 1차 논리 증명**:
+  1. **인터랙티브 SVG 규범 대응 지도 (`대상 X ──▶ [헌법 조항 · 조건식 φ] ──▶ 결과 Y`)** 및 **헌법기관 귀납 구성(`Constituted`) / `lfp` 연쇄 흐름도**
+  2. **대한민국 헌법 130조 전체 타일 지도** (10장 × 5분류 · 314개 유일 항·호 클릭 검사기)
+  3. **24건 개별 판례 1차 술어논리 자연연역(Fitch) 증명** (`CaseProofs.lean` — `by decide` 없이 형식화된 헌법 명제로부터 `Modus Ponens` / `Modus Tollens`로 `Unconstitutional(c)` / `¬Censorship(c)` / `NotVague(c)` / `¬Constitutional(c)` / `¬Art37_2_Breach(c)` 직접 도출)
 
 ---
 
