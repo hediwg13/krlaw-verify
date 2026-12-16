@@ -1,29 +1,29 @@
-# CONST-REV-MATH — AGM 헌법 논증 구조 감사 & 제21조② 사전검열 판례 형식화 (Lean 4)
+# CONST-REV-MATH — 헌법 6-집합(R·P·C·A·S·N) 규범 형식화 · 24건 유명 판례 증명 · AGM 역수학
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-blue)](https://lean-lang.org/)
-[![AGM Certified](https://img.shields.io/badge/AGM%20Certified-30%20Kernels%20%7C%2045%20Remainders-15803d)](https://hediwg13.github.io/krlaw-verify/)
-[![Case-Law Audit](https://img.shields.io/badge/Art.21(2)%20Precedents-12%2F12%20Reproduced-0f766e)](https://hediwg13.github.io/krlaw-verify/)
-[![Zero Cheats](https://img.shields.io/badge/Cheats-0%20sorry%20%7C%200%20axiom-3730a3)](https://hediwg13.github.io/krlaw-verify/)
-[![Differential Oracle](https://img.shields.io/badge/Lean%20%E2%89%A1%20JS%20Oracle-30%2F30%20PASS-0f766e)](https://hediwg13.github.io/krlaw-verify/)
+[![AB Normative Systems](https://img.shields.io/badge/A%26B%2080%20Cases-24%2F24%20Famous%20Decisions%20Proved-15803d)](https://hediwg13.github.io/krlaw-verify/)
+[![AGM Certified](https://img.shields.io/badge/AGM%20Certified-30%20Kernels%20%7C%2045%20Remainders-3730a3)](https://hediwg13.github.io/krlaw-verify/)
+[![Zero Cheats](https://img.shields.io/badge/Cheats-0%20sorry%20%7C%200%20axiom-0f766e)](https://hediwg13.github.io/krlaw-verify/)
+[![Oracle](https://img.shields.io/badge/Lean%20%E2%89%A1%20JS%20Oracle-36%2F36%20PASS-0f766e)](https://hediwg13.github.io/krlaw-verify/)
 
 > 🌐 **인터랙티브 웹 리포트**: **[https://hediwg13.github.io/krlaw-verify/](https://hediwg13.github.io/krlaw-verify/)**
 
-"이 헌법 원칙과 판례 결론은 **정확히 어떤 전제(`[명문]` · `[판례]` · `[학설]` · `[모델 가정]`)에 기대고 있으며, 그 전제를 빼면 무엇이 무너지는가**"를 **Lean 4 (`0 sorry · 0 axiom`)**로 감사하는 형식 분석 도구입니다.
+알추론 & 불리긴(A&B) 규범체계 이론에 따라 대한민국 헌법 3대 핵심 영역의 **6개 집합(`R` 규정 · `P` 속성 · `C = 2^P` 사안 · `A` 행위 · `S` 해법 · `N` 규범)**을 명시적으로 정의하고, **전체 80개 사안 우주의 완전성(흠결 0)·일관성(모순 0)**과 **24건의 유명 헌법재판소 결정** 도출을 **Lean 4 (`0 sorry · 0 axiom`)**로 증명한 프로젝트입니다.
 
-## 두 축의 핵심 모듈 (`핵심 51정리 / 총 67정리`)
+## 1. A&B 6-집합 규범 형식화 & 24건 유명 판례 증명 ([`ABSystem.lean`](lean/ConstRevMath/ABSystem.lean) · [`Domains.lean`](lean/ConstRevMath/Domains.lean) · [`Censorship.lean`](lean/ConstRevMath/Censorship.lean))
 
-### 1. AGM 기반 헌법 조항 역수학 ([`AGM.lean`](lean/ConstRevMath/AGM.lean) · [`Constitution.lean`](lean/ConstRevMath/Constitution.lean) · [`Certificates.lean`](lean/ConstRevMath/Certificates.lean))
-- **일반 정리 1회 증명 (`AGM.lean`)**: 임의의 유한 조항 공간과 단조 도출 관계에 대해 **① 커널(최소 뼈대) · ② 나머지 집합(극대 반례) · ③ 모든 커널의 교집합(형식적 필요 조건) · ④ 최소 적중 집합 = 나머지 여집합(쌍대성)** 및 검사기 정당성을 한 번에 증명.
-- **38개 항 단위 고정 & 4대 판례 목표 (`T1~T4`)**: 예외를 사안 분할로 흡수해 단조성을 확보하고, **30개 커널 · 45개 나머지(=최소 적중 집합) · 22개 이중보장 절단**을 `decide` 인증서로 검증 (`제29조① ∈ Core(T2)` vs `제29조② ∉ 모든 T2 커널` 항 단위 분리 증명 포함).
+| 영역 | `R` (규정) | `P` (속성) | `C = 2^P` (사안) | `N` (규범) | 증명된 유명 헌재 판례 (전원 `evalNorms N facts = some holding`) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **D1 · 제21조② 사전검열 금지** | 3조문 | 5속성 | **32사안** (흠결0·모순0) | 2규범 | **12건**: `93헌가13`(영화검열), `94헌가6`, `99헌가8`, `2000헌바36`(방영금지가처분), `99헌바117`(게임업등록), `2005헌마506`, `2004헌가18`, `2005헌마1139`, `2006헌바75`(2010 구판례), `2015헌바75`(의료광고), `2016헌가8`(2018 판례변경), `2017헌가35`(의료기기) |
+| **D2 · 제12·13조① 명확성 원칙** | 3조문 | 4속성 | **16사안** (흠결0·모순0) | 3규범 | **5건**: `2008헌바157`(미네르바 위헌), `99헌마480`(불온통신 위헌), `96헌가2`(수사의 보조 합헌), `2012헌바37`(모욕죄 합헌), `2014헌바257`(성범죄자 사진제출 합헌) |
+| **D3 · 제37조② 과잉금지 + 본질** | 2조문 | 5속성 | **32사안** (흠결0·모순0) | 6규범 | **7건**: `2010헌마47`(인터넷실명제 위헌), `2009헌바17`(간통죄 위헌), `2014헌마340`(신상정보 20년 보존 불합치 / 등록 합헌), `2015헌바232`(중퇴학력 합헌), `2011헌바379`(양심적 병역거부 불합치), `2017헌바127`(낙태죄 불합치) |
+| **합계** | **8** | **14** | **80사안** | **11규범** | **24 / 24건 (100% 도출 증명)** |
 
-### 2. 시범 판례 형식화: 제21조제2항 사전검열 금지 12건 ([`Censorship.lean`](lean/ConstRevMath/Censorship.lean))
-- **판례 재현 (`thm_CENSOR_1`)**: 1996–2010 훈련 9건 + 2015–2020 시간순 검증 3건 = **12 / 12건 (100%) 재현** (`93헌가13`, `94헌가6`, `99헌가8`, `2000헌바36`, `99헌바117`, `2005헌마506`, `2004헌가18`, `2005헌마1139`, `2006헌바75`, `2015헌바75`, `2016헌가8`, `2017헌가35`).
-- **전제 제거 표 (`thm_CENSOR_2`)**:
-  - `p1 (표현물 제출의무)` 제거 → `99헌바117` 재현 실패 (실증적 필수)
-  - `p2 (행정권 주체성)` 제거 → `2000헌바36`, `2006헌바75` 재현 실패 (실증적 필수)
-  - `p0, p3, p4` → 현재 12건 데이터셋 내 단독 제거 반례 미관측 (추가 판례 수집 필요 — 정직한 한계 보고)
-- **판례 변경 특정 (`thm_CENSOR_4`)**: `2006헌바75`(2010 합헌) → `2016헌가8`(2018 위헌)은 규칙 불변, 오직 **`p2` 1개 판정 변경**(`해밍 거리 = 1`).
-- **반대의견 갈림길 (`thm_CENSOR_5`)**: `2015헌바75`·`2016헌가8` 재판관 조용호 반대의견은 `p1·p3·p4`에 일치하고 **`[p0, p2]` 2개 판단**에서만 갈림.
+- **전제 제거 감사**: `D1`에서 `p1(제출의무)` 제거 시 `99헌바117` 붕괴, `p2(행정권)` 제거 시 `2000헌바36`·`2006헌바75` 붕괴; `D3`에서 `q2(침해 최소성)` 제거 시 `2014헌마340(보존)` 붕괴.
+- **판례 변경 & 반대의견**: `2006헌바75(2010) → 2016헌가8(2018)`는 규칙 불변·오직 `p2` 1개 판정 변경(`해밍 거리 = 1`); `2015헌바75`·`2016헌가8` 조용호 반대의견은 `[p0, p2]`에서만 분기.
+
+## 2. AGM 38개 항 역수학 ([`AGM.lean`](lean/ConstRevMath/AGM.lean) · [`Constitution.lean`](lean/ConstRevMath/Constitution.lean) · [`Certificates.lean`](lean/ConstRevMath/Certificates.lean))
+- 일반 AGM 대응 ①~④(커널 · 나머지 · 교집합 Core · 최소 적중 집합 = 나머지 여집합 쌍대성)를 1회 증명하고, 대한민국 헌법 38개 항 · 4대 판례 목표(`T1~T4`)의 **30개 커널 · 45개 나머지(=최소 적중 집합)**를 `decide` 인증서로 검증했습니다.
 
 ## 로컬 재현
 
@@ -31,13 +31,6 @@
 git clone https://github.com/hediwg13/krlaw-verify.git
 cd krlaw-verify
 uv sync
-
-# 1) AGM 솔버 + 제21조② 판례 감사 → Lean 4 생성·빌드 → docs/data.json
 uv run constrev build
-
-# 2) Lean 4 30벡터 오라클 직접 실행
-cd lean; lake env lean --run ConstRevMath/Oracle.lean; cd ..
-
-# 3) 치팅 가드 · AGM 쌍대성 · Lean 4 ↔ JS 30벡터 차등 동치 테스트
 uv run pytest -v
 ```

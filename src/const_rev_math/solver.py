@@ -355,17 +355,21 @@ def generate_oracle_lean(out_path: Path) -> None:
 import ConstRevMath.Constitution
 import ConstRevMath.Certificates
 import ConstRevMath.Censorship
+import ConstRevMath.ABSystem
+import ConstRevMath.Domains
 
 /-!
 # ConstRevMath.Oracle
-Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 30 exact
-AGM + Art. 21(2) Prior Censorship evaluation vectors for differential testing against `docs/sim.js`.
+Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 36 exact
+A&B Domain + AGM + Precedent evaluation vectors for differential testing against `docs/sim.js`.
 -/
 
 open ConstRevMath.AGM
 open ConstRevMath.Constitution
 open ConstRevMath.Certificates
 open ConstRevMath.Censorship
+open ConstRevMath.ABSystem
+open ConstRevMath.Domains
 
 def bstr (b : Bool) : String := if b then "true" else "false"
 
@@ -390,6 +394,17 @@ def main : IO Unit := do
   let c_drop_p4_ok := allDecisions.all (fun d => verdictDropping .p4_enforcement d.facts == d.holding)
   let c_overrule_dist := (diffAttrs d_2006heonba75.facts d_2016heonga8.facts).length
   let c_dissent_dist := (diffAttrs d_2015heonba75.facts dissent_ChoYongHo_facts).length
+
+  -- A&B 3-Domain completeness, consistency & 24-decision proof vectors:
+  let d1_ok := isComplete normsD1 allCasesD1 && isConsistent normsD1 allCasesD1 &&
+               allDecisions.all (fun d => evalNorms normsD1 d.facts == some d.holding)
+  let d2_ok := isComplete normsD2 allCasesD2 && isConsistent normsD2 allCasesD2 &&
+               clarityDecisions.all (fun d => evalNorms normsD2 d.facts == some d.holding)
+  let d3_ok := isComplete normsD3 allCasesD3 && isConsistent normsD3 allCasesD3 &&
+               propDecisions.all (fun d => evalNorms normsD3 d.facts == some d.holding)
+  let d3_drop_q2_breaks := !(evalD3DroppingMin d3_2014heonma340_keep.facts == some d3_2014heonma340_keep.holding)
+  let total_cases_universe := allCasesD1.length + allCasesD2.length + allCasesD3.length
+  let total_decisions := allDecisions.length + clarityDecisions.length + propDecisions.length
 
   IO.println ("{" ++
     s!"\\"t1_kernels\\":{T1_kernels.length}," ++
@@ -421,7 +436,13 @@ def main : IO Unit := do
     s!"\\"c_drop_p3_ok\\":{bstr c_drop_p3_ok}," ++
     s!"\\"c_drop_p4_ok\\":{bstr c_drop_p4_ok}," ++
     s!"\\"c_overrule_dist\\":{c_overrule_dist}," ++
-    s!"\\"c_dissent_dist\\":{c_dissent_dist}" ++
+    s!"\\"c_dissent_dist\\":{c_dissent_dist}," ++
+    s!"\\"d1_ok\\":{bstr d1_ok}," ++
+    s!"\\"d2_ok\\":{bstr d2_ok}," ++
+    s!"\\"d3_ok\\":{bstr d3_ok}," ++
+    s!"\\"d3_drop_q2_breaks\\":{bstr d3_drop_q2_breaks}," ++
+    s!"\\"total_cases_universe\\":{total_cases_universe}," ++
+    s!"\\"total_decisions\\":{total_decisions}" ++
     "}")
 """
     out_path.write_text(content, encoding="utf-8")

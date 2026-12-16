@@ -1,18 +1,19 @@
 /**
  * docs/sim.js
- * Exact JavaScript mirror of `AGM.lean`, `Constitution.lean`, and `Censorship.lean`.
- * Differential equivalence (30/30 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
+ * Exact JavaScript mirror of `ABSystem.lean`, `Domains.lean`, `Censorship.lean`, `AGM.lean`, `Constitution.lean`.
+ * Differential equivalence (36/36 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
  * is verified automatically in `tests/test_const_rev_math.py`.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
     module.exports = factory();
   } else {
-    root.ConstAGMSim = factory();
+    root.ConstRevEngine = factory();
   }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
+  // --- AGM Evaluators ---
   function entailsTarget(target, activeSet) {
     return target.cases.every((c) =>
       c.paths_idx.some((path) => path.every((idx) => activeSet.has(idx)))
@@ -56,10 +57,36 @@
     return s;
   }
 
-  // Art. 21(2) Prior Censorship evaluators matching `ConstRevMath/Censorship.lean`
+  // --- A&B Domain Norm Evaluators (D1: Censorship, D2: Clarity, D3: Proportionality) ---
+  function evalDomain(domainId, facts, dropIdx) {
+    const f = facts.map((v, i) => (i === dropIdx ? true : Boolean(v)));
+    if (domainId === "D1") {
+      const hit = f[0] && f[1] && f[2] && f[3] && f[4];
+      return hit
+        ? { sol: "unconstitutional", norm: "N1_CensorshipBan" }
+        : { sol: "notCensorship", norm: "N1_OutsideCensorship" };
+    }
+    if (domainId === "D2") {
+      if (!f[0]) return { sol: "constClear", norm: "N2_NonSanction" };
+      const clear = f[1] && f[2] && f[3];
+      return clear
+        ? { sol: "constClear", norm: "N2_ClearConst" }
+        : { sol: "unconstVague", norm: "N2_VagueUnconst" };
+    }
+    if (domainId === "D3") {
+      const [q0, q1, q2, q3, q4] = f;
+      if (!q4) return { sol: "unconstCore", norm: "N3_CoreViolation" };
+      if (!q0) return { sol: "unconstExcessive", norm: "N3_AimFail" };
+      if (!q1) return { sol: "unconstExcessive", norm: "N3_SuitFail" };
+      if (!q2) return { sol: "unconstExcessive", norm: "N3_MinFail" };
+      if (!q3) return { sol: "unconstExcessive", norm: "N3_BalFail" };
+      return { sol: "constProp", norm: "N3_ProportionalPass" };
+    }
+    throw new Error("Unknown domain: " + domainId);
+  }
+
   function censorVerdict(facts, dropIdx) {
-    const ok = facts.every((v, i) => (i === dropIdx ? true : Boolean(v)));
-    return ok ? "unconstitutional" : "notCensorship";
+    return evalDomain("D1", facts, dropIdx).sol;
   }
 
   function censorDiffIdxs(a, b) {
@@ -70,22 +97,26 @@
     return diffs;
   }
 
-  /** Exact 30-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
+  /** Exact 36-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
   function runOracleVectors(data) {
     const N = data.meta.provision_count;
     const byId = {};
     for (const p of data.provisions) byId[p.id] = p.idx;
     const tById = {};
     for (const t of data.targets) tById[t.id] = t;
+    const domById = {};
+    for (const d of data.ab_domains) domById[d.id] = d;
 
-    const T1 = tById.T1;
-    const T2 = tById.T2;
-    const T3 = tById.T3;
-    const T4 = tById.T4;
-
+    const T1 = tById.T1, T2 = tById.T2, T3 = tById.T3, T4 = tById.T4;
     const cDecs = data.censorship.decisions;
     const dByNo = {};
     for (const d of cDecs) dByNo[d.caseNo] = d;
+
+    const d1Ok = domById.D1.decisions.every((d) => evalDomain("D1", d.facts, -1).sol === d.holding);
+    const d2Ok = domById.D2.decisions.every((d) => evalDomain("D2", d.facts, -1).sol === d.holding);
+    const d3Ok = domById.D3.decisions.every((d) => evalDomain("D3", d.facts, -1).sol === d.holding);
+    const d3Keep = domById.D3.decisions.find((d) => d.caseNo === "2014헌마340(보존)");
+    const d3DropQ2Breaks = evalDomain("D3", d3Keep.facts, 2).sol !== d3Keep.holding;
 
     return {
       t1_kernels: T1.kernel_count,
@@ -118,6 +149,12 @@
       c_drop_p4_ok: cDecs.every((d) => censorVerdict(d.facts, 4) === d.holding),
       c_overrule_dist: censorDiffIdxs(dByNo["2006헌바75"].facts, dByNo["2016헌가8"].facts).length,
       c_dissent_dist: censorDiffIdxs(dByNo["2015헌바75"].facts, data.censorship.dissent_analysis.dissent_facts).length,
+      d1_ok: d1Ok,
+      d2_ok: d2Ok,
+      d3_ok: d3Ok,
+      d3_drop_q2_breaks: d3DropQ2Breaks,
+      total_cases_universe: domById.D1.case_universe_size + domById.D2.case_universe_size + domById.D3.case_universe_size,
+      total_decisions: domById.D1.decisions.length + domById.D2.decisions.length + domById.D3.decisions.length,
     };
   }
 
@@ -127,6 +164,7 @@
     isKernel,
     isRemainder,
     makeFullMinus,
+    evalDomain,
     censorVerdict,
     censorDiffIdxs,
     runOracleVectors,
