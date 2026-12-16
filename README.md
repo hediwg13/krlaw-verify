@@ -1,10 +1,10 @@
-# CONST-REV-MATH — 도메인 분할 없는 전역 헌법 공간 (`대상 X × 사안 C → 결과 Y`) · 판례 기반 Lean 4 논리 기호 검증
+# CONST-REV-MATH — 대한민국 전체 법률 (1,722법 · 82,099조) 규범 대응 지도 & 7대 기본법 49대 핵심 판례 형식 증명 (Lean 4)
 
-- **라이브 대시보드**: https://hediwg13.github.io/krlaw-verify/ (`#const` 헌법 탭 · `#civil` 민법 탭)
-- **검증 엔진**: **Lean 4.36.0** · **7개 통합 모듈 (`CaseProofs.lean` · `CivilCaseProofs.lean` 포함) · 핵심 92정리 (총 109정리)** · `0 sorry` · `0 axiom` · **차등 오라클 42/42 일치**
-- **2-섹터 미니멀 대시보드 (헌법 & 민법 탭)**:
-  1. **Sector 1 — 집합(`X`, `Y`) & 전수 규범 대응 SVG 지도**: 대한민국헌법 전문 **130조(314항·호 100%)** 및 대한민국 민법 5편 현행 **1,116조(1,915항·호 100%)** 전수 `X × 조건 ⇀ Y` 리본 그래프 + 조항 타일 검사기
-  2. **Sector 2 — 1차 논리 자연연역(Fitch) 핵심 판례 형식 증명**: 헌법 **12대 핵심 헌재 판례** (`CaseProofs.lean`) & 민법 **12대 핵심 대법원 판례** (`CivilCaseProofs.lean`) — `by decide` 없이 `Modus Ponens` / `Modus Tollens` 순수 `Prop` 증명
+- **라이브 대시보드**: https://hediwg13.github.io/krlaw-verify/ (`#all` 전체 법률 · `#const` 헌법 · `#civil` 민법 · `#criminal` 형법 · `#commercial` 상법 · `#civilproc` 민사소송법 · `#crimproc` 형사소송법 · `#admin` 행정법)
+- **검증 엔진**: **Lean 4.36.0** · **8개 통합 모듈 (`CaseProofs.lean` · `CivilCaseProofs.lean` · `SixCodesCaseProofs.lean` 포함) · 핵심 117정리 (총 134정리)** · `0 sorry` · `0 axiom` · **차등 오라클 42/42 일치**
+- **2-섹터 미니멀 대시보드 (전체 법률 + 7대 기본법 8탭)**:
+  1. **Sector 1 — 집합(`X`, `Y`) & 전수 규범 대응 SVG 지도**: 대한민국 전체 현행 **1,722개 법률 (82,099조 · 403,422항·호 100%)** 및 7대 기본법(**4,077조 · 9,015항·호**) 전수 `X × 조건 ⇀ Y` 리본 그래프 + 조문 타일·원문 검사기
+  2. **Sector 2 — 1차 논리 자연연역(Fitch) 핵심 판례 형식 증명**: 헌법(12) · 민법(12) · 형법(6) · 상법(5) · 민사소송법(4) · 형사소송법(5) · 행정법(5) = **총 49대 핵심 판례**를 `by decide` 없이 `Modus Ponens` / `Modus Tollens` 순수 `Prop` 자연연역으로 증명
 
 ---
 

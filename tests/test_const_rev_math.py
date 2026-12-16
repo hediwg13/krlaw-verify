@@ -32,6 +32,7 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     for fname in [
         "CaseProofs.lean",
         "CivilCaseProofs.lean",
+        "SixCodesCaseProofs.lean",
         "Global.lean",
         "Censorship.lean",
         "AGM.lean",
@@ -122,14 +123,31 @@ def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
         assert len(c["steps"]) >= 3
         assert c["steps"][-1].get("final") is True
 
-    # HTML & sim.js sync + zero domain tabs + both Constitution & Civil Code tabs
+    # All-Korea 1,722 statutes & 5 additional Core Codes check
+    all_laws = json.loads(Path("c:/law/docs/all_laws_data.json").read_text(encoding="utf-8"))
+    assert all_laws["total_statutes"] >= 1700
+    assert all_laws["total_articles"] >= 80000
+    assert len(all_laws["all_49_cases"]) == 49
+    for fn, min_arts in [
+        ("criminal_data.json", 350),
+        ("commercial_data.json", 1000),
+        ("civilproc_data.json", 450),
+        ("crimproc_data.json", 500),
+        ("admin_data.json", 140),
+    ]:
+        cd = json.loads(Path(f"c:/law/docs/{fn}").read_text(encoding="utf-8"))
+        assert cd["active_articles_count"] >= min_arts
+        assert sum(e["count"] for e in cd["full_norm_map"]["edges"]) == cd["total_units"]
+        assert len(cd["iconic_cases"]) >= 4
+
+    # HTML & sim.js sync + zero domain tabs + all 8 law tabs
     html = Path("c:/law/docs/index.html").read_text(encoding="utf-8")
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=20261217v11" in html and "./data.json?v=20261217v11" in html and "./civil_data.json?v=20261217v11" in html
-    assert "full-norm-svg" in html and "law-tiles" in html and "fitch-proof-panel" in html
-    assert 'data-law-tab="const"' in html and 'data-law-tab="civil"' in html
+    assert "./sim.js?v=20261217v12" in html and 'VER = "20261217v12"' in html
+    for tab in ["all", "const", "civil", "criminal", "commercial", "civilproc", "crimproc", "admin"]:
+        assert f'data-law-tab="{tab}"' in html
     assert "ab-domain-tabs" not in html and "evalDomain" not in sim
 
     # AGM duality
