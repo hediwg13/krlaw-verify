@@ -1,7 +1,8 @@
 /**
  * docs/sim.js
- * Exact JavaScript mirror of `Global.lean`, `ABSystem.lean`, `Domains.lean`, `Censorship.lean`, `AGM.lean`, `Constitution.lean`.
- * Differential equivalence (46/46 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
+ * Exact JavaScript mirror of `Global.lean`, `Censorship.lean`, `AGM.lean`, `Constitution.lean`
+ * (ZERO domain silos — unified global evaluator `evalGlobal` & 42-vector differential oracle).
+ * Byte-identical equivalence (42/42 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
  * is verified automatically in `tests/test_const_rev_math.py`.
  */
 (function (root, factory) {
@@ -57,36 +58,10 @@
     return s;
   }
 
-  // --- A&B Domain Norm Evaluators ---
-  function evalDomain(domainId, facts, dropIdx) {
-    const f = facts.map((v, i) => (i === dropIdx ? true : Boolean(v)));
-    if (domainId === "D1") {
-      const hit = f[0] && f[1] && f[2] && f[3] && f[4];
-      return hit
-        ? { sol: "unconstitutional", norm: "N1_CensorshipBan" }
-        : { sol: "notCensorship", norm: "N1_OutsideCensorship" };
-    }
-    if (domainId === "D2") {
-      if (!f[0]) return { sol: "constClear", norm: "N2_NonSanction" };
-      const clear = f[1] && f[2] && f[3];
-      return clear
-        ? { sol: "constClear", norm: "N2_ClearConst" }
-        : { sol: "unconstVague", norm: "N2_VagueUnconst" };
-    }
-    if (domainId === "D3") {
-      const [q0, q1, q2, q3, q4] = f;
-      if (!q4) return { sol: "unconstCore", norm: "N3_CoreViolation" };
-      if (!q0) return { sol: "unconstExcessive", norm: "N3_AimFail" };
-      if (!q1) return { sol: "unconstExcessive", norm: "N3_SuitFail" };
-      if (!q2) return { sol: "unconstExcessive", norm: "N3_MinFail" };
-      if (!q3) return { sol: "unconstExcessive", norm: "N3_BalFail" };
-      return { sol: "constProp", norm: "N3_ProportionalPass" };
-    }
-    throw new Error("Unknown domain: " + domainId);
-  }
-
+  // --- Art. 21(2) Prior Censorship Premise-Drop Helper (`Censorship.lean`) ---
   function censorVerdict(facts, dropIdx) {
-    return evalDomain("D1", facts, dropIdx).sol;
+    const ok = facts.every((v, i) => (i === dropIdx ? true : Boolean(v)));
+    return ok ? "unconstitutional" : "notCensorship";
   }
 
   function censorDiffIdxs(a, b) {
@@ -97,7 +72,7 @@
     return diffs;
   }
 
-  // --- Unified Global Space Evaluators (`Global.lean`) ---
+  // --- Unified Global Space Evaluators (`Global.lean` — ZERO domain silos) ---
   const CHAIN_RULES = [
     { prems: ["assemblyMajority"], concl: "validStatute" },
     { prems: ["validStatute"], concl: "byStatute" },
@@ -121,28 +96,98 @@
 
   function evalGlobalProvision(provId, envSet) {
     const has = (a) => envSet.has(a);
-    const censor5 = has("protectedExpr") && has("submitDuty") && has("adminPreReview") && has("banUnapproved") && has("enforcement");
-    const prop6 = has("byStatute") && has("coreIntact") && has("legitAim") && has("suitableMeans") && has("leastRestrictive") && has("balance");
-    const clear3 = has("citizenForeseeable") && has("judicialSupplementable") && has("noArbitraryEnforcement");
+    const censor5 =
+      has("protectedExpr") &&
+      has("submitDuty") &&
+      has("adminPreReview") &&
+      has("banUnapproved") &&
+      has("enforcement");
+    const prop6 =
+      has("byStatute") &&
+      has("coreIntact") &&
+      has("legitAim") &&
+      has("suitableMeans") &&
+      has("leastRestrictive") &&
+      has("balance");
+    const clear3 =
+      has("citizenForeseeable") &&
+      has("judicialSupplementable") &&
+      has("noArbitraryEnforcement");
 
     switch (provId) {
-      case "Art29_1_literal": return has("officialTortDamage");
-      case "Art29_1_part":    return has("officialTortDamage") && !has("isMilitary");
-      case "Art29_2":         return has("officialTortDamage") && has("isMilitary");
-      case "Art21_2_ban":     return censor5;
-      case "Art21_2_out":     return !censor5;
-      case "Art37_2_forbid":  return !prop6;
-      case "Art12_13_vague":  return has("byStatute") && !clear3;
-      case "Art12_13_clear":  return has("byStatute") && clear3;
+      case "Art29_1_literal":   return has("officialTortDamage");
+      case "Art29_1_part":      return has("officialTortDamage") && !has("isMilitary");
+      case "Art29_2":           return has("officialTortDamage") && has("isMilitary");
+      case "Art21_2_ban":       return censor5;
+      case "Art21_2_out":       return !censor5;
+      case "Art37_2_forbid":    return !prop6;
+      case "Art12_13_vague":    return has("byStatute") && !clear3;
+      case "Art12_13_clear":    return has("byStatute") && clear3;
       case "Art12_3_main":      return !has("withWarrant");
       case "Art12_3_main_part": return !has("withWarrant") && !has("inFlagrante");
       case "Art12_3_proviso":   return !has("withWarrant") && has("inFlagrante");
-      case "Art49_proc":      return has("assemblyMajority");
-      case "Art75_deleg":     return has("byStatute") && has("specificDelegation");
-      case "Art111_3_proc":   return has("chiefJusticeAppointed");
-      case "Art130_proc":     return has("assemblyTwoThirds") && has("referendumPass");
+      case "Art49_proc":        return has("assemblyMajority");
+      case "Art75_deleg":       return has("byStatute") && has("specificDelegation");
+      case "Art111_3_proc":     return has("chiefJusticeAppointed");
+      case "Art130_proc":       return has("assemblyTwoThirds") && has("referendumPass");
       default: return false;
     }
+  }
+
+  function getPartitionedProvisions(rawProvs) {
+    const art29Part = {
+      id: "Art29_1_part",
+      src: "헌법 제29조① (일반 국민 사안 분할)",
+      objs: ["(citizen, claimComp)"],
+      atoms: ["officialTortDamage", "isMilitary"],
+      formula: "officialTortDamage ∧ ¬isMilitary",
+      result: "permitted",
+    };
+    const art123Part = {
+      id: "Art12_3_main_part",
+      src: "헌법 제12조③ 본문 (비현행범 사안 분할)",
+      objs: ["(government, arrest)"],
+      atoms: ["withWarrant", "inFlagrante"],
+      formula: "¬withWarrant ∧ ¬inFlagrante",
+      result: "forbidden",
+    };
+    return rawProvs.map((p) =>
+      p.id === "Art29_1_literal" ? art29Part : p.id === "Art12_3_main" ? art123Part : p
+    );
+  }
+
+  /** Exact mirror of `Global.globalEval` over `globalProvisionsPartitioned`. */
+  function evalGlobalDetailed(rawProvs, obj, envSet) {
+    const partProvs = getPartitionedProvisions(rawProvs);
+    const applicable = partProvs.filter((r) => r.objs.includes(obj));
+    const trace = applicable.map((r) => ({
+      prov: r,
+      matched: evalGlobalProvision(r.id, envSet),
+    }));
+    const hits = trace.filter((t) => t.matched).map((t) => t.prov);
+    let result = null;
+    let fired = null;
+    const forb = hits.find((r) => r.result === "forbidden");
+    if (forb) {
+      result = "forbidden";
+      fired = forb;
+    } else if (hits.length > 0) {
+      result = hits[0].result;
+      fired = hits[0];
+    } else if (obj === "(government, restrictRight)") {
+      result = "permitted";
+      fired = {
+        id: "Art37_2_forbid (미작동 · 잔여 허용)",
+        src: "헌법 제37조② 필요조건 충족",
+        formula: "byStatute ∧ coreIntact ∧ legitAim ∧ suitableMeans ∧ leastRestrictive ∧ balance",
+        result: "permitted",
+      };
+    }
+    return { result, fired, trace };
+  }
+
+  function evalGlobal(rawProvs, obj, envSet) {
+    return evalGlobalDetailed(rawProvs, obj, envSet).result;
   }
 
   function incompatibleResult(r1, r2) {
@@ -169,37 +214,45 @@
     return false;
   }
 
-  /** Exact 46-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
+  /** Exact 42-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
   function runOracleVectors(data) {
     const N = data.meta.provision_count;
     const byId = {};
     for (const p of data.provisions) byId[p.id] = p.idx;
     const tById = {};
     for (const t of data.targets) tById[t.id] = t;
-    const domById = {};
-    for (const d of data.ab_domains) domById[d.id] = d;
+    const rawProvs = data.global_space.provisions;
     const gpById = {};
-    for (const gp of data.global_space.provisions) gpById[gp.id] = gp;
+    for (const gp of rawProvs) gpById[gp.id] = gp;
 
     const T1 = tById.T1, T2 = tById.T2, T3 = tById.T3, T4 = tById.T4;
     const cDecs = data.censorship.decisions;
     const dByNo = {};
     for (const d of cDecs) dByNo[d.caseNo] = d;
 
-    const d1Ok = domById.D1.decisions.every((d) => evalDomain("D1", d.facts, -1).sol === d.holding);
-    const d2Ok = domById.D2.decisions.every((d) => evalDomain("D2", d.facts, -1).sol === d.holding);
-    const d3Ok = domById.D3.decisions.every((d) => evalDomain("D3", d.facts, -1).sol === d.holding);
-    const d3Keep = domById.D3.decisions.find((d) => d.caseNo === "2014헌마340(보존)");
-    const d3DropQ2Breaks = evalDomain("D3", d3Keep.facts, 2).sol !== d3Keep.holding;
+    const partProvs = getPartitionedProvisions(rawProvs);
+    const art29Part = partProvs.find((p) => p.id === "Art29_1_part");
+    const art123Part = partProvs.find((p) => p.id === "Art12_3_main_part");
+    const gZeroUnresolved = partProvs.every((r1) =>
+      partProvs.every((r2) => !checkProjectedConflict(r1, r2))
+    );
 
-    const art29Part = { id: "Art29_1_part", objs: ["(citizen, claimComp)"], atoms: ["officialTortDamage", "isMilitary"], result: "permitted" };
-    const art123Part = { id: "Art12_3_main_part", objs: ["(government, arrest)"], atoms: ["withWarrant", "inFlagrante"], result: "forbidden" };
-    const partitionedList = data.global_space.provisions.map((p) =>
-      p.id === "Art29_1_literal" ? art29Part : p.id === "Art12_3_main" ? art123Part : p
+    const gDecs = data.global_space.decisions_24;
+    const gAll24Ok = gDecs.every(
+      (d) => evalGlobal(rawProvs, d.obj, new Set(d.true_atoms)) === d.expected
     );
-    const gZeroUnresolved = partitionedList.every((r1) =>
-      partitionedList.every((r2) => !checkProjectedConflict(r1, r2))
+    const g24Consistent = gDecs.every((d1) =>
+      gDecs.every((d2) => {
+        const sameKey =
+          d1.obj === d2.obj &&
+          JSON.stringify(d1.true_atoms) === JSON.stringify(d2.true_atoms);
+        return !sameKey || d1.expected === d2.expected;
+      })
     );
+    const dKeepAtoms = ["byStatute", "coreIntact", "legitAim", "suitableMeans", "balance"];
+    const gDropMinBreaks =
+      evalGlobal(rawProvs, "(government, restrictRight)", new Set(dKeepAtoms)) === "forbidden" &&
+      evalGlobal(rawProvs, "(government, restrictRight)", new Set([...dKeepAtoms, "leastRestrictive"])) === "permitted";
 
     return {
       t1_kernels: T1.kernel_count,
@@ -232,12 +285,6 @@
       c_drop_p4_ok: cDecs.every((d) => censorVerdict(d.facts, 4) === d.holding),
       c_overrule_dist: censorDiffIdxs(dByNo["2006헌바75"].facts, dByNo["2016헌가8"].facts).length,
       c_dissent_dist: censorDiffIdxs(dByNo["2015헌바75"].facts, data.censorship.dissent_analysis.dissent_facts).length,
-      d1_ok: d1Ok,
-      d2_ok: d2Ok,
-      d3_ok: d3Ok,
-      d3_drop_q2_breaks: d3DropQ2Breaks,
-      total_cases_universe: domById.D1.case_universe_size + domById.D2.case_universe_size + domById.D3.case_universe_size,
-      total_decisions: domById.D1.decisions.length + domById.D2.decisions.length + domById.D3.decisions.length,
       g_pe_29: checkProjectedConflict(gpById.Art29_1_literal, gpById.Art29_2),
       g_pe_29_part: checkProjectedConflict(art29Part, gpById.Art29_2),
       g_pe_12_3: checkProjectedConflict(gpById.Art12_3_main, gpById.Art12_3_proviso),
@@ -247,7 +294,9 @@
       g_zero_unresolved: gZeroUnresolved,
       g_chain_statute: lfpChain(["assemblyMajority"]).has("byStatute"),
       g_chain_cj: lfpChain(["assemblyConsent"]).has("chiefJusticeAppointed"),
-      g_all_24_ok: d1Ok && d2Ok && d3Ok,
+      g_all_24_ok: gAll24Ok,
+      g_24_consistent: g24Consistent,
+      g_drop_min_breaks: gDropMinBreaks,
     };
   }
 
@@ -257,11 +306,13 @@
     isKernel,
     isRemainder,
     makeFullMinus,
-    evalDomain,
     censorVerdict,
     censorDiffIdxs,
     lfpChain,
     evalGlobalProvision,
+    getPartitionedProvisions,
+    evalGlobalDetailed,
+    evalGlobal,
     checkProjectedConflict,
     runOracleVectors,
   };

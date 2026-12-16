@@ -585,4 +585,25 @@ theorem thm_global_proves_all_24_decisions :
     global24Decisions.all (fun d => globalEval d.obj (envOf d.trueAtoms) == some d.expected) = true := by
   decide
 
+/-- Global Inter-Precedent Consistency Theorem:
+    No two decisions among all 24 landmark cases share identical `(obj, trueAtoms)` while reaching opposite results. -/
+theorem thm_global_24_pairwise_consistency :
+    global24Decisions.all (fun d1 =>
+      global24Decisions.all (fun d2 =>
+        !(d1.obj == d2.obj && d1.trueAtoms == d2.trueAtoms) || (d1.expected == d2.expected))) = true := by
+  decide
+
+/-- Valuation with one condition atom forced to `true` (premise-drop experiment in the global space). -/
+def envDropping (a : Atom) (env : Atom → Bool) : Atom → Bool :=
+  fun x => if x == a then true else env x
+
+/-- Global Premise-Drop Witness on Art. 37(2) Proportionality (`2014헌마340(보존)`):
+    In `2014헌마340(보존)`, all other 5 conditions hold and ONLY `leastRestrictive` fails;
+    dropping `leastRestrictive` flips `globalEval` from `forbidden` (헌법불합치) to `permitted` (합헌)! -/
+theorem thm_global_drop_leastRestrictive_breaks_2014heonma340 :
+    let d_keep : List Atom := [.byStatute, .coreIntact, .legitAim, .suitableMeans, .balance]
+    globalEval oGovRestrict (envOf d_keep) = some .forbidden ∧
+    globalEval oGovRestrict (envDropping .leastRestrictive (envOf d_keep)) = some .permitted := by
+  decide
+
 end ConstRevMath.Global

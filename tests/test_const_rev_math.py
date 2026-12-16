@@ -22,12 +22,15 @@ def test_cheat_guard_catches_sorry_and_axiom(tmp_path: Path) -> None:
     assert check_no_cheats(good) == []
 
 
-def test_all_lean_files_zero_cheats_and_peer_review_invariants() -> None:
+def test_domain_free_lean_suite_and_symbolic_invariants() -> None:
     pkg_dir = Path("c:/law/lean/ConstRevMath")
+    # Domain-silo files must be completely absent
+    assert not (pkg_dir / "Domains.lean").exists()
+    assert not (pkg_dir / "ABSystem.lean").exists()
+    assert not Path("c:/law/src/const_rev_math/domains_data.py").exists()
+
     for fname in [
         "Global.lean",
-        "ABSystem.lean",
-        "Domains.lean",
         "Censorship.lean",
         "AGM.lean",
         "Constitution.lean",
@@ -38,11 +41,12 @@ def test_all_lean_files_zero_cheats_and_peer_review_invariants() -> None:
         assert f.exists(), f"Missing {f}"
         assert not check_no_cheats(f), f"Forbidden cheat token in {f}"
 
-    # 1. Art. 37(2) direction fix: Art37_2_permit must be completely absent
     global_lean_txt = (pkg_dir / "Global.lean").read_text(encoding="utf-8")
     assert "Art37_2_permit" not in global_lean_txt
 
     data = json.loads(Path("c:/law/docs/data.json").read_text(encoding="utf-8"))
+    assert "ab_domains" not in data, "Domain silos must be completely removed from docs/data.json"
+
     meta = data["meta"]
     assert meta["sorry_count"] == 0
     assert meta["axiom_count"] == 0
@@ -53,36 +57,43 @@ def test_all_lean_files_zero_cheats_and_peer_review_invariants() -> None:
     assert meta["global_provisions_count"] == 13
     assert meta["global_pe_pairs_count"] == 2
     assert meta["global_unresolved_conflicts_count"] == 0
-    assert meta["ab_total_cases"] == 80
-    assert meta["ab_total_decisions"] == 24
+    assert meta["global_decisions_count"] == 24
+    assert meta["symbolic_theorems_count"] == 9
     assert meta["provision_count"] == 38
     assert meta["total_kernels"] == 30
     assert meta["total_remainders"] == 45
-    assert meta["oracle_vectors"] == 46
+    assert meta["oracle_vectors"] == 42
 
-    # 2. Art. 29(1) literal must carry `officialTortDamage`, and `Art37_2_permit` absent
+    # Symbolic catalog & 24 unified decisions check
+    assert len(data["global_space"]["decisions_24"]) == 24
+    assert len(data["global_space"]["symbolic_theorems"]) == 9
+    for d in data["global_space"]["decisions_24"]:
+        assert "σ ⊨" in d["sigma_formula"]
+        assert "Global ⊢" in d["conclusion_formula"]
+
+    # Art. 29(1) tort condition & Art37_2_permit absent
     provs_by_id = {p["id"]: p for p in data["global_space"]["provisions"]}
     assert "Art37_2_permit" not in provs_by_id
     assert "officialTortDamage" in provs_by_id["Art29_1_literal"]["atoms"]
     assert "officialTortDamage" in provs_by_id["Art29_2"]["atoms"]
 
-    # 3. 130-article unique unit IDs, zero markdown escapes, zero leaked headings, consistent rubric
+    # 130-article 314 unique IDs, zero escapes, zero leaked headings, consistent rubric
     c130 = data["global_space"]["constitution_130"]
     units = c130["paragraphs"]
     ids = [u["id"] for u in units]
     assert len(units) == 314
     assert len(ids) == len(set(ids)), "Duplicate unit IDs detected"
     assert sum(c130["kind_counts"].values()) == len(units)
-    assert not any(r"\." in u["text"] for u in units), "Markdown escaped dots remain"
-    assert not any(u["text"].startswith("#") for u in units), "Leaked markdown heading in unit text"
+    assert not any(r"\." in u["text"] for u in units)
+    assert not any(u["text"].startswith("#") for u in units)
 
     by_uid = {u["id"]: u for u in units}
     for uid in ["제89조제1호", "제89조제17호", "제111조①제1호", "제111조①제5호", "제54조③제1호"]:
-        assert uid in by_uid, f"Missing item-level unique ID: {uid}"
+        assert uid in by_uid
     for uid in ["제41조①", "제66조④", "제67조①", "제101조①", "제101조②", "제111조②", "제114조①", "제114조②", "제118조①"]:
-        assert by_uid[uid]["kind"] == "constitutive", f"{uid} expected constitutive, got {by_uid[uid]['kind']}"
+        assert by_uid[uid]["kind"] == "constitutive"
 
-    # 4. Precedent data corrections (2000헌가9, 2004헌가18 2008-10-30 비디오물, 2006헌바75 p0=False)
+    # Precedent corrections
     c_by_no = {d["caseNo"]: d for d in data["censorship"]["decisions"]}
     assert "99헌가8" not in c_by_no
     assert "2000헌가9" in c_by_no
@@ -90,14 +101,15 @@ def test_all_lean_files_zero_cheats_and_peer_review_invariants() -> None:
     assert "비디오물" in c_by_no["2004헌가18"]["subject"]
     assert c_by_no["2006헌바75"]["facts"][0] is False
 
-    # 5. HTML & sim.js share the exact engine global + versioned URLs
+    # HTML & sim.js sync + zero domain tabs
     html = Path("c:/law/docs/index.html").read_text(encoding="utf-8")
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
-    assert "./sim.js?v=20261217v7" in html and "./data.json?v=20261217v7" in html
+    assert "./sim.js?v=20261217v8" in html and "./data.json?v=20261217v8" in html
+    assert "ab-domain-tabs" not in html and "evalDomain" not in sim
 
-    # 6. AGM duality
+    # AGM duality
     full_set = set(range(meta["provision_count"]))
     for t in data["targets"]:
         kernels = [set(k) for k in t["kernels_idx"]]
@@ -111,7 +123,7 @@ def test_all_lean_files_zero_cheats_and_peer_review_invariants() -> None:
 
 
 def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
-    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 46/46 byte-identical values."""
+    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 42/42 byte-identical values."""
     env = os.environ.copy()
     elan_bin = str(Path.home() / ".elan" / "bin")
     env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
@@ -141,5 +153,5 @@ def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
     )
     js_out = json.loads(js_proc.stdout.strip())
 
-    assert len(lean_out) == 46
+    assert len(lean_out) == 42
     assert js_out == lean_out, f"Mismatch:\nLean: {lean_out}\nJS:   {js_out}"

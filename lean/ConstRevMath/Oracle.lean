@@ -2,22 +2,19 @@ import ConstRevMath.AGM
 import ConstRevMath.Constitution
 import ConstRevMath.Certificates
 import ConstRevMath.Censorship
-import ConstRevMath.ABSystem
-import ConstRevMath.Domains
 import ConstRevMath.Global
 
 /-!
 # ConstRevMath.Oracle
-Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 46 exact
-Unified Global Space + A&B + AGM evaluation vectors for differential testing against `docs/sim.js`.
+Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 42 exact
+Unified Global Space + Censorship + AGM evaluation vectors (ZERO domain silos!) for differential
+testing against `docs/sim.js`.
 -/
 
 open ConstRevMath.AGM
 open ConstRevMath.Constitution
 open ConstRevMath.Certificates
 open ConstRevMath.Censorship
-open ConstRevMath.ABSystem
-open ConstRevMath.Domains
 open ConstRevMath.Global
 
 def bstr (b : Bool) : String := if b then "true" else "false"
@@ -44,18 +41,7 @@ def main : IO Unit := do
   let c_overrule_dist := (diffAttrs d_2006heonba75.facts d_2016heonga8.facts).length
   let c_dissent_dist := (diffAttrs d_2015heonba75.facts dissent_ChoYongHo_facts).length
 
-  -- A&B 3-Domain completeness, consistency & 24-decision proof vectors:
-  let d1_ok := isComplete normsD1 allCasesD1 && isConsistent normsD1 allCasesD1 &&
-               allDecisions.all (fun d => evalNorms normsD1 d.facts == some d.holding)
-  let d2_ok := isComplete normsD2 allCasesD2 && isConsistent normsD2 allCasesD2 &&
-               clarityDecisions.all (fun d => evalNorms normsD2 d.facts == some d.holding)
-  let d3_ok := isComplete normsD3 allCasesD3 && isConsistent normsD3 allCasesD3 &&
-               propDecisions.all (fun d => evalNorms normsD3 d.facts == some d.holding)
-  let d3_drop_q2_breaks := !(evalD3DroppingMin d3_2014heonma340_keep.facts == some d3_2014heonma340_keep.holding)
-  let total_cases_universe := allCasesD1.length + allCasesD2.length + allCasesD3.length
-  let total_decisions := allDecisions.length + clarityDecisions.length + propDecisions.length
-
-  -- Unified Global Space vectors (2 Principle-Exception pairs + 0 unresolved conflicts + lfp + 24 global cases):
+  -- Unified Global Space vectors (NO domain silos: 2 P-E pairs + 0 unresolved + lfp + 24 cases + consistency + premise-drop):
   let g_pe_29 := checkConflict prov_Art29_1_literal prov_Art29_2
   let g_pe_29_part := checkConflict prov_Art29_1_partitioned prov_Art29_2
   let g_pe_12_3 := checkConflict prov_Art12_3_main prov_Art12_3_proviso
@@ -67,6 +53,13 @@ def main : IO Unit := do
   let g_chain_statute := (lfp 4 constChainRules (fun a => a == .assemblyMajority)) .byStatute
   let g_chain_cj := (lfp 4 constChainRules (fun a => a == .assemblyConsent)) .chiefJusticeAppointed
   let g_all_24_ok := global24Decisions.all (fun d => globalEval d.obj (envOf d.trueAtoms) == some d.expected)
+  let g_24_consistent := global24Decisions.all (fun d1 =>
+    global24Decisions.all (fun d2 =>
+      !(d1.obj == d2.obj && d1.trueAtoms == d2.trueAtoms) || (d1.expected == d2.expected)))
+  let d_keep_atoms : List Atom := [.byStatute, .coreIntact, .legitAim, .suitableMeans, .balance]
+  let g_drop_min_breaks :=
+    (globalEval oGovRestrict (envOf d_keep_atoms) == some .forbidden) &&
+    (globalEval oGovRestrict (envDropping .leastRestrictive (envOf d_keep_atoms)) == some .permitted)
 
   IO.println ("{" ++
     s!"\"t1_kernels\":{T1_kernels.length}," ++
@@ -99,12 +92,6 @@ def main : IO Unit := do
     s!"\"c_drop_p4_ok\":{bstr c_drop_p4_ok}," ++
     s!"\"c_overrule_dist\":{c_overrule_dist}," ++
     s!"\"c_dissent_dist\":{c_dissent_dist}," ++
-    s!"\"d1_ok\":{bstr d1_ok}," ++
-    s!"\"d2_ok\":{bstr d2_ok}," ++
-    s!"\"d3_ok\":{bstr d3_ok}," ++
-    s!"\"d3_drop_q2_breaks\":{bstr d3_drop_q2_breaks}," ++
-    s!"\"total_cases_universe\":{total_cases_universe}," ++
-    s!"\"total_decisions\":{total_decisions}," ++
     s!"\"g_pe_29\":{bstr g_pe_29}," ++
     s!"\"g_pe_29_part\":{bstr g_pe_29_part}," ++
     s!"\"g_pe_12_3\":{bstr g_pe_12_3}," ++
@@ -114,5 +101,7 @@ def main : IO Unit := do
     s!"\"g_zero_unresolved\":{bstr g_zero_unresolved}," ++
     s!"\"g_chain_statute\":{bstr g_chain_statute}," ++
     s!"\"g_chain_cj\":{bstr g_chain_cj}," ++
-    s!"\"g_all_24_ok\":{bstr g_all_24_ok}" ++
+    s!"\"g_all_24_ok\":{bstr g_all_24_ok}," ++
+    s!"\"g_24_consistent\":{bstr g_24_consistent}," ++
+    s!"\"g_drop_min_breaks\":{bstr g_drop_min_breaks}" ++
     "}")
