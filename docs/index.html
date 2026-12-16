@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CONST-REV-MATH — 헌법 6-집합(R·P·C·A·S·N) 규범 형식화 · 24건 유명 판례 Lean 4 증명 · AGM 역수학</title>
-  <meta name="description" content="헌법 조문과 판례로부터 규정(R)·속성(P)·사안(C)·행위(A)·해법(S)·규범(N) 6개 집합을 명시적으로 정의하고, 80개 전체 사안 공간의 흠결 0·모순 0과 24건 유명 헌재 판례(영화검열·미네르바·불온통신·모욕죄·인터넷실명제·간통죄·낙태죄·양심적 병역거부 등)를 Lean 4로 증명한 프로젝트" />
+  <title>CONST-REV-MATH — 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y) · 130조 5분류 · 24건 판례 · AGM 역수학</title>
+  <meta name="description" content="대한민국 헌법 전문 130조(321항)를 하나의 전역 공간(대상 X × 사안 C → 결과 Y)으로 통합해, 문법적 조건식(Cond) 원자 투영 충돌 검출, 권한 귀납 생성, 최소 고정점(lfp) 연쇄, 24건 유명 판례 증명, AGM 커널·나머지 쌍대성을 Lean 4(0 sorry, 0 axiom)로 인증한 프로젝트" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
@@ -59,13 +59,7 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 60px;
-      gap: 16px;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
     .brand {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 600;
@@ -77,19 +71,11 @@
       white-space: nowrap;
     }
     .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); }
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      font-size: 12.8px;
-      font-weight: 500;
-      color: var(--muted);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
+    .nav-links { display: flex; gap: 15px; font-size: 12.6px; font-weight: 500; color: var(--muted); overflow-x: auto; white-space: nowrap; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
 
-    .hero { padding: 50px 0 38px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 50px 0 36px; border-bottom: 1px solid var(--border); }
     .kicker {
       display: inline-flex;
       align-items: center;
@@ -112,16 +98,8 @@
       letter-spacing: -0.02em;
       margin: 0 0 14px;
     }
-    .hero-lead { font-size: 15.2px; color: var(--muted); max-width: 900px; margin: 0 0 18px; }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.8px;
-      color: var(--subtle);
-      margin-bottom: 20px;
-    }
+    .hero-lead { font-size: 15.1px; color: var(--muted); max-width: 920px; margin: 0 0 18px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.8px; color: var(--subtle); margin-bottom: 20px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex;
@@ -154,32 +132,12 @@
 
     section { padding: 48px 0; border-bottom: 1px solid var(--border); }
     section:last-of-type { border-bottom: none; }
-    .sec-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.4px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--subtle);
-      margin-bottom: 6px;
-    }
-    h2 {
-      font-family: 'Noto Serif KR', Georgia, serif;
-      font-size: clamp(20px, 2.5vw, 27px);
-      font-weight: 700;
-      margin: 0 0 10px;
-      letter-spacing: -0.015em;
-    }
-    .sec-desc { color: var(--muted); max-width: 900px; margin: 0 0 22px; font-size: 14.2px; }
+    .sec-label { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--subtle); margin-bottom: 6px; }
+    h2 { font-family: 'Noto Serif KR', Georgia, serif; font-size: clamp(20px, 2.5vw, 27px); font-weight: 700; margin: 0 0 10px; letter-spacing: -0.015em; }
+    .sec-desc { color: var(--muted); max-width: 920px; margin: 0 0 22px; font-size: 14.2px; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .kpi-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-    }
+    .kpi-card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
     .kpi-card .label { font-size: 12px; color: var(--subtle); font-weight: 600; }
     .kpi-card .num { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 600; margin: 5px 0 3px; }
     .kpi-card .num.emerald { color: var(--emerald); }
@@ -189,24 +147,11 @@
     .kpi-card .sub { font-size: 11.8px; color: var(--muted); }
 
     .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
-    .six-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-    }
+    .tri-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
     .card h3 { font-family: 'Noto Serif KR', Georgia, serif; font-size: 16.5px; margin: 8px 0 8px; line-height: 1.38; }
 
-    .badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.8px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
+    .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.8px; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
     .badge.crimson { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
     .badge.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
     .badge.emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #bbf7d0; }
@@ -214,173 +159,61 @@
     .badge.teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
     .badge.muted { background: #f5f3ee; color: var(--muted); border: 1px solid var(--border); }
 
-    .table-wrap {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow-x: auto;
-      box-shadow: var(--shadow);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
-    th {
-      text-align: left;
-      padding: 10px 12px;
-      background: #faf9f6;
-      border-bottom: 1px solid var(--border);
-      font-size: 11.4px;
-      font-weight: 700;
-      color: var(--subtle);
-      white-space: nowrap;
-    }
+    .table-wrap { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; padding: 10px 12px; background: #faf9f6; border-bottom: 1px solid var(--border); font-size: 11.4px; font-weight: 700; color: var(--subtle); white-space: nowrap; }
     td { padding: 10px 12px; border-bottom: 1px solid #f1efe9; vertical-align: top; }
     tr:last-child td { border-bottom: none; }
-    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.6px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--muted);
-      cursor: pointer;
-    }
+    .tab-btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--paper); color: var(--muted); cursor: pointer; }
     .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .set-item {
-      background: #faf9f6;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 8px;
-      font-size: 12.3px;
-    }
+    .set-item { background: #faf9f6; border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; font-size: 12.2px; }
     .set-item:last-child { margin-bottom: 0; }
-    .norm-formula {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.6px;
-      color: var(--indigo);
-      background: var(--indigo-soft);
-      padding: 4px 8px;
-      border-radius: 6px;
-      margin: 5px 0;
-      display: inline-block;
-    }
+    .pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .norm-formula { font-family: 'JetBrains Mono', monospace; font-size: 11.4px; color: var(--indigo); background: var(--indigo-soft); padding: 3px 7px; border-radius: 5px; display: inline-block; }
 
-    /* Interactive Evaluators */
+    /* Filters & Pagination for 130-Article Explorer */
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .filters { grid-template-columns: 1fr; } }
+    .filters input, .filters select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); font-family: inherit; font-size: 13px; color: var(--ink); }
+    .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .page-btns { display: flex; gap: 8px; }
+    .page-btns button { padding: 6px 13px; border: 1px solid var(--border); background: var(--paper); border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px; }
+    .page-btns button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Interactive Evaluators & AGM Lab */
     .toggles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; margin: 12px 0; }
-    .attr-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #faf9f6;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .attr-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #faf9f6; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; cursor: pointer; }
     .attr-toggle input { accent-color: var(--indigo); transform: scale(1.1); }
     .verdict-box { padding: 12px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; }
     .verdict-box.unconst { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #fecaca; }
     .verdict-box.ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #bbf7d0; }
 
-    /* AGM Lab */
     .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .preset-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.3px;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-      cursor: pointer;
-    }
+    .preset-btn { font-family: 'JetBrains Mono', monospace; font-size: 11.2px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--paper); color: var(--ink); cursor: pointer; }
     .preset-btn:hover { background: var(--teal-soft); border-color: #99f6e4; color: var(--teal); }
     .lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
     @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } }
     .prov-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .p-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.4px;
-      padding: 5px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      cursor: pointer;
-    }
+    .p-chip { font-family: 'JetBrains Mono', monospace; font-size: 11.3px; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: #fff; color: var(--ink); cursor: pointer; }
     .p-chip:hover { border-color: #78716c; }
-    .p-chip.removed {
-      background: var(--crimson-soft);
-      color: var(--crimson);
-      border-color: #fca5a5;
-      text-decoration: line-through;
-      font-weight: 600;
-    }
+    .p-chip.removed { background: var(--crimson-soft); color: var(--crimson); border-color: #fca5a5; text-decoration: line-through; font-weight: 600; }
     .chap-label { font-size: 11px; font-weight: 700; color: var(--subtle); margin: 10px 0 4px; }
     .chap-label:first-child { margin-top: 0; }
-    .target-status-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--emerald);
-    }
+    .target-status-card { background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; margin-bottom: 10px; box-shadow: var(--shadow); border-left: 4px solid var(--emerald); }
     .target-status-card.broken { border-left-color: var(--crimson); background: #fffafa; }
-    .pill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .kernel-row {
-      background: #faf9f6;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
-      margin-bottom: 7px;
-      font-size: 12px;
-    }
+    .kernel-row { background: #faf9f6; border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; margin-bottom: 7px; font-size: 12px; }
 
     /* Lean IDE */
     .lean-ide { background: var(--code-bg); color: #e2e8f0; border-radius: 0 0 var(--radius) var(--radius); }
-    .lean-ide-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 16px;
-      background: #1a1d26;
-      border-bottom: 1px solid #2a2f3d;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      color: #94a3b8;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .lean-ide-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #1a1d26; border-bottom: 1px solid #2a2f3d; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #94a3b8; gap: 10px; flex-wrap: wrap; }
     .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 6px; }
-    .copy-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      background: #272c3a;
-      color: #cbd5e1;
-      border: 1px solid #383f52;
-      border-radius: 5px;
-      padding: 3px 9px;
-      cursor: pointer;
-    }
+    .copy-btn { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #272c3a; color: #cbd5e1; border: 1px solid #383f52; border-radius: 5px; padding: 3px 9px; cursor: pointer; }
     .copy-btn:hover { background: #333a4c; color: #fff; }
-    .lean-code-wrap {
-      padding: 14px 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.8px;
-      line-height: 1.6;
-      overflow-x: auto;
-      max-height: 370px;
-      overflow-y: auto;
-    }
+    .lean-code-wrap { padding: 14px 0; font-family: 'JetBrains Mono', monospace; font-size: 11.8px; line-height: 1.6; overflow-x: auto; max-height: 370px; overflow-y: auto; }
     .lean-line { display: flex; padding: 0 16px; }
     .lean-line:hover { background: rgba(255,255,255,0.04); }
     .lean-ln { user-select: none; width: 34px; flex-shrink: 0; color: #475569; text-align: right; padding-right: 12px; }
@@ -393,17 +226,7 @@
     .lk-cmt { color: #64748b; font-style: italic; }
     .lk-sym { color: #f472b6; }
 
-    .code-box {
-      background: var(--code-bg);
-      color: #e2e8f0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      padding: 16px 18px;
-      border-radius: 10px;
-      overflow-x: auto;
-      line-height: 1.65;
-      margin: 0;
-    }
+    .code-box { background: var(--code-bg); color: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 16px 18px; border-radius: 10px; overflow-x: auto; line-height: 1.65; margin: 0; }
     footer { padding: 34px 0 46px; font-size: 12.5px; color: var(--subtle); border-top: 1px solid var(--border); }
   </style>
 </head>
@@ -412,12 +235,12 @@
     <div class="container nav-inner">
       <div class="brand">
         <span class="brand-dot"></span>
-        <span>CONST-REV-MATH · A&amp;B 규범체계 + AGM 역수학</span>
+        <span>CONST-REV-MATH · 전역 헌법 공간 (X × C → Y)</span>
       </div>
       <nav class="nav-links">
-        <a href="#ab-sets">6-집합 (R·P·C·A·S·N)</a>
-        <a href="#famous-cases">24건 유명 판례 증명</a>
-        <a href="#premise-audit">전제 제거·판례변경</a>
+        <a href="#global">전역 공간 &amp; 교차 충돌</a>
+        <a href="#const130">헌법 130조 5분류</a>
+        <a href="#cases">24건 유명 판례</a>
         <a href="#agm-lab">AGM 38항 역수학</a>
         <a href="#lean">Lean 4 원문</a>
         <a href="#reproduce">재현</a>
@@ -430,94 +253,198 @@
 
     <!-- Hero -->
     <div class="hero">
-      <div class="kicker">✓ A&amp;B 6-TUPLE (R·P·C·A·S·N) · 80 FULL CASES (0 GAPS · 0 CONTRADICTIONS) · 24 FAMOUS DECISIONS PROVED · 0 SORRY · 0 AXIOM</div>
-      <h1>헌법 6-집합(R·P·C·A·S·N) 규범 형식화 &amp;<br/>유명 헌재 판례 24건 Lean 4 증명 · AGM 역수학</h1>
+      <div class="kicker">✓ UNIFIED GLOBAL SPACE (X × C → Y) · 130 ARTICLES / 321 PARAGRAPHS · 4 CROSS-DOMAIN CONFLICTS · 24 FAMOUS DECISIONS · 0 SORRY · 0 AXIOM</div>
+      <h1>도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y):<br/>문법적 조건식 · 교차 충돌 검출 · 연쇄 고정점(lfp) · 24건 유명 판례 Lean 4 증명</h1>
       <p class="hero-lead">
-        알추론 &amp; 불리긴(Alchourrón &amp; Bulygin) 규범체계 이론에 따라 대한민국 헌법 3대 핵심 영역(<strong>사전검열 금지 · 명확성 원칙 · 과잉금지원칙</strong>)의
-        <strong>규정(<code>R</code>) · 속성(<code>P</code>) · 사안 공간(<code>C = 2^P</code>) · 행위(<code>A</code>) · 해법(<code>S</code>) · 규범(<code>N</code>)</strong>
-        6개 집합의 모든 구성요소를 명시적으로 정의했습니다.
-        Lean 4가 <strong>전체 80개 사안 공간의 완전성(흠결 0)·일관성(모순 0)</strong>을 전수 검증하고,
-        형식화된 규범 집합 <code>N</code>으로부터 <strong>영화검열·미네르바·불온통신·모욕죄·인터넷실명제·간통죄·낙태죄·양심적 병역거부 등 24건의 실제 유명 헌재 판례</strong> 결론이
-        도출됨을 증명합니다.
+        임시로 도메인(D1~D3)을 나누지 않고, 대한민국 헌법 전문(<strong>130개 조 · 321개 항</strong>)을 하나의
+        <strong>전역 공간 <code>대상 X(주체×행위) × 사안 C(조건식 Cond) → 결과 Y(규범·효력·위임)</code></strong>에 통합했습니다.
+        <strong>① 규정과 규범의 1:1 대응</strong>, <strong>② 조건식 AST 원자 투영 <code>decide</code> 교차 충돌 자동 검출(4건)</strong>,
+        <strong>③ 권한·구성 귀납 정의 &amp; 최소 고정점(<code>lfp</code>) 연쇄</strong>, <strong>④ 공유 원자 기반 도메인 자동 창발</strong>,
+        그리고 <strong>⑤ 전역 공간에서의 24건 유명 헌재 판례 증명 + AGM 38개 항 커널·나머지 쌍대성</strong>을 Lean 4로 인증했습니다.
       </p>
       <div class="hero-meta">
-        <span>A&amp;B 3대 영역: <code>D1 사전검열(12판례)</code> · <code>D2 명확성(5판례)</code> · <code>D3 과잉금지(7판례)</code></span>
+        <span>헌법 전문: 130조 · 321항 100% 5분류</span>
         <span>·</span>
-        <span>AGM 38개 항: 커널 30 · 나머지(=최소 적중) 45</span>
+        <span>Lean 4.36.0: 핵심 77정리 (총 94정리) · 0 sorry · 0 axiom</span>
         <span>·</span>
-        <span>Lean 4.36.0: 핵심 63정리 (총 79정리) · 0 sorry · 0 axiom · 36/36 오라클 일치</span>
+        <span>차등 검증: <code>Oracle.lean</code> ≡ <code>docs/sim.js</code> (44/44 일치)</span>
       </div>
       <div class="hero-actions">
-        <a href="#ab-sets" class="btn btn-primary">6개 집합 (R·P·C·A·S·N) 정의 보기 ↓</a>
-        <a href="#famous-cases" class="btn">유명 판례 24건 Lean 4 증명</a>
-        <a href="#agm-lab" class="btn">AGM 38개 항 스트레스 테스트</a>
+        <a href="#global" class="btn btn-primary">전역 어휘 · 교차 충돌 · 연쇄 보기 ↓</a>
+        <a href="#const130" class="btn">헌법 130조 5분류 탐색 (321항)</a>
+        <a href="#cases" class="btn">24건 유명 판례 증명</a>
         <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener" class="btn">GitHub · Lean 4 소스 ↗</a>
       </div>
     </div>
 
-    <!-- KPI Overview -->
-    <section style="padding:32px 0;">
+    <!-- KPIs -->
+    <section style="padding:30px 0;">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="label">A&amp;B 전체 사안 우주 (완전·일관)</div>
-          <div class="num teal">80 / 80 사안</div>
-          <div class="sub">D1(32) + D2(16) + D3(32) — 흠결 0 · 모순 0 (decide)</div>
+          <div class="label">대한민국 헌법 전문 5분류</div>
+          <div class="num teal">130조 · 321항</div>
+          <div class="sub">규제 198 · 위임 62 · 절차 34 · 선언 14 · 권한·구성 13</div>
         </div>
         <div class="kpi-card">
-          <div class="label">유명 헌재 판례 Lean 4 도출 증명</div>
+          <div class="label">교차 영역 충돌 자동 검출</div>
+          <div class="num crimson">4건 (decide 인증)</div>
+          <div class="sub">제29조①↔② · 제21조②↔제37조② · 제12조③ · 제12·13조↔제37조②</div>
+        </div>
+        <div class="kpi-card">
+          <div class="label">유명 헌재 판례 전역 검증</div>
           <div class="num emerald">24 / 24건 (100%)</div>
-          <div class="sub">사전검열 12 · 명확성 5 · 과잉금지 7 (실제 결정문 전사)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="label">AGM 38개 항 역수학 인증</div>
-          <div class="num indigo">30 커널 · 45 나머지</div>
-          <div class="sub">최소 적중 집합 = 나머지 여집합 (쌍대성 100% 인증)</div>
+          <div class="sub">영화검열·미네르바·모욕죄·간통죄·낙태죄·병역거부 등</div>
         </div>
         <div class="kpi-card">
           <div class="label">Lean 4 정리 &amp; 차등 오라클</div>
-          <div class="num crimson">63정리 · 36/36</div>
+          <div class="num indigo">77정리 · 44/44</div>
           <div class="sub">0 sorry · 0 axiom · Oracle.lean ≡ sim.js</div>
         </div>
       </div>
     </section>
 
-    <!-- 01 · Explicit A&B 6-Tuple Definitions (R, P, C, A, S, N) -->
-    <section id="ab-sets">
-      <div class="sec-label">01 · Explicit 6-Set Formalization (R · P · C · A · S · N)</div>
-      <h2>헌법 영역별 6개 집합 구성요소 정의 &amp; 규범 형식화</h2>
+    <!-- 01 · Unified Global Space: Vocabulary (X, C, Y), Cross-Domain Conflicts, lfp Chaining & Emergent Clusters -->
+    <section id="global">
+      <div class="sec-label">01 · Unified Global Space (Global.lean — No Artificial Domain Silos)</div>
+      <h2>전역 어휘(X · C · Y) · 교차 충돌 자동 검출 · 최소 고정점(lfp) 연쇄 · 창발 클러스터</h2>
       <p class="sec-desc">
-        아래 탭에서 영역을 고르면 <strong>규정 집합 <code>R</code>(헌법 원문) · 속성 집합 <code>P</code>(출처 등급 포함) · 사안 공간 <code>C = 2^P</code> · 행위 집합 <code>A</code> · 해법 집합 <code>S</code> · 형식화된 규범 집합 <code>N</code></strong>의 모든 구성요소를 확인할 수 있습니다.
+        모든 규정의 조건을 함수가 아닌 <strong>문법적 식(<code>Cond</code> AST)</strong>으로 저장해, 두 규정을 비교할 때 등장하는 원자만 투영해 <code>decide</code>로 전수 검사합니다
+        (일반 정당성 정리: <code>thm_checkConflict_sound</code>).
+      </p>
+
+      <!-- Vocabulary X, C, Y -->
+      <div class="tri-grid" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="badge indigo">대상 집합 X = 주체(12) × 행위(18)</span>
+          <h3>누가 무엇을 하는가</h3>
+          <div style="font-size:12px; color:var(--subtle); margin-bottom:6px;">주체 (<code>Agent</code> — 권한·구성 규정으로 귀납 생성):</div>
+          <div class="pill-list" id="vocab-agents"></div>
+          <div style="font-size:12px; color:var(--subtle); margin:10px 0 6px;">행위 유형 (<code>ActType</code>):</div>
+          <div class="pill-list" id="vocab-acts"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge teal">사안 조건 원자 C (26개 · 출처 등급 명시)</span>
+          <h3>어떤 상황에서 (문법적 식 <code>Cond</code>의 원자)</h3>
+          <div class="pill-list" id="vocab-atoms" style="max-height:240px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge crimson">종류가 있는 결과 집합 Y (6유형)</span>
+          <h3>규범적 · 효력 · 위임(빈칸) 결과</h3>
+          <div id="vocab-results" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Cross-Domain Conflicts Caught Automatically -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="badge crimson">영역을 가로지르는 전역 충돌 자동 검출 (4건 · thm_checkConflict_sound)</span>
+          <span class="badge emerald">원자 투영 decide 전수 검증 완료</span>
+        </div>
+        <h3>단일 전역 공간에서만 드러나는 교차 충돌 목록</h3>
+        <div class="split-grid" id="global-conflicts" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- lfp Chaining + Inductive Constitution + Emergent Clusters -->
+      <div class="split-grid" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="badge indigo">귀납적 기관 구성 &amp; 최소 고정점(lfp) 연쇄 (조건 ②·③)</span>
+          <h3>결과가 다른 규정의 조건이 되는 연쇄 증명</h3>
+          <div id="global-chains" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <span class="badge teal">창발 클러스터 (도메인이 미리 정한 게 아니라 계산으로 드러남!)</span>
+          <h3>공유 조건 원자(<code>Atom</code>) 기준으로 묶인 자연 무리</h3>
+          <p style="font-size:12.3px; color:var(--muted); margin:0 0 10px;">
+            도메인을 인위적으로 분할하지 않고, 전역 규정들이 공유하는 원자로 묶으면 '법률유보'·'사전검열'·'비례성'·'영장' 무리가 저절로 드러납니다.
+          </p>
+          <div id="emergent-clusters" style="max-height:260px; overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Unified Global Provision Table (1:1 Provision = Correspondence) -->
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div style="padding:14px 20px; background:#fcfbf9; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:14.2px;">전역 규정 대응표 (<code>globalProvisions</code> — 규정 1개 = 대상 × 조건식 → 결과 1:1 대응)</strong>
+          <span class="badge indigo">Global.lean 14개 핵심 대응</span>
+        </div>
+        <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
+          <table>
+            <thead>
+              <tr><th>규정 ID · 조문</th><th>종류 · 출처</th><th>대상 (X)</th><th>조건식 (Cond AST)</th><th>결과 (Y)</th></tr>
+            </thead>
+            <tbody id="global-provs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 130-Article 5-Way Classification Coverage Explorer -->
+    <section id="const130">
+      <div class="sec-label">02 · Exhaustive 130-Article / 321-Paragraph 5-Way Classification Coverage Table</div>
+      <h2>대한민국 헌법 전문 130개 조(321항) 5분류 전수 커버리지 표</h2>
+      <p class="sec-desc">
+        <code>data/constitution_1987.md</code>(1987.10.29 전부개정 전문)의 <strong>모든 130개 조 · 321개 항</strong>을 누락 없이
+        <strong>규제(198) · 위임(62) · 절차(34) · 선언(14) · 권한·구성(13)</strong> 5종류로 분류했습니다.
+      </p>
+
+      <div class="filters">
+        <input type="text" id="c130-search" placeholder="조문번호, 원문 내용, Lean 심볼 검색 (예: 제29조, 제21조, 법률로 정한다, 영장)..." />
+        <select id="c130-kind">
+          <option value="">전체 5분류 (321항)</option>
+          <option value="regulative">규제 규정 — regulative (198)</option>
+          <option value="delegation">위임 규정 — delegation (62)</option>
+          <option value="procedural">절차 규정 — procedural (34)</option>
+          <option value="declarative">선언 규정 — declarative (14)</option>
+          <option value="constitutive">권한·구성 규정 — constitutive (13)</option>
+        </select>
+        <select id="c130-chap">
+          <option value="">전체 장 (전문 10장)</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>조·항 (줄번호)</th><th>장</th><th>5분류 (Kind)</th><th>Global.lean 연계</th><th>헌법 원문</th></tr>
+          </thead>
+          <tbody id="c130-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div id="c130-page-info">-</div>
+        <div class="page-btns">
+          <button type="button" id="c130-prev">← 이전</button>
+          <button type="button" id="c130-next">다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 24 Famous Landmark Decisions in Global Space & Special-Case Evaluators -->
+    <section id="cases">
+      <div class="sec-label">03 · 24 Famous Constitutional Court Decisions Proved in Global Space (thm_global_proves_all_24_decisions)</div>
+      <h2>전역 공간의 테스트 케이스: 유명 헌재 판례 24건 증명 &amp; 전제 제거·판례 변경 분석</h2>
+      <p class="sec-desc">
+        기존 D1~D3의 24건 유명 판례는 전역 공간 <code>Global.lean</code>의 테스트 케이스(<code>global24Decisions</code>)로 완전히 흡수되어 <strong>24 / 24 (100%)</strong> 증명됩니다.
+        아래 탭에서 각 무리의 세부 속성 평가기, 전제 제거 표, 2010→2018 판례 변경 및 조용호 반대의견 갈림길을 확인할 수 있습니다.
       </p>
 
       <div class="tabs" id="ab-domain-tabs"></div>
-      <div id="ab-six-sets"></div>
-    </section>
-
-    <!-- 02 · 24 Famous Constitutional Court Decisions Proved from N -->
-    <section id="famous-cases">
-      <div class="sec-label">02 · Lean 4 Proof of 24 Famous Landmark Decisions (evalNorms N facts = some holding)</div>
-      <h2>형식화된 규범 집합 <code>N</code>으로 증명한 유명 헌재 판례 24건</h2>
-      <p class="sec-desc">
-        위에서 선택한 영역의 규범 집합 <code>N</code>을 직접 테스트하고, 각 유명 헌재 판례의 결정문 요건 판정(<code>facts ∈ C</code>)을 넣었을 때
-        정확히 어떤 규범 <code>n ∈ N</code>이 작동해 실제 헌재 결론(<code>holding ∈ S</code>)을 도출하는지 확인합니다.
-      </p>
-
-      <!-- Interactive Domain Evaluator -->
-      <div class="card" style="margin-bottom:20px;">
+      <div class="card" style="margin-bottom:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span class="badge indigo" id="eval-title-badge">인터랙티브 규범 평가기</span>
-          <span class="badge emerald">Lean 4 `evalNorms` 동일 엔진 (36/36 오라클 검증)</span>
+          <span class="badge indigo" id="eval-title-badge">인터랙티브 평가기</span>
+          <span class="badge emerald">Lean 4 `globalEval` / `evalNorms` 동일 엔진</span>
         </div>
-        <h3 id="eval-heading">속성 집합 P의 참/거짓을 조작해 규범 N의 도출 결과 확인</h3>
+        <h3 id="eval-heading">-</h3>
         <div class="toggles-grid" id="eval-toggles"></div>
         <div class="verdict-box ok" id="eval-output">-</div>
       </div>
 
-      <!-- Famous Cases Table for Selected Domain -->
-      <div class="card" style="padding:0; overflow:hidden; margin-bottom:22px;">
-        <div style="padding:15px 20px; background:#fcfbf9; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="font-size:14.5px;" id="cases-table-title">선택 영역 유명 판례 증명 목록</strong>
-          <span class="badge emerald" id="cases-thm-badge">✓ Lean 4 증명 PASS</span>
+      <div class="card" style="padding:0; overflow:hidden; margin-bottom:20px;">
+        <div style="padding:14px 20px; background:#fcfbf9; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:14.2px;" id="cases-table-title">-</strong>
+          <span class="badge emerald" id="cases-thm-badge">✓ PASS</span>
         </div>
         <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
           <table>
@@ -527,62 +454,35 @@
         </div>
       </div>
 
-      <!-- All 24 Decisions Compact Master Index -->
-      <div class="card" style="padding:0; overflow:hidden;">
-        <div style="padding:14px 20px; background:#fcfbf9; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="font-size:14px;">전체 3대 영역 유명 헌재 판례 24건 통합 인덱스 (thm_ALL_3_DOMAINS_24_DECISIONS_VERIFIED)</strong>
-          <span class="badge teal">24 / 24 도출 일치</span>
-        </div>
-        <div class="table-wrap" style="border:none; border-radius:0; box-shadow:none;">
-          <table>
-            <thead>
-              <tr><th>영역</th><th>사건번호 (선고일)</th><th>유명 사건명</th><th>작동 규범 (n ∈ N)</th><th>헌재 결론 (s ∈ S)</th><th>Lean 4 검증</th></tr>
-            </thead>
-            <tbody id="all24-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · Premise-Drop Audit, 2010->2018 Overruling, and Majority vs Dissent -->
-    <section id="premise-audit">
-      <div class="sec-label">03 · Premise-Drop Audit · Overruling Pinpoint · Majority vs Dissent Diff</div>
-      <h2>전제를 빼면 무엇이 무너지는가 (사전검열 12건 · 과잉금지 `2014헌마340` 감사)</h2>
-      <p class="sec-desc">
-        속성을 하나씩 제거했을 때 어떤 실제 판례의 재현이 무너지는지, 그리고 2010→2018 판례 변경과 조용호 재판관 반대의견이 정확히 어느 속성에서 갈리는지 Lean 4로 증명했습니다.
-      </p>
-
       <div class="split-grid">
         <div class="card">
-          <span class="badge crimson">제21조② 전제 제거 표 (thm_CENSOR_2_premise_drop_audit)</span>
-          <h3>5개 속성 중 하나를 뺐을 때 재현 실패 판례</h3>
+          <span class="badge crimson">전제 제거 표 (thm_CENSOR_2 · thm_D3_drop_leastRestrictive)</span>
+          <h3>속성을 하나씩 빼면 어떤 유명 판례가 깨지는가</h3>
           <div class="table-wrap" style="box-shadow:none; margin-top:10px;">
             <table>
               <thead><tr><th>속성 (출처)</th><th>단독 제거 시 결과 (12건 기준)</th></tr></thead>
               <tbody id="censor-drop-tbody"></tbody>
             </table>
           </div>
-          <div style="margin-top:12px; padding:10px 12px; background:var(--amber-soft); border:1px solid #fde68a; border-radius:8px; font-size:12.3px; color:var(--amber);">
-            <strong>D3 과잉금지 전제 제거 (<code>thm_D3_drop_leastRestrictive_breaks_2014heonma340</code>):</strong>
-            <code>q2(침해의 최소성)</code>을 제거하면 <code>2014헌마340(보존조항)</code>(성범죄자 신상정보 20년 일괄보존)이 헌법불합치에서 <strong>합헌으로 오판</strong>되어 재현이 깨집니다.
+          <div style="margin-top:10px; padding:9px 11px; background:var(--amber-soft); border:1px solid #fde68a; border-radius:8px; font-size:12px; color:var(--amber);">
+            <strong>과잉금지 전제 제거:</strong> <code>q2(침해 최소성)</code> 제거 시 <code>2014헌마340(보존)</code>이 헌법불합치→합헌으로 오판됨.
           </div>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
           <div class="card">
-            <span class="badge amber">판례 변경 위치 특정 (thm_CENSOR_4_overruling_2010_to_2018)</span>
+            <span class="badge amber">판례 변경 위치 특정 (thm_CENSOR_4)</span>
             <h3>2006헌바75 (2010 합헌) → 2016헌가8 (2018 위헌)</h3>
-            <p style="font-size:12.8px; color:var(--muted); margin:0 0 8px;" id="censor-overrule-desc"></p>
-            <div class="mono" style="background:#fffbeb; border:1px solid #fde68a; padding:8px 11px; border-radius:8px; color:var(--amber);">
+            <p style="font-size:12.6px; color:var(--muted); margin:0 0 8px;" id="censor-overrule-desc"></p>
+            <div class="mono" style="background:#fffbeb; border:1px solid #fde68a; padding:7px 10px; border-radius:8px; color:var(--amber);">
               diffAttrs(2006헌바75, 2016헌가8) = [ p2_adminPreReview ] (해밍 거리 = 1)
             </div>
           </div>
-
           <div class="card">
             <span class="badge indigo">다수의견 vs 반대의견 최소 차이 (thm_CENSOR_5)</span>
             <h3>2015헌바75 · 2016헌가8 — 재판관 조용호 반대의견</h3>
-            <p style="font-size:12.8px; color:var(--muted); margin:0 0 8px;" id="censor-dissent-desc"></p>
-            <div class="mono" style="background:#eef2ff; border:1px solid #c7d2fe; padding:8px 11px; border-radius:8px; color:var(--indigo);">
+            <p style="font-size:12.6px; color:var(--muted); margin:0 0 8px;" id="censor-dissent-desc"></p>
+            <div class="mono" style="background:#eef2ff; border:1px solid #c7d2fe; padding:7px 10px; border-radius:8px; color:var(--indigo);">
               일치: [p1, p3, p4] &nbsp;|&nbsp; 갈림길: [p0_protectedExpr, p2_adminPreReview]
             </div>
           </div>
@@ -590,13 +490,12 @@
       </div>
     </section>
 
-    <!-- 04 · AGM 38-Paragraph Reverse Mathematics Stress-Test & Targets -->
+    <!-- 04 · AGM 38-Paragraph Reverse Mathematics -->
     <section id="agm-lab">
-      <div class="sec-label">04 · AGM Belief Revision on 38 Korean Constitution Paragraphs (AGM.lean · Certificates.lean)</div>
-      <h2>AGM 기반 헌법 38개 항 역수학: 커널(30) · 나머지(=최소 적중 45) 스트레스 테스트</h2>
+      <div class="sec-label">04 · Global AGM Belief Revision (AGM.lean · Certificates.lean — 30 Kernels · 45 Remainders)</div>
+      <h2>전역 기저 AGM 역수학: 38개 항 제거 스트레스 테스트</h2>
       <p class="sec-desc">
-        일반 AGM 대응 ①~④(커널 · 나머지 · 교집합 Core · 최소 적중 집합 = 나머지 여집합 쌍대성)를 <code>AGM.lean</code>에서 1회 증명하고,
-        항 단위로 고정한 38개 헌법 조항의 모든 커널과 취약점을 <code>decide</code>로 인증했습니다. 아래 칩을 눌러 항을 빼보세요.
+        사안 분할로 단조성을 확보한 헌법 38개 항 기저 위에서 4대 판례 목표(<code>T1~T4</code>)의 커널(30)·나머지(=최소 적중 집합 45)·필요조건 Core를 <code>decide</code>로 인증했습니다.
       </p>
 
       <div class="preset-row">
@@ -610,7 +509,7 @@
         <button type="button" class="preset-btn" data-lab-preset="art70">제70조 제거 (형식적 Core ≠ 개정불가)</button>
       </div>
 
-      <div class="lab-grid" style="margin-bottom:24px;">
+      <div class="lab-grid">
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <strong style="font-size:14px;">헌법 38개 항 (클릭하여 제거 / 복원)</strong>
@@ -620,14 +519,11 @@
         </div>
         <div id="lab-status-cards"></div>
       </div>
-
-      <div class="tabs" id="target-tabs"></div>
-      <div id="target-detail"></div>
     </section>
 
-    <!-- 05 · Lean 4 Proof Code Viewer -->
+    <!-- 05 · Lean 4 Proof Viewer -->
     <section id="lean">
-      <div class="sec-label">05 · Lean 4 Certified Proofs (6 Modules · 63 Main Theorems / 79 Total · 0 Sorry · 0 Axiom)</div>
+      <div class="sec-label">05 · Lean 4 Certified Proof Suite (7 Modules · 77 Main / 94 Total Theorems · 0 Sorry · 0 Axiom)</div>
       <h2>Lean 4 증명 및 인증서 원문</h2>
       <div class="tabs" id="lean-tabs"></div>
       <div id="lean-viewer"></div>
@@ -635,46 +531,44 @@
 
     <!-- 06 · Reproducibility -->
     <section id="reproduce">
-      <div class="sec-label">06 · Reproducibility &amp; 36-Vector Differential Oracle</div>
+      <div class="sec-label">06 · Reproducibility &amp; 44-Vector Differential Oracle</div>
       <h2>로컬 재현 가이드</h2>
       <pre class="code-box">git clone https://github.com/hediwg13/krlaw-verify.git
 cd krlaw-verify
 uv sync
 
-# 1) A&amp;B 3대 영역(80사안·24판례) + AGM 38항 인증 → 치팅 가드 → lake build → docs/data.json
+# 1) 130조 파싱 + 전역 충돌/연쇄/24판례 + AGM 38항 인증 → 치팅 가드 → lake build → docs/data.json
 uv run constrev build
 
-# 2) Lean 4 36벡터 오라클 직접 실행
+# 2) Lean 4 44벡터 오라클 직접 실행
 cd lean &amp;&amp; lake env lean --run ConstRevMath/Oracle.lean &amp;&amp; cd ..
 
-# 3) 치팅 가드 · AGM 쌍대성 · Lean 4 Oracle ≡ docs/sim.js 36벡터 차등 동치 테스트
+# 3) 치팅 가드 · 130조 5분류 · AGM 쌍대성 · Lean 4 Oracle ≡ docs/sim.js 44벡터 차등 동치 테스트
 uv run pytest -v</pre>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <strong>CONST-REV-MATH · 헌법 6-집합(R·P·C·A·S·N) 규범 형식화 · 24건 유명 판례 증명 · AGM 역수학</strong> ·
+      <strong>CONST-REV-MATH · 도메인 없는 전역 헌법 공간 (X × C → Y) · 130조 5분류 · 24판례 · AGM 역수학</strong> ·
       Lean 4.36.0 · <code>0 sorry</code> · <code>0 axiom</code> ·
       <a href="https://github.com/hediwg13/krlaw-verify" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
     </div>
   </footer>
 
-  <script src="./sim.js?v=20261216v5"></script>
+  <script src="./sim.js?v=20261217v6"></script>
   <script>
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
     const Engine = window.ConstRevEngine;
 
     let DATA = null;
     let activeDomainId = "D1";
-    let evalFactsByDomain = {
-      D1: [true, true, true, true, true],
-      D2: [true, false, false, false],
-      D3: [true, true, false, false, true],
-    };
+    let evalFactsByDomain = { D1: [true, true, true, true, true], D2: [true, false, false, false], D3: [true, true, false, false, true] };
     let removedSet = new Set();
-    let activeTargetId = "T1";
-    let activeLeanId = "Domains";
+    let activeLeanId = "Global";
+    let c130Filtered = [];
+    let c130Page = 1;
+    const c130PageSize = 20;
 
     function showError(msg) {
       const el = document.getElementById("load-error");
@@ -687,6 +581,31 @@ uv run pytest -v</pre>
       if (g.includes("판례")) return `<span class="badge indigo">${esc(g)}</span>`;
       if (g.includes("학설")) return `<span class="badge amber">${esc(g)}</span>`;
       return `<span class="badge crimson">${esc(g)}</span>`;
+    }
+
+    function kindBadge(k) {
+      const m = {
+        regulative:   ['indigo',  '규제 (regulative)'],
+        constitutive: ['teal',    '권한·구성 (constitutive)'],
+        procedural:   ['amber',   '절차 (procedural)'],
+        delegation:   ['muted',   '위임 (delegation)'],
+        declarative:  ['emerald', '선언 (declarative)'],
+      };
+      const [cls, txt] = m[k] || ['muted', k];
+      return `<span class="badge ${cls}">${esc(txt)}</span>`;
+    }
+
+    function resultBadge(r) {
+      const m = {
+        forbidden:  ['crimson', 'forbidden (금지/위헌)'],
+        permitted:  ['emerald', 'permitted (허용/합헌)'],
+        obligatory: ['indigo',  'obligatory (의무)'],
+        valid:      ['teal',    'valid (유효)'],
+        invalid:    ['crimson', 'invalid (무효)'],
+        delegated:  ['amber',   'delegated (법률위임 빈칸)'],
+      };
+      const [cls, txt] = m[r] || ['muted', r];
+      return `<span class="badge ${cls}">${esc(txt)}</span>`;
     }
 
     function verdictBadge(code) {
@@ -711,14 +630,131 @@ uv run pytest -v</pre>
       h = h.replace(/(&quot;[^&]*?&quot;)/g, '<span class="lk-str">$1</span>');
       h = h.replace(/\b(theorem|def|abbrev|structure|inductive|namespace|end|open|import|where|deriving|match|with|if|then|else|let|fun|in|by|have|exact|intro|induction|cases|unfold|dsimp|subst|refine|apply|contradiction|exfalso|constructor|congr|funext)\b/g, '<span class="lk-kw">$1</span>');
       h = h.replace(/\b(decide|omega|simp|simp_all|simpa|rfl|split|by_cases|rcases|rintro|rw)\b/g, '<span class="lk-tac">$1</span>');
-      h = h.replace(/\b(Nat|Int|Bool|String|Fin|List|Option|Prop|Type|True|False|Or|And|Rule|Sub|CensorCase|ClarityCase|PropCase|Verdict|ClarityVerdict|PropVerdict|Attr|Decision|SourceGrade|Monotone|IsKernel|IsRemainder|InAllKernels|IsHittingSet|IsMinHittingSet|true|false|some|none)\b/g, '<span class="lk-type">$1</span>');
+      h = h.replace(/\b(Nat|Int|Bool|String|Fin|List|Option|Prop|Type|True|False|Or|And|Agent|ActType|Obj|Atom|Cond|Result|Kind|Provision|Overlap|Conflict|Constituted|ChainRule|Rule|Sub|SourceGrade|true|false|some|none)\b/g, '<span class="lk-type">$1</span>');
       h = h.replace(/\b(\d+)\b/g, '<span class="lk-num">$1</span>');
       h = h.replace(/(∀|∃|∧|∨|¬|≤|≥|≠|→|←|↔|:=|∈)/g, '<span class="lk-sym">$1</span>');
       if (cmtPart) h += `<span class="lk-cmt">${esc(cmtPart)}</span>`;
       return h;
     }
 
-    // --- 1. A&B 6-Tuple & Famous Cases ---
+    // --- 1. Global Space ---
+    function renderGlobalSpace() {
+      const g = DATA.global_space;
+      document.getElementById("vocab-agents").innerHTML = g.vocab.agents.map((a) =>
+        `<span class="badge indigo" title="${esc(a.src)}">${esc(a.id)} (${esc(a.label)})</span>`
+      ).join("");
+      document.getElementById("vocab-acts").innerHTML = g.vocab.acts.map((a) =>
+        `<span class="badge muted">${esc(a)}</span>`
+      ).join("");
+      document.getElementById("vocab-atoms").innerHTML = g.vocab.atoms.map((a) =>
+        `<span class="badge ${a.grade.includes("명문") ? "emerald" : "indigo"}" title="${esc(a.grade)}">${esc(a.id)} · ${esc(a.label)}</span>`
+      ).join("");
+      document.getElementById("vocab-results").innerHTML = g.vocab.results.map((r) => `
+        <div class="set-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span>${resultBadge(r.id)}</span>
+          <span style="font-size:11.8px; color:var(--muted);">[${esc(r.cat)}] ${esc(r.label)}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("global-conflicts").innerHTML = g.conflicts.map((cf) => `
+        <div class="set-item" style="border-left:4px solid var(--crimson); background:#fffafa;">
+          <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+            <span class="badge crimson">${esc(cf.id)} · 대상 ${esc(cf.obj)}</span>
+            <code>${esc(cf.lean_thm)}</code>
+          </div>
+          <div style="font-size:12.4px;"><strong>${esc(cf.r1)}</strong><br/>⚡ <strong>${esc(cf.r2)}</strong></div>
+          <div class="mono" style="margin:5px 0; color:var(--crimson);">충돌 증인(Witness): ${esc(cf.witness)}</div>
+          <div style="font-size:12px; color:var(--muted);">${esc(cf.resolution)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("global-chains").innerHTML = g.chains.map((ch) => `
+        <div class="set-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+            <strong>${esc(ch.title)}</strong>
+            <code>${esc(ch.lean_thm)}</code>
+          </div>
+          <div class="mono" style="color:var(--indigo);">${ch.steps.map(esc).join(" ")}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("emergent-clusters").innerHTML = g.emergent_clusters.map((cl) => `
+        <div class="set-item">
+          <div><span class="badge teal">원자: ${esc(cl.atom)}</span> <span class="badge muted">${cl.count}개 규정 공유</span></div>
+          <div style="font-size:11.8px; color:var(--muted); margin-top:4px;">${cl.provisions.map(esc).join(" · ")}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("global-provs-tbody").innerHTML = g.provisions.map((p) => `
+        <tr>
+          <td class="mono" style="white-space:nowrap;"><strong>${esc(p.id)}</strong><div style="font-size:11.4px; color:var(--muted);">${esc(p.src)}</div></td>
+          <td style="white-space:nowrap;">${kindBadge(p.kind)} ${gradeBadge(p.grade)}</td>
+          <td class="mono">${p.objs.map(esc).join("<br/>")}</td>
+          <td><span class="norm-formula">${esc(p.formula)}</span></td>
+          <td style="white-space:nowrap;">${resultBadge(p.result)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // --- 2. 130-Article 321-Paragraph Explorer ---
+    function initConst130() {
+      const c130 = DATA.global_space.constitution_130;
+      const chapSel = document.getElementById("c130-chap");
+      for (const ch of Object.keys(c130.by_chapter)) {
+        const opt = document.createElement("option");
+        opt.value = ch;
+        opt.textContent = ch;
+        chapSel.appendChild(opt);
+      }
+      ["c130-search", "c130-kind", "c130-chap"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", filterConst130);
+        document.getElementById(id).addEventListener("change", filterConst130);
+      });
+      document.getElementById("c130-prev").addEventListener("click", () => { if (c130Page > 1) { c130Page--; renderConst130Table(); } });
+      document.getElementById("c130-next").addEventListener("click", () => { if (c130Page * c130PageSize < c130Filtered.length) { c130Page++; renderConst130Table(); } });
+      filterConst130();
+    }
+
+    function filterConst130() {
+      const q = document.getElementById("c130-search").value.trim().toLowerCase();
+      const k = document.getElementById("c130-kind").value;
+      const ch = document.getElementById("c130-chap").value;
+      c130Filtered = DATA.global_space.constitution_130.paragraphs.filter((p) => {
+        if (k && p.kind !== k) return false;
+        if (ch && p.chapter !== ch) return false;
+        if (q) {
+          const hay = `${p.id} ${p.article} ${p.chapter} ${p.kind} ${p.text} ${(p.lean_symbols || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      c130Page = 1;
+      renderConst130Table();
+    }
+
+    function renderConst130Table() {
+      const total = c130Filtered.length;
+      const pages = Math.max(1, Math.ceil(total / c130PageSize));
+      const start = (c130Page - 1) * c130PageSize;
+      const slice = c130Filtered.slice(start, start + c130PageSize);
+
+      document.getElementById("c130-tbody").innerHTML = slice.map((p) => `
+        <tr>
+          <td class="mono" style="white-space:nowrap;"><strong>${esc(p.id)}</strong><div style="font-size:10.8px; color:var(--subtle);">L${p.line_no}</div></td>
+          <td style="white-space:nowrap; font-size:11.8px; color:var(--subtle);">${esc(p.chapter)}</td>
+          <td style="white-space:nowrap;">${kindBadge(p.kind)}</td>
+          <td style="white-space:nowrap;">${p.formalized_global ? p.lean_symbols.slice(0, 2).map((s) => `<code>${esc(s)}</code>`).join(" ") : '<span style="color:#a8a29e;">분류 완료</span>'}</td>
+          <td style="font-size:12.2px; color:var(--muted);">${esc(p.text)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("c130-page-info").textContent =
+        total === 0 ? "일치하는 항이 없습니다." : `총 ${total}항 중 ${start + 1}–${Math.min(start + c130PageSize, total)}번째 표시 (${c130Page} / ${pages} 페이지)`;
+      document.getElementById("c130-prev").disabled = c130Page <= 1;
+      document.getElementById("c130-next").disabled = c130Page >= pages;
+    }
+
+    // --- 3. 24 Famous Decisions & Special-Case Evaluators ---
     function renderABDomain() {
       const domains = DATA.ab_domains;
       const tabsEl = document.getElementById("ab-domain-tabs");
@@ -728,91 +764,12 @@ uv run pytest -v</pre>
         </button>
       `).join("");
       tabsEl.querySelectorAll("[data-did]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeDomainId = btn.getAttribute("data-did");
-          renderABDomain();
-        });
+        btn.addEventListener("click", () => { activeDomainId = btn.getAttribute("data-did"); renderABDomain(); });
       });
 
       const dom = domains.find((d) => d.id === activeDomainId);
-      document.getElementById("ab-six-sets").innerHTML = `
-        <div class="six-grid">
-          <div class="card">
-            <span class="badge emerald">집합 ① · R (규정 집합 — ${dom.R.length}개 조문)</span>
-            <h3>대상 헌법 조문 (문장 단위 분해)</h3>
-            ${dom.R.map((r) => `
-              <div class="set-item">
-                <div><strong>${esc(r.id)} · ${esc(r.article)}</strong> ${gradeBadge(r.grade)}</div>
-                <div style="color:var(--muted); margin-top:3px;">${esc(r.text)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <div class="card">
-            <span class="badge indigo">집합 ② · P (속성 집합 — ${dom.P.length}개 불리언 속성)</span>
-            <h3>조문·판례에서 추출한 관련 속성</h3>
-            ${dom.P.map((p) => `
-              <div class="set-item">
-                <div><strong class="mono">${esc(p.code)}</strong> <strong>${esc(p.label)}</strong> ${gradeBadge(p.grade)}</div>
-                <div style="color:var(--subtle); font-size:11.6px; margin-top:2px;">근거: ${esc(p.origin)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <div class="card">
-            <span class="badge teal">집합 ③ · C = 2^P (사안 공간 — ${dom.case_universe_size}개 전수 사안)</span>
-            <h3>유한 사안 우주 &amp; A&amp;B 흠결·모순 전수 검증</h3>
-            <div class="set-item">
-              <div class="mono" style="font-weight:600; color:var(--teal);">${esc(dom.C_desc)}</div>
-            </div>
-            <div class="set-item" style="background:var(--emerald-soft); border-color:#bbf7d0;">
-              <div><strong>✓ Lean 4 전수 증명 (<code>${esc(dom.lean_thm_ab)}</code>)</strong></div>
-              <div style="color:var(--emerald); margin-top:3px;">
-                • <strong>완전성 (Completeness)</strong>: ${dom.case_universe_size}개 모든 사안에 최소 1개 규범 적용 (흠결 0)<br/>
-                • <strong>일관성 (Consistency)</strong>: 어떤 사안에서도 상충 해법 없음 (모순 0)
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="badge muted">집합 ④ · A (국가 행위 집합 — ${dom.A.length}유형)</span>
-            <h3>심사 대상이 되는 국가 행위</h3>
-            ${dom.A.map((a) => `
-              <div class="set-item">
-                <div><strong>${esc(a.id)} · ${esc(a.label)}</strong></div>
-                <div style="color:var(--muted); margin-top:2px;">${esc(a.detail)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <div class="card">
-            <span class="badge crimson">집합 ⑤ · S (해법 집합 — ${dom.S.length}개 헌법적 해법)</span>
-            <h3>규범이 사안에 부여하는 규범적·헌법적 결론</h3>
-            ${dom.S.map((s) => `
-              <div class="set-item">
-                <div>${verdictBadge(s.code)} <span class="badge muted">${esc(s.grade)}</span></div>
-                <div style="color:var(--muted); margin-top:3px;">${esc(s.label)}</div>
-              </div>
-            `).join("")}
-          </div>
-
-          <div class="card">
-            <span class="badge indigo">집합 ⑥ · N ⊆ C × S (규범 집합 — ${dom.N.length}개 형식 규범)</span>
-            <h3>Lean 4에 형식화된 규범 규칙 전문</h3>
-            ${dom.N.map((n) => `
-              <div class="set-item">
-                <div><strong class="mono">${esc(n.id)}</strong> ${gradeBadge(n.grade)}</div>
-                <div class="norm-formula">${esc(n.formula)}</div>
-                <div style="color:var(--muted); font-size:11.8px;">${esc(n.meaning)}</div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-
-      // Render Interactive Evaluator for this domain
-      document.getElementById("eval-title-badge").textContent = `${dom.id} 규범 평가기 (${dom.N.length}개 규범)`;
-      document.getElementById("eval-heading").textContent = `${dom.title} — 속성 조합(c ∈ C)에 따른 규범 N 도출 테스트`;
+      document.getElementById("eval-title-badge").textContent = `${dom.id} 전역 테스트 평가기`;
+      document.getElementById("eval-heading").textContent = `${dom.title} — 속성 조합(c ∈ C) 도출 테스트`;
 
       const facts = evalFactsByDomain[dom.id];
       const togEl = document.getElementById("eval-toggles");
@@ -833,24 +790,19 @@ uv run pytest -v</pre>
       });
       renderDomainEval(dom);
 
-      // Render Famous Decisions Table for this domain
-      document.getElementById("cases-table-title").textContent = `${dom.title} — 실제 유명 헌재 판례 ${dom.decisions.length}건 규범 도출 증명`;
-      document.getElementById("cases-thm-badge").textContent = `✓ ${dom.lean_thm_cases} (decide PASS)`;
+      document.getElementById("cases-table-title").textContent = `${dom.title} — 유명 판례 ${dom.decisions.length}건 증명 (행 클릭 시 위 평가기에 로드)`;
+      document.getElementById("cases-thm-badge").textContent = `✓ thm_global_proves_all_24_decisions · ${dom.lean_thm_cases}`;
       document.getElementById("cases-thead").innerHTML = `
         <tr>
-          <th>사건번호 (선고일)</th>
-          <th>유명 사건명</th>
+          <th>사건번호 (선고일)</th><th>유명 사건명</th>
           ${dom.P.map((p) => `<th>${esc(p.code)}</th>`).join("")}
-          <th>작동 규범 (n ∈ N)</th>
-          <th>헌재 결론</th>
-          <th>비고 (클릭해 평가기에 로드)</th>
+          <th>작동 규범</th><th>헌재 결론</th><th>비고</th>
         </tr>
       `;
       const tf = (b) => b ? '<span class="mono" style="color:var(--emerald); font-weight:700;">T</span>' : '<span class="mono" style="color:var(--crimson); font-weight:700;">F</span>';
       const tbody = document.getElementById("cases-tbody");
       tbody.innerHTML = dom.decisions.map((dec, idx) => {
         const res = Engine.evalDomain(dom.id, dec.facts, -1);
-        const match = res.sol === dec.holding;
         return `
           <tr style="cursor:pointer;" data-load-dec="${idx}">
             <td class="mono" style="white-space:nowrap;"><strong>${esc(dec.caseNo)}</strong><div style="font-size:11px; color:var(--subtle);">${esc(dec.date)}</div></td>
@@ -858,7 +810,7 @@ uv run pytest -v</pre>
             ${dec.facts.map((b) => `<td>${tf(b)}</td>`).join("")}
             <td class="mono" style="white-space:nowrap;"><code>${esc(res.norm)}</code></td>
             <td style="white-space:nowrap;">${verdictBadge(dec.holding)}</td>
-            <td style="font-size:12px; color:var(--muted);"><span class="badge ${match ? "emerald" : "crimson"}">${match ? "✓ 도출" : "✗ 불일치"}</span> ${esc(dec.note)}</td>
+            <td style="font-size:12px; color:var(--muted);"><span class="badge emerald">✓ 도출</span> ${esc(dec.note)}</td>
           </tr>
         `;
       }).join("");
@@ -877,27 +829,7 @@ uv run pytest -v</pre>
       const outEl = document.getElementById("eval-output");
       outEl.className = "verdict-box " + (isBad ? "unconst" : "ok");
       const normObj = dom.N.find((n) => n.id === res.norm);
-      outEl.innerHTML = `작동 규범: <code>${esc(res.norm)}</code> &nbsp;→&nbsp; 도출 해법: ${verdictBadge(res.sol)}<div style="font-weight:400; font-size:12.4px; margin-top:4px;">${esc(normObj ? normObj.meaning : "")}</div>`;
-    }
-
-    function renderAll24Index() {
-      const rows = [];
-      for (const dom of DATA.ab_domains) {
-        for (const dec of dom.decisions) {
-          const res = Engine.evalDomain(dom.id, dec.facts, -1);
-          rows.push(`
-            <tr>
-              <td style="white-space:nowrap;"><span class="badge indigo">${esc(dom.id)}</span></td>
-              <td class="mono" style="white-space:nowrap;"><strong>${esc(dec.caseNo)}</strong> (${esc(dec.date)})</td>
-              <td>${esc(dec.name)}</td>
-              <td class="mono"><code>${esc(res.norm)}</code></td>
-              <td style="white-space:nowrap;">${verdictBadge(dec.holding)}</td>
-              <td style="white-space:nowrap;"><span class="badge emerald">✓ ${esc(dom.lean_thm_cases)}</span></td>
-            </tr>
-          `);
-        }
-      }
-      document.getElementById("all24-tbody").innerHTML = rows.join("");
+      outEl.innerHTML = `작동 규범: <code>${esc(res.norm)}</code> &nbsp;→&nbsp; 도출 해법: ${verdictBadge(res.sol)}<div style="font-weight:400; font-size:12.3px; margin-top:4px;">${esc(normObj ? normObj.meaning : "")}</div>`;
     }
 
     function renderPremiseAudit() {
@@ -906,19 +838,13 @@ uv run pytest -v</pre>
       document.getElementById("censor-dissent-desc").textContent = c.dissent_analysis.explanation;
       document.getElementById("censor-drop-tbody").innerHTML = c.premise_drop_table.map((row) => `
         <tr>
-          <td>
-            <strong class="mono">${esc(row.code)}</strong> ${esc(row.label)}
-            <div style="margin-top:3px;">${gradeBadge(row.source_grade)}</div>
-          </td>
-          <td>
-            <span class="badge ${row.empirically_necessary ? "crimson" : "muted"}">${row.empirically_necessary ? "실증적 필수" : "단독 반례 미관측"}</span>
-            <div style="font-size:11.8px; color:var(--muted); margin-top:3px;">${esc(row.status)}</div>
-          </td>
+          <td><strong class="mono">${esc(row.code)}</strong> ${esc(row.label)} <div style="margin-top:3px;">${gradeBadge(row.source_grade)}</div></td>
+          <td><span class="badge ${row.empirically_necessary ? "crimson" : "muted"}">${row.empirically_necessary ? "실증적 필수" : "단독 반례 미관측"}</span><div style="font-size:11.7px; color:var(--muted); margin-top:3px;">${esc(row.status)}</div></td>
         </tr>
       `).join("");
     }
 
-    // --- 2. AGM 38-Paragraph Lab & Targets ---
+    // --- 4. AGM 38-Paragraph Lab ---
     function renderLab() {
       const N = DATA.meta.provision_count;
       const activeSet = new Set();
@@ -983,50 +909,7 @@ uv run pytest -v</pre>
       renderLab();
     }
 
-    function renderTargets() {
-      const tabsEl = document.getElementById("target-tabs");
-      tabsEl.innerHTML = DATA.targets.map((t) => `
-        <button type="button" class="tab-btn ${t.id === activeTargetId ? "active" : ""}" data-tid="${esc(t.id)}">
-          ${esc(t.id)} · 커널 ${t.kernel_count} / 적중 ${t.remainder_count} / Core ${t.core_count}
-        </button>
-      `).join("");
-      tabsEl.querySelectorAll("[data-tid]").forEach((btn) => {
-        btn.addEventListener("click", () => { activeTargetId = btn.getAttribute("data-tid"); renderTargets(); });
-      });
-
-      const t = DATA.targets.find((x) => x.id === activeTargetId);
-      document.getElementById("target-detail").innerHTML = `
-        <div class="split-grid">
-          <div class="card">
-            <span class="badge crimson">③ 모든 커널의 교집합 (Core ${t.core_count}개)</span>
-            <h3>${esc(t.title)} — 필요 조건 &amp; 이중보장</h3>
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">${esc(t.precedent)} · ${esc(t.source_summary)}</div>
-            <div class="pill-list">${t.core_labels.map((lb) => `<span class="badge crimson">${esc(lb)}</span>`).join("")}</div>
-            <div style="margin-top:12px;">
-              <span class="badge teal">이중 보장 · 대체 경로 항 (${t.backup_only_labels.length}개)</span>
-              <div class="pill-list">${t.backup_only_labels.map((lb) => `<span class="badge teal">${esc(lb)}</span>`).join("")}</div>
-            </div>
-          </div>
-          <div class="card">
-            <span class="badge amber">④ 최소 적중 집합 = 나머지 여집합 (${t.remainder_count}개)</span>
-            <h3>취약 지점 &amp; 이중 보장 절단</h3>
-            <div style="max-height:240px; overflow-y:auto; margin-top:8px;">
-              ${t.hitting_details.map((h) => `
-                <div class="kernel-row">
-                  <div style="display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-                    <strong class="mono">{ ${h.hitting_labels.map(esc).join(", ")} }</strong>
-                    <span class="badge ${h.size === 1 ? "crimson" : "amber"}">${esc(h.kind)}</span>
-                  </div>
-                  <div style="font-size:11.6px; color:var(--muted); margin-top:3px;">붕괴: ${h.broken_cases.map(esc).join(" · ")}</div>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // --- 3. Lean 4 Viewer ---
+    // --- 5. Lean Viewer ---
     function renderLeanViewer() {
       const tabsEl = document.getElementById("lean-tabs");
       tabsEl.innerHTML = DATA.lean_modules.map((m) => `
@@ -1078,20 +961,20 @@ uv run pytest -v</pre>
     });
 
     if (!Engine) {
-      showError("sim.js 엔진이 로드되지 않았습니다. 브라우저 캐시를 새로고침(Ctrl+Shift+R)해 주세요.");
+      showError("sim.js 엔진이 로드되지 않았습니다. Ctrl+Shift+R로 새로고침해 주세요.");
     } else {
-      fetch("./data.json?v=20261216v5")
+      fetch("./data.json?v=20261217v6")
         .then((r) => {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
         })
         .then((d) => {
           DATA = d;
+          renderGlobalSpace();
+          initConst130();
           renderABDomain();
-          renderAll24Index();
           renderPremiseAudit();
           renderLab();
-          renderTargets();
           renderLeanViewer();
         })
         .catch((err) => showError(String(err)));

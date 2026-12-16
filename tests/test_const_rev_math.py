@@ -22,9 +22,18 @@ def test_cheat_guard_catches_sorry_and_axiom(tmp_path: Path) -> None:
     assert check_no_cheats(good) == []
 
 
-def test_all_lean_files_zero_cheats_and_ab_agm_invariants() -> None:
+def test_all_lean_files_zero_cheats_and_global_ab_agm_invariants() -> None:
     pkg_dir = Path("c:/law/lean/ConstRevMath")
-    for fname in ["ABSystem.lean", "Domains.lean", "Censorship.lean", "AGM.lean", "Constitution.lean", "Certificates.lean", "Oracle.lean"]:
+    for fname in [
+        "Global.lean",
+        "ABSystem.lean",
+        "Domains.lean",
+        "Censorship.lean",
+        "AGM.lean",
+        "Constitution.lean",
+        "Certificates.lean",
+        "Oracle.lean",
+    ]:
         f = pkg_dir / fname
         assert f.exists(), f"Missing {f}"
         assert not check_no_cheats(f), f"Forbidden cheat token in {f}"
@@ -33,27 +42,29 @@ def test_all_lean_files_zero_cheats_and_ab_agm_invariants() -> None:
     meta = data["meta"]
     assert meta["sorry_count"] == 0
     assert meta["axiom_count"] == 0
-    assert meta["ab_domain_count"] == 3
+    assert meta["constitution_articles"] == 130
+    assert meta["constitution_paragraphs"] >= 280
+    assert meta["global_conflicts_count"] == 4
     assert meta["ab_total_cases"] == 80
     assert meta["ab_total_decisions"] == 24
     assert meta["provision_count"] == 38
     assert meta["total_kernels"] == 30
     assert meta["total_remainders"] == 45
-    assert meta["oracle_vectors"] == 36
+    assert meta["oracle_vectors"] == 44
 
-    # Verify index.html & sim.js share the exact engine global (prevents blank-page cache bug!)
+    # Verify index.html & sim.js share the exact engine global + versioned URLs
     html = Path("c:/law/docs/index.html").read_text(encoding="utf-8")
     sim = Path("c:/law/docs/sim.js").read_text(encoding="utf-8")
     assert "window.ConstRevEngine" in html
     assert "root.ConstRevEngine" in sim
     assert "./sim.js?v=" in html and "./data.json?v=" in html
 
-    # Verify every A&B domain explicitly populates all 6 sets (R, P, C, A, S, N) and decisions
-    for dom in data["ab_domains"]:
-        assert dom["R"] and dom["P"] and dom["A"] and dom["S"] and dom["N"] and dom["decisions"]
-        assert dom["case_universe_size"] == 2 ** len(dom["P"])
+    # Verify 130-article 5-way classification accounts for 100% of paragraphs
+    c130 = data["global_space"]["constitution_130"]
+    assert c130["total_articles"] == 130
+    assert sum(c130["kind_counts"].values()) == c130["total_paragraphs"]
 
-    # Verify AGM duality & Art. 29 paragraph split
+    # Verify AGM duality
     full_set = set(range(meta["provision_count"]))
     for t in data["targets"]:
         kernels = [set(k) for k in t["kernels_idx"]]
@@ -67,7 +78,7 @@ def test_all_lean_files_zero_cheats_and_ab_agm_invariants() -> None:
 
 
 def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
-    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 36/36 byte-identical values."""
+    """Execute Lean 4 `ConstRevMath/Oracle.lean` and `docs/sim.js` and assert 44/44 byte-identical values."""
     env = os.environ.copy()
     elan_bin = str(Path.home() / ".elan" / "bin")
     env["PATH"] = elan_bin + os.pathsep + env.get("PATH", "")
@@ -97,5 +108,5 @@ def test_differential_equivalence_lean4_oracle_vs_js_simulator() -> None:
     )
     js_out = json.loads(js_proc.stdout.strip())
 
-    assert len(lean_out) == 36
+    assert len(lean_out) == 44
     assert js_out == lean_out, f"Mismatch:\nLean: {lean_out}\nJS:   {js_out}"

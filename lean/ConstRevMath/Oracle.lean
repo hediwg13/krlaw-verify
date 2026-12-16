@@ -4,11 +4,12 @@ import ConstRevMath.Certificates
 import ConstRevMath.Censorship
 import ConstRevMath.ABSystem
 import ConstRevMath.Domains
+import ConstRevMath.Global
 
 /-!
 # ConstRevMath.Oracle
-Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 36 exact
-A&B Domain + AGM + Precedent evaluation vectors for differential testing against `docs/sim.js`.
+Executable Lean 4 oracle (`lake env lean --run ConstRevMath/Oracle.lean`) outputting 44 exact
+Unified Global Space + A&B + AGM evaluation vectors for differential testing against `docs/sim.js`.
 -/
 
 open ConstRevMath.AGM
@@ -17,6 +18,7 @@ open ConstRevMath.Certificates
 open ConstRevMath.Censorship
 open ConstRevMath.ABSystem
 open ConstRevMath.Domains
+open ConstRevMath.Global
 
 def bstr (b : Bool) : String := if b then "true" else "false"
 
@@ -52,6 +54,16 @@ def main : IO Unit := do
   let d3_drop_q2_breaks := !(evalD3DroppingMin d3_2014heonma340_keep.facts == some d3_2014heonma340_keep.holding)
   let total_cases_universe := allCasesD1.length + allCasesD2.length + allCasesD3.length
   let total_decisions := allDecisions.length + clarityDecisions.length + propDecisions.length
+
+  -- Unified Global Space vectors (Projected pairwise conflicts + lfp chaining + 24 global cases):
+  let g_conf_29 := checkConflict prov_Art29_1_literal prov_Art29_2
+  let g_conf_29_part := checkConflict prov_Art29_1_partitioned prov_Art29_2
+  let g_conf_21_37 := checkConflict prov_Art21_2_ban prov_Art37_2_permit
+  let g_conf_12_3 := checkConflict prov_Art12_3_main prov_Art12_3_proviso
+  let g_conf_12_37 := checkConflict prov_Art12_13_vague_ban prov_Art37_2_permit
+  let g_chain_statute := (lfp 4 constChainRules (fun a => a == .assemblyMajority)) .byStatute
+  let g_chain_cj := (lfp 4 constChainRules (fun a => a == .assemblyConsent)) .chiefJusticeAppointed
+  let g_all_24_ok := global24Decisions.all (fun d => globalEval d.obj (envOf d.trueAtoms) == some d.expected)
 
   IO.println ("{" ++
     s!"\"t1_kernels\":{T1_kernels.length}," ++
@@ -89,5 +101,13 @@ def main : IO Unit := do
     s!"\"d3_ok\":{bstr d3_ok}," ++
     s!"\"d3_drop_q2_breaks\":{bstr d3_drop_q2_breaks}," ++
     s!"\"total_cases_universe\":{total_cases_universe}," ++
-    s!"\"total_decisions\":{total_decisions}" ++
+    s!"\"total_decisions\":{total_decisions}," ++
+    s!"\"g_conf_29\":{bstr g_conf_29}," ++
+    s!"\"g_conf_29_part\":{bstr g_conf_29_part}," ++
+    s!"\"g_conf_21_37\":{bstr g_conf_21_37}," ++
+    s!"\"g_conf_12_3\":{bstr g_conf_12_3}," ++
+    s!"\"g_conf_12_37\":{bstr g_conf_12_37}," ++
+    s!"\"g_chain_statute\":{bstr g_chain_statute}," ++
+    s!"\"g_chain_cj\":{bstr g_chain_cj}," ++
+    s!"\"g_all_24_ok\":{bstr g_all_24_ok}" ++
     "}")

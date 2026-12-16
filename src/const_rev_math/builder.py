@@ -7,6 +7,14 @@ from typing import Any
 
 from const_rev_math.corpus import CENSORSHIP_SPEC, N_PROVISIONS, PROVISIONS, TARGETS
 from const_rev_math.domains_data import AB_DOMAINS
+from const_rev_math.global_parser import (
+    CONST_CHAINS_CERTIFIED,
+    GLOBAL_CONFLICTS_CERTIFIED,
+    GLOBAL_PROVISIONS_SPEC,
+    GLOBAL_VOCAB,
+    compute_emergent_clusters,
+    parse_constitution_130,
+)
 from const_rev_math.lean_runner import (
     check_no_cheats,
     count_all_theorems,
@@ -58,17 +66,20 @@ def _compute_censorship_audit() -> dict[str, Any]:
 
 
 def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]:
-    """Solve all targets, check A&B 3 domains (80 cases, 24 decisions), certify in Lean 4, and export JSON."""
+    """Build unified Global Space (130-article coverage + conflicts + lfp + 24 decisions) + AGM certificates."""
     pkg_dir = lean_root / "ConstRevMath"
     solved_targets = [solve_target(t) for t in TARGETS]
     lattice = build_dependency_lattice(solved_targets)
     censorship = _compute_censorship_audit()
+    const_130 = parse_constitution_130(Path("data/constitution_1987.md"))
+    emergent_clusters = compute_emergent_clusters()
 
     generate_constitution_lean(solved_targets, pkg_dir / "Constitution.lean")
     generate_certificates_lean(solved_targets, pkg_dir / "Certificates.lean")
     generate_oracle_lean(pkg_dir / "Oracle.lean")
 
     lean_files = [
+        pkg_dir / "Global.lean",
         pkg_dir / "ABSystem.lean",
         pkg_dir / "Domains.lean",
         pkg_dir / "Censorship.lean",
@@ -93,8 +104,9 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
     total_main_thms = 0
     total_all_thms = 0
     for name, title, desc in [
+        ("Global", "Global.lean · 도메인 없는 전역 헌법 공간 (대상 X × 사안 C → 결과 Y)", "문법적 조건식 Cond + 원자 투영 decide 충돌 검출(4건) + 귀납적 기관 구성 + 최소 고정점(lfp) 연쇄 + 전역 24판례 증명"),
         ("ABSystem", "ABSystem.lean · A&B 6-집합(R·P·C·A·S·N) 완전성·일관성 일반 정리", "규범 집합 N이 유한 사안 우주 C 전체에서 흠결 0·모순 0이면 모든 사안에 유일한 해법을 부여함을 한 번에 증명"),
-        ("Domains", "Domains.lean · 3대 영역(사전검열·명확성·과잉금지) 80사안 & 24건 유명 판례 증명", "3대 헌법 영역의 사안 우주(32+16+32=80) 완전성·일관성 및 실제 유명 헌재 판례 24건 도출 증명"),
+        ("Domains", "Domains.lean · 3대 영역 80사안 & 24건 유명 판례 증명 (전역 공간 특수 경우)", "3대 헌법 영역의 사안 우주(32+16+32=80) 완전성·일관성 및 실제 유명 헌재 판례 24건 도출 증명"),
         ("Censorship", "Censorship.lean · 제21조② 사전검열 12건 전제 제거·판례변경·반대의견 분석", "1996–2020년 12건 전수 재현, 전제 제거 표, 2010→2018 판례 변경(p2), 조용호 반대의견 갈림길 증명"),
         ("AGM", "AGM.lean · 일반 AGM 역수학 정리 (대응 ①~④ & 검사기 정당성)", "임의의 유한 조항 공간과 단조 도출 관계에 대해 커널·나머지·교집합·쌍대성 및 검사기 정당성을 한 번에 증명"),
         ("Constitution", "Constitution.lean · 헌법 38개 항 & 4대 판례 목표 명세", "항 단위 고정(제29조① vs ② 분리), 예외 사안 분할 DNF 도출 및 단조성 증명"),
@@ -126,10 +138,13 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
 
     payload = {
         "meta": {
-            "project": "A&B Normative Systems + AGM Constitutional Audit (Lean 4)",
+            "project": "Unified Constitutional Space (X × C → Y) & AGM Audit (Lean 4)",
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
             "lean_version": "4.36.0",
-            "provision_unit": "항·호 단위 (대한민국 현행 헌법 38개 핵심 항)",
+            "constitution_articles": const_130["total_articles"],
+            "constitution_paragraphs": const_130["total_paragraphs"],
+            "global_provisions_count": len(GLOBAL_PROVISIONS_SPEC),
+            "global_conflicts_count": len(GLOBAL_CONFLICTS_CERTIFIED),
             "provision_count": N_PROVISIONS,
             "target_count": len(solved_targets),
             "total_kernels": total_kernels,
@@ -144,7 +159,15 @@ def build_agm_const_rev_math(lean_root: Path, docs_json: Path) -> dict[str, Any]
             "total_theorems": total_all_thms,
             "sorry_count": 0,
             "axiom_count": 0,
-            "oracle_vectors": 36,
+            "oracle_vectors": 44,
+        },
+        "global_space": {
+            "vocab": GLOBAL_VOCAB,
+            "provisions": GLOBAL_PROVISIONS_SPEC,
+            "conflicts": GLOBAL_CONFLICTS_CERTIFIED,
+            "chains": CONST_CHAINS_CERTIFIED,
+            "emergent_clusters": emergent_clusters,
+            "constitution_130": const_130,
         },
         "ab_domains": AB_DOMAINS,
         "provisions": PROVISIONS,

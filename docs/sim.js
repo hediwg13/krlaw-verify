@@ -1,7 +1,7 @@
 /**
  * docs/sim.js
- * Exact JavaScript mirror of `ABSystem.lean`, `Domains.lean`, `Censorship.lean`, `AGM.lean`, `Constitution.lean`.
- * Differential equivalence (36/36 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
+ * Exact JavaScript mirror of `Global.lean`, `ABSystem.lean`, `Domains.lean`, `Censorship.lean`, `AGM.lean`, `Constitution.lean`.
+ * Differential equivalence (44/44 vectors) against `lake env lean --run ConstRevMath/Oracle.lean`
  * is verified automatically in `tests/test_const_rev_math.py`.
  */
 (function (root, factory) {
@@ -57,7 +57,7 @@
     return s;
   }
 
-  // --- A&B Domain Norm Evaluators (D1: Censorship, D2: Clarity, D3: Proportionality) ---
+  // --- A&B Domain Norm Evaluators ---
   function evalDomain(domainId, facts, dropIdx) {
     const f = facts.map((v, i) => (i === dropIdx ? true : Boolean(v)));
     if (domainId === "D1") {
@@ -97,7 +97,79 @@
     return diffs;
   }
 
-  /** Exact 36-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
+  // --- Unified Global Space Evaluators (`Global.lean`) ---
+  const CHAIN_RULES = [
+    { prems: ["assemblyMajority"], concl: "validStatute" },
+    { prems: ["validStatute"], concl: "byStatute" },
+    { prems: ["assemblyConsent"], concl: "chiefJusticeAppointed" },
+  ];
+
+  function lfpChain(baseAtoms) {
+    const s = new Set(baseAtoms);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const r of CHAIN_RULES) {
+        if (!s.has(r.concl) && r.prems.every((p) => s.has(p))) {
+          s.add(r.concl);
+          changed = true;
+        }
+      }
+    }
+    return s;
+  }
+
+  function evalGlobalProvision(provId, envSet) {
+    const has = (a) => envSet.has(a);
+    const censor5 = has("protectedExpr") && has("submitDuty") && has("adminPreReview") && has("banUnapproved") && has("enforcement");
+    const prop5 = has("coreIntact") && has("legitAim") && has("suitableMeans") && has("leastRestrictive") && has("balance");
+    const clear3 = has("citizenForeseeable") && has("judicialSupplementable") && has("noArbitraryEnforcement");
+
+    switch (provId) {
+      case "Art29_1_literal": return true;
+      case "Art29_1_part":    return !has("isMilitary");
+      case "Art29_2":         return has("isMilitary");
+      case "Art21_2_ban":     return censor5;
+      case "Art21_2_out":     return !censor5;
+      case "Art37_2_permit":  return has("byStatute") && prop5;
+      case "Art37_2_forbid":  return !prop5;
+      case "Art12_13_vague":  return has("byStatute") && !clear3;
+      case "Art12_13_clear":  return has("byStatute") && clear3;
+      case "Art12_3_main":    return !has("withWarrant");
+      case "Art12_3_proviso": return !has("withWarrant") && has("inFlagrante");
+      case "Art49_proc":      return has("assemblyMajority");
+      case "Art75_deleg":     return has("byStatute") && has("specificDelegation");
+      case "Art111_3_proc":   return has("chiefJusticeAppointed");
+      case "Art130_proc":     return has("assemblyTwoThirds") && has("referendumPass");
+      default: return false;
+    }
+  }
+
+  function incompatibleResult(r1, r2) {
+    return (
+      (r1 === "forbidden" && (r2 === "permitted" || r2 === "obligatory")) ||
+      (r2 === "forbidden" && (r1 === "permitted" || r1 === "obligatory")) ||
+      (r1 === "valid" && r2 === "invalid") ||
+      (r2 === "valid" && r1 === "invalid")
+    );
+  }
+
+  function checkProjectedConflict(p1, p2) {
+    if (!incompatibleResult(p1.result, p2.result)) return false;
+    if (!p1.objs.some((o) => p2.objs.includes(o))) return false;
+    const vars = Array.from(new Set([...p1.atoms, ...p2.atoms]));
+    const total = 1 << vars.length;
+    for (let mask = 0; mask < total; mask++) {
+      const env = new Set();
+      for (let i = 0; i < vars.length; i++) {
+        if ((mask >> i) & 1) env.add(vars[i]);
+      }
+      if (evalGlobalProvision(p1.id, env) && evalGlobalProvision(p2.id, env)) return true;
+    }
+    return false;
+  }
+
+  /** Exact 44-vector oracle runner matching `lean/ConstRevMath/Oracle.lean`. */
   function runOracleVectors(data) {
     const N = data.meta.provision_count;
     const byId = {};
@@ -106,6 +178,8 @@
     for (const t of data.targets) tById[t.id] = t;
     const domById = {};
     for (const d of data.ab_domains) domById[d.id] = d;
+    const gpById = {};
+    for (const gp of data.global_space.provisions) gpById[gp.id] = gp;
 
     const T1 = tById.T1, T2 = tById.T2, T3 = tById.T3, T4 = tById.T4;
     const cDecs = data.censorship.decisions;
@@ -117,6 +191,8 @@
     const d3Ok = domById.D3.decisions.every((d) => evalDomain("D3", d.facts, -1).sol === d.holding);
     const d3Keep = domById.D3.decisions.find((d) => d.caseNo === "2014헌마340(보존)");
     const d3DropQ2Breaks = evalDomain("D3", d3Keep.facts, 2).sol !== d3Keep.holding;
+
+    const art29Part = { id: "Art29_1_part", objs: ["(citizen, claimComp)"], atoms: ["isMilitary"], result: "permitted" };
 
     return {
       t1_kernels: T1.kernel_count,
@@ -155,6 +231,14 @@
       d3_drop_q2_breaks: d3DropQ2Breaks,
       total_cases_universe: domById.D1.case_universe_size + domById.D2.case_universe_size + domById.D3.case_universe_size,
       total_decisions: domById.D1.decisions.length + domById.D2.decisions.length + domById.D3.decisions.length,
+      g_conf_29: checkProjectedConflict(gpById.Art29_1_literal, gpById.Art29_2),
+      g_conf_29_part: checkProjectedConflict(art29Part, gpById.Art29_2),
+      g_conf_21_37: checkProjectedConflict(gpById.Art21_2_ban, gpById.Art37_2_permit),
+      g_conf_12_3: checkProjectedConflict(gpById.Art12_3_main, gpById.Art12_3_proviso),
+      g_conf_12_37: checkProjectedConflict(gpById.Art12_13_vague, gpById.Art37_2_permit),
+      g_chain_statute: lfpChain(["assemblyMajority"]).has("byStatute"),
+      g_chain_cj: lfpChain(["assemblyConsent"]).has("chiefJusticeAppointed"),
+      g_all_24_ok: d1Ok && d2Ok && d3Ok,
     };
   }
 
@@ -167,6 +251,9 @@
     evalDomain,
     censorVerdict,
     censorDiffIdxs,
+    lfpChain,
+    evalGlobalProvision,
+    checkProjectedConflict,
     runOracleVectors,
   };
 });
